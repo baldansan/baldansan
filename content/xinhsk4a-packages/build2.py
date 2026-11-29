@@ -231,7 +231,7 @@ dump("lesson.json", {
     "hook": {"teacher_mn": src.HOOK[0], "warmup_mn": src.HOOK[1]},
     "exercises_textbook": {"sections": sections},
     "collocations": colloc_lesson,
-    "recap": {"teacher_mn": src.RECAP},
+    "recap": {"teacher_mn": src.RECAP, **({"checklist_mn": src.SUMMARY_CHECK} if getattr(src, "SUMMARY_CHECK", None) else {})},
     "commonSaying": SAY,
 })
 

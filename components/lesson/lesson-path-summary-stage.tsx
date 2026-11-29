@@ -1,6 +1,7 @@
 "use client";
 
 import { BaldanSay } from "@/components/lesson/baldan-say";
+import { LessonSummaryChecklist } from "@/components/lesson/lesson-summary-checklist";
 import { baldanLine } from "@/lib/temee/baldan-lines";
 import { readAnswerStreak } from "@/components/lesson/answer-streak";
 import { fireConfetti } from "@/lib/games/game-fx";
@@ -41,6 +42,9 @@ export function LessonPathSummaryStage({
   onReviewQuiz,
 }: Props) {
   const summary = useMemo(() => extractLessonPathSummaryData(lesson), [lesson]);
+  const recap = (lesson.recap ?? null) as { teacher_mn?: string; checklist_mn?: string[] } | null;
+  const recapChecklist = Array.isArray(recap?.checklist_mn) ? recap.checklist_mn.filter((x) => typeof x === "string") : [];
+  const recapTeacher = typeof recap?.teacher_mn === "string" ? recap.teacher_mn : undefined;
   const [answers, setAnswers] = useState<string[]>([]);
   const [toast, setToast] = useState<string | null>(null);
   const [savingWords, setSavingWords] = useState(false);
@@ -263,6 +267,10 @@ export function LessonPathSummaryStage({
           </span>
           <span className="bs-review-card-sub">Сорилын тоймоос улаан дугаарыг дарж дахин хариулна →</span>
         </button>
+      ) : null}
+
+      {recapChecklist.length > 0 ? (
+        <LessonSummaryChecklist lessonId={lessonId} teacher={recapTeacher} items={recapChecklist} />
       ) : null}
 
       <div className="bs-card">
