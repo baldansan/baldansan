@@ -1,0 +1,477 @@
+[
+ {
+  "type": "cloze",
+  "question": "这件毛衣的颜色很________妈妈，她一定会喜欢。",
+  "options": [
+   "冷静",
+   "商量",
+   "允许",
+   "适合"
+  ],
+  "correct_answer": "适合",
+  "explanation": "«Ээжид тохирно» — 适合.",
+  "order_index": 1,
+  "id": "xinhsk4b-l12-q01",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l12-words"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "cloze",
+  "question": "这家店的衣服________很好，穿很久也不会坏。",
+  "options": [
+   "卫生",
+   "条件",
+   "质量",
+   "味道"
+  ],
+  "correct_answer": "质量",
+  "explanation": "«Чанар сайн» — 质量好.",
+  "order_index": 2,
+  "id": "xinhsk4b-l12-q02",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l12-words"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "cloze",
+  "question": "年底商场全场________，很多人去买东西。",
+  "options": [
+   "商量",
+   "打折",
+   "批评",
+   "道歉"
+  ],
+  "correct_answer": "打折",
+  "explanation": "«Хямдрал хийнэ» — 打折.",
+  "order_index": 3,
+  "id": "xinhsk4b-l12-q03",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l12-words"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "cloze",
+  "question": "他最近要考试，心里有点________。",
+  "options": [
+   "烦",
+   "鲜",
+   "暖",
+   "强"
+  ],
+  "correct_answer": "烦",
+  "explanation": "«Сэтгэл бужигнана» — 心里烦.",
+  "order_index": 4,
+  "id": "xinhsk4b-l12-q04",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l12-words"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "cloze",
+  "question": "小明对奶奶发了________，应该向她道歉。",
+  "options": [
+   "味道",
+   "条件",
+   "卫生",
+   "脾气"
+  ],
+  "correct_answer": "脾气",
+  "explanation": "«Уурласан» — 发脾气.",
+  "order_index": 5,
+  "id": "xinhsk4b-l12-q05",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l12-words"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "cloze",
+  "question": "我做错了事，要向朋友________。",
+  "options": [
+   "商量",
+   "估计",
+   "道歉",
+   "批评"
+  ],
+  "correct_answer": "道歉",
+  "explanation": "«Уучлал гуйх» — 向……道歉.",
+  "order_index": 6,
+  "id": "xinhsk4b-l12-q06",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l12-words"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "cloze",
+  "question": "周末我常常在家打扫________。",
+  "options": [
+   "味道",
+   "卫生",
+   "条件",
+   "质量"
+  ],
+  "correct_answer": "卫生",
+  "explanation": "«Цэвэрлэгээ хийх» — 打扫卫生.",
+  "order_index": 7,
+  "id": "xinhsk4b-l12-q07",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l12-words"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "cloze",
+  "question": "我的________在上海，但我在北京工作。",
+  "options": [
+   "老家",
+   "母子",
+   "父子",
+   "另外"
+  ],
+  "correct_answer": "老家",
+  "explanation": "«Төрсөн нутаг» — 老家.",
+  "order_index": 8,
+  "id": "xinhsk4b-l12-q08",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l12-words"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "cloze",
+  "question": "闻到鸡汤的________，她想起了妈妈。",
+  "options": [
+   "脾气",
+   "样子",
+   "卫生",
+   "味道"
+  ],
+  "correct_answer": "味道",
+  "explanation": "«Шөлний амт, үнэр» — 味道.",
+  "order_index": 9,
+  "id": "xinhsk4b-l12-q09",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l12-words"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "cloze",
+  "question": "他很________，一个人去山里爬山。",
+  "options": [
+   "卫生",
+   "期",
+   "勇敢",
+   "伤心"
+  ],
+  "correct_answer": "勇敢",
+  "explanation": "«Зоригтой» — 很勇敢.",
+  "order_index": 10,
+  "id": "xinhsk4b-l12-q10",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l12-words"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "他总是在图书馆看书，________出去玩。",
+  "options": [
+   "怎么",
+   "不怎么",
+   "很",
+   "太"
+  ],
+  "correct_answer": "不怎么",
+  "explanation": "不怎么 + үйл үг — «нэг их … үгүй».",
+  "order_index": 11,
+  "id": "xinhsk4b-l12-q11",
+  "skillTags": [
+   "grammar",
+   "xinhsk4b-l12-grammar"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "«他也不是不知道自己错了» юу гэсэн үг вэ?",
+  "options": [
+   "Тэр өөрийгөө буруу гэдгийг мэднэ.",
+   "Тэр буруугаа мэддэггүй.",
+   "Тэр буруу биш.",
+   "Тэр мэдэхийг хүсэхгүй."
+  ],
+  "correct_answer": "Тэр өөрийгөө буруу гэдгийг мэднэ.",
+  "explanation": "不是不知道 — хоёр үгүйсгэлээр «мэднэ» гэж баталж байна.",
+  "order_index": 12,
+  "id": "xinhsk4b-l12-q12",
+  "skillTags": [
+   "grammar",
+   "xinhsk4b-l12-grammar"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "由于下大雨，我们________改变计划。",
+  "options": [
+   "不怎么",
+   "不可以",
+   "不一定",
+   "不得不"
+  ],
+  "correct_answer": "不得不",
+  "explanation": "不得不 — «аргагүй …-х болсон».",
+  "order_index": 13,
+  "id": "xinhsk4b-l12-q13",
+  "skillTags": [
+   "grammar",
+   "xinhsk4b-l12-grammar"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "这么重要的会，你________参加。",
+  "options": [
+   "不太",
+   "没有",
+   "不能不",
+   "不怎么"
+  ],
+  "correct_answer": "不能不",
+  "explanation": "不能不 — «заавал …-х ёстой».",
+  "order_index": 14,
+  "id": "xinhsk4b-l12-q14",
+  "skillTags": [
+   "grammar",
+   "xinhsk4b-l12-grammar"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "________平时工作有多忙，他每个周末都会给父母打电话。",
+  "options": [
+   "虽然",
+   "无论",
+   "因为",
+   "所以"
+  ],
+  "correct_answer": "无论",
+  "explanation": "无论……，都…… — «ямар ч … байсан».",
+  "order_index": 15,
+  "id": "xinhsk4b-l12-q15",
+  "skillTags": [
+   "grammar",
+   "xinhsk4b-l12-grammar"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "无论你遇到什么困难，我________会在你身边。",
+  "options": [
+   "都",
+   "才",
+   "再",
+   "就是"
+  ],
+  "correct_answer": "都",
+  "explanation": "无论-ийн хойно 都/也 заавал орно.",
+  "order_index": 16,
+  "id": "xinhsk4b-l12-q16",
+  "skillTags": [
+   "grammar",
+   "xinhsk4b-l12-grammar"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "父母总是担心她________节约时间而不好好吃饭。",
+  "options": [
+   "除了",
+   "对于",
+   "关于",
+   "为了"
+  ],
+  "correct_answer": "为了",
+  "explanation": "为了……而…… — «…-ын тулд».",
+  "order_index": 17,
+  "id": "xinhsk4b-l12-q17",
+  "skillTags": [
+   "grammar",
+   "xinhsk4b-l12-grammar"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "«我们都在为了生活幸福而努力工作着» — юу гэсэн үг вэ?",
+  "options": [
+   "Бид ажилгүй.",
+   "Бид аз жаргалыг сонирхдоггүй.",
+   "Бид аз жаргалтай амьдрахын төлөө хичээн ажиллаж байна.",
+   "Бид амьдрал аз жаргалтай учраас ажилладаггүй."
+  ],
+  "correct_answer": "Бид аз жаргалтай амьдрахын төлөө хичээн ажиллаж байна.",
+  "explanation": "为了 + зорилго + 而 + үйлдэл.",
+  "order_index": 18,
+  "id": "xinhsk4b-l12-q18",
+  "skillTags": [
+   "grammar",
+   "xinhsk4b-l12-grammar"
+  ],
+  "difficulty": "hard"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "课文1：杨同乐认为毛衣的颜色怎么样？",
+  "options": [
+   "正流行",
+   "不合适",
+   "很合适",
+   "太深了"
+  ],
+  "correct_answer": "不合适",
+  "explanation": "«颜色好像不怎么适合她» гэсэн.",
+  "order_index": 19,
+  "id": "xinhsk4b-l12-q19",
+  "skillTags": [
+   "reading",
+   "text-comprehension"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "课文1：商场年底有什么活动？",
+  "options": [
+   "全场七折",
+   "买一送一",
+   "买二送一",
+   "免费送货"
+  ],
+  "correct_answer": "全场七折",
+  "explanation": "«全场打七折» гэсэн.",
+  "order_index": 20,
+  "id": "xinhsk4b-l12-q20",
+  "skillTags": [
+   "reading",
+   "text-comprehension"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "课文2：爷爷、奶奶下午去做什么了？",
+  "options": [
+   "打扫卫生",
+   "在家睡觉",
+   "接小明放学",
+   "参加老年班活动"
+  ],
+  "correct_answer": "参加老年班活动",
+  "explanation": "«他们去参加活动了» гэсэн.",
+  "order_index": 21,
+  "id": "xinhsk4b-l12-q21",
+  "skillTags": [
+   "reading",
+   "text-comprehension"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "课文2：王一雪为什么批评小明？",
+  "options": [
+   "他总是迟到",
+   "他考试前不复习",
+   "他对奶奶发脾气",
+   "他不打扫房间"
+  ],
+  "correct_answer": "他对奶奶发脾气",
+  "explanation": "«就对奶奶发脾气了» гэсэн.",
+  "order_index": 22,
+  "id": "xinhsk4b-l12-q22",
+  "skillTags": [
+   "reading",
+   "text-comprehension"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "课文3：杨同乐每个周末都会做什么？",
+  "options": [
+   "带父母旅游",
+   "给父母打电话",
+   "回上海",
+   "去北京出差"
+  ],
+  "correct_answer": "给父母打电话",
+  "explanation": "«每个周末都会给父母打电话».",
+  "order_index": 23,
+  "id": "xinhsk4b-l12-q23",
+  "skillTags": [
+   "reading",
+   "text-comprehension"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "课文3：刘明的母亲身体不好以后，他们怎么做？",
+  "options": [
+   "把父母接到自己家",
+   "请别人照顾",
+   "不再工作",
+   "回老家"
+  ],
+  "correct_answer": "把父母接到自己家",
+  "explanation": "«就把父母接到了自己家里照顾».",
+  "order_index": 24,
+  "id": "xinhsk4b-l12-q24",
+  "skillTags": [
+   "reading",
+   "text-comprehension"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "课文4：林静静下班回家后热的是什么？",
+  "options": [
+   "面条",
+   "包子",
+   "米饭",
+   "鸡汤"
+  ],
+  "correct_answer": "鸡汤",
+  "explanation": "«将……鸡汤热了热» гэсэн.",
+  "order_index": 25,
+  "id": "xinhsk4b-l12-q25",
+  "skillTags": [
+   "reading",
+   "text-comprehension"
+  ],
+  "difficulty": "easy"
+ }
+]

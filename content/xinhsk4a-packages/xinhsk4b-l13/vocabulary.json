@@ -1,0 +1,432 @@
+[
+ {
+  "chinese": "熊",
+  "pinyin": "xióng",
+  "mongolian": "баавгай",
+  "hskLevel": "HSK4",
+  "exampleChinese": "动物园里有一只大熊。",
+  "exampleMongolian": "Амьтны хүрээлэнд нэг том баавгай байна.",
+  "pos": "нэр үг",
+  "collocations_zh": "黑熊 / 大熊猫"
+ },
+ {
+  "chinese": "老虎",
+  "pinyin": "lǎohǔ",
+  "mongolian": "бар",
+  "hskLevel": "HSK4",
+  "exampleChinese": "老虎在树林里走来走去。",
+  "exampleMongolian": "Бар ойд хөлхөлзөж явна.",
+  "pos": "нэр үг",
+  "collocations_zh": "东北虎 / 一只老虎"
+ },
+ {
+  "chinese": "喊",
+  "pinyin": "hǎn",
+  "mongolian": "хашгирах; дуудах",
+  "hskLevel": "HSK4",
+  "exampleChinese": "他在后面喊我的名字。",
+  "exampleMongolian": "Тэр ард миний нэрийг дуудаж байна.",
+  "pos": "үйл үг",
+  "collocations_zh": "大喊 / 喊人"
+ },
+ {
+  "chinese": "级",
+  "pinyin": "jí",
+  "mongolian": "зэрэг, шат (зэрэглэлийн хэмжих үг)",
+  "hskLevel": "HSK4",
+  "exampleChinese": "东北虎是国家一级保护动物。",
+  "exampleMongolian": "Сибирийн бар бол улсын нэгдүгээр зэргийн хамгаалалттай амьтан.",
+  "pos": "хэмжих үг",
+  "collocations_zh": "一级 / 高级"
+ },
+ {
+  "chinese": "树林",
+  "pinyin": "shùlín",
+  "mongolian": "ой, шугуй",
+  "hskLevel": "HSK4",
+  "exampleChinese": "公园后面有一片树林。",
+  "exampleMongolian": "Цэцэрлэгт хүрээлэнгийн ард нэг ой байна.",
+  "pos": "нэр үг",
+  "collocations_zh": "一片树林 / 小树林"
+ },
+ {
+  "chinese": "景区",
+  "pinyin": "jǐngqū",
+  "mongolian": "үзэсгэлэнт газар, жуулчны бүс",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这个景区春天特别美。",
+  "exampleMongolian": "Энэ үзэсгэлэнт газар хавар онц гоё.",
+  "pos": "нэр үг",
+  "collocations_zh": "旅游景区 / 景区门票"
+ },
+ {
+  "chinese": "区",
+  "pinyin": "qū",
+  "mongolian": "бүс, хэсэг",
+  "hskLevel": "HSK4",
+  "exampleChinese": "动物园分成很多区。",
+  "exampleMongolian": "Амьтны хүрээлэн олон бүсэд хуваагдсан.",
+  "pos": "нэр үг",
+  "collocations_zh": "动物区 / 猛兽区"
+ },
+ {
+  "chinese": "美",
+  "pinyin": "měi",
+  "mongolian": "үзэсгэлэнтэй, сайхан",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这里的风景真美！",
+  "exampleMongolian": "Эндхийн байгаль үнэхээр сайхан юм!",
+  "pos": "тэмдэг нэр",
+  "collocations_zh": "美景 / 美好"
+ },
+ {
+  "chinese": "节假日",
+  "pinyin": "jiéjiàrì",
+  "mongolian": "баяр ёслол, амралтын өдөр",
+  "hskLevel": "HSK4",
+  "exampleChinese": "节假日，公园里人很多。",
+  "exampleMongolian": "Баяр амралтын өдөр цэцэрлэгт хүрээлэнд хүн олон байдаг.",
+  "pos": "нэр үг",
+  "collocations_zh": "法定节假日 / 节假日期间"
+ },
+ {
+  "chinese": "千万",
+  "pinyin": "qiānwàn",
+  "mongolian": "заавал, хэзээ ч (анхааруулах үед)",
+  "hskLevel": "HSK4",
+  "exampleChinese": "过马路时千万要小心。",
+  "exampleMongolian": "Зам гарахдаа заавал болгоомжтой байгаарай.",
+  "pos": "дайвар үг",
+  "collocations_zh": "千万别…… / 千万不要……"
+ },
+ {
+  "chinese": "开玩笑",
+  "pinyin": "kāi wánxiào",
+  "mongolian": "хошигнох, тоглож хэлэх",
+  "hskLevel": "HSK4",
+  "exampleChinese": "别生气，我是开玩笑的。",
+  "exampleMongolian": "Битгий уурла, би хошигнож хэлсэн юм.",
+  "pos": "үйл үг",
+  "collocations_zh": "开玩笑 / 开个玩笑"
+ },
+ {
+  "chinese": "月饼",
+  "pinyin": "yuèbing",
+  "mongolian": "сарны боов",
+  "hskLevel": "HSK4",
+  "exampleChinese": "中秋节我们一起吃月饼。",
+  "exampleMongolian": "Дунд намрын баяраар бид хамт сарны боов иддэг.",
+  "pos": "нэр үг",
+  "collocations_zh": "吃月饼 / 一块月饼"
+ },
+ {
+  "chinese": "葡萄",
+  "pinyin": "pútao",
+  "mongolian": "усан үзэм",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这些葡萄又大又甜。",
+  "exampleMongolian": "Эдгээр усан үзэм том бас чихэрлэг.",
+  "pos": "нэр үг",
+  "collocations_zh": "一串葡萄 / 葡萄酒"
+ },
+ {
+  "chinese": "香",
+  "pinyin": "xiāng",
+  "mongolian": "анхилуун, сайхан үнэртэй",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这道菜闻起来很香。",
+  "exampleMongolian": "Энэ хоол үнэртэхэд маш сайхан.",
+  "pos": "тэмдэг нэр",
+  "collocations_zh": "闻着香 / 香味"
+ },
+ {
+  "chinese": "街道",
+  "pinyin": "jiēdào",
+  "mongolian": "гудамж",
+  "hskLevel": "HSK4",
+  "exampleChinese": "节日的街道上到处都是人。",
+  "exampleMongolian": "Баярын гудамжинд хаа сайгүй хүн.",
+  "pos": "нэр үг",
+  "collocations_zh": "热闹的街道 / 街道两边"
+ },
+ {
+  "chinese": "剧院",
+  "pinyin": "jùyuàn",
+  "mongolian": "театр",
+  "hskLevel": "HSK4",
+  "exampleChinese": "晚上我们去剧院看演出。",
+  "exampleMongolian": "Орой бид театрт тоглолт үзэхээр явна.",
+  "pos": "нэр үг",
+  "collocations_zh": "大剧院 / 去剧院"
+ },
+ {
+  "chinese": "演出",
+  "pinyin": "yǎnchū",
+  "mongolian": "тоглолт хийх; тоглолт",
+  "hskLevel": "HSK4",
+  "exampleChinese": "他们明天晚上在大剧院演出。",
+  "exampleMongolian": "Тэд маргааш орой Их театрт тоглоно.",
+  "pos": "үйл үг",
+  "collocations_zh": "演出活动 / 精彩的演出"
+ },
+ {
+  "chinese": "赶",
+  "pinyin": "gǎn",
+  "mongolian": "тохиох, давхцах; яарах",
+  "hskLevel": "HSK4",
+  "exampleChinese": "我去的时候，正赶上下雨。",
+  "exampleMongolian": "Би очиход яг бороо орчихсон байсан.",
+  "pos": "үйл үг",
+  "collocations_zh": "赶上 / 赶在……"
+ },
+ {
+  "chinese": "巧",
+  "pinyin": "qiǎo",
+  "mongolian": "тохиромжтой, санамсаргүй давхцсан",
+  "hskLevel": "HSK4",
+  "exampleChinese": "真巧，我们又见面了！",
+  "exampleMongolian": "Ямар тохиромжтой юм, бид дахин уулзлаа!",
+  "pos": "тэмдэг нэр",
+  "collocations_zh": "真巧 / 碰巧"
+ },
+ {
+  "chinese": "之中",
+  "pinyin": "zhīzhōng",
+  "mongolian": "дундаас, дотор",
+  "hskLevel": "HSK4",
+  "exampleChinese": "他是这些学生之中最努力的。",
+  "exampleMongolian": "Тэр эдгээр оюутны дундаас хамгийн хичээнгүй нь.",
+  "pos": "нэр үг",
+  "collocations_zh": "这些人之中 / 困难之中"
+ },
+ {
+  "chinese": "铁路",
+  "pinyin": "tiělù",
+  "mongolian": "төмөр зам",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这条铁路通往北京。",
+  "exampleMongolian": "Энэ төмөр зам Бээжин рүү хүрнэ.",
+  "pos": "нэр үг",
+  "collocations_zh": "铁路工人 / 高速铁路"
+ },
+ {
+  "chinese": "人员",
+  "pinyin": "rényuán",
+  "mongolian": "ажилтан, албан хаагч",
+  "hskLevel": "HSK4",
+  "exampleChinese": "工作人员都在门口等你。",
+  "exampleMongolian": "Ажилтнууд бүгд үүдэнд чамайг хүлээж байна.",
+  "pos": "нэр үг",
+  "collocations_zh": "工作人员 / 服务人员"
+ },
+ {
+  "chinese": "反向",
+  "pinyin": "fǎnxiàng",
+  "mongolian": "эсрэг чиглэл; эсрэг чиглэлд явах",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这两辆车朝反向开去。",
+  "exampleMongolian": "Энэ хоёр машин эсрэг чиглэлд явсан.",
+  "pos": "үйл үг",
+  "collocations_zh": "反向团圆 / 反向旅游"
+ },
+ {
+  "chinese": "团圆",
+  "pinyin": "tuányuán",
+  "mongolian": "эргэн нийлэх, гэр бүлээрээ цуглах",
+  "hskLevel": "HSK4",
+  "exampleChinese": "中秋节是一家人团圆的日子。",
+  "exampleMongolian": "Дунд намрын баяр бол гэр бүл эргэн нийлэх өдөр.",
+  "pos": "үйл үг",
+  "collocations_zh": "一家团圆 / 团圆饭"
+ },
+ {
+  "chinese": "左右",
+  "pinyin": "zuǒyòu",
+  "mongolian": "орчим (тоо, цагийн ард)",
+  "hskLevel": "HSK4",
+  "exampleChinese": "他三十岁左右。",
+  "exampleMongolian": "Тэр гучин нас орчим.",
+  "pos": "нэр үг",
+  "collocations_zh": "五点左右 / 一小时左右"
+ },
+ {
+  "chinese": "大约",
+  "pinyin": "dàyuē",
+  "mongolian": "ойролцоогоор, ойр дөхөм",
+  "hskLevel": "HSK4",
+  "exampleChinese": "从这儿到机场大约要一个小时。",
+  "exampleMongolian": "Эндээс нисэх онгоцны буудал хүртэл ойролцоогоор нэг цаг.",
+  "pos": "дайвар үг",
+  "collocations_zh": "大约十点 / 大约一百人"
+ },
+ {
+  "chinese": "烤",
+  "pinyin": "kǎo",
+  "mongolian": "шарах (галаар)",
+  "hskLevel": "HSK4",
+  "exampleChinese": "他在院子里烤肉。",
+  "exampleMongolian": "Тэр хашаанд мах шарж байна.",
+  "pos": "үйл үг",
+  "collocations_zh": "烤肉 / 烤鱼"
+ },
+ {
+  "chinese": "西红柿",
+  "pinyin": "xīhóngshì",
+  "mongolian": "улаан лооль",
+  "hskLevel": "HSK4",
+  "exampleChinese": "西红柿鸡蛋汤是我最爱喝的汤。",
+  "exampleMongolian": "Улаан лооль өндөгний шөл бол миний хамгийн дуртай шөл.",
+  "pos": "нэр үг",
+  "collocations_zh": "西红柿鸡蛋 / 一个西红柿"
+ },
+ {
+  "chinese": "出现",
+  "pinyin": "chūxiàn",
+  "mongolian": "гарч ирэх, үзэгдэх",
+  "hskLevel": "HSK4",
+  "exampleChinese": "门口突然出现了一个人。",
+  "exampleMongolian": "Үүдэнд гэнэт нэг хүн гарч ирэв.",
+  "pos": "үйл үг",
+  "collocations_zh": "突然出现 / 出现问题"
+ },
+ {
+  "chinese": "作为",
+  "pinyin": "zuòwéi",
+  "mongolian": "…болохын хувьд; …гэж тооцох",
+  "hskLevel": "HSK4",
+  "exampleChinese": "作为学生，我们应该认真学习。",
+  "exampleMongolian": "Оюутны хувьд бид сайн сурах ёстой.",
+  "pos": "угтвар үг / үйл үг",
+  "collocations_zh": "作为朋友 / 作为一名老师"
+ },
+ {
+  "chinese": "传统",
+  "pinyin": "chuántǒng",
+  "mongolian": "уламжлалт; уламжлал",
+  "hskLevel": "HSK4",
+  "exampleChinese": "春节是中国最重要的传统节日。",
+  "exampleMongolian": "Хаврын баяр бол Хятадын хамгийн чухал уламжлалт баяр.",
+  "pos": "тэмдэг нэр / нэр үг",
+  "collocations_zh": "传统文化 / 传统节日"
+ },
+ {
+  "chinese": "有着",
+  "pinyin": "yǒuzhe",
+  "mongolian": "…-тай, …-тэй (албан хэллэг)",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这座城市有着三千年的历史。",
+  "exampleMongolian": "Энэ хот гурван мянган жилийн түүхтэй.",
+  "pos": "үйл үг",
+  "collocations_zh": "有着悠久的历史 / 有着特别的意义"
+ },
+ {
+  "chinese": "意义",
+  "pinyin": "yìyì",
+  "mongolian": "утга учир, ач холбогдол",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这件事对我有很大的意义。",
+  "exampleMongolian": "Энэ хэрэг надад маш их утга учиртай.",
+  "pos": "нэр үг",
+  "collocations_zh": "有意义 / 特别的意义"
+ },
+ {
+  "chinese": "到来",
+  "pinyin": "dàolái",
+  "mongolian": "ирэх, ирж хүрэх",
+  "hskLevel": "HSK4",
+  "exampleChinese": "春天到来了，花都开了。",
+  "exampleMongolian": "Хавар ирлээ, цэцэг бүгд цэцэглэв.",
+  "pos": "үйл үг",
+  "collocations_zh": "春节到来 / 新年的到来"
+ },
+ {
+  "chinese": "美食",
+  "pinyin": "měishí",
+  "mongolian": "амттай хоол",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这个城市有很多美食。",
+  "exampleMongolian": "Энэ хотод амттай хоол олон бий.",
+  "pos": "нэр үг",
+  "collocations_zh": "各种美食 / 美食街"
+ },
+ {
+  "chinese": "年夜饭",
+  "pinyin": "niányèfàn",
+  "mongolian": "шинэ жилийн өмнөх үдшийн хоол",
+  "hskLevel": "HSK4",
+  "exampleChinese": "除夕晚上全家一起吃年夜饭。",
+  "exampleMongolian": "Эцсийн өдрийн орой бүх гэр бүл хамт 年夜饭 иддэг.",
+  "pos": "нэр үг",
+  "collocations_zh": "吃年夜饭 / 一桌年夜饭"
+ },
+ {
+  "chinese": "回忆",
+  "pinyin": "huíyì",
+  "mongolian": "дурсах; дурсамж",
+  "hskLevel": "HSK4",
+  "exampleChinese": "我常常回忆起在大学的生活。",
+  "exampleMongolian": "Би их сургуулийн амьдралаа байнга дурсдаг.",
+  "pos": "үйл үг",
+  "collocations_zh": "回忆起 / 美好的回忆"
+ },
+ {
+  "chinese": "童年",
+  "pinyin": "tóngnián",
+  "mongolian": "бага нас",
+  "hskLevel": "HSK4",
+  "exampleChinese": "我的童年是在草原上度过的。",
+  "exampleMongolian": "Миний бага нас хээр талд өнгөрсөн.",
+  "pos": "нэр үг",
+  "collocations_zh": "美好的童年 / 童年的记忆"
+ },
+ {
+  "chinese": "记忆",
+  "pinyin": "jìyì",
+  "mongolian": "ой тогтоолт, дурсамж",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这是我最美好的记忆。",
+  "exampleMongolian": "Энэ бол миний хамгийн сайхан дурсамж.",
+  "pos": "нэр үг",
+  "collocations_zh": "美好的记忆 / 记忆很深"
+ },
+ {
+  "chinese": "已",
+  "pinyin": "yǐ",
+  "mongolian": "аль хэдийн (бичгийн хэлэнд)",
+  "hskLevel": "HSK4",
+  "exampleChinese": "他已离开北京三年了。",
+  "exampleMongolian": "Тэр Бээжингээс гарсаар гурван жил боллоо.",
+  "pos": "дайвар үг",
+  "collocations_zh": "已经 / 已有"
+ },
+ {
+  "chinese": "中年",
+  "pinyin": "zhōngnián",
+  "mongolian": "дунд нас",
+  "hskLevel": "HSK4",
+  "exampleChinese": "他已经是中年人了。",
+  "exampleMongolian": "Тэр аль хэдийн дундаас насны хүн болжээ.",
+  "pos": "нэр үг",
+  "collocations_zh": "人到中年 / 中年人"
+ },
+ {
+  "chinese": "仍然",
+  "pinyin": "réngrán",
+  "mongolian": "одоо ч, хэвээр",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这么多年过去了，他仍然记得那天。",
+  "exampleMongolian": "Олон жил өнгөрсөн ч тэр тэр өдрийг хэвээр санаж байна.",
+  "pos": "дайвар үг",
+  "collocations_zh": "仍然是 / 仍然喜欢"
+ },
+ {
+  "chinese": "兄弟",
+  "pinyin": "xiōngdì",
+  "mongolian": "ах дүү",
+  "hskLevel": "HSK4",
+  "exampleChinese": "我和兄弟姐妹每年都一起过节。",
+  "exampleMongolian": "Би ах дүүстэйгээ жил бүр хамт баяр тэмдэглэдэг.",
+  "pos": "нэр үг",
+  "collocations_zh": "兄弟姐妹 / 亲兄弟"
+ }
+]

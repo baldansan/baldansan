@@ -1,0 +1,477 @@
+[
+ {
+  "type": "cloze",
+  "question": "他的爷爷每周都去老年班学电脑，生活一点都不________。",
+  "options": [
+   "丰富",
+   "成功",
+   "优秀",
+   "无聊"
+  ],
+  "correct_answer": "无聊",
+  "explanation": "«Уйтгартай биш» — 一点都不无聊.",
+  "order_index": 1,
+  "id": "xinhsk4b-l11-q01",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l11-words"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "cloze",
+  "question": "公园里有的人________，有的人唱歌、跳舞。",
+  "options": [
+   "弹",
+   "留",
+   "散步",
+   "点名"
+  ],
+  "correct_answer": "散步",
+  "explanation": "«Алхаж зугаалах» — 散步.",
+  "order_index": 2,
+  "id": "xinhsk4b-l11-q02",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l11-words"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "cloze",
+  "question": "他们的生活真________，每天都有不同的活动。",
+  "options": [
+   "优秀",
+   "丰富",
+   "无聊",
+   "快速"
+  ],
+  "correct_answer": "丰富",
+  "explanation": "«Баялаг амьдрал» — 生活丰富.",
+  "order_index": 3,
+  "id": "xinhsk4b-l11-q03",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l11-words"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "cloze",
+  "question": "我很________那些会说好几种语言的人。",
+  "options": [
+   "羡慕",
+   "继续",
+   "养成",
+   "获取"
+  ],
+  "correct_answer": "羡慕",
+  "explanation": "«Шохоорхох» — 羡慕.",
+  "order_index": 4,
+  "id": "xinhsk4b-l11-q04",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l11-words"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "cloze",
+  "question": "数字教室里，教授可以在________点名。",
+  "options": [
+   "线下",
+   "一生",
+   "网页",
+   "线上"
+  ],
+  "correct_answer": "线上",
+  "explanation": "«Онлайнаар нэр дуудах» — 线上点名.",
+  "order_index": 5,
+  "id": "xinhsk4b-l11-q05",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l11-words"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "cloze",
+  "question": "课后我还能在学校网站上找到视频________。",
+  "options": [
+   "科技",
+   "做法",
+   "记录",
+   "口语"
+  ],
+  "correct_answer": "记录",
+  "explanation": "«Видео бичлэг» — 视频记录.",
+  "order_index": 6,
+  "id": "xinhsk4b-l11-q06",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l11-words"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "cloze",
+  "question": "现在网上到处是学习________，想查什么都能查到。",
+  "options": [
+   "目的",
+   "资料",
+   "家长",
+   "分数"
+  ],
+  "correct_answer": "资料",
+  "explanation": "«Сургалтын материал» — 学习资料.",
+  "order_index": 7,
+  "id": "xinhsk4b-l11-q07",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l11-words"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "cloze",
+  "question": "那个孩子很有________，一见面就和我们打招呼。",
+  "options": [
+   "礼貌",
+   "成功",
+   "做法",
+   "分数"
+  ],
+  "correct_answer": "礼貌",
+  "explanation": "«Ёсорхог» — 有礼貌.",
+  "order_index": 8,
+  "id": "xinhsk4b-l11-q08",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l11-words"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "cloze",
+  "question": "教育的________不是让孩子考高分。",
+  "options": [
+   "一生",
+   "律师",
+   "钢琴",
+   "目的"
+  ],
+  "correct_answer": "目的",
+  "explanation": "«Боловсролын зорилго» — 教育的目的.",
+  "order_index": 9,
+  "id": "xinhsk4b-l11-q09",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l11-words"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "cloze",
+  "question": "他每天早睡早起，已经________了好习惯。",
+  "options": [
+   "继续",
+   "重新",
+   "养成",
+   "获取"
+  ],
+  "correct_answer": "养成",
+  "explanation": "«Сайн зуршил төлөвшүүлсэн» — 养成好习惯.",
+  "order_index": 10,
+  "id": "xinhsk4b-l11-q10",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l11-words"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "«有些人即使年龄大了，也坚持去老年班学习。» гэдэг юу гэсэн үг вэ?",
+  "options": [
+   "Зарим хүн залуу болохоор ангид явдаг.",
+   "Зарим хүн нас ахисан ч ахмадын ангид сурсаар байдаг.",
+   "Зарим хүн нас ахисан тул сурахаа больдог.",
+   "Нас ахисан хүн сургуульд явдаггүй."
+  ],
+  "correct_answer": "Зарим хүн нас ахисан ч ахмадын ангид сурсаар байдаг.",
+  "explanation": "即使……，也…… — «хэдий … ч, … хэвээр».",
+  "order_index": 11,
+  "id": "xinhsk4b-l11-q11",
+  "skillTags": [
+   "grammar",
+   "xinhsk4b-l11-grammar"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "即使明天下大雨，我们________会按时出发。",
+  "options": [
+   "也",
+   "就",
+   "但",
+   "再"
+  ],
+  "correct_answer": "也",
+  "explanation": "即使-ийн хос нь 也.",
+  "order_index": 12,
+  "id": "xinhsk4b-l11-q12",
+  "skillTags": [
+   "grammar",
+   "xinhsk4b-l11-grammar"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "我就是不在教室，________可以学习中文。",
+  "options": [
+   "但是",
+   "所以",
+   "就",
+   "也"
+  ],
+  "correct_answer": "也",
+  "explanation": "就是……，也…… — «ч гэсэн … хэвээр».",
+  "order_index": 13,
+  "id": "xinhsk4b-l11-q13",
+  "skillTags": [
+   "grammar",
+   "xinhsk4b-l11-grammar"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "教育的目的不是让孩子考高分，________是帮助孩子养成好习惯。",
+  "options": [
+   "所以",
+   "也",
+   "而",
+   "但"
+  ],
+  "correct_answer": "而",
+  "explanation": "不是……，而是…… хос.",
+  "order_index": 14,
+  "id": "xinhsk4b-l11-q14",
+  "skillTags": [
+   "grammar",
+   "xinhsk4b-l11-grammar"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "«Би цай уумааргүй, харин ус уумаар байна» — аль нь зөв вэ?",
+  "options": [
+   "我想喝茶，而是不想喝水。",
+   "我不是想喝茶，而是想喝水。",
+   "我不是想喝茶，但是想喝水。",
+   "我不是想喝茶，也是想喝水。"
+  ],
+  "correct_answer": "我不是想喝茶，而是想喝水。",
+  "explanation": "不是……，而是…… — «…биш, харин …».",
+  "order_index": 15,
+  "id": "xinhsk4b-l11-q15",
+  "skillTags": [
+   "grammar",
+   "xinhsk4b-l11-grammar"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "别着急写，________，别着急动笔，想好后再写。",
+  "options": [
+   "就是说",
+   "不是",
+   "即使",
+   "而是"
+  ],
+  "correct_answer": "就是说",
+  "explanation": "就是说 — «өөрөөр хэлбэл».",
+  "order_index": 16,
+  "id": "xinhsk4b-l11-q16",
+  "skillTags": [
+   "grammar",
+   "xinhsk4b-l11-grammar"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "«Хичнээн завгүй ч бид дасгал хийх хэрэгтэй» — аль нь зөв вэ?",
+  "options": [
+   "就是再忙，就要坚持运动。",
+   "再忙就是，也要坚持运动。",
+   "就是再忙，因此要运动。",
+   "就是再忙，也要坚持运动。"
+  ],
+  "correct_answer": "就是再忙，也要坚持运动。",
+  "explanation": "就是 + нөхцөл，也 + үр дүн.",
+  "order_index": 17,
+  "id": "xinhsk4b-l11-q17",
+  "skillTags": [
+   "grammar",
+   "xinhsk4b-l11-grammar"
+  ],
+  "difficulty": "hard"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "他________没有礼貌，而是没看见王老师。",
+  "options": [
+   "只是",
+   "也是",
+   "不是",
+   "就是"
+  ],
+  "correct_answer": "不是",
+  "explanation": "他不是没有礼貌，而是没看见王老师.",
+  "order_index": 18,
+  "id": "xinhsk4b-l11-q18",
+  "skillTags": [
+   "grammar",
+   "xinhsk4b-l11-grammar"
+  ],
+  "difficulty": "hard"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "课文1：白家月觉得公园里老年人的生活怎么样？",
+  "options": [
+   "很无聊",
+   "很丰富",
+   "很开心",
+   "很辛苦"
+  ],
+  "correct_answer": "很丰富",
+  "explanation": "«他们的生活真丰富，让人羡慕».",
+  "order_index": 19,
+  "id": "xinhsk4b-l11-q19",
+  "skillTags": [
+   "reading",
+   "text-comprehension"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "课文1：李文的爷爷每周去老年班做什么？",
+  "options": [
+   "学电脑",
+   "学唱歌",
+   "学写字",
+   "学太极拳"
+  ],
+  "correct_answer": "学电脑",
+  "explanation": "«我爷爷就每周都去老年班学电脑».",
+  "order_index": 20,
+  "id": "xinhsk4b-l11-q20",
+  "skillTags": [
+   "reading",
+   "text-comprehension"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "课文2：白家月认为线上点名怎么样？",
+  "options": [
+   "不太方便",
+   "比较随意",
+   "很吸引学生",
+   "节约时间"
+  ],
+  "correct_answer": "节约时间",
+  "explanation": "«不用像线下那样一个个叫名字，特别节约时间».",
+  "order_index": 21,
+  "id": "xinhsk4b-l11-q21",
+  "skillTags": [
+   "reading",
+   "text-comprehension"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "课文2：安妮线上上课时不用着急做什么？",
+  "options": [
+   "找资料",
+   "提问题",
+   "记笔记",
+   "写作业"
+  ],
+  "correct_answer": "记笔记",
+  "explanation": "«上课我都不用着急记笔记了».",
+  "order_index": 22,
+  "id": "xinhsk4b-l11-q22",
+  "skillTags": [
+   "reading",
+   "text-comprehension"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "课文3：以前，王一雪和刘明认为孩子的人生怎样才是成功的？",
+  "options": [
+   "有个好工作",
+   "上个好大学",
+   "变得有名",
+   "有很多钱"
+  ],
+  "correct_answer": "上个好大学",
+  "explanation": "«觉得孩子上个好大学，人生才是成功的».",
+  "order_index": 23,
+  "id": "xinhsk4b-l11-q23",
+  "skillTags": [
+   "reading",
+   "text-comprehension"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "课文3：后来，王一雪和刘明认为教育是为了让孩子：",
+  "options": [
+   "养成好习惯",
+   "获得高分",
+   "按时做作业",
+   "有个好身体"
+  ],
+  "correct_answer": "养成好习惯",
+  "explanation": "«教育的目的不是让孩子考高分，而是帮助孩子养成好习惯».",
+  "order_index": 24,
+  "id": "xinhsk4b-l11-q24",
+  "skillTags": [
+   "reading",
+   "text-comprehension"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "课文4：“学而不厌”是孔子什么时候说的？",
+  "options": [
+   "二十多年前",
+   "两百多年前",
+   "五千多年前",
+   "两千多年前"
+  ],
+  "correct_answer": "两千多年前",
+  "explanation": "«两千多年前中国教育家孔子说过的话».",
+  "order_index": 25,
+  "id": "xinhsk4b-l11-q25",
+  "skillTags": [
+   "reading",
+   "text-comprehension"
+  ],
+  "difficulty": "easy"
+ }
+]

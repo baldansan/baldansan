@@ -1,0 +1,432 @@
+[
+ {
+  "chinese": "毛衣",
+  "pinyin": "máoyī",
+  "mongolian": "ноосон цамц",
+  "hskLevel": "HSK4",
+  "exampleChinese": "你觉得老妈穿这件毛衣怎么样？",
+  "exampleMongolian": "Ээжид энэ ноосон цамц яаж санагдаж байна?",
+  "pos": "нэр үг",
+  "collocations_zh": "一件毛衣 / 穿毛衣"
+ },
+ {
+  "chinese": "样子",
+  "pinyin": "yàngzi",
+  "mongolian": "хэв загвар, харагдах байдал",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这件毛衣样子不错，就是颜色好像不怎么适合她。",
+  "exampleMongolian": "Энэ цамцны загвар сайн, зөвхөн өнгө нь түүнд тийм ч тохирохгүй юм шиг.",
+  "pos": "нэр үг",
+  "collocations_zh": "样子好看 / 看样子"
+ },
+ {
+  "chinese": "适合",
+  "pinyin": "shìhé",
+  "mongolian": "тохирох, зохих",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这个颜色很适合你。",
+  "exampleMongolian": "Энэ өнгө чамд маш их зохино.",
+  "pos": "үйл үг",
+  "collocations_zh": "适合你 / 不适合"
+ },
+ {
+  "chinese": "售货员",
+  "pinyin": "shòuhuòyuán",
+  "mongolian": "худалдагч",
+  "hskLevel": "HSK4",
+  "exampleChinese": "那位售货员很热情。",
+  "exampleMongolian": "Тэр худалдагч маш найрсаг.",
+  "pos": "нэр үг",
+  "collocations_zh": "商场售货员 / 一位售货员"
+ },
+ {
+  "chinese": "质量",
+  "pinyin": "zhìliàng",
+  "mongolian": "чанар",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这家店的衣服质量很好。",
+  "exampleMongolian": "Энэ дэлгүүрийн хувцасны чанар сайн.",
+  "pos": "нэр үг",
+  "collocations_zh": "质量好 / 产品质量"
+ },
+ {
+  "chinese": "强",
+  "pinyin": "qiáng",
+  "mongolian": "илүү, давуу; хүчтэй",
+  "hskLevel": "HSK4",
+  "exampleChinese": "老妈高兴比什么都强。",
+  "exampleMongolian": "Ээж баярлавал юунаас ч илүү.",
+  "pos": "тэмдэг нэр",
+  "collocations_zh": "比什么都强 / 身体强"
+ },
+ {
+  "chinese": "年底",
+  "pinyin": "niándǐ",
+  "mongolian": "жилийн эцэс",
+  "hskLevel": "HSK4",
+  "exampleChinese": "年底公司特别忙。",
+  "exampleMongolian": "Жилийн эцэст компани маш завгүй.",
+  "pos": "нэр үг",
+  "collocations_zh": "年底活动 / 到年底"
+ },
+ {
+  "chinese": "全",
+  "pinyin": "quán",
+  "mongolian": "бүх, бүхэл; бүхэлд нь",
+  "hskLevel": "HSK4",
+  "exampleChinese": "他们全家都去旅游了。",
+  "exampleMongolian": "Тэд бүх гэр бүлээрээ аялахаар явсан.",
+  "pos": "тэмдэг нэр / дайвар үг",
+  "collocations_zh": "全场 / 全家"
+ },
+ {
+  "chinese": "打折",
+  "pinyin": "dǎzhé",
+  "mongolian": "хөнгөлөлт хийх, үнэ хямдруулах",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这件衣服正在打折。",
+  "exampleMongolian": "Энэ хувцас яг одоо хямдарч байна.",
+  "pos": "үйл үг",
+  "collocations_zh": "打七折 / 打折活动"
+ },
+ {
+  "chinese": "值",
+  "pinyin": "zhí",
+  "mongolian": "үнэ цэнэтэй, үнэд хүрсэн",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这件毛衣花多少钱都值。",
+  "exampleMongolian": "Энэ цамц хичнээн төгрөг ч үнэтэй.",
+  "pos": "тэмдэг нэр",
+  "collocations_zh": "值得 / 不值"
+ },
+ {
+  "chinese": "估计",
+  "pinyin": "gūjì",
+  "mongolian": "тооцох, таамаглах",
+  "hskLevel": "HSK4",
+  "exampleChinese": "天快黑了，估计他快到家了。",
+  "exampleMongolian": "Орой болж байна, тэр удахгүй гэртээ хүрэх байх.",
+  "pos": "үйл үг",
+  "collocations_zh": "估计会 / 我估计"
+ },
+ {
+  "chinese": "期",
+  "pinyin": "qī",
+  "mongolian": "удаа, дугаар (хугацаатай арга хэмжээний хэмжих үг)",
+  "hskLevel": "HSK4",
+  "exampleChinese": "老年班举办一期听力保护活动。",
+  "exampleMongolian": "Ахмадуудын анги нэг удаагийн сонсгол хамгаалах арга хэмжээ зохион байгуулсан.",
+  "pos": "хэмжих үг",
+  "collocations_zh": "一期 / 第一期"
+ },
+ {
+  "chinese": "听力",
+  "pinyin": "tīnglì",
+  "mongolian": "сонсгол, сонсох чадвар",
+  "hskLevel": "HSK4",
+  "exampleChinese": "爷爷的听力不太好。",
+  "exampleMongolian": "Өвөөгийн сонсгол сайнгүй.",
+  "pos": "нэр үг",
+  "collocations_zh": "听力好 / 保护听力"
+ },
+ {
+  "chinese": "烦",
+  "pinyin": "fán",
+  "mongolian": "бухимдсан, шаналсан",
+  "hskLevel": "HSK4",
+  "exampleChinese": "最近考试多，我心里有点儿烦。",
+  "exampleMongolian": "Сүүлийн үед шалгалт их тул сэтгэл жаахан бухимдаж байна.",
+  "pos": "тэмдэг нэр",
+  "collocations_zh": "心烦 / 烦人"
+ },
+ {
+  "chinese": "脱",
+  "pinyin": "tuō",
+  "mongolian": "тайлах, тайлж хаях",
+  "hskLevel": "HSK4",
+  "exampleChinese": "进门以后请把外套脱了。",
+  "exampleMongolian": "Орсны дараа гадуур хувцсаа тайлаарай.",
+  "pos": "үйл үг",
+  "collocations_zh": "脱衣服 / 脱鞋"
+ },
+ {
+  "chinese": "挂",
+  "pinyin": "guà",
+  "mongolian": "өлгөх",
+  "hskLevel": "HSK4",
+  "exampleChinese": "他把外套挂在了门后面。",
+  "exampleMongolian": "Тэр гадуур хувцсаа хаалганы ард өлгөсөн.",
+  "pos": "үйл үг",
+  "collocations_zh": "挂衣服 / 挂电话"
+ },
+ {
+  "chinese": "脾气",
+  "pinyin": "píqi",
+  "mongolian": "зан авир, ааш; уур",
+  "hskLevel": "HSK4",
+  "exampleChinese": "他最近脾气不太好。",
+  "exampleMongolian": "Тэр сүүлийн үед ааш муутай байна.",
+  "pos": "нэр үг",
+  "collocations_zh": "发脾气 / 好脾气"
+ },
+ {
+  "chinese": "伤心",
+  "pinyin": "shāngxīn",
+  "mongolian": "сэтгэл эмтрэх, гомдох",
+  "hskLevel": "HSK4",
+  "exampleChinese": "孩子这样说，妈妈会很伤心的。",
+  "exampleMongolian": "Хүүхэд ингэж хэлбэл ээж маш их гомдоно.",
+  "pos": "тэмдэг нэр",
+  "collocations_zh": "很伤心 / 让人伤心"
+ },
+ {
+  "chinese": "批评",
+  "pinyin": "pīpíng",
+  "mongolian": "шүүмжлэх, зэмлэх",
+  "hskLevel": "HSK4",
+  "exampleChinese": "老师批评了他，因为他上课迟到了。",
+  "exampleMongolian": "Багш хичээлд хоцорсных нь төлөө түүнийг зэмлэсэн.",
+  "pos": "үйл үг",
+  "collocations_zh": "批评孩子 / 受到批评"
+ },
+ {
+  "chinese": "道歉",
+  "pinyin": "dàoqiàn",
+  "mongolian": "уучлал гуйх",
+  "hskLevel": "HSK4",
+  "exampleChinese": "他做错了事，马上向朋友道歉。",
+  "exampleMongolian": "Тэр буруу юм хийсэн тул найздаа шууд уучлалт гуйсан.",
+  "pos": "үйл үг",
+  "collocations_zh": "向…道歉 / 道歉信"
+ },
+ {
+  "chinese": "老家",
+  "pinyin": "lǎojiā",
+  "mongolian": "төрсөн нутаг, өлгий нутаг",
+  "hskLevel": "HSK4",
+  "exampleChinese": "我的老家在乡下。",
+  "exampleMongolian": "Миний төрсөн нутаг хөдөө.",
+  "pos": "нэр үг",
+  "collocations_zh": "回老家 / 老家的人"
+ },
+ {
+  "chinese": "自",
+  "pinyin": "zì",
+  "mongolian": "…-аас хойш, …-аас",
+  "hskLevel": "HSK4",
+  "exampleChinese": "他自毕业后一直在北京工作。",
+  "exampleMongolian": "Тэр төгссөнөөсөө хойш Бээжинд тасралтгүй ажиллаж байна.",
+  "pos": "угтвар үг",
+  "collocations_zh": "自…以来 / 自从"
+ },
+ {
+  "chinese": "父母",
+  "pinyin": "fùmǔ",
+  "mongolian": "эцэг эх",
+  "hskLevel": "HSK4",
+  "exampleChinese": "他很关心父母。",
+  "exampleMongolian": "Тэр эцэг эхдээ маш их анхаардаг.",
+  "pos": "нэр үг",
+  "collocations_zh": "孝敬父母 / 父母的话"
+ },
+ {
+  "chinese": "父子",
+  "pinyin": "fùzǐ",
+  "mongolian": "аав хүү",
+  "hskLevel": "HSK4",
+  "exampleChinese": "他们父子关系特别好。",
+  "exampleMongolian": "Тэдний аав хүү хоёрын харилцаа маш сайн.",
+  "pos": "нэр үг",
+  "collocations_zh": "父子关系 / 父子俩"
+ },
+ {
+  "chinese": "母子",
+  "pinyin": "mǔzǐ",
+  "mongolian": "ээж хүү",
+  "hskLevel": "HSK4",
+  "exampleChinese": "母子俩常常一起做饭。",
+  "exampleMongolian": "Ээж хүү хоёр байнга хамт хоол хийдэг.",
+  "pos": "нэр үг",
+  "collocations_zh": "母子关系 / 母子俩"
+ },
+ {
+  "chinese": "无论",
+  "pinyin": "wúlùn",
+  "mongolian": "ямар ч … байсан",
+  "hskLevel": "HSK4",
+  "exampleChinese": "无论天气怎么样，他每天都去跑步。",
+  "exampleMongolian": "Цаг агаар ямар ч байсан тэр өдөр бүр гүйдэг.",
+  "pos": "холбоос",
+  "collocations_zh": "无论…都… / 无论如何"
+ },
+ {
+  "chinese": "条件",
+  "pinyin": "tiáojiàn",
+  "mongolian": "нөхцөл",
+  "hskLevel": "HSK4",
+  "exampleChinese": "条件允许时，他会回上海看父母。",
+  "exampleMongolian": "Нөхцөл бололцоо олдвол тэр Шанхайд эцэг эхтэйгээ уулзахаар очно.",
+  "pos": "нэр үг",
+  "collocations_zh": "条件好 / 有条件"
+ },
+ {
+  "chinese": "允许",
+  "pinyin": "yǔnxǔ",
+  "mongolian": "зөвшөөрөх, зөвшөөрөгдөх",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这里不允许抽烟。",
+  "exampleMongolian": "Энд тамхи татахыг хориглоно.",
+  "pos": "үйл үг",
+  "collocations_zh": "不允许 / 允许进入"
+ },
+ {
+  "chinese": "另外",
+  "pinyin": "lìngwài",
+  "mongolian": "өөр, тусад нь; нэмж",
+  "hskLevel": "HSK4",
+  "exampleChinese": "他们平时会另外找时间去看父母。",
+  "exampleMongolian": "Тэд ердийн үед тусад нь цаг гаргаж эцэг эхтэйгээ уулзахаар очдог.",
+  "pos": "төлөөний үг / дайвар үг",
+  "collocations_zh": "另外找 / 另外一个"
+ },
+ {
+  "chinese": "卫生",
+  "pinyin": "wèishēng",
+  "mongolian": "ариун цэвэр",
+  "hskLevel": "HSK4",
+  "exampleChinese": "周末我们一起打扫卫生。",
+  "exampleMongolian": "Амралтаар бид хамт цэвэрлэгээ хийдэг.",
+  "pos": "нэр үг / тэмдэг нэр",
+  "collocations_zh": "打扫卫生 / 讲卫生"
+ },
+ {
+  "chinese": "母亲",
+  "pinyin": "mǔqīn",
+  "mongolian": "эх (албан хэллэг)",
+  "hskLevel": "HSK4",
+  "exampleChinese": "他的母亲身体不太好。",
+  "exampleMongolian": "Түүний эхийн биеийн байдал сайнгүй.",
+  "pos": "нэр үг",
+  "collocations_zh": "母亲节 / 伟大的母亲"
+ },
+ {
+  "chinese": "待",
+  "pinyin": "dāi",
+  "mongolian": "байх, түр оршин байх",
+  "hskLevel": "HSK4",
+  "exampleChinese": "周末我喜欢待在家里看书。",
+  "exampleMongolian": "Амралтаар би гэртээ ном уншиж суух дуртай.",
+  "pos": "үйл үг",
+  "collocations_zh": "待在家 / 待一会儿"
+ },
+ {
+  "chinese": "将",
+  "pinyin": "jiāng",
+  "mongolian": "«把»-тай адил хэрэглэдэг угтвар үг",
+  "hskLevel": "HSK4",
+  "exampleChinese": "她将鸡汤从锅里倒进碗里。",
+  "exampleMongolian": "Тэр шөлийг тогооноос аяганд хийв.",
+  "pos": "угтвар үг",
+  "collocations_zh": "将…热了热 / 将…送到"
+ },
+ {
+  "chinese": "闻",
+  "pinyin": "wén",
+  "mongolian": "үнэрлэх, үнэр авах",
+  "hskLevel": "HSK4",
+  "exampleChinese": "我一进门就闻到了饭菜的香味。",
+  "exampleMongolian": "Би орж ирээд л хоолны сайхан үнэр мэдэрлээ.",
+  "pos": "үйл үг",
+  "collocations_zh": "闻到 / 闻一闻"
+ },
+ {
+  "chinese": "味道",
+  "pinyin": "wèidào",
+  "mongolian": "амт, үнэр",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这道菜的味道很特别。",
+  "exampleMongolian": "Энэ хоолны амт маш өвөрмөц.",
+  "pos": "нэр үг",
+  "collocations_zh": "好味道 / 家乡的味道"
+ },
+ {
+  "chinese": "冷静",
+  "pinyin": "lěngjìng",
+  "mongolian": "тайван, хүйтэн хөндий",
+  "hskLevel": "HSK4",
+  "exampleChinese": "遇到问题要冷静。",
+  "exampleMongolian": "Асуудал тохиолдвол тайван байх хэрэгтэй.",
+  "pos": "тэмдэг нэр",
+  "collocations_zh": "保持冷静 / 冷静下来"
+ },
+ {
+  "chinese": "鼻子",
+  "pinyin": "bízi",
+  "mongolian": "хамар",
+  "hskLevel": "HSK4",
+  "exampleChinese": "小狗的鼻子特别灵。",
+  "exampleMongolian": "Бяцхан нохойн хамар маш мэдрэмтгий.",
+  "pos": "нэр үг",
+  "collocations_zh": "大鼻子 / 鼻子酸"
+ },
+ {
+  "chinese": "父亲",
+  "pinyin": "fùqīn",
+  "mongolian": "эцэг, аав (албан хэллэг)",
+  "hskLevel": "HSK4",
+  "exampleChinese": "他的父亲是一位老师。",
+  "exampleMongolian": "Түүний аав багш хүн.",
+  "pos": "нэр үг",
+  "collocations_zh": "父亲节 / 我的父亲"
+ },
+ {
+  "chinese": "城",
+  "pinyin": "chéng",
+  "mongolian": "хот",
+  "hskLevel": "HSK4",
+  "exampleChinese": "城里的快递很快。",
+  "exampleMongolian": "Хотын ачаа илгээмж маш хурдан.",
+  "pos": "нэр үг",
+  "collocations_zh": "城里 / 城市"
+ },
+ {
+  "chinese": "鲜",
+  "pinyin": "xiān",
+  "mongolian": "шинэхэн; амтат (шөл, загас)",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这碗汤很鲜。",
+  "exampleMongolian": "Энэ аяганы шөл маш амттай.",
+  "pos": "тэмдэг нэр",
+  "collocations_zh": "新鲜 / 味道鲜"
+ },
+ {
+  "chinese": "暖",
+  "pinyin": "nuǎn",
+  "mongolian": "дулаан",
+  "hskLevel": "HSK4",
+  "exampleChinese": "喝了热汤，我心里很暖。",
+  "exampleMongolian": "Халуун шөл уухад сэтгэл дулаацлаа.",
+  "pos": "тэмдэг нэр",
+  "collocations_zh": "暖和 / 心里暖"
+ },
+ {
+  "chinese": "勇敢",
+  "pinyin": "yǒnggǎn",
+  "mongolian": "зоригтой",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这个孩子很勇敢，一个人去上学。",
+  "exampleMongolian": "Энэ хүүхэд маш зоригтой, ганцаараа сургуульдаа явдаг.",
+  "pos": "тэмдэг нэр",
+  "collocations_zh": "勇敢面对 / 很勇敢"
+ },
+ {
+  "chinese": "商量",
+  "pinyin": "shāngliang",
+  "mongolian": "зөвлөлдөх, ярилцан тохирох",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这件事我想和家人商量一下。",
+  "exampleMongolian": "Энэ асуудлаар би гэр бүлийнхэнтэйгээ зөвлөлдөхийг хүсч байна.",
+  "pos": "үйл үг",
+  "collocations_zh": "跟…商量 / 商量一下"
+ }
+]

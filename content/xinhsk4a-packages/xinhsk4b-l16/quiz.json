@@ -1,0 +1,477 @@
+[
+ {
+  "type": "cloze",
+  "question": "我已经把机票________了，不去旅行了。",
+  "options": [
+   "增加",
+   "观看",
+   "调整",
+   "取消"
+  ],
+  "correct_answer": "取消",
+  "explanation": "«Тасалбараа цуцалсан» — 取消.",
+  "order_index": 1,
+  "id": "xinhsk4b-l16-q01",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l16-words"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "cloze",
+  "question": "会议改到下周三了，时间________了两天。",
+  "options": [
+   "赶上",
+   "接受",
+   "推迟",
+   "取消"
+  ],
+  "correct_answer": "推迟",
+  "explanation": "«Хоёр өдрөөр хойшилсон» — 推迟.",
+  "order_index": 2,
+  "id": "xinhsk4b-l16-q02",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l16-words"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "cloze",
+  "question": "没有公共汽车了，我________走路回家。",
+  "options": [
+   "也许",
+   "只好",
+   "确实",
+   "忽然"
+  ],
+  "correct_answer": "只好",
+  "explanation": "«Явганаар харихаас өөр аргагүй» — 只好.",
+  "order_index": 3,
+  "id": "xinhsk4b-l16-q03",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l16-words"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "cloze",
+  "question": "这么好的机会，你没去，真________！",
+  "options": [
+   "可惜",
+   "轻松",
+   "有趣",
+   "严格"
+  ],
+  "correct_answer": "可惜",
+  "explanation": "«Үнэхээр харамсалтай» — 真可惜.",
+  "order_index": 4,
+  "id": "xinhsk4b-l16-q04",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l16-words"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "cloze",
+  "question": "请在这篇文章里________几个例子。",
+  "options": [
+   "取消",
+   "逛",
+   "约",
+   "增加"
+  ],
+  "correct_answer": "增加",
+  "explanation": "«Хэдэн жишээ нэмэх» — 增加例子.",
+  "order_index": 5,
+  "id": "xinhsk4b-l16-q05",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l16-words"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "cloze",
+  "question": "这份计划书里有一个小________，请你检查一下。",
+  "options": [
+   "关键",
+   "标准",
+   "错误",
+   "例子"
+  ],
+  "correct_answer": "错误",
+  "explanation": "«Жижиг алдаа» — 错误.",
+  "order_index": 6,
+  "id": "xinhsk4b-l16-q06",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l16-words"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "cloze",
+  "question": "做事要________一点儿，不要太死板。",
+  "options": [
+   "可惜",
+   "灵活",
+   "严格",
+   "详细"
+  ],
+  "correct_answer": "灵活",
+  "explanation": "«Уян хатан» — 灵活.",
+  "order_index": 7,
+  "id": "xinhsk4b-l16-q07",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l16-words"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "cloze",
+  "question": "我们要学会________变化，适应变化。",
+  "options": [
+   "接受",
+   "观看",
+   "取消",
+   "增加"
+  ],
+  "correct_answer": "接受",
+  "explanation": "«Өөрчлөлтийг хүлээн авах» — 接受变化.",
+  "order_index": 8,
+  "id": "xinhsk4b-l16-q08",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l16-words"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "cloze",
+  "question": "晚上我在家________了一部电影。",
+  "options": [
+   "逛",
+   "约",
+   "增加",
+   "观看"
+  ],
+  "correct_answer": "观看",
+  "explanation": "«Кино үзсэн» — 观看电影.",
+  "order_index": 9,
+  "id": "xinhsk4b-l16-q09",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l16-words"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "cloze",
+  "question": "周末我们去商场________了一下午。",
+  "options": [
+   "接受",
+   "调整",
+   "逛",
+   "观看"
+  ],
+  "correct_answer": "逛",
+  "explanation": "«Дэлгүүрийн төвөөр зугаалсан» — 逛商场.",
+  "order_index": 10,
+  "id": "xinhsk4b-l16-q10",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l16-words"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "我已经________机票取消了。",
+  "options": [
+   "对",
+   "把",
+   "被",
+   "给"
+  ],
+  "correct_answer": "把",
+  "explanation": "把 + объект + үйл үг + 了: 把机票取消了.",
+  "order_index": 11,
+  "id": "xinhsk4b-l16-q11",
+  "skillTags": [
+   "grammar",
+   "xinhsk4b-l16-grammar"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "«你把灯关了吧，我想睡觉了。» гэдэг юу гэсэн үг вэ?",
+  "options": [
+   "Чи гэрлээ унтрааж өгөөч, би унтмаар байна.",
+   "Би гэрлийг асаалаа.",
+   "Чи унтаарай, би гэрэл унтраахгүй.",
+   "Гэрэл эвдэрсэн, би унтаж чадахгүй."
+  ],
+  "correct_answer": "Чи гэрлээ унтрааж өгөөч, би унтмаар байна.",
+  "explanation": "把灯关了 — «гэрлийг унтраа».",
+  "order_index": 12,
+  "id": "xinhsk4b-l16-q12",
+  "skillTags": [
+   "grammar",
+   "xinhsk4b-l16-grammar"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "Аль өгүүлбэр зөв вэ?",
+  "options": [
+   "他按时完成了任务，并且但是做得很好。",
+   "并且他按时完成了任务，做得很好。",
+   "他按时完成了任务做得很好并且。",
+   "他按时完成了任务，并且做得很好。"
+  ],
+  "correct_answer": "他按时完成了任务，并且做得很好。",
+  "explanation": "并且 нь хоёр хэсгийн дунд, таслалын ард орно.",
+  "order_index": 13,
+  "id": "xinhsk4b-l16-q13",
+  "skillTags": [
+   "grammar",
+   "xinhsk4b-l16-grammar"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "他很聪明，________很懒。",
+  "options": [
+   "而且",
+   "因为",
+   "但是",
+   "并且"
+  ],
+  "correct_answer": "但是",
+  "explanation": "Эсрэг утга тул 但是. 并且 нь ижил чигийн утгыг нэмнэ.",
+  "order_index": 14,
+  "id": "xinhsk4b-l16-q14",
+  "skillTags": [
+   "grammar",
+   "xinhsk4b-l16-grammar"
+  ],
+  "difficulty": "hard"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "今天这么阴，________会下雨。",
+  "options": [
+   "一切",
+   "说不定",
+   "不得不",
+   "确实"
+  ],
+  "correct_answer": "说不定",
+  "explanation": "说不定 — «магадгүй». Таамаглал гэж ойлгоно.",
+  "order_index": 15,
+  "id": "xinhsk4b-l16-q15",
+  "skillTags": [
+   "grammar",
+   "xinhsk4b-l16-grammar"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "«你再试一次，说不定就成功了。» — юу гэсэн үг вэ?",
+  "options": [
+   "Чи дахиад нэг оролдоод үз, магадгүй амжилттай болно.",
+   "Чи заавал амжилттай болно.",
+   "Чи дахиад оролдох хэрэггүй.",
+   "Чи аль хэдийн амжилттай болсон."
+  ],
+  "correct_answer": "Чи дахиад нэг оролдоод үз, магадгүй амжилттай болно.",
+  "explanation": "说不定 — «магадгүй, бүр ч байж мэднэ».",
+  "order_index": 16,
+  "id": "xinhsk4b-l16-q16",
+  "skillTags": [
+   "grammar",
+   "xinhsk4b-l16-grammar"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "你准备好了一切，________突然出现了新情况。",
+  "options": [
+   "就",
+   "才",
+   "都",
+   "却"
+  ],
+  "correct_answer": "却",
+  "explanation": "却 нь «харин, гэтэл» гэсэн гэнэтийн, эсрэг утга заана.",
+  "order_index": 17,
+  "id": "xinhsk4b-l16-q17",
+  "skillTags": [
+   "grammar",
+   "xinhsk4b-l16-grammar"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "这些打折的商品虽然便宜，质量________不太好。",
+  "options": [
+   "再",
+   "才",
+   "却",
+   "就"
+  ],
+  "correct_answer": "却",
+  "explanation": "虽然……，……却…… — «хэдий … ч, харин …».",
+  "order_index": 18,
+  "id": "xinhsk4b-l16-q18",
+  "skillTags": [
+   "grammar",
+   "xinhsk4b-l16-grammar"
+  ],
+  "difficulty": "hard"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "课文1：白家月本来计划周末做什么？",
+  "options": [
+   "在家复习",
+   "去旅游",
+   "买机票",
+   "订酒店"
+  ],
+  "correct_answer": "去旅游",
+  "explanation": "«周末你还打算去南京旅游吗？» — аялахаар төлөвлөсөн.",
+  "order_index": 19,
+  "id": "xinhsk4b-l16-q19",
+  "skillTags": [
+   "reading",
+   "text-comprehension"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "课文1：王一雪建议白家月什么时候去旅游？",
+  "options": [
+   "考试结束后",
+   "明天",
+   "这个周末",
+   "下个周末"
+  ],
+  "correct_answer": "考试结束后",
+  "explanation": "«等到考试结束后，你再找个时间去».",
+  "order_index": 20,
+  "id": "xinhsk4b-l16-q20",
+  "skillTags": [
+   "reading",
+   "text-comprehension"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "课文2：杨同乐接到了什么通知？",
+  "options": [
+   "会议材料要调整",
+   "会议地点变化了",
+   "会议内容增加了",
+   "会议时间变化了"
+  ],
+  "correct_answer": "会议时间变化了",
+  "explanation": "«明天早晨的会议，时间改到下周了».",
+  "order_index": 21,
+  "id": "xinhsk4b-l16-q21",
+  "skillTags": [
+   "reading",
+   "text-comprehension"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "课文2：王一雪让杨同乐做什么？",
+  "options": [
+   "通知会议地点",
+   "安排会议时间",
+   "检查细节问题",
+   "重新准备材料"
+  ],
+  "correct_answer": "检查细节问题",
+  "explanation": "«再检查一下有没有细节上的错误».",
+  "order_index": 22,
+  "id": "xinhsk4b-l16-q22",
+  "skillTags": [
+   "reading",
+   "text-comprehension"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "课文3：有的人为什么喜欢做计划？",
+  "options": [
+   "感觉比较轻松",
+   "做事更有把握",
+   "可以省钱",
+   "可以省时间"
+  ],
+  "correct_answer": "做事更有把握",
+  "explanation": "«觉得这样做更有把握».",
+  "order_index": 23,
+  "id": "xinhsk4b-l16-q23",
+  "skillTags": [
+   "reading",
+   "text-comprehension"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "课文3：不做计划可能会有什么结果？",
+  "options": [
+   "带来新的发现",
+   "让任务变简单",
+   "提前完成任务",
+   "增加工作压力"
+  ],
+  "correct_answer": "带来新的发现",
+  "explanation": "«不做计划，说不定也会带来新的发现».",
+  "order_index": 24,
+  "id": "xinhsk4b-l16-q24",
+  "skillTags": [
+   "reading",
+   "text-comprehension"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "课文4：面对变化，人们应该怎么做？",
+  "options": [
+   "随意地安排计划",
+   "坚持本来的计划",
+   "发现并解决问题",
+   "接受并适应变化"
+  ],
+  "correct_answer": "接受并适应变化",
+  "explanation": "«学会接受变化、适应变化».",
+  "order_index": 25,
+  "id": "xinhsk4b-l16-q25",
+  "skillTags": [
+   "reading",
+   "text-comprehension"
+  ],
+  "difficulty": "medium"
+ }
+]

@@ -48,7 +48,7 @@ export function defaultCoverUrl(courseId: string): string | null {
   if (
     /^hsk[1-6]$/.test(courseId) ||
     /^fazhan-(chuji|zhongji|gaoji)[12]$/.test(courseId) ||
-    /^xinhsk([123]|4a)$/.test(courseId) ||
+    /^xinhsk([123]|4[ab])$/.test(courseId) ||
     /^yct-[1-6]$/.test(courseId)
   ) {
     return `/covers/${courseId}.jpg`;
@@ -219,6 +219,12 @@ export const FAZHAN_HOME_LEVELS = [
     chipLabel: "HSK 3.0 · HSK4上",
     courseId: "xinhsk4a",
     hskEquivalent: "HSK 3.0 · 4-р түвшин (дээд дэвтэр)",
+  },
+  {
+    chipId: "xinhsk4b",
+    chipLabel: "HSK 3.0 · HSK4下",
+    courseId: "xinhsk4b",
+    hskEquivalent: "HSK 3.0 · 4-р түвшин (доод дэвтэр)",
   },
 ] as const;
 

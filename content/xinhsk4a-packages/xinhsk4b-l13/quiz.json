@@ -1,0 +1,477 @@
+[
+ {
+  "type": "cloze",
+  "question": "孩子们最喜欢看动物园里的老虎和________。",
+  "options": [
+   "街道",
+   "熊",
+   "剧院",
+   "月饼"
+  ],
+  "correct_answer": "熊",
+  "explanation": "«Бар болон баавгай» — 老虎和熊.",
+  "order_index": 1,
+  "id": "xinhsk4b-l13-q01",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l13-words"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "cloze",
+  "question": "他在后面大声________我的名字。",
+  "options": [
+   "赶",
+   "香",
+   "烤",
+   "喊"
+  ],
+  "correct_answer": "喊",
+  "explanation": "«Дуудах» — 大声喊.",
+  "order_index": 2,
+  "id": "xinhsk4b-l13-q02",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l13-words"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "cloze",
+  "question": "这个________春天特别美，节假日来的人很多。",
+  "options": [
+   "人员",
+   "景区",
+   "年夜饭",
+   "团圆"
+  ],
+  "correct_answer": "景区",
+  "explanation": "«Үзэсгэлэнт газар» — 景区.",
+  "order_index": 3,
+  "id": "xinhsk4b-l13-q03",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l13-words"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "cloze",
+  "question": "过马路时，________要小心汽车。",
+  "options": [
+   "大约",
+   "仍然",
+   "千万",
+   "已"
+  ],
+  "correct_answer": "千万",
+  "explanation": "«Заавал» — 千万要小心.",
+  "order_index": 4,
+  "id": "xinhsk4b-l13-q04",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l13-words"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "cloze",
+  "question": "别生气，我是________的。",
+  "options": [
+   "开玩笑",
+   "团圆",
+   "回忆",
+   "出现"
+  ],
+  "correct_answer": "开玩笑",
+  "explanation": "«Хошигнож хэлсэн» — 开玩笑.",
+  "order_index": 5,
+  "id": "xinhsk4b-l13-q05",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l13-words"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "cloze",
+  "question": "晚上我们去________看了一场精彩的演出。",
+  "options": [
+   "剧院",
+   "葡萄",
+   "树林",
+   "铁路"
+  ],
+  "correct_answer": "剧院",
+  "explanation": "«Театрт» — 剧院.",
+  "order_index": 6,
+  "id": "xinhsk4b-l13-q06",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l13-words"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "cloze",
+  "question": "今天正好是我的生日，也是中秋节，真________！",
+  "options": [
+   "级",
+   "香",
+   "巧",
+   "美"
+  ],
+  "correct_answer": "巧",
+  "explanation": "«Тохиромжтой давхцсан» — 真巧.",
+  "order_index": 7,
+  "id": "xinhsk4b-l13-q07",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l13-words"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "cloze",
+  "question": "这是我童年最美好的________。",
+  "options": [
+   "意义",
+   "记忆",
+   "传统",
+   "美食"
+  ],
+  "correct_answer": "记忆",
+  "explanation": "«Дурсамж» — 美好的记忆.",
+  "order_index": 8,
+  "id": "xinhsk4b-l13-q08",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l13-words"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "cloze",
+  "question": "他每天晚上七点________回到家。",
+  "options": [
+   "作为",
+   "左右",
+   "仍然",
+   "之中"
+  ],
+  "correct_answer": "左右",
+  "explanation": "«Долоон цаг орчим» — 七点左右.",
+  "order_index": 9,
+  "id": "xinhsk4b-l13-q09",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l13-words"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "cloze",
+  "question": "春节是中国最重要的________节日。",
+  "options": [
+   "传统",
+   "演出",
+   "团圆",
+   "街道"
+  ],
+  "correct_answer": "传统",
+  "explanation": "«Уламжлалт баяр» — 传统节日.",
+  "order_index": 10,
+  "id": "xinhsk4b-l13-q10",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l13-words"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "我找了半天，________没找到。",
+  "options": [
+   "作为",
+   "大约",
+   "怎么都",
+   "一直"
+  ],
+  "correct_answer": "怎么都",
+  "explanation": "怎么都没找到 — «яаж ч олсонгүй».",
+  "order_index": 11,
+  "id": "xinhsk4b-l13-q11",
+  "skillTags": [
+   "grammar",
+   "xinhsk4b-l13-grammar"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "我知道这里很大，可________没想到这么大！",
+  "options": [
+   "非常",
+   "一点也",
+   "什么也",
+   "怎么也"
+  ],
+  "correct_answer": "怎么也",
+  "explanation": "可怎么也没想到 — «гэвч огт санасангүй».",
+  "order_index": 12,
+  "id": "xinhsk4b-l13-q12",
+  "skillTags": [
+   "grammar",
+   "xinhsk4b-l13-grammar"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "这几年中秋节的活动一年________一年热闹。",
+  "options": [
+   "比",
+   "跟",
+   "像",
+   "和"
+  ],
+  "correct_answer": "比",
+  "explanation": "一年比一年 — «жилээс жилд улам».",
+  "order_index": 13,
+  "id": "xinhsk4b-l13-q13",
+  "skillTags": [
+   "grammar",
+   "xinhsk4b-l13-grammar"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "这家店的杯子________漂亮。",
+  "options": [
+   "一个比一个",
+   "一个一个比",
+   "一个比一件",
+   "一比一个"
+  ],
+  "correct_answer": "一个比一个",
+  "explanation": "一个比一个漂亮 — «нэг нь нэгээсээ хөөрхөн».",
+  "order_index": 14,
+  "id": "xinhsk4b-l13-q14",
+  "skillTags": [
+   "grammar",
+   "xinhsk4b-l13-grammar"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "我们明天________八点见面，千万别忘了。",
+  "options": [
+   "大约",
+   "左右",
+   "之中",
+   "作为"
+  ],
+  "correct_answer": "大约",
+  "explanation": "大约 цагийн өмнө орно: 大约八点.",
+  "order_index": 15,
+  "id": "xinhsk4b-l13-q15",
+  "skillTags": [
+   "grammar",
+   "xinhsk4b-l13-grammar"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "早上五点________他们就坐上了高铁。",
+  "options": [
+   "大约",
+   "左右",
+   "之中",
+   "仍然"
+  ],
+  "correct_answer": "左右",
+  "explanation": "左右 цагийн ард орно: 五点左右.",
+  "order_index": 16,
+  "id": "xinhsk4b-l13-q16",
+  "skillTags": [
+   "grammar",
+   "xinhsk4b-l13-grammar"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "________好朋友，我们应该互相帮助。",
+  "options": [
+   "如果",
+   "作为",
+   "虽然",
+   "因为"
+  ],
+  "correct_answer": "作为",
+  "explanation": "作为 + статус: «найзын хувьд».",
+  "order_index": 17,
+  "id": "xinhsk4b-l13-q17",
+  "skillTags": [
+   "grammar",
+   "xinhsk4b-l13-grammar"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "«Эцэг эхийн хувьд бид хүүхдээ эрүүл, жаргалтай байхыг хүснэ» — аль нь зөв вэ?",
+  "options": [
+   "父母作为，我们都希望孩子健康快乐。",
+   "作为，父母我们都希望孩子健康快乐。",
+   "作为是父母，我们都希望孩子健康快乐。",
+   "作为父母，我们都希望孩子健康快乐。"
+  ],
+  "correct_answer": "作为父母，我们都希望孩子健康快乐。",
+  "explanation": "作为 + нэр үг, таслал, хариуцлага.",
+  "order_index": 18,
+  "id": "xinhsk4b-l13-q18",
+  "skillTags": [
+   "grammar",
+   "xinhsk4b-l13-grammar"
+  ],
+  "difficulty": "hard"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "课文1：王一雪提醒小明什么？",
+  "options": [
+   "看看老虎",
+   "别害怕",
+   "不要吃东西",
+   "不要一直大喊"
+  ],
+  "correct_answer": "不要一直大喊",
+  "explanation": "«不要一直大喊» гэж сануулсан.",
+  "order_index": 19,
+  "id": "xinhsk4b-l13-q19",
+  "skillTags": [
+   "reading",
+   "text-comprehension"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "课文1：刘明觉得景区怎么样？",
+  "options": [
+   "游客很多",
+   "又大又美",
+   "门票便宜",
+   "饭馆很多"
+  ],
+  "correct_answer": "又大又美",
+  "explanation": "«这景区真大，真美».",
+  "order_index": 20,
+  "id": "xinhsk4b-l13-q20",
+  "skillTags": [
+   "reading",
+   "text-comprehension"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "课文2：白家月以前在中国过过中秋节吗？",
+  "options": [
+   "去年过过",
+   "没有，这是第一次",
+   "不知道",
+   "过过很多次"
+  ],
+  "correct_answer": "没有，这是第一次",
+  "explanation": "«我还是第一次在中国过中秋节呢».",
+  "order_index": 21,
+  "id": "xinhsk4b-l13-q21",
+  "skillTags": [
+   "reading",
+   "text-comprehension"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "课文2：李文为什么没来？",
+  "options": [
+   "他去买水果",
+   "他和同事一起过节",
+   "他要去上课",
+   "今天是他爷爷的生日"
+  ],
+  "correct_answer": "今天是他爷爷的生日",
+  "explanation": "«今天是李文爷爷的生日，李文来不了了».",
+  "order_index": 22,
+  "id": "xinhsk4b-l13-q22",
+  "skillTags": [
+   "reading",
+   "text-comprehension"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "课文3：周力为什么不能回家过中秋节？",
+  "options": [
+   "工作需要",
+   "不想回家",
+   "没买到车票",
+   "想去外地过节"
+  ],
+  "correct_answer": "工作需要",
+  "explanation": "«由于工作需要，不能回家».",
+  "order_index": 23,
+  "id": "xinhsk4b-l13-q23",
+  "skillTags": [
+   "reading",
+   "text-comprehension"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "课文3：周力的父母大约几点来到儿子工作的城市？",
+  "options": [
+   "早上五点",
+   "大约七点",
+   "晚上五点",
+   "中午十二点"
+  ],
+  "correct_answer": "大约七点",
+  "explanation": "«大约七点就来到了儿子工作的城市».",
+  "order_index": 24,
+  "id": "xinhsk4b-l13-q24",
+  "skillTags": [
+   "reading",
+   "text-comprehension"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "课文4：春节到来时，人们不管在哪里，都想做什么？",
+  "options": [
+   "看花",
+   "回家过年",
+   "工作",
+   "出去旅游"
+  ],
+  "correct_answer": "回家过年",
+  "explanation": "«不管在哪里，都想回家过年».",
+  "order_index": 25,
+  "id": "xinhsk4b-l13-q25",
+  "skillTags": [
+   "reading",
+   "text-comprehension"
+  ],
+  "difficulty": "easy"
+ }
+]

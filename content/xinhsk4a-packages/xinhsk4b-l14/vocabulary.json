@@ -1,0 +1,412 @@
+[
+ {
+  "chinese": "茶叶",
+  "pinyin": "cháyè",
+  "mongolian": "цайны навч, цай",
+  "hskLevel": "HSK4",
+  "exampleChinese": "我想买一些茶叶送朋友。",
+  "exampleMongolian": "Би найздаа бэлэглэхээр жаахан цай авмаар байна.",
+  "pos": "нэр үг",
+  "collocations_zh": "买茶叶 / 一盒茶叶"
+ },
+ {
+  "chinese": "究竟",
+  "pinyin": "jiūjìng",
+  "mongolian": "яг юу вэ, эцэстээ (асуултыг шахах үг)",
+  "hskLevel": "HSK4",
+  "exampleChinese": "他究竟去哪里了呢？",
+  "exampleMongolian": "Тэр яг хаашаа явчихав аа?",
+  "pos": "дайвар үг",
+  "collocations_zh": "究竟是……还是…… / 究竟怎么了"
+ },
+ {
+  "chinese": "分为",
+  "pinyin": "fēnwéi",
+  "mongolian": "…гэж хуваагдах, …болж ангилагдах",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这本书分为三个部分。",
+  "exampleMongolian": "Энэ ном гурван хэсэгт хуваагддаг.",
+  "pos": "үйл үг",
+  "collocations_zh": "分为两类 / 分为三种"
+ },
+ {
+  "chinese": "抱歉",
+  "pinyin": "bàoqiàn",
+  "mongolian": "уучлаарай; харамсаж байна",
+  "hskLevel": "HSK4",
+  "exampleChinese": "抱歉，我来晚了。",
+  "exampleMongolian": "Уучлаарай, би хоцорчихлоо.",
+  "pos": "тэмдэг нэр",
+  "collocations_zh": "非常抱歉 / 感到抱歉"
+ },
+ {
+  "chinese": "暂时",
+  "pinyin": "zànshí",
+  "mongolian": "түр, одоохондоо",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这个问题暂时不用担心。",
+  "exampleMongolian": "Энэ асуудлыг одоохондоо санаа зовох хэрэггүй.",
+  "pos": "тэмдэг нэр",
+  "collocations_zh": "暂时没有 / 暂时不用"
+ },
+ {
+  "chinese": "满",
+  "pinyin": "mǎn",
+  "mongolian": "тодорхой хэмжээнд хүрэх; дүүрэн",
+  "hskLevel": "HSK4",
+  "exampleChinese": "满一百块就可以减十块。",
+  "exampleMongolian": "Зуун юань хүрвэл арван юань хасна.",
+  "pos": "үйл үг / тэмдэг нэр",
+  "collocations_zh": "满100减30 / 满二两"
+ },
+ {
+  "chinese": "两",
+  "pinyin": "liǎng",
+  "mongolian": "лян (жингийн нэгж, 50 грамм)",
+  "hskLevel": "HSK4",
+  "exampleChinese": "我买了三两茶叶。",
+  "exampleMongolian": "Би гурван лян цай авсан.",
+  "pos": "хэмжих үг",
+  "collocations_zh": "半两 / 六两"
+ },
+ {
+  "chinese": "超过",
+  "pinyin": "chāoguò",
+  "mongolian": "давах, хэтрэх",
+  "hskLevel": "HSK4",
+  "exampleChinese": "今天来的人超过了一百个。",
+  "exampleMongolian": "Өнөөдөр ирсэн хүн зуугаас давсан.",
+  "pos": "үйл үг",
+  "collocations_zh": "超过半斤 / 超过一百"
+ },
+ {
+  "chinese": "盒子",
+  "pinyin": "hézi",
+  "mongolian": "хайрцаг",
+  "hskLevel": "HSK4",
+  "exampleChinese": "盒子里有一双新鞋。",
+  "exampleMongolian": "Хайрцагт нэг шинэ гутал бий.",
+  "pos": "нэр үг",
+  "collocations_zh": "一个盒子 / 纸盒子"
+ },
+ {
+  "chinese": "装",
+  "pinyin": "zhuāng",
+  "mongolian": "хийх, савлах; суулгах",
+  "hskLevel": "HSK4",
+  "exampleChinese": "请把茶叶装进盒子里。",
+  "exampleMongolian": "Цайг хайрцагт хийгээрэй.",
+  "pos": "үйл үг",
+  "collocations_zh": "装进去 / 分着装"
+ },
+ {
+  "chinese": "各位",
+  "pinyin": "gèwèi",
+  "mongolian": "эрхэм та бүхэн, та бүгд",
+  "hskLevel": "HSK4",
+  "exampleChinese": "各位同学，请坐。",
+  "exampleMongolian": "Эрхэм оюутнууд аа, суугаарай.",
+  "pos": "төлөөний үг",
+  "collocations_zh": "各位顾客 / 各位朋友"
+ },
+ {
+  "chinese": "顾客",
+  "pinyin": "gùkè",
+  "mongolian": "үйлчлүүлэгч, худалдан авагч",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这家店的顾客很多。",
+  "exampleMongolian": "Энэ дэлгүүрийн үйлчлүүлэгч их.",
+  "pos": "нэр үг",
+  "collocations_zh": "老顾客 / 顾客很多"
+ },
+ {
+  "chinese": "本",
+  "pinyin": "běn",
+  "mongolian": "энэ, манай (албан ёсны)",
+  "hskLevel": "HSK4",
+  "exampleChinese": "本商场今天有促销活动。",
+  "exampleMongolian": "Манай худалдааны төвд өнөөдөр урамшуулал болно.",
+  "pos": "төлөөний үг",
+  "collocations_zh": "本商场 / 本店"
+ },
+ {
+  "chinese": "假日",
+  "pinyin": "jiàrì",
+  "mongolian": "амралтын өдөр, баярын өдөр",
+  "hskLevel": "HSK4",
+  "exampleChinese": "假日里，商场的人特别多。",
+  "exampleMongolian": "Амралтын өдрүүдэд худалдааны төвд хүн онцгой их.",
+  "pos": "нэр үг",
+  "collocations_zh": "节假日 / 假日促销"
+ },
+ {
+  "chinese": "低价",
+  "pinyin": "dījià",
+  "mongolian": "хямд үнэ",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这家店今天低价卖水果。",
+  "exampleMongolian": "Энэ дэлгүүр өнөөдөр жимсийг хямд үнээр зарна.",
+  "pos": "нэр үг",
+  "collocations_zh": "低价促销 / 低价出售"
+ },
+ {
+  "chinese": "促销",
+  "pinyin": "cùxiāo",
+  "mongolian": "урамшуулал зарлах, борлуулалт нэмэгдүүлэх",
+  "hskLevel": "HSK4",
+  "exampleChinese": "商场正在促销运动鞋。",
+  "exampleMongolian": "Худалдааны төв спорт гутлаар урамшуулал явуулж байна.",
+  "pos": "үйл үг",
+  "collocations_zh": "促销活动 / 正在促销"
+ },
+ {
+  "chinese": "广播",
+  "pinyin": "guǎngbō",
+  "mongolian": "радио, дуут мэдээ; дамжуулах",
+  "hskLevel": "HSK4",
+  "exampleChinese": "广播里说，明天有大雨。",
+  "exampleMongolian": "Радиогоор маргааш аадар бороо орно гэсэн.",
+  "pos": "нэр үг / үйл үг",
+  "collocations_zh": "听广播 / 广播通知"
+ },
+ {
+  "chinese": "减",
+  "pinyin": "jiǎn",
+  "mongolian": "хасах, хямдруулах",
+  "hskLevel": "HSK4",
+  "exampleChinese": "一双鞋减三百块。",
+  "exampleMongolian": "Нэг гутал гурван зуун юаниар хямдарсан.",
+  "pos": "үйл үг",
+  "collocations_zh": "满100减30 / 减价"
+ },
+ {
+  "chinese": "广告",
+  "pinyin": "guǎnggào",
+  "mongolian": "сурталчилгаа",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这个广告很有意思。",
+  "exampleMongolian": "Энэ сурталчилгаа их сонирхолтой.",
+  "pos": "нэр үг",
+  "collocations_zh": "看广告 / 做广告"
+ },
+ {
+  "chinese": "首先",
+  "pinyin": "shǒuxiān",
+  "mongolian": "эхлээд, нэгдүгээрт",
+  "hskLevel": "HSK4",
+  "exampleChinese": "首先，请大家安静。",
+  "exampleMongolian": "Нэгдүгээрт, бүгдээрээ чимээгүй болоорой.",
+  "pos": "дайвар үг",
+  "collocations_zh": "首先……，然后…… / 首先……，其次……"
+ },
+ {
+  "chinese": "牌子",
+  "pinyin": "páizi",
+  "mongolian": "брэнд, барааны тэмдэг",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这个牌子的手机很有名。",
+  "exampleMongolian": "Энэ брэндийн утас маш алдартай.",
+  "pos": "нэр үг",
+  "collocations_zh": "大牌子 / 什么牌子"
+ },
+ {
+  "chinese": "降价",
+  "pinyin": "jiàngjià",
+  "mongolian": "үнэ буурах, үнэ хямдруулах",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这件外套明天要降价。",
+  "exampleMongolian": "Энэ цув маргааш хямдарна.",
+  "pos": "үйл үг",
+  "collocations_zh": "大降价 / 降价促销"
+ },
+ {
+  "chinese": "样式",
+  "pinyin": "yàngshì",
+  "mongolian": "загвар, хэв маяг",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这双鞋的样式很新。",
+  "exampleMongolian": "Энэ гутлын загвар маш шинэлэг.",
+  "pos": "нэр үг",
+  "collocations_zh": "新样式 / 样式不错"
+ },
+ {
+  "chinese": "价钱",
+  "pinyin": "jiàqian",
+  "mongolian": "үнэ",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这件衣服价钱不高。",
+  "exampleMongolian": "Энэ хувцасны үнэ өндөр биш.",
+  "pos": "нэр үг",
+  "collocations_zh": "价钱便宜 / 问价钱"
+ },
+ {
+  "chinese": "商业",
+  "pinyin": "shāngyè",
+  "mongolian": "худалдаа, наймаа, бизнес",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这里是城市的商业区。",
+  "exampleMongolian": "Энэ бол хотын худалдааны бүс.",
+  "pos": "нэр үг",
+  "collocations_zh": "商业区 / 商业街"
+ },
+ {
+  "chinese": "商品",
+  "pinyin": "shāngpǐn",
+  "mongolian": "бараа, түгээмэл бараа",
+  "hskLevel": "HSK4",
+  "exampleChinese": "超市里有很多商品。",
+  "exampleMongolian": "Супермаркетад олон бараа бий.",
+  "pos": "нэр үг",
+  "collocations_zh": "商品种类 / 商品价格"
+ },
+ {
+  "chinese": "种类",
+  "pinyin": "zhǒnglèi",
+  "mongolian": "төрөл, зүйл",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这家店的茶叶种类很多。",
+  "exampleMongolian": "Энэ дэлгүүрт цайны төрөл их.",
+  "pos": "нэр үг",
+  "collocations_zh": "种类很多 / 商品种类"
+ },
+ {
+  "chinese": "盲盒",
+  "pinyin": "mánghé",
+  "mongolian": "сохор хайрцаг (дотор нь юу байхыг мэдэхгүй худалдаж авдаг тоглоом)",
+  "hskLevel": "HSK4",
+  "exampleChinese": "她买了一个盲盒，里面是一只小熊。",
+  "exampleMongolian": "Тэр сохор хайрцаг авсан, дотор нь жижигхэн баавгай байжээ.",
+  "pos": "нэр үг",
+  "collocations_zh": "买盲盒 / 打开盲盒"
+ },
+ {
+  "chinese": "缺",
+  "pinyin": "quē",
+  "mongolian": "дутах, хомс байх",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这种茶现在缺货。",
+  "exampleMongolian": "Энэ цай одоо дууссан байна.",
+  "pos": "үйл үг",
+  "collocations_zh": "缺货 / 缺少"
+ },
+ {
+  "chinese": "许多",
+  "pinyin": "xǔduō",
+  "mongolian": "олон, их",
+  "hskLevel": "HSK4",
+  "exampleChinese": "路上有许多人。",
+  "exampleMongolian": "Замд олон хүн байна.",
+  "pos": "тоо нэр",
+  "collocations_zh": "许多人 / 许多东西"
+ },
+ {
+  "chinese": "表示",
+  "pinyin": "biǎoshì",
+  "mongolian": "илэрхийлэх, мэдэгдэх",
+  "hskLevel": "HSK4",
+  "exampleChinese": "他表示明天一定来。",
+  "exampleMongolian": "Тэр маргааш заавал ирнэ гэж мэдэгдсэн.",
+  "pos": "үйл үг",
+  "collocations_zh": "表示感谢 / 表示同意"
+ },
+ {
+  "chinese": "加上",
+  "pinyin": "jiāshàng",
+  "mongolian": "түүн дээрээс, нэмээд",
+  "hskLevel": "HSK4",
+  "exampleChinese": "天气好，加上是周末，公园里人很多。",
+  "exampleMongolian": "Цаг агаар сайн, түүн дээр амралтын өдөр тул цэцэрлэгт хүрээлэнд хүн их.",
+  "pos": "холбоос",
+  "collocations_zh": "加上……，所以……"
+ },
+ {
+  "chinese": "态度",
+  "pinyin": "tàidu",
+  "mongolian": "хандлага, харьцаа",
+  "hskLevel": "HSK4",
+  "exampleChinese": "他对客人的态度很好。",
+  "exampleMongolian": "Тэр зочдод маш эелдэг хандана.",
+  "pos": "нэр үг",
+  "collocations_zh": "态度友好 / 服务态度"
+ },
+ {
+  "chinese": "友好",
+  "pinyin": "yǒuhǎo",
+  "mongolian": "найрсаг",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这里的人对外国人很友好。",
+  "exampleMongolian": "Энд хүмүүс гадаадынханд маш найрсаг.",
+  "pos": "тэмдэг нэр",
+  "collocations_zh": "友好的态度 / 对人友好"
+ },
+ {
+  "chinese": "使得",
+  "pinyin": "shǐde",
+  "mongolian": "…болгох, …-д хүргэх",
+  "hskLevel": "HSK4",
+  "exampleChinese": "好的服务使得顾客越来越多。",
+  "exampleMongolian": "Сайн үйлчилгээ үйлчлүүлэгчийг улам олон болгож байна.",
+  "pos": "үйл үг",
+  "collocations_zh": "使得……越来越…… / 使得大家高兴"
+ },
+ {
+  "chinese": "者",
+  "pinyin": "zhě",
+  "mongolian": "…-гч, …хүн (дагавар)",
+  "hskLevel": "HSK4",
+  "exampleChinese": "我是一名学习者。",
+  "exampleMongolian": "Би суралцагч.",
+  "pos": "дагавар",
+  "collocations_zh": "购物者 / 学习者"
+ },
+ {
+  "chinese": "仔细",
+  "pinyin": "zǐxì",
+  "mongolian": "сайтар, нямбай",
+  "hskLevel": "HSK4",
+  "exampleChinese": "买东西以前要仔细比较。",
+  "exampleMongolian": "Юм авахаасаа өмнө сайтар харьцуулах хэрэгтэй.",
+  "pos": "тэмдэг нэр",
+  "collocations_zh": "仔细看 / 仔细比较"
+ },
+ {
+  "chinese": "对于",
+  "pinyin": "duìyú",
+  "mongolian": "…-ийн тухайд, …-д",
+  "hskLevel": "HSK4",
+  "exampleChinese": "对于这个问题，我还要想一想。",
+  "exampleMongolian": "Энэ асуудлын тухайд би бас бодох хэрэгтэй.",
+  "pos": "угтвар үг",
+  "collocations_zh": "对于……来说 / 对于这件事"
+ },
+ {
+  "chinese": "不光",
+  "pinyin": "bùguāng",
+  "mongolian": "зөвхөн … биш, … төдийгүй",
+  "hskLevel": "HSK4",
+  "exampleChinese": "他不光会说中文，还会写汉字。",
+  "exampleMongolian": "Тэр хятадаар ярьдаг төдийгүй ханз ч бичдэг.",
+  "pos": "холбоос / дайвар үг",
+  "collocations_zh": "不光……，还……"
+ },
+ {
+  "chinese": "外套",
+  "pinyin": "wàitào",
+  "mongolian": "гадуур хувцас, цув, куртик",
+  "hskLevel": "HSK4",
+  "exampleChinese": "天冷了，要穿外套。",
+  "exampleMongolian": "Хүйтэрлээ, гадуур хувцас өмсөх хэрэгтэй.",
+  "pos": "нэр үг",
+  "collocations_zh": "一件外套 / 穿外套"
+ },
+ {
+  "chinese": "袜子",
+  "pinyin": "wàzi",
+  "mongolian": "оймс",
+  "hskLevel": "HSK4",
+  "exampleChinese": "我给爸爸买了两双袜子。",
+  "exampleMongolian": "Би аавдаа хоёр хос оймс авсан.",
+  "pos": "нэр үг",
+  "collocations_zh": "一双袜子 / 买袜子"
+ }
+]

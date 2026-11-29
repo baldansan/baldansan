@@ -1,0 +1,477 @@
+[
+ {
+  "type": "cloze",
+  "question": "路上________，我们差点儿迟到了。",
+  "options": [
+   "登机",
+   "安检",
+   "转机",
+   "堵车"
+  ],
+  "correct_answer": "堵车",
+  "explanation": "«Замд түгжирсэн» — 堵车.",
+  "order_index": 1,
+  "id": "xinhsk4b-l20-q01",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l20-words"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "cloze",
+  "question": "我每天________地铁去上班。",
+  "options": [
+   "当",
+   "总结",
+   "乘",
+   "靠"
+  ],
+  "correct_answer": "乘",
+  "explanation": "«Метроор явах» — 乘地铁.",
+  "order_index": 2,
+  "id": "xinhsk4b-l20-q02",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l20-words"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "cloze",
+  "question": "进机场以后，先要________，然后才能登机。",
+  "options": [
+   "节省",
+   "安检",
+   "堵车",
+   "总结"
+  ],
+  "correct_answer": "安检",
+  "explanation": "«Аюулгүй байдлын шалгалт» — 安检.",
+  "order_index": 3,
+  "id": "xinhsk4b-l20-q03",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l20-words"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "cloze",
+  "question": "我们在西安________，然后飞西双版纳。",
+  "options": [
+   "转机",
+   "登机",
+   "堵车",
+   "解释"
+  ],
+  "correct_answer": "转机",
+  "explanation": "«Онгоц дамжих» — 转机.",
+  "order_index": 4,
+  "id": "xinhsk4b-l20-q04",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l20-words"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "cloze",
+  "question": "坐地铁可以________很多时间。",
+  "options": [
+   "总结",
+   "解释",
+   "靠",
+   "节省"
+  ],
+  "correct_answer": "节省",
+  "explanation": "«Цаг хэмнэх» — 节省时间.",
+  "order_index": 5,
+  "id": "xinhsk4b-l20-q05",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l20-words"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "cloze",
+  "question": "导游给我们________了这个词的意思。",
+  "options": [
+   "节省",
+   "转机",
+   "解释",
+   "总结"
+  ],
+  "correct_answer": "解释",
+  "explanation": "«Тайлбарлах» — 解释.",
+  "order_index": 6,
+  "id": "xinhsk4b-l20-q06",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l20-words"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "cloze",
+  "question": "我们开会________了几条经验。",
+  "options": [
+   "靠",
+   "总结",
+   "解释",
+   "登机"
+  ],
+  "correct_answer": "总结",
+  "explanation": "«Туршлага дүгнэх» — 总结经验.",
+  "order_index": 7,
+  "id": "xinhsk4b-l20-q07",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l20-words"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "cloze",
+  "question": "晚上我们在车上吃________。",
+  "options": [
+   "晚餐",
+   "小说",
+   "航班",
+   "红包"
+  ],
+  "correct_answer": "晚餐",
+  "explanation": "«Оройн хоол» — 晚餐.",
+  "order_index": 8,
+  "id": "xinhsk4b-l20-q08",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l20-words"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "cloze",
+  "question": "过年的时候，孩子们都收到了________。",
+  "options": [
+   "小说",
+   "旅客",
+   "道路",
+   "红包"
+  ],
+  "correct_answer": "红包",
+  "explanation": "«Улаан дугтуй» — 红包.",
+  "order_index": 9,
+  "id": "xinhsk4b-l20-q09",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l20-words"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "cloze",
+  "question": "她的中文说得很________。",
+  "options": [
+   "所有",
+   "细",
+   "流利",
+   "烦恼"
+  ],
+  "correct_answer": "流利",
+  "explanation": "«Чөлөөтэй ярих» — 说得很流利.",
+  "order_index": 10,
+  "id": "xinhsk4b-l20-q10",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l20-words"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "________你不知道今天放假吗？",
+  "options": [
+   "虽然",
+   "难道",
+   "要是",
+   "否则"
+  ],
+  "correct_answer": "难道",
+  "explanation": "难道……吗 — «үнэхээр … гэж үү?».",
+  "order_index": 11,
+  "id": "xinhsk4b-l20-q11",
+  "skillTags": [
+   "grammar",
+   "xinhsk4b-l20-grammar"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "«难道你买的是无座票吗？» — утга нь юу вэ?",
+  "options": [
+   "Чи суудалгүй билет авсан гэж үү?",
+   "Чи суудалтай билет авсан.",
+   "Билет хаана байна?",
+   "Би суудалгүй билет авсан."
+  ],
+  "correct_answer": "Чи суудалгүй билет авсан гэж үү?",
+  "explanation": "难道……吗 — таамаглах, эсэргүүцсэн асуулт.",
+  "order_index": 12,
+  "id": "xinhsk4b-l20-q12",
+  "skillTags": [
+   "grammar",
+   "xinhsk4b-l20-grammar"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "«谁说不是呢？» — утга нь юу вэ?",
+  "options": [
+   "Хэн ч тэгж хэлээгүй.",
+   "Би мэдэхгүй.",
+   "Тэр тэгж хэлээгүй.",
+   "Яг тийм шүү!"
+  ],
+  "correct_answer": "Яг тийм шүү!",
+  "explanation": "Сөрөг хэлбэрийн эсэргүүцсэн асуулт нь батлал болно.",
+  "order_index": 13,
+  "id": "xinhsk4b-l20-q13",
+  "skillTags": [
+   "grammar",
+   "xinhsk4b-l20-grammar"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "这里离苏州这么近，我们为什么________去苏州玩玩呢？",
+  "options": [
+   "别",
+   "无",
+   "不",
+   "没"
+  ],
+  "correct_answer": "不",
+  "explanation": "为什么不……呢？ — «яагаад … болохгүй гэж?» = «явъя».",
+  "order_index": 14,
+  "id": "xinhsk4b-l20-q14",
+  "skillTags": [
+   "grammar",
+   "xinhsk4b-l20-grammar"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "我租的房子有些远，远________远吧，至少房租便宜。",
+  "options": [
+   "又",
+   "就",
+   "才",
+   "都"
+  ],
+  "correct_answer": "就",
+  "explanation": "x就x吧 — «хол бол хол л биз».",
+  "order_index": 15,
+  "id": "xinhsk4b-l20-q15",
+  "skillTags": [
+   "grammar",
+   "xinhsk4b-l20-grammar"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "«累就累点儿吧» — утга нь юу вэ?",
+  "options": [
+   "Ядарвал ядраг л биз.",
+   "Ядрах хэрэггүй.",
+   "Би ядраагүй.",
+   "Ядраагүй л бол."
+  ],
+  "correct_answer": "Ядарвал ядраг л биз.",
+  "explanation": "x就x（点儿）吧 — буулт хийж зөвшөөрөх.",
+  "order_index": 16,
+  "id": "xinhsk4b-l20-q16",
+  "skillTags": [
+   "grammar",
+   "xinhsk4b-l20-grammar"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "要是明天不下雨，我们就去爬山，________我哪儿都不去。",
+  "options": [
+   "所以",
+   "而且",
+   "因为",
+   "否则"
+  ],
+  "correct_answer": "否则",
+  "explanation": "否则 — «үгүй бол».",
+  "order_index": 17,
+  "id": "xinhsk4b-l20-q17",
+  "skillTags": [
+   "grammar",
+   "xinhsk4b-l20-grammar"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "«Хэрэв бороо орвол гэртээ байна, үгүй бол гадуур гарна» — аль нь зөв вэ?",
+  "options": [
+   "下雨要是，否则我们就在家。",
+   "要是下雨，否则我们就在家。",
+   "要是下雨，我们就在家，否则就出去玩。",
+   "要是下雨，我们就在家，但是就出去玩。"
+  ],
+  "correct_answer": "要是下雨，我们就在家，否则就出去玩。",
+  "explanation": "要是…就…，否则… дараалал.",
+  "order_index": 18,
+  "id": "xinhsk4b-l20-q18",
+  "skillTags": [
+   "grammar",
+   "xinhsk4b-l20-grammar"
+  ],
+  "difficulty": "hard"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "课文1：安妮为什么建议下车后先去西湖？",
+  "options": [
+   "白家月想去西湖",
+   "夜里的西湖更美",
+   "西湖离车站近",
+   "西湖不要门票"
+  ],
+  "correct_answer": "夜里的西湖更美",
+  "explanation": "«夜里的西湖更美».",
+  "order_index": 19,
+  "id": "xinhsk4b-l20-q19",
+  "skillTags": [
+   "reading",
+   "text-comprehension"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "课文1：陈天中为什么没有直接坐到自己的座位上？",
+  "options": [
+   "想先站着跟大家说说话",
+   "买的是无座票",
+   "座位在后边",
+   "不想坐动车"
+  ],
+  "correct_answer": "想先站着跟大家说说话",
+  "explanation": "«我想先站这儿跟你们说说话».",
+  "order_index": 20,
+  "id": "xinhsk4b-l20-q20",
+  "skillTags": [
+   "reading",
+   "text-comprehension"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "课文2：谁在读老舍的小说？",
+  "options": [
+   "陈天中",
+   "安妮",
+   "李文",
+   "白家月"
+  ],
+  "correct_answer": "白家月",
+  "explanation": "«我在读老舍的小说» — Бай Цзяюэ.",
+  "order_index": 21,
+  "id": "xinhsk4b-l20-q21",
+  "skillTags": [
+   "reading",
+   "text-comprehension"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "课文2：他们去西双版纳要在哪儿转机？",
+  "options": [
+   "苏州",
+   "北京",
+   "西安",
+   "杭州"
+  ],
+  "correct_answer": "西安",
+  "explanation": "«咱们是在西安转机».",
+  "order_index": 22,
+  "id": "xinhsk4b-l20-q22",
+  "skillTags": [
+   "reading",
+   "text-comprehension"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "课文3：旅行经验第一是什么？",
+  "options": [
+   "检查行李",
+   "做好旅行计划",
+   "提前订酒店",
+   "提前订门票"
+  ],
+  "correct_answer": "做好旅行计划",
+  "explanation": "«第一，好计划是成功的一半».",
+  "order_index": 23,
+  "id": "xinhsk4b-l20-q23",
+  "skillTags": [
+   "reading",
+   "text-comprehension"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "课文3：转机比直飞便宜了多少？",
+  "options": [
+   "百分之四十多",
+   "百分之十",
+   "一半",
+   "一样"
+  ],
+  "correct_answer": "百分之四十多",
+  "explanation": "«便宜了百分之四十多».",
+  "order_index": 24,
+  "id": "xinhsk4b-l20-q24",
+  "skillTags": [
+   "reading",
+   "text-comprehension"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "课文4：王一飞常对学生说什么？",
+  "options": [
+   "多吃饭多运动",
+   "早点儿订机票",
+   "唐诗最重要",
+   "读万卷书，行万里路"
+  ],
+  "correct_answer": "读万卷书，行万里路",
+  "explanation": "«读万卷书，行万里路» — ном унш, аялан яв.",
+  "order_index": 25,
+  "id": "xinhsk4b-l20-q25",
+  "skillTags": [
+   "reading",
+   "text-comprehension"
+  ],
+  "difficulty": "medium"
+ }
+]

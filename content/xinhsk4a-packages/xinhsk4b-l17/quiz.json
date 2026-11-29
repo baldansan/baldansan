@@ -1,0 +1,477 @@
+[
+ {
+  "type": "cloze",
+  "question": "我上班要________那家新开的超市，顺便买点儿水果。",
+  "options": [
+   "受伤",
+   "表扬",
+   "赢得",
+   "路过"
+  ],
+  "correct_answer": "路过",
+  "explanation": "«Шинэ дэлгүүрийн хажуугаар өнгөрөх» — 路过.",
+  "order_index": 1,
+  "id": "xinhsk4b-l17-q01",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l17-words"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "cloze",
+  "question": "我明天要去一________北京，下周回来。",
+  "options": [
+   "队",
+   "座",
+   "趟",
+   "项"
+  ],
+  "correct_answer": "趟",
+  "explanation": "«Нэг очих» — 去一趟.",
+  "order_index": 2,
+  "id": "xinhsk4b-l17-q02",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l17-words"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "cloze",
+  "question": "他最近________增加了，所以想去健身房锻炼。",
+  "options": [
+   "设备",
+   "体重",
+   "会员",
+   "动作"
+  ],
+  "correct_answer": "体重",
+  "explanation": "«Жин нэмсэн» — 体重增加.",
+  "order_index": 3,
+  "id": "xinhsk4b-l17-q03",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l17-words"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "cloze",
+  "question": "我在健身房办了一张________卡，每个月都可以去。",
+  "options": [
+   "会员",
+   "教练",
+   "球迷",
+   "梦想"
+  ],
+  "correct_answer": "会员",
+  "explanation": "«Гишүүний карт» — 会员卡.",
+  "order_index": 4,
+  "id": "xinhsk4b-l17-q04",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l17-words"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "cloze",
+  "question": "他的________很专业，每个动作都讲得很清楚。",
+  "options": [
+   "球迷",
+   "队员",
+   "操场",
+   "教练"
+  ],
+  "correct_answer": "教练",
+  "explanation": "«Дасгалжуулагч маш мэргэжлийн» — 教练.",
+  "order_index": 5,
+  "id": "xinhsk4b-l17-q05",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l17-words"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "cloze",
+  "question": "运动的时候要注意方法，否则容易________。",
+  "options": [
+   "赢得",
+   "鼓励",
+   "受伤",
+   "进步"
+  ],
+  "correct_answer": "受伤",
+  "explanation": "«Эс тэгвэл амархан бэртдэг» — 受伤.",
+  "order_index": 6,
+  "id": "xinhsk4b-l17-q06",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l17-words"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "cloze",
+  "question": "锻炼要________，别一次练得太久。",
+  "options": [
+   "不断",
+   "科学",
+   "准确",
+   "仅仅"
+  ],
+  "correct_answer": "科学",
+  "explanation": "«Дасгал зөв арга барилтай» — 要科学.",
+  "order_index": 7,
+  "id": "xinhsk4b-l17-q07",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l17-words"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "cloze",
+  "question": "我们学校的________很大，同学们常常去那儿跑步。",
+  "options": [
+   "操场",
+   "设备",
+   "好处",
+   "全身"
+  ],
+  "correct_answer": "操场",
+  "explanation": "«Спортын талбай» — 操场.",
+  "order_index": 8,
+  "id": "xinhsk4b-l17-q08",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l17-words"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "cloze",
+  "question": "老师________他取得了很大的进步，还鼓励他继续努力。",
+  "options": [
+   "赢",
+   "连",
+   "其中",
+   "表扬"
+  ],
+  "correct_answer": "表扬",
+  "explanation": "«Магтсан» — 表扬 + хэнийг + юу хийснийг.",
+  "order_index": 9,
+  "id": "xinhsk4b-l17-q09",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l17-words"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "cloze",
+  "question": "他的________是进入国家队，参加世界大赛。",
+  "options": [
+   "全身",
+   "球队",
+   "梦想",
+   "动作"
+  ],
+  "correct_answer": "梦想",
+  "explanation": "«Мөрөөдөл» — 梦想.",
+  "order_index": 10,
+  "id": "xinhsk4b-l17-q10",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l17-words"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "A：我想等你一起吃饭。 B：不用了，________，我今天不回来吃饭了。",
+  "options": [
+   "吃你你的吧",
+   "你吃你的吧",
+   "你吃你吧",
+   "你吃的你吧"
+  ],
+  "correct_answer": "你吃你的吧",
+  "explanation": "你X你的吧 — «чи өөрийнхөөрөө».",
+  "order_index": 11,
+  "id": "xinhsk4b-l17-q11",
+  "skillTags": [
+   "grammar",
+   "xinhsk4b-l17-grammar"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "«您走您的吧» — юу гэсэн утга вэ?",
+  "options": [
+   "Та өөрийнхөөрөө яваарай (би хамт явахгүй).",
+   "Та намайг дагаж ирээрэй.",
+   "Та хурдан яваарай.",
+   "Та өөрийнхөө замыг мартсан."
+  ],
+  "correct_answer": "Та өөрийнхөөрөө яваарай (би хамт явахгүй).",
+  "explanation": "你X你的吧 — эелдэг татгалзал.",
+  "order_index": 12,
+  "id": "xinhsk4b-l17-q12",
+  "skillTags": [
+   "grammar",
+   "xinhsk4b-l17-grammar"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "这两个房间________，你们住大的，我住小的。",
+  "options": [
+   "一个大小",
+   "大一小一",
+   "一大小",
+   "一大一小"
+  ],
+  "correct_answer": "一大一小",
+  "explanation": "一A一B — «нэг том, нэг жижиг».",
+  "order_index": 13,
+  "id": "xinhsk4b-l17-q13",
+  "skillTags": [
+   "grammar",
+   "xinhsk4b-l17-grammar"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "他说话声音不大，但是________说得很清楚。",
+  "options": [
+   "一个字句",
+   "字一句一",
+   "一字一句",
+   "一字二句"
+  ],
+  "correct_answer": "一字一句",
+  "explanation": "一字一句 — «үг бүрийг, өгүүлбэр бүрийг».",
+  "order_index": 14,
+  "id": "xinhsk4b-l17-q14",
+  "skillTags": [
+   "grammar",
+   "xinhsk4b-l17-grammar"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "«Багш намайг ахиц гаргасных нь төлөө магтав» — аль нь зөв вэ?",
+  "options": [
+   "我表扬老师取得了进步。",
+   "老师表扬我取得了进步。",
+   "老师表扬取得了进步我。",
+   "老师表扬为我取得了进步。"
+  ],
+  "correct_answer": "老师表扬我取得了进步。",
+  "explanation": "表扬 + хэнийг + юу хийснийг.",
+  "order_index": 15,
+  "id": "xinhsk4b-l17-q15",
+  "skillTags": [
+   "grammar",
+   "xinhsk4b-l17-grammar"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "妈妈总是________我不收拾房间。",
+  "options": [
+   "批评",
+   "表扬",
+   "鼓励",
+   "赢得"
+  ],
+  "correct_answer": "批评",
+  "explanation": "批评 + хэнийг + юу хийснийг — «шүүмжлэх».",
+  "order_index": 16,
+  "id": "xinhsk4b-l17-q16",
+  "skillTags": [
+   "grammar",
+   "xinhsk4b-l17-grammar"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "连老人都坚持打球，年轻人________是把它作为一种日常锻炼的方式。",
+  "options": [
+   "才",
+   "还",
+   "也不",
+   "更"
+  ],
+  "correct_answer": "更",
+  "explanation": "连……都……，……更是…… — «бүр ч».",
+  "order_index": 17,
+  "id": "xinhsk4b-l17-q17",
+  "skillTags": [
+   "grammar",
+   "xinhsk4b-l17-grammar"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "他连走路都困难，跑步________更难了。",
+  "options": [
+   "都",
+   "也",
+   "就",
+   "才"
+  ],
+  "correct_answer": "就",
+  "explanation": "连……都……，……就更…… — «бүр ч».",
+  "order_index": 18,
+  "id": "xinhsk4b-l17-q18",
+  "skillTags": [
+   "grammar",
+   "xinhsk4b-l17-grammar"
+  ],
+  "difficulty": "hard"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "课文1：杨同乐一会儿要做什么？",
+  "options": [
+   "开车送王一雪回家",
+   "去健身",
+   "加班",
+   "办会员卡"
+  ],
+  "correct_answer": "去健身",
+  "explanation": "«我一会儿还要去一趟健身房».",
+  "order_index": 19,
+  "id": "xinhsk4b-l17-q19",
+  "skillTags": [
+   "reading",
+   "text-comprehension"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "课文1：关于那家健身房，下列哪项正确？",
+  "options": [
+   "是新开的",
+   "非常便宜",
+   "离单位比较远",
+   "总有打折活动"
+  ],
+  "correct_answer": "是新开的",
+  "explanation": "«单位旁边新开了一家健身房».",
+  "order_index": 20,
+  "id": "xinhsk4b-l17-q20",
+  "skillTags": [
+   "reading",
+   "text-comprehension"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "课文2：杨同乐为什么不去家附近的健身房？",
+  "options": [
+   "没有教练",
+   "环境不好",
+   "太贵了",
+   "要花不少时间"
+  ],
+  "correct_answer": "要花不少时间",
+  "explanation": "«一来一回得半个小时，太浪费时间了».",
+  "order_index": 21,
+  "id": "xinhsk4b-l17-q21",
+  "skillTags": [
+   "reading",
+   "text-comprehension"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "课文2：公司附近那家健身房的教练怎么样？",
+  "options": [
+   "讲得不清楚",
+   "动作不标准",
+   "很专业",
+   "力气大"
+  ],
+  "correct_answer": "很专业",
+  "explanation": "«教练很热情，也非常专业».",
+  "order_index": 22,
+  "id": "xinhsk4b-l17-q22",
+  "skillTags": [
+   "reading",
+   "text-comprehension"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "课文3：杨同乐喜欢用什么方式锻炼？",
+  "options": [
+   "去操场跑步",
+   "去健身房健身",
+   "打球",
+   "游泳"
+  ],
+  "correct_answer": "去健身房健身",
+  "explanation": "«杨同乐就是其中之一» — заалд дасгал хийдэг хүмүүсийн нэг.",
+  "order_index": 23,
+  "id": "xinhsk4b-l17-q23",
+  "skillTags": [
+   "reading",
+   "text-comprehension"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "课文3：教练为什么表扬杨同乐？",
+  "options": [
+   "他取得了很大的进步",
+   "他每天都来",
+   "他很帅",
+   "他买了会员卡"
+  ],
+  "correct_answer": "他取得了很大的进步",
+  "explanation": "«教练也表扬他取得了很大的进步».",
+  "order_index": 24,
+  "id": "xinhsk4b-l17-q24",
+  "skillTags": [
+   "reading",
+   "text-comprehension"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "课文4：关于乒乓球在中国的情况，下列哪项正确？",
+  "options": [
+   "只有运动员打",
+   "年轻人不喜欢",
+   "老人最喜欢",
+   "是最常见的运动之一"
+  ],
+  "correct_answer": "是最常见的运动之一",
+  "explanation": "«乒乓球是中国人生活中最常见的运动之一».",
+  "order_index": 25,
+  "id": "xinhsk4b-l17-q25",
+  "skillTags": [
+   "reading",
+   "text-comprehension"
+  ],
+  "difficulty": "medium"
+ }
+]

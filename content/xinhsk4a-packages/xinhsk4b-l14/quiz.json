@@ -1,0 +1,477 @@
+[
+ {
+  "type": "cloze",
+  "question": "商场正在做________活动，所有东西都打折。",
+  "options": [
+   "广播",
+   "降价",
+   "表示",
+   "促销"
+  ],
+  "correct_answer": "促销",
+  "explanation": "«Урамшууллын арга хэмжээ» — 促销活动.",
+  "order_index": 1,
+  "id": "xinhsk4b-l14-q01",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l14-words"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "cloze",
+  "question": "这种茶现在________货，过几天才有。",
+  "options": [
+   "装",
+   "超过",
+   "缺",
+   "减"
+  ],
+  "correct_answer": "缺",
+  "explanation": "«Бараа дууссан» — 缺货.",
+  "order_index": 2,
+  "id": "xinhsk4b-l14-q02",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l14-words"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "cloze",
+  "question": "买茶叶，我先买六________吧。",
+  "options": [
+   "张",
+   "两",
+   "个",
+   "双"
+  ],
+  "correct_answer": "两",
+  "explanation": "«Зургаан лян» — 两 жингийн нэгж.",
+  "order_index": 3,
+  "id": "xinhsk4b-l14-q03",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l14-words"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "cloze",
+  "question": "请把买的茶叶________进盒子里。",
+  "options": [
+   "装",
+   "缺",
+   "减",
+   "表示"
+  ],
+  "correct_answer": "装",
+  "explanation": "«Хайрцагт хийх» — 装进去.",
+  "order_index": 4,
+  "id": "xinhsk4b-l14-q04",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l14-words"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "cloze",
+  "question": "这家店的服务________很好，我们常来。",
+  "options": [
+   "样式",
+   "牌子",
+   "价钱",
+   "态度"
+  ],
+  "correct_answer": "态度",
+  "explanation": "«Үйлчилгээний хандлага» — 服务态度.",
+  "order_index": 5,
+  "id": "xinhsk4b-l14-q05",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l14-words"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "cloze",
+  "question": "这件外套的________很新，我很喜欢。",
+  "options": [
+   "盒子",
+   "广告",
+   "样式",
+   "茶叶"
+  ],
+  "correct_answer": "样式",
+  "explanation": "«Загвар» — 样式.",
+  "order_index": 6,
+  "id": "xinhsk4b-l14-q06",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l14-words"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "cloze",
+  "question": "买东西以前，我会________比较价格和质量。",
+  "options": [
+   "许多",
+   "仔细",
+   "暂时",
+   "抱歉"
+  ],
+  "correct_answer": "仔细",
+  "explanation": "«Сайтар харьцуулах» — 仔细比较.",
+  "order_index": 7,
+  "id": "xinhsk4b-l14-q07",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l14-words"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "cloze",
+  "question": "这家店的商品________很多，你一定能找到喜欢的。",
+  "options": [
+   "种类",
+   "假日",
+   "广播",
+   "顾客"
+  ],
+  "correct_answer": "种类",
+  "explanation": "«Барааны төрөл» — 商品种类.",
+  "order_index": 8,
+  "id": "xinhsk4b-l14-q08",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l14-words"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "cloze",
+  "question": "这个牌子的运动鞋今天________了，一双减三百块。",
+  "options": [
+   "装",
+   "缺",
+   "分为",
+   "降价"
+  ],
+  "correct_answer": "降价",
+  "explanation": "«Үнэ буурсан» — 降价.",
+  "order_index": 9,
+  "id": "xinhsk4b-l14-q09",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l14-words"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "cloze",
+  "question": "对不起，真________，这种绿茶暂时没有了。",
+  "options": [
+   "仔细",
+   "表示",
+   "抱歉",
+   "友好"
+  ],
+  "correct_answer": "抱歉",
+  "explanation": "«Уучлаарай» — 抱歉.",
+  "order_index": 10,
+  "id": "xinhsk4b-l14-q10",
+  "skillTags": [
+   "vocabulary",
+   "xinhsk4b-l14-words"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "这么多茶，我________买哪一种好呢？",
+  "options": [
+   "加上",
+   "究竟",
+   "首先",
+   "对于"
+  ],
+  "correct_answer": "究竟",
+  "explanation": "究竟 нь асуултад орж «яг аль нь вэ» гэж асууна.",
+  "order_index": 11,
+  "id": "xinhsk4b-l14-q11",
+  "skillTags": [
+   "grammar",
+   "xinhsk4b-l14-grammar"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "«他究竟去哪里了呢？» гэдэг юу гэсэн үг вэ?",
+  "options": [
+   "Тэр яг хаашаа явчихав аа?",
+   "Тэр хаашаа ч явсангүй.",
+   "Тэр гэртээ байна.",
+   "Тэр хаана ч байхгүй."
+  ],
+  "correct_answer": "Тэр яг хаашаа явчихав аа?",
+  "explanation": "究竟 + асуух үг — «яг юу вэ».",
+  "order_index": 12,
+  "id": "xinhsk4b-l14-q12",
+  "skillTags": [
+   "grammar",
+   "xinhsk4b-l14-grammar"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "________看样子喜不喜欢，然后再看质量怎么样。",
+  "options": [
+   "究竟",
+   "对于",
+   "加上",
+   "首先"
+  ],
+  "correct_answer": "首先",
+  "explanation": "首先……，然后…… — «эхлээд …, дараа нь …».",
+  "order_index": 13,
+  "id": "xinhsk4b-l14-q13",
+  "skillTags": [
+   "grammar",
+   "xinhsk4b-l14-grammar"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "我选这个，首先质量好，________价钱也不高。",
+  "options": [
+   "对于",
+   "不光",
+   "其次",
+   "究竟"
+  ],
+  "correct_answer": "其次",
+  "explanation": "首先……，其次…… — жагсаалтын хоёр зүйл.",
+  "order_index": 14,
+  "id": "xinhsk4b-l14-q14",
+  "skillTags": [
+   "grammar",
+   "xinhsk4b-l14-grammar"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "这家店东西好，________服务也好，所以顾客越来越多。",
+  "options": [
+   "首先",
+   "加上",
+   "对于",
+   "究竟"
+  ],
+  "correct_answer": "加上",
+  "explanation": "加上 + нэмэлт шалтгаан, ард нь үр дүн.",
+  "order_index": 15,
+  "id": "xinhsk4b-l14-q15",
+  "skillTags": [
+   "grammar",
+   "xinhsk4b-l14-grammar"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "Аль өгүүлбэр зөв вэ?",
+  "options": [
+   "他很聪明，加上一直非常努力，所以考上了理想的大学。",
+   "他很聪明，加上，所以一直非常努力考上了大学。",
+   "加上他很聪明，一直非常努力考上了。",
+   "他很聪明，所以加上一直非常努力。"
+  ],
+  "correct_answer": "他很聪明，加上一直非常努力，所以考上了理想的大学。",
+  "explanation": "加上-ийн дараа шууд шалтгаан, ард нь 所以 + үр дүн.",
+  "order_index": 16,
+  "id": "xinhsk4b-l14-q16",
+  "skillTags": [
+   "grammar",
+   "xinhsk4b-l14-grammar"
+  ],
+  "difficulty": "hard"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "________想买的东西，她不光看质量，还看价格。",
+  "options": [
+   "首先",
+   "究竟",
+   "其次",
+   "对于"
+  ],
+  "correct_answer": "对于",
+  "explanation": "对于 + объект — «…-ийн тухайд».",
+  "order_index": 17,
+  "id": "xinhsk4b-l14-q17",
+  "skillTags": [
+   "grammar",
+   "xinhsk4b-l14-grammar"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "Аль өгүүлбэр зөв вэ?",
+  "options": [
+   "这个建议对于，我们一定好好研究。",
+   "对于这个建议了，我们一定好好研究。",
+   "对于这个建议，我们一定好好研究。",
+   "对于这个建议说，我们一定好好研究。"
+  ],
+  "correct_answer": "对于这个建议，我们一定好好研究。",
+  "explanation": "对于 + объект өгүүлбэрийн эхэнд, 说, 了 нэмэхгүй.",
+  "order_index": 18,
+  "id": "xinhsk4b-l14-q18",
+  "skillTags": [
+   "grammar",
+   "xinhsk4b-l14-grammar"
+  ],
+  "difficulty": "hard"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "课文1：安妮想知道什么？",
+  "options": [
+   "有没有红茶",
+   "买哪种茶合适",
+   "绿茶的价格",
+   "红茶的价格"
+  ],
+  "correct_answer": "买哪种茶合适",
+  "explanation": "«究竟买哪种好呢？» гэж асуусан.",
+  "order_index": 19,
+  "id": "xinhsk4b-l14-q19",
+  "skillTags": [
+   "reading",
+   "text-comprehension"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "课文1：安妮最后买了什么？",
+  "options": [
+   "六两绿茶和一个盒子",
+   "半两绿茶",
+   "五两绿茶",
+   "一斤绿茶"
+  ],
+  "correct_answer": "六两绿茶和一个盒子",
+  "explanation": "«先买六两这种绿茶吧，再买一个盒子».",
+  "order_index": 20,
+  "id": "xinhsk4b-l14-q20",
+  "skillTags": [
+   "reading",
+   "text-comprehension"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "课文2：商场做的运动鞋促销活动是什么？",
+  "options": [
+   "打一折",
+   "打七折",
+   "打八折",
+   "打五折"
+  ],
+  "correct_answer": "打五折",
+  "explanation": "«全场五折» — хагас үнэ.",
+  "order_index": 21,
+  "id": "xinhsk4b-l14-q21",
+  "skillTags": [
+   "reading",
+   "text-comprehension"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "课文2：买运动鞋，王一飞觉得除了广告，还得看什么？",
+  "options": [
+   "大小",
+   "朋友的意见",
+   "质量",
+   "颜色"
+  ],
+  "correct_answer": "质量",
+  "explanation": "«也不能只听广告说什么，还得看质量».",
+  "order_index": 22,
+  "id": "xinhsk4b-l14-q22",
+  "skillTags": [
+   "reading",
+   "text-comprehension"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "课文3：来徐前店里的顾客主要是谁？",
+  "options": [
+   "老年人",
+   "年轻人",
+   "小孩子",
+   "中年人"
+  ],
+  "correct_answer": "年轻人",
+  "explanation": "«专门卖年轻人喜欢的东西».",
+  "order_index": 23,
+  "id": "xinhsk4b-l14-q23",
+  "skillTags": [
+   "reading",
+   "text-comprehension"
+  ],
+  "difficulty": "easy"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "课文4：冷静购物者买东西时会怎么做？",
+  "options": [
+   "需要才买，还会仔细比较",
+   "喜欢就买",
+   "很少买东西",
+   "只看广告"
+  ],
+  "correct_answer": "需要才买，还会仔细比较",
+  "explanation": "«真正需要一件东西时才买…仔细比较».",
+  "order_index": 24,
+  "id": "xinhsk4b-l14-q24",
+  "skillTags": [
+   "reading",
+   "text-comprehension"
+  ],
+  "difficulty": "medium"
+ },
+ {
+  "type": "multiple_choice",
+  "question": "课文4：买东西时王一飞会怎么做？",
+  "options": [
+   "只看广告",
+   "问售货员",
+   "喜欢就买",
+   "仔细比较后才决定买不买"
+  ],
+  "correct_answer": "仔细比较后才决定买不买",
+  "explanation": "«都是仔细比较后才决定买不买».",
+  "order_index": 25,
+  "id": "xinhsk4b-l14-q25",
+  "skillTags": [
+   "reading",
+   "text-comprehension"
+  ],
+  "difficulty": "medium"
+ }
+]

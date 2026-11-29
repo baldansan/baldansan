@@ -43,6 +43,7 @@ export const ADMIN_COURSE_IDS = [
   "xinhsk2",
   "xinhsk3",
   "xinhsk4a",
+  "xinhsk4b",
 ] as const;
 
 export function inferLanguageFromCourseId(

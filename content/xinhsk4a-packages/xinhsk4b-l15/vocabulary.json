@@ -1,0 +1,372 @@
+[
+ {
+  "chinese": "期中",
+  "pinyin": "qīzhōng",
+  "mongolian": "дунд (улирлын дунд)",
+  "hskLevel": "HSK4",
+  "exampleChinese": "期中考试下个星期开始。",
+  "exampleMongolian": "Дунд шалгалт ирэх долоо хоногт эхэлнэ.",
+  "pos": "нэр үг",
+  "collocations_zh": "期中考试 / 期中成绩"
+ },
+ {
+  "chinese": "医药",
+  "pinyin": "yīyào",
+  "mongolian": "эм, анагаах ухаан ба эмийн салбар",
+  "hskLevel": "HSK4",
+  "exampleChinese": "他在一家医药公司工作。",
+  "exampleMongolian": "Тэр нэг эмийн компанид ажилладаг.",
+  "pos": "нэр үг",
+  "collocations_zh": "医药公司 / 医药行业"
+ },
+ {
+  "chinese": "应聘",
+  "pinyin": "yìngpìn",
+  "mongolian": "ажилд орохоор өргөдөл гаргах, сонгон шалгаруулалтад орох",
+  "hskLevel": "HSK4",
+  "exampleChinese": "她去一家公司应聘了。",
+  "exampleMongolian": "Тэр нэг компанид ажилд орохоор өргөдөл гаргасан.",
+  "pos": "үйл үг",
+  "collocations_zh": "应聘工作 / 去应聘"
+ },
+ {
+  "chinese": "招聘",
+  "pinyin": "zhāopìn",
+  "mongolian": "ажилтан авах, сонгон шалгаруулах",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这家公司正在招聘新同事。",
+  "exampleMongolian": "Энэ компани шинэ ажилтан авч байна.",
+  "pos": "үйл үг",
+  "collocations_zh": "招聘信息 / 公司招聘"
+ },
+ {
+  "chinese": "实习",
+  "pinyin": "shíxí",
+  "mongolian": "дадлага хийх",
+  "hskLevel": "HSK4",
+  "exampleChinese": "我暑假去一家公司实习。",
+  "exampleMongolian": "Би зуны амралтаар нэг компанид дадлага хийнэ.",
+  "pos": "үйл үг",
+  "collocations_zh": "去实习 / 实习生"
+ },
+ {
+  "chinese": "考虑",
+  "pinyin": "kǎolǜ",
+  "mongolian": "бодож үзэх, анхаарах",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这件事你再认真考虑一下。",
+  "exampleMongolian": "Энэ асуудлыг чи дахиад нухацтай бодож үз.",
+  "pos": "үйл үг",
+  "collocations_zh": "认真考虑 / 考虑一下"
+ },
+ {
+  "chinese": "单位",
+  "pinyin": "dānwèi",
+  "mongolian": "байгууллага, ажлын газар",
+  "hskLevel": "HSK4",
+  "exampleChinese": "很多单位都在招聘毕业生。",
+  "exampleMongolian": "Олон байгууллага төгсөгч авч байна.",
+  "pos": "нэр үг",
+  "collocations_zh": "工作单位 / 单位同事"
+ },
+ {
+  "chinese": "毕业生",
+  "pinyin": "bìyèshēng",
+  "mongolian": "төгсөгч",
+  "hskLevel": "HSK4",
+  "exampleChinese": "今年的大学毕业生特别多。",
+  "exampleMongolian": "Энэ жилийн их сургуулийн төгсөгч маш олон.",
+  "pos": "нэр үг",
+  "collocations_zh": "大学毕业生 / 应届毕业生"
+ },
+ {
+  "chinese": "经历",
+  "pinyin": "jīnglì",
+  "mongolian": "туулсан туршлага; туулах",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这次实习经历对我很有帮助。",
+  "exampleMongolian": "Энэ дадлагын туршлага надад маш их тус болсон.",
+  "pos": "нэр үг / үйл үг",
+  "collocations_zh": "实习经历 / 工作经历"
+ },
+ {
+  "chinese": "消息",
+  "pinyin": "xiāoxi",
+  "mongolian": "мэдээ, мэдээлэл",
+  "hskLevel": "HSK4",
+  "exampleChinese": "我还在等他的消息。",
+  "exampleMongolian": "Би түүний мэдээг хүлээсээр л байна.",
+  "pos": "нэр үг",
+  "collocations_zh": "好消息 / 等消息"
+ },
+ {
+  "chinese": "报名",
+  "pinyin": "bàomíng",
+  "mongolian": "бүртгүүлэх",
+  "hskLevel": "HSK4",
+  "exampleChinese": "我想在网上报名参加比赛。",
+  "exampleMongolian": "Би интернетээр тэмцээнд бүртгүүлэхийг хүсэж байна.",
+  "pos": "үйл үг",
+  "collocations_zh": "网上报名 / 报名参加"
+ },
+ {
+  "chinese": "填写",
+  "pinyin": "tiánxiě",
+  "mongolian": "бөглөх",
+  "hskLevel": "HSK4",
+  "exampleChinese": "请在这里填写你的姓名和电话。",
+  "exampleMongolian": "Энд нэр, утасны дугаараа бөглөнө үү.",
+  "pos": "үйл үг",
+  "collocations_zh": "填写信息 / 填写表格"
+ },
+ {
+  "chinese": "笔试",
+  "pinyin": "bǐshì",
+  "mongolian": "бичгийн шалгалт",
+  "hskLevel": "HSK4",
+  "exampleChinese": "笔试主要考专业知识。",
+  "exampleMongolian": "Бичгийн шалгалт гол төлөв мэргэжлийн мэдлэгээс авдаг.",
+  "pos": "нэр үг",
+  "collocations_zh": "参加笔试 / 笔试和面试"
+ },
+ {
+  "chinese": "面试",
+  "pinyin": "miànshì",
+  "mongolian": "ажлын ярилцлага; ярилцлага өгөх",
+  "hskLevel": "HSK4",
+  "exampleChinese": "明天上午我要去参加面试。",
+  "exampleMongolian": "Маргааш өглөө би ярилцлагад орно.",
+  "pos": "нэр үг / үйл үг",
+  "collocations_zh": "参加面试 / 面试通知"
+ },
+ {
+  "chinese": "答",
+  "pinyin": "dá",
+  "mongolian": "хариулах, шалгалтад хариулт бичих",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这次考试你答得怎么样？",
+  "exampleMongolian": "Энэ шалгалтад чи хэр сайн бичсэн бэ?",
+  "pos": "үйл үг",
+  "collocations_zh": "答题 / 答得不错"
+ },
+ {
+  "chinese": "由",
+  "pinyin": "yóu",
+  "mongolian": "…-аас (үйлдлийг гүйцэтгэгч), …-ээр",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这次活动由我们学校安排。",
+  "exampleMongolian": "Энэ арга хэмжээг манай сургууль зохион байгуулна.",
+  "pos": "угтвар үг",
+  "collocations_zh": "由我负责 / 由……来……"
+ },
+ {
+  "chinese": "部门",
+  "pinyin": "bùmén",
+  "mongolian": "хэлтэс, алба",
+  "hskLevel": "HSK4",
+  "exampleChinese": "他在公司的销售部门工作。",
+  "exampleMongolian": "Тэр компанийн борлуулалтын хэлтэст ажилладаг.",
+  "pos": "нэр үг",
+  "collocations_zh": "部门负责人 / 人事部门"
+ },
+ {
+  "chinese": "负责人",
+  "pinyin": "fùzérén",
+  "mongolian": "хариуцсан хүн, эрхлэгч",
+  "hskLevel": "HSK4",
+  "exampleChinese": "请问，这里的负责人是谁？",
+  "exampleMongolian": "Энд хариуцсан хүн нь хэн бэ?",
+  "pos": "нэр үг",
+  "collocations_zh": "部门负责人 / 公司负责人"
+ },
+ {
+  "chinese": "不论",
+  "pinyin": "búlùn",
+  "mongolian": "ямар ч бай, … хамаарахгүй",
+  "hskLevel": "HSK4",
+  "exampleChinese": "不论天气怎么样，我们都去。",
+  "exampleMongolian": "Цаг агаар ямар байсан ч бид явна.",
+  "pos": "холбоос",
+  "collocations_zh": "不论……都…… / 不论怎么样"
+ },
+ {
+  "chinese": "肯定",
+  "pinyin": "kěndìng",
+  "mongolian": "мэдээж, баттай; батлах",
+  "hskLevel": "HSK4",
+  "exampleChinese": "你这么努力，肯定能通过考试。",
+  "exampleMongolian": "Чи ийм хичээнгүй байгаа болохоор шалгалтад заавал тэнцэнэ.",
+  "pos": "тэмдэг нэр / дайвар үг",
+  "collocations_zh": "肯定会 / 肯定的回答"
+ },
+ {
+  "chinese": "短信",
+  "pinyin": "duǎnxìn",
+  "mongolian": "богино мессеж (SMS)",
+  "hskLevel": "HSK4",
+  "exampleChinese": "我给他发了一条短信。",
+  "exampleMongolian": "Би түүнд нэг мессеж илгээсэн.",
+  "pos": "нэр үг",
+  "collocations_zh": "发短信 / 收到短信"
+ },
+ {
+  "chinese": "激动",
+  "pinyin": "jīdòng",
+  "mongolian": "догдлох, сэтгэл хөдлөх",
+  "hskLevel": "HSK4",
+  "exampleChinese": "听到这个好消息，大家都很激动。",
+  "exampleMongolian": "Энэ сайн мэдээг сонсоод хүн бүр догдолсон.",
+  "pos": "тэмдэг нэр",
+  "collocations_zh": "很激动 / 激动得……"
+ },
+ {
+  "chinese": "扔",
+  "pinyin": "rēng",
+  "mongolian": "шидэх, хаях",
+  "hskLevel": "HSK4",
+  "exampleChinese": "他把垃圾扔进了垃圾桶。",
+  "exampleMongolian": "Тэр хогоо хогийн савандаа хаясан.",
+  "pos": "үйл үг",
+  "collocations_zh": "扔垃圾 / 扔掉"
+ },
+ {
+  "chinese": "理发",
+  "pinyin": "lǐfà",
+  "mongolian": "үс засуулах",
+  "hskLevel": "HSK4",
+  "exampleChinese": "我下午要去理发。",
+  "exampleMongolian": "Би үдээс хойш үс засуулна.",
+  "pos": "үйл үг",
+  "collocations_zh": "去理发 / 理发店"
+ },
+ {
+  "chinese": "镜子",
+  "pinyin": "jìngzi",
+  "mongolian": "толь",
+  "hskLevel": "HSK4",
+  "exampleChinese": "她每天出门前都照镜子。",
+  "exampleMongolian": "Тэр өдөр бүр гарахынхаа өмнө толинд хардаг.",
+  "pos": "нэр үг",
+  "collocations_zh": "照镜子 / 一面镜子"
+ },
+ {
+  "chinese": "自我",
+  "pinyin": "zìwǒ",
+  "mongolian": "өөрийгөө, өөрийн",
+  "hskLevel": "HSK4",
+  "exampleChinese": "面试时，请先做一个自我介绍。",
+  "exampleMongolian": "Ярилцлагын үеэр эхлээд өөрийгөө танилцуулна уу.",
+  "pos": "төлөөний үг",
+  "collocations_zh": "自我介绍 / 自我了解"
+ },
+ {
+  "chinese": "能够",
+  "pinyin": "nénggòu",
+  "mongolian": "чадах, боломжтой",
+  "hskLevel": "HSK4",
+  "exampleChinese": "他能够用中文和中国人交流了。",
+  "exampleMongolian": "Тэр хятадаар хятад хүнтэй харилцаж чаддаг боллоо.",
+  "pos": "үйл үг",
+  "collocations_zh": "能够完成 / 不能够"
+ },
+ {
+  "chinese": "运用",
+  "pinyin": "yùnyòng",
+  "mongolian": "хэрэглэх, ашиглах",
+  "hskLevel": "HSK4",
+  "exampleChinese": "要把学到的知识运用到工作中。",
+  "exampleMongolian": "Сурсан мэдлэгээ ажил дээрээ хэрэглэх хэрэгтэй.",
+  "pos": "үйл үг",
+  "collocations_zh": "运用知识 / 灵活运用"
+ },
+ {
+  "chinese": "工厂",
+  "pinyin": "gōngchǎng",
+  "mongolian": "үйлдвэр",
+  "hskLevel": "HSK4",
+  "exampleChinese": "他爸爸在一家汽车工厂工作。",
+  "exampleMongolian": "Аав нь нэг автомашины үйлдвэрт ажилладаг.",
+  "pos": "нэр үг",
+  "collocations_zh": "汽车工厂 / 工厂工作"
+ },
+ {
+  "chinese": "规定",
+  "pinyin": "guīdìng",
+  "mongolian": "журам; тогтоох",
+  "hskLevel": "HSK4",
+  "exampleChinese": "公司规定，上班不能迟到。",
+  "exampleMongolian": "Компанийн журмаар ажилдаа хоцорч болохгүй.",
+  "pos": "үйл үг / нэр үг",
+  "collocations_zh": "公司规定 / 按规定"
+ },
+ {
+  "chinese": "课堂",
+  "pinyin": "kètáng",
+  "mongolian": "ангийн танхим, хичээлийн цаг",
+  "hskLevel": "HSK4",
+  "exampleChinese": "课堂上老师讲得很清楚。",
+  "exampleMongolian": "Хичээл дээр багш маш тодорхой тайлбарласан.",
+  "pos": "нэр үг",
+  "collocations_zh": "课堂学习 / 在课堂上"
+ },
+ {
+  "chinese": "完全",
+  "pinyin": "wánquán",
+  "mongolian": "бүрэн, огт",
+  "hskLevel": "HSK4",
+  "exampleChinese": "我完全同意你的看法。",
+  "exampleMongolian": "Би чиний саналтай бүрэн санал нийлж байна.",
+  "pos": "дайвар үг / тэмдэг нэр",
+  "collocations_zh": "完全不同 / 完全明白"
+ },
+ {
+  "chinese": "例如",
+  "pinyin": "lìrú",
+  "mongolian": "жишээлбэл",
+  "hskLevel": "HSK4",
+  "exampleChinese": "我喜欢很多水果，例如苹果和香蕉。",
+  "exampleMongolian": "Би олон жимс таалагддаг, жишээлбэл алим, гадил.",
+  "pos": "үйл үг",
+  "collocations_zh": "例如…… / 例如这个"
+ },
+ {
+  "chinese": "不如",
+  "pinyin": "bùrú",
+  "mongolian": "…-аас дор, …-гүй нь дээр",
+  "hskLevel": "HSK4",
+  "exampleChinese": "坐公交不如坐地铁方便。",
+  "exampleMongolian": "Автобусанд суухаас метро нь илүү тохиромжтой.",
+  "pos": "үйл үг",
+  "collocations_zh": "不如…… / 不如……好"
+ },
+ {
+  "chinese": "细节",
+  "pinyin": "xìjié",
+  "mongolian": "нарийн зүйл, дэлгэрэнгүй",
+  "hskLevel": "HSK4",
+  "exampleChinese": "做这件事要注意很多细节。",
+  "exampleMongolian": "Энэ ажлыг хийхэд олон нарийн зүйлд анхаарах хэрэгтэй.",
+  "pos": "нэр үг",
+  "collocations_zh": "注意细节 / 生活细节"
+ },
+ {
+  "chinese": "答案",
+  "pinyin": "dá'àn",
+  "mongolian": "хариулт",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这道题的答案我写在纸上了。",
+  "exampleMongolian": "Энэ бодлогын хариуг би цаасан дээр бичсэн.",
+  "pos": "нэр үг",
+  "collocations_zh": "正确答案 / 找答案"
+ },
+ {
+  "chinese": "职业",
+  "pinyin": "zhíyè",
+  "mongolian": "ажил мэргэжил",
+  "hskLevel": "HSK4",
+  "exampleChinese": "你对自己的职业发展有什么打算？",
+  "exampleMongolian": "Чи өөрийнхөө ажил мэргэжлийн хөгжлийн талаар юу төлөвлөж байна?",
+  "pos": "нэр үг",
+  "collocations_zh": "职业发展 / 职业方向"
+ }
+]

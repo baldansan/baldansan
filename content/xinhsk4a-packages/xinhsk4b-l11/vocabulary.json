@@ -1,0 +1,432 @@
+[
+ {
+  "chinese": "老年",
+  "pinyin": "lǎonián",
+  "mongolian": "өтгөн нас, ахмад нас",
+  "hskLevel": "HSK4",
+  "exampleChinese": "住在附近的老年人都会来这儿。",
+  "exampleMongolian": "Ойролцоо амьдардаг ахмад настнууд бүгд энд ирдэг.",
+  "pos": "нэр үг",
+  "collocations_zh": "老年人 / 老年班"
+ },
+ {
+  "chinese": "散步",
+  "pinyin": "sànbù",
+  "mongolian": "алхаж зугаалах",
+  "hskLevel": "HSK4",
+  "exampleChinese": "有的散步，有的唱歌、跳舞。",
+  "exampleMongolian": "Зарим нь алхаж зугаалж, зарим нь дуулж бүжиглэнэ.",
+  "pos": "үйл үг",
+  "collocations_zh": "去公园散步 / 散散步"
+ },
+ {
+  "chinese": "丰富",
+  "pinyin": "fēngfù",
+  "mongolian": "баялаг, олон янзын",
+  "hskLevel": "HSK4",
+  "exampleChinese": "他们的生活真丰富，让人羡慕。",
+  "exampleMongolian": "Тэдний амьдрал үнэхээр баялаг, хүнд атаархал төрүүлнэ.",
+  "pos": "тэмдэг нэр",
+  "collocations_zh": "生活丰富 / 丰富的经验"
+ },
+ {
+  "chinese": "羡慕",
+  "pinyin": "xiànmù",
+  "mongolian": "атаархам биширэх, шохоорхох",
+  "hskLevel": "HSK4",
+  "exampleChinese": "我太羡慕你的工作了。",
+  "exampleMongolian": "Би чиний ажлыг үнэхээр биширч байна.",
+  "pos": "үйл үг",
+  "collocations_zh": "让人羡慕 / 羡慕别人"
+ },
+ {
+  "chinese": "即使",
+  "pinyin": "jíshǐ",
+  "mongolian": "хэдий … ч, …ч гэсэн",
+  "hskLevel": "HSK4",
+  "exampleChinese": "有些人即使年龄大了，也坚持去老年班学习。",
+  "exampleMongolian": "Зарим хүн нас ахисан ч ахмадын ангид суралцсаар байдаг.",
+  "pos": "холбоос",
+  "collocations_zh": "即使……，也……"
+ },
+ {
+  "chinese": "活",
+  "pinyin": "huó",
+  "mongolian": "амьдрах; амьд",
+  "hskLevel": "HSK4",
+  "exampleChinese": "真是活到老，学到老啊！",
+  "exampleMongolian": "Үнэхээр «амьдарсаар байхдаа суръя» гэдэг шүү!",
+  "pos": "үйл үг / тэмдэг нэр / нэр үг",
+  "collocations_zh": "活到老 / 活动"
+ },
+ {
+  "chinese": "继续",
+  "pinyin": "jìxù",
+  "mongolian": "үргэлжлүүлэх",
+  "hskLevel": "HSK4",
+  "exampleChinese": "老年人也要继续学习。",
+  "exampleMongolian": "Ахмад настнууд ч сурсаар байх хэрэгтэй.",
+  "pos": "үйл үг",
+  "collocations_zh": "继续学习 / 继续工作"
+ },
+ {
+  "chinese": "网友",
+  "pinyin": "wǎngyǒu",
+  "mongolian": "цахим найз",
+  "hskLevel": "HSK4",
+  "exampleChinese": "我还上网和网友们聊天呢。",
+  "exampleMongolian": "Би бас интернетээр цахим найзуудтайгаа чатлаж байна.",
+  "pos": "нэр үг",
+  "collocations_zh": "交网友 / 网友们"
+ },
+ {
+  "chinese": "无聊",
+  "pinyin": "wúliáo",
+  "mongolian": "уйтгартай",
+  "hskLevel": "HSK4",
+  "exampleChinese": "生活一点都不无聊。",
+  "exampleMongolian": "Амьдрал огт уйтгартай биш.",
+  "pos": "тэмдэг нэр",
+  "collocations_zh": "很无聊 / 无聊的电影"
+ },
+ {
+  "chinese": "太极拳",
+  "pinyin": "tàijíquán",
+  "mongolian": "тайцзи цюань (хятад уламжлалт дасгал)",
+  "hskLevel": "HSK4",
+  "exampleChinese": "还有的打太极拳。",
+  "exampleMongolian": "Бас зарим нь тайцзи цюань хийнэ.",
+  "pos": "нэр үг",
+  "collocations_zh": "打太极拳 / 练太极拳"
+ },
+ {
+  "chinese": "数字",
+  "pinyin": "shùzì",
+  "mongolian": "дижитал; тоо",
+  "hskLevel": "HSK4",
+  "exampleChinese": "今天的课是在数字教室上的。",
+  "exampleMongolian": "Өнөөдрийн хичээл дижитал ангид болсон.",
+  "pos": "тэмдэг нэр / нэр үг",
+  "collocations_zh": "数字教室 / 数字生活"
+ },
+ {
+  "chinese": "点名",
+  "pinyin": "diǎnmíng",
+  "mongolian": "нэр дуудаж ирц бүртгэх",
+  "hskLevel": "HSK4",
+  "exampleChinese": "教授在线上点名。",
+  "exampleMongolian": "Профессор онлайнаар нэр дууддаг.",
+  "pos": "үйл үг",
+  "collocations_zh": "点名 / 拍照点名"
+ },
+ {
+  "chinese": "教授",
+  "pinyin": "jiàoshòu",
+  "mongolian": "профессор",
+  "hskLevel": "HSK4",
+  "exampleChinese": "李教授不在北京。",
+  "exampleMongolian": "Профессор Ли Бээжинд байхгүй.",
+  "pos": "нэр үг",
+  "collocations_zh": "大学教授 / 教授课程"
+ },
+ {
+  "chinese": "线上",
+  "pinyin": "xiànshàng",
+  "mongolian": "онлайн",
+  "hskLevel": "HSK4",
+  "exampleChinese": "教授在线上点名。",
+  "exampleMongolian": "Профессор онлайнаар нэр дууддаг.",
+  "pos": "нэр үг",
+  "collocations_zh": "线上上课 / 线上会议"
+ },
+ {
+  "chinese": "线下",
+  "pinyin": "xiànxià",
+  "mongolian": "офлайн, биечлэн",
+  "hskLevel": "HSK4",
+  "exampleChinese": "不用像线下那样一个个叫名字。",
+  "exampleMongolian": "Биечлэн хичээллэхийн адил нэг нэгээр нь нэр дуудах шаардлагагүй.",
+  "pos": "нэр үг",
+  "collocations_zh": "线下活动 / 线上线下"
+ },
+ {
+  "chinese": "视频",
+  "pinyin": "shìpín",
+  "mongolian": "видео",
+  "hskLevel": "HSK4",
+  "exampleChinese": "课后还能在学校网站上找到视频记录看。",
+  "exampleMongolian": "Хичээлийн дараа сургуулийн сайтаас видео бичлэгийг нь олж үзэж болно.",
+  "pos": "нэр үг",
+  "collocations_zh": "看视频 / 视频会议"
+ },
+ {
+  "chinese": "记录",
+  "pinyin": "jìlù",
+  "mongolian": "бичлэг, тэмдэглэл; тэмдэглэх",
+  "hskLevel": "HSK4",
+  "exampleChinese": "可以找到视频记录。",
+  "exampleMongolian": "Видео бичлэгийг нь олж болно.",
+  "pos": "нэр үг / үйл үг",
+  "collocations_zh": "视频记录 / 记录下来"
+ },
+ {
+  "chinese": "资料",
+  "pinyin": "zīliào",
+  "mongolian": "мэдээлэл, материал",
+  "hskLevel": "HSK4",
+  "exampleChinese": "现在网上到处是学习资料。",
+  "exampleMongolian": "Одоо интернетэд хаа сайгүй сургалтын материал байна.",
+  "pos": "нэр үг",
+  "collocations_zh": "学习资料 / 查资料"
+ },
+ {
+  "chinese": "自学",
+  "pinyin": "zìxué",
+  "mongolian": "өөрөө сурах",
+  "hskLevel": "HSK4",
+  "exampleChinese": "自学也更方便了。",
+  "exampleMongolian": "Өөрөө суралцах нь бас илүү амар болсон.",
+  "pos": "үйл үг",
+  "collocations_zh": "自学中文 / 自学成才"
+ },
+ {
+  "chinese": "口语",
+  "pinyin": "kǒuyǔ",
+  "mongolian": "ярианы хэл, ярианы чадвар",
+  "hskLevel": "HSK4",
+  "exampleChinese": "和同学一起练口语。",
+  "exampleMongolian": "Ангийнхантайгаа хамт ярианы чадвараа дадлагажуулна.",
+  "pos": "нэр үг",
+  "collocations_zh": "练口语 / 口语水平"
+ },
+ {
+  "chinese": "科技",
+  "pinyin": "kējì",
+  "mongolian": "шинжлэх ухаан, технологи",
+  "hskLevel": "HSK4",
+  "exampleChinese": "科技真是让获取知识变得简单多了。",
+  "exampleMongolian": "Технологи мэдлэг олж авахыг үнэхээр хялбар болгожээ.",
+  "pos": "нэр үг",
+  "collocations_zh": "科技发展 / 科技公司"
+ },
+ {
+  "chinese": "获取",
+  "pinyin": "huòqǔ",
+  "mongolian": "олж авах (мэдээлэл, мэдлэг)",
+  "hskLevel": "HSK4",
+  "exampleChinese": "科技让获取知识变得简单了。",
+  "exampleMongolian": "Технологи мэдлэг олж авахыг хялбар болгосон.",
+  "pos": "үйл үг",
+  "collocations_zh": "获取知识 / 获取信息"
+ },
+ {
+  "chinese": "礼貌",
+  "pinyin": "lǐmào",
+  "mongolian": "ёс зүй; ёсорхог",
+  "hskLevel": "HSK4",
+  "exampleChinese": "两个孩子很有礼貌。",
+  "exampleMongolian": "Хоёр хүүхэд маш ёсорхог.",
+  "pos": "нэр үг / тэмдэг нэр",
+  "collocations_zh": "有礼貌 / 没有礼貌"
+ },
+ {
+  "chinese": "打招呼",
+  "pinyin": "dǎzhāohu",
+  "mongolian": "мэндлэх, мэндчилэх",
+  "hskLevel": "HSK4",
+  "exampleChinese": "孩子们就马上和我们打招呼。",
+  "exampleMongolian": "Хүүхдүүд тэр даруй бидэнтэй мэндэлсэн.",
+  "pos": "үйл үг",
+  "collocations_zh": "和……打招呼 / 打个招呼"
+ },
+ {
+  "chinese": "家长",
+  "pinyin": "jiāzhǎng",
+  "mongolian": "эцэг эх, асран хамгаалагч",
+  "hskLevel": "HSK4",
+  "exampleChinese": "他们和很多家长一样。",
+  "exampleMongolian": "Тэд олон эцэг эхийн адил.",
+  "pos": "нэр үг",
+  "collocations_zh": "学生家长 / 家长会"
+ },
+ {
+  "chinese": "成功",
+  "pinyin": "chénggōng",
+  "mongolian": "амжилттай; амжилт олох",
+  "hskLevel": "HSK4",
+  "exampleChinese": "孩子上个好大学，人生才是成功的。",
+  "exampleMongolian": "Хүүхэд сайн их сургуульд орвол л амьдрал амжилттай гэж үздэг байсан.",
+  "pos": "тэмдэг нэр / үйл үг",
+  "collocations_zh": "成功的人生 / 获得成功"
+ },
+ {
+  "chinese": "分数",
+  "pinyin": "fēnshù",
+  "mongolian": "оноо, дүн",
+  "hskLevel": "HSK4",
+  "exampleChinese": "他们只关心孩子的分数。",
+  "exampleMongolian": "Тэд зөвхөн хүүхдийн дүнг л анхаардаг байсан.",
+  "pos": "нэр үг",
+  "collocations_zh": "考高分数 / 分数高"
+ },
+ {
+  "chinese": "目的",
+  "pinyin": "mùdì",
+  "mongolian": "зорилго",
+  "hskLevel": "HSK4",
+  "exampleChinese": "教育的目的不是让孩子考高分。",
+  "exampleMongolian": "Боловсролын зорилго хүүхдийг өндөр оноо авхуулах биш.",
+  "pos": "нэр үг",
+  "collocations_zh": "学习的目的 / 目的地"
+ },
+ {
+  "chinese": "养成",
+  "pinyin": "yǎngchéng",
+  "mongolian": "хэвшүүлэх, төлөвшүүлэх",
+  "hskLevel": "HSK4",
+  "exampleChinese": "帮助孩子养成好习惯。",
+  "exampleMongolian": "Хүүхдэд сайн зуршил төлөвшүүлэхэд тусална.",
+  "pos": "үйл үг",
+  "collocations_zh": "养成习惯 / 养成好习惯"
+ },
+ {
+  "chinese": "留",
+  "pinyin": "liú",
+  "mongolian": "үлдээх, гаргах (цаг)",
+  "hskLevel": "HSK4",
+  "exampleChinese": "每天都给孩子留出时间。",
+  "exampleMongolian": "Өдөр бүр хүүхдэдээ цаг гаргаж өгдөг.",
+  "pos": "үйл үг",
+  "collocations_zh": "留出时间 / 留下"
+ },
+ {
+  "chinese": "做法",
+  "pinyin": "zuòfǎ",
+  "mongolian": "хийх арга, хандлага",
+  "hskLevel": "HSK4",
+  "exampleChinese": "我觉得他们的做法真棒。",
+  "exampleMongolian": "Тэдний хандлага үнэхээр гайхалтай гэж би боддог.",
+  "pos": "нэр үг",
+  "collocations_zh": "好的做法 / 这种做法"
+ },
+ {
+  "chinese": "棒",
+  "pinyin": "bàng",
+  "mongolian": "гайхалтай, сүрхий",
+  "hskLevel": "HSK4",
+  "exampleChinese": "你做得真棒！",
+  "exampleMongolian": "Чи үнэхээр гайхалтай хийлээ!",
+  "pos": "тэмдэг нэр",
+  "collocations_zh": "真棒 / 很棒"
+ },
+ {
+  "chinese": "一生",
+  "pinyin": "yìshēng",
+  "mongolian": "бүх насан",
+  "hskLevel": "HSK4",
+  "exampleChinese": "学习是人一生的事情。",
+  "exampleMongolian": "Сурах нь хүний бүх насны хэрэг.",
+  "pos": "нэр үг",
+  "collocations_zh": "一生的朋友 / 一生一世"
+ },
+ {
+  "chinese": "快速",
+  "pinyin": "kuàisù",
+  "mongolian": "хурдан, түргэн",
+  "hskLevel": "HSK4",
+  "exampleChinese": "在世界快速变化的今天，学习更加重要。",
+  "exampleMongolian": "Дэлхий хурдацтай өөрчлөгдөж буй өнөөдөр суралцах нь улам чухал.",
+  "pos": "тэмдэг нэр",
+  "collocations_zh": "快速变化 / 快速发展"
+ },
+ {
+  "chinese": "优秀",
+  "pinyin": "yōuxiù",
+  "mongolian": "онц, шилдэг",
+  "hskLevel": "HSK4",
+  "exampleChinese": "我有一位很优秀的律师朋友。",
+  "exampleMongolian": "Надад нэг маш чадварлаг өмгөөлөгч найз байдаг.",
+  "pos": "тэмдэг нэр",
+  "collocations_zh": "优秀学生 / 非常优秀"
+ },
+ {
+  "chinese": "律师",
+  "pinyin": "lǜshī",
+  "mongolian": "өмгөөлөгч, хуульч",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这不仅是律师的要求和责任。",
+  "exampleMongolian": "Энэ нь зөвхөн өмгөөлөгчийн шаардлага, үүрэг биш.",
+  "pos": "нэр үг",
+  "collocations_zh": "当律师 / 律师朋友"
+ },
+ {
+  "chinese": "仍",
+  "pinyin": "réng",
+  "mongolian": "одоо ч гэсэн, хэвээр",
+  "hskLevel": "HSK4",
+  "exampleChinese": "坚持学习仍很重要。",
+  "exampleMongolian": "Сурсаар байх нь одоо ч чухал хэвээр.",
+  "pos": "дайвар үг",
+  "collocations_zh": "仍然 / 仍很重要"
+ },
+ {
+  "chinese": "准时",
+  "pinyin": "zhǔnshí",
+  "mongolian": "цагтаа, яг цагт нь",
+  "hskLevel": "HSK4",
+  "exampleChinese": "每天还准时去老年大学上课。",
+  "exampleMongolian": "Өдөр бүр цагтаа ахмадын их сургуульд хичээлд явдаг.",
+  "pos": "тэмдэг нэр",
+  "collocations_zh": "准时到 / 准时起飞"
+ },
+ {
+  "chinese": "网页",
+  "pinyin": "wǎngyè",
+  "mongolian": "вэб хуудас",
+  "hskLevel": "HSK4",
+  "exampleChinese": "学习做网页、弹钢琴。",
+  "exampleMongolian": "Вэб хуудас хийж сурч, төгөлдөр хуур тоглодог.",
+  "pos": "нэр үг",
+  "collocations_zh": "做网页 / 打开网页"
+ },
+ {
+  "chinese": "弹",
+  "pinyin": "tán",
+  "mongolian": "(хөгжим) тоглох, чавхдас татах",
+  "hskLevel": "HSK4",
+  "exampleChinese": "学习做网页、弹钢琴。",
+  "exampleMongolian": "Вэб хуудас хийж сурч, төгөлдөр хуур тоглодог.",
+  "pos": "үйл үг",
+  "collocations_zh": "弹钢琴 / 弹吉他"
+ },
+ {
+  "chinese": "钢琴",
+  "pinyin": "gāngqín",
+  "mongolian": "төгөлдөр хуур",
+  "hskLevel": "HSK4",
+  "exampleChinese": "小雪很喜欢弹钢琴。",
+  "exampleMongolian": "Сяосюэ төгөлдөр хуур тоглох их дуртай.",
+  "pos": "нэр үг",
+  "collocations_zh": "弹钢琴 / 钢琴老师"
+ },
+ {
+  "chinese": "重新",
+  "pinyin": "chóngxīn",
+  "mongolian": "дахин, шинээр",
+  "hskLevel": "HSK4",
+  "exampleChinese": "重新当一回学生，生活更有意思了。",
+  "exampleMongolian": "Дахин нэг удаа оюутан болоход амьдрал илүү сонирхолтой болсон.",
+  "pos": "дайвар үг",
+  "collocations_zh": "重新开始 / 重新学习"
+ },
+ {
+  "chinese": "孔子",
+  "pinyin": "Kǒngzǐ",
+  "mongolian": "Күнз (эртний хятад сэтгэгч, багш)",
+  "hskLevel": "HSK4",
+  "exampleChinese": "学而不厌是孔子说过的话。",
+  "exampleMongolian": "«Сурахаас залхахгүй» гэдэг нь Күнзийн хэлсэн үг.",
+  "pos": "тусгай нэр",
+  "collocations_zh": "孔子学院 / 孔子说"
+ }
+]

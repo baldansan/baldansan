@@ -74,6 +74,12 @@ const FAZHAN_SERIES: Record<string, CourseSeriesMeta> = {
     subtitle: "Шинэ HSK 3.0 стандартын 4-р түвшний сурах бичиг, дээд дэвтэр (外研社) — 10 хичээл",
     hskLevel: 4,
   },
+  xinhsk4b: {
+    label: "HSK 3.0 · HSK4下",
+    title: "HSK 3.0 · HSK4下 (新HSK教程 4下)",
+    subtitle: "Шинэ HSK 3.0 стандартын 4-р түвшний сурах бичиг, доод дэвтэр (外研社) — 11–20-р хичээл",
+    hskLevel: 4,
+  },
 };
 
 const YCT_SERIES: Record<string, CourseSeriesMeta> = {

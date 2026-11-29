@@ -1,0 +1,128 @@
+{
+ "characters": [
+  {
+   "hanzi": "聘",
+   "pinyin": [
+    "pìn"
+   ],
+   "strokeCount": 13,
+   "radical": "耳",
+   "practice": "write",
+   "meaningMn": "урих, ажилд авах",
+   "etymology_mn": "耳 (чих) + 甹: хүнийг чихэнд нь сайхан үгээр уриж ажилд авдаг",
+   "exampleWords": [
+    "应聘",
+    "招聘"
+   ]
+  },
+  {
+   "hanzi": "试",
+   "pinyin": [
+    "shì"
+   ],
+   "strokeCount": 8,
+   "radical": "讠",
+   "practice": "write",
+   "meaningMn": "шалгах, оролдох",
+   "etymology_mn": "讠 (үг) + 式: үгээр, дүрмээр шалгаж үзэх",
+   "exampleWords": [
+    "面试",
+    "笔试"
+   ]
+  },
+  {
+   "hanzi": "职",
+   "pinyin": [
+    "zhí"
+   ],
+   "strokeCount": 11,
+   "radical": "耳",
+   "practice": "write",
+   "meaningMn": "албан тушаал, ажил",
+   "etymology_mn": "耳 (чих) + 只: албан үүргийг чагнан сонсож биелүүлэх",
+   "exampleWords": [
+    "职业",
+    "职位"
+   ]
+  },
+  {
+   "hanzi": "镜",
+   "pinyin": [
+    "jìng"
+   ],
+   "strokeCount": 16,
+   "radical": "钅",
+   "practice": "write",
+   "meaningMn": "толь",
+   "etymology_mn": "钅 (төмөр, металл) + 竟: эртний металл толь",
+   "exampleWords": [
+    "镜子",
+    "眼镜"
+   ]
+  },
+  {
+   "hanzi": "激",
+   "pinyin": [
+    "jī"
+   ],
+   "strokeCount": 16,
+   "radical": "氵",
+   "practice": "write",
+   "meaningMn": "догдлох",
+   "etymology_mn": "氵 (ус) + 敫: ус үсэрч нэмэгдэх шиг сэтгэл хөдөлнө",
+   "exampleWords": [
+    "激动",
+    "刺激"
+   ]
+  },
+  {
+   "hanzi": "细",
+   "pinyin": [
+    "xì"
+   ],
+   "strokeCount": 8,
+   "radical": "纟",
+   "practice": "write",
+   "meaningMn": "нарийн",
+   "etymology_mn": "纟 (утас) + 田: тариа талбай шиг нарийн утас",
+   "exampleWords": [
+    "细节",
+    "仔细"
+   ]
+  }
+ ],
+ "confusables": [
+  {
+   "a": "试",
+   "b": "式",
+   "word_a": "面试",
+   "word_b": "正式",
+   "mn": "试 — шалгах; 式 — хэв маяг, албан",
+   "tip_mn": "试-д 讠 (үг) байна: үгээр шалгах. 式-д 讠 байхгүй. Хоёулаа shì."
+  },
+  {
+   "a": "扔",
+   "b": "仍",
+   "word_a": "扔",
+   "word_b": "仍然",
+   "mn": "扔 — шидэх; 仍 — хэвээр",
+   "tip_mn": "扔-д 扌 (гар) байна: гараар шидэх. 仍-д 亻 (хүн). Дуудлага rēng, réng."
+  },
+  {
+   "a": "职",
+   "b": "识",
+   "word_a": "职业",
+   "word_b": "知识",
+   "mn": "职 — ажил; 识 — мэдэх",
+   "tip_mn": "职-д 耳 байна, 识-д 讠 байна. 职 zhí, 识 shí."
+  },
+  {
+   "a": "镜",
+   "b": "境",
+   "word_a": "镜子",
+   "word_b": "环境",
+   "mn": "镜 — толь; 境 — орчин",
+   "tip_mn": "镜-д 钅 (металл), 境-д 土 (шороо). 镜 jìng, 境 jìng, дуудлага адил."
+  }
+ ]
+}

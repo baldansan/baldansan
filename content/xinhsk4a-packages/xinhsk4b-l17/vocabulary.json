@@ -1,0 +1,412 @@
+[
+ {
+  "chinese": "路过",
+  "pinyin": "lùguò",
+  "mongolian": "хажуугаар нь өнгөрөх, дайрч өнгөрөх",
+  "hskLevel": "HSK4",
+  "exampleChinese": "我每天上班都路过一家花店。",
+  "exampleMongolian": "Би өдөр бүр ажилдаа явахдаа нэг цэцгийн дэлгүүрийн хажуугаар өнгөрдөг.",
+  "pos": "үйл үг",
+  "collocations_zh": "路过公园 / 路过这里"
+ },
+ {
+  "chinese": "趟",
+  "pinyin": "tàng",
+  "mongolian": "удаа (очих, явах үйлийн хэмжих үг)",
+  "hskLevel": "HSK4",
+  "exampleChinese": "我明天要去一趟银行。",
+  "exampleMongolian": "Би маргааш банк руу нэг очно.",
+  "pos": "хэмжих үг",
+  "collocations_zh": "去一趟 / 跑一趟"
+ },
+ {
+  "chinese": "健身房",
+  "pinyin": "jiànshēnfáng",
+  "mongolian": "фитнес заал, дасгалын заал",
+  "hskLevel": "HSK4",
+  "exampleChinese": "他每周去三次健身房。",
+  "exampleMongolian": "Тэр долоо хоногт гурван удаа фитнес заалд явдаг.",
+  "pos": "нэр үг",
+  "collocations_zh": "去健身房 / 健身房会员"
+ },
+ {
+  "chinese": "健身",
+  "pinyin": "jiànshēn",
+  "mongolian": "бие чийрэгжүүлэх, фитнес хийх",
+  "hskLevel": "HSK4",
+  "exampleChinese": "我喜欢早上去公园健身。",
+  "exampleMongolian": "Би өглөө цэцэрлэгт хүрээлэнд дасгал хийх дуртай.",
+  "pos": "үйл үг",
+  "collocations_zh": "去健身 / 健身教练"
+ },
+ {
+  "chinese": "体重",
+  "pinyin": "tǐzhòng",
+  "mongolian": "биеийн жин",
+  "hskLevel": "HSK4",
+  "exampleChinese": "他最近体重减轻了不少。",
+  "exampleMongolian": "Тэр сүүлийн үед жин нэлээд хасчээ.",
+  "pos": "нэр үг",
+  "collocations_zh": "体重增加 / 量体重"
+ },
+ {
+  "chinese": "会员",
+  "pinyin": "huìyuán",
+  "mongolian": "гишүүн",
+  "hskLevel": "HSK4",
+  "exampleChinese": "她是这家咖啡店的会员。",
+  "exampleMongolian": "Тэр энэ кофе шопын гишүүн.",
+  "pos": "нэр үг",
+  "collocations_zh": "办会员 / 会员卡"
+ },
+ {
+  "chinese": "饼干",
+  "pinyin": "bǐnggān",
+  "mongolian": "жигнэмэг",
+  "hskLevel": "HSK4",
+  "exampleChinese": "我早饭吃了几块饼干。",
+  "exampleMongolian": "Би өглөөний цайндаа хэдэн ширхэг жигнэмэг идсэн.",
+  "pos": "нэр үг",
+  "collocations_zh": "一包饼干 / 吃饼干"
+ },
+ {
+  "chinese": "酸奶",
+  "pinyin": "suānnǎi",
+  "mongolian": "ёогурт, исгэсэн сүү",
+  "hskLevel": "HSK4",
+  "exampleChinese": "她每天早上都喝一杯酸奶。",
+  "exampleMongolian": "Тэр өглөө бүр нэг аяга ёогурт уудаг.",
+  "pos": "нэр үг",
+  "collocations_zh": "喝酸奶 / 一杯酸奶"
+ },
+ {
+  "chinese": "果汁",
+  "pinyin": "guǒzhī",
+  "mongolian": "жимсний шүүс",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这杯果汁很甜。",
+  "exampleMongolian": "Энэ жимсний шүүс маш чихэрлэг.",
+  "pos": "нэр үг",
+  "collocations_zh": "喝果汁 / 一杯果汁"
+ },
+ {
+  "chinese": "教练",
+  "pinyin": "jiàoliàn",
+  "mongolian": "дасгалжуулагч",
+  "hskLevel": "HSK4",
+  "exampleChinese": "我们的教练非常专业。",
+  "exampleMongolian": "Манай дасгалжуулагч маш мэргэжлийн.",
+  "pos": "нэр үг",
+  "collocations_zh": "健身教练 / 足球教练"
+ },
+ {
+  "chinese": "动作",
+  "pinyin": "dòngzuò",
+  "mongolian": "хөдөлгөөн, дасгалын хөдөлгөөн",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这个动作很简单，你试试。",
+  "exampleMongolian": "Энэ хөдөлгөөн маш амархан, чи үзээрэй.",
+  "pos": "нэр үг",
+  "collocations_zh": "动作标准 / 学动作"
+ },
+ {
+  "chinese": "科学",
+  "pinyin": "kēxué",
+  "mongolian": "шинжлэх ухаан; шинжлэх ухаанч, зөв арга барилтай",
+  "hskLevel": "HSK4",
+  "exampleChinese": "学习要讲究科学的方法。",
+  "exampleMongolian": "Сурахдаа шинжлэх ухаанч аргатай байх хэрэгтэй.",
+  "pos": "нэр үг / тэмдэг нэр",
+  "collocations_zh": "科学方法 / 科学锻炼"
+ },
+ {
+  "chinese": "受伤",
+  "pinyin": "shòushāng",
+  "mongolian": "бэртэх",
+  "hskLevel": "HSK4",
+  "exampleChinese": "他踢球的时候受伤了。",
+  "exampleMongolian": "Тэр хөл бөмбөг тоглож байхдаа бэртсэн.",
+  "pos": "үйл үг",
+  "collocations_zh": "容易受伤 / 受伤了"
+ },
+ {
+  "chinese": "操场",
+  "pinyin": "cāochǎng",
+  "mongolian": "спортын талбай, гүйлтийн зам",
+  "hskLevel": "HSK4",
+  "exampleChinese": "同学们在操场上跑步。",
+  "exampleMongolian": "Оюутнууд спортын талбайд гүйж байна.",
+  "pos": "нэр үг",
+  "collocations_zh": "学校操场 / 在操场上"
+ },
+ {
+  "chinese": "其中",
+  "pinyin": "qízhōng",
+  "mongolian": "тэдгээрийн дотор",
+  "hskLevel": "HSK4",
+  "exampleChinese": "我有三个朋友，其中两个是中国人。",
+  "exampleMongolian": "Надад гурван найз бий, тэдний хоёр нь хятад.",
+  "pos": "нэр үг",
+  "collocations_zh": "其中之一 / 其中有"
+ },
+ {
+  "chinese": "之",
+  "pinyin": "zhī",
+  "mongolian": "(холбох үг) «…之一» — …ийн нэг",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这是我最喜欢的城市之一。",
+  "exampleMongolian": "Энэ бол миний хамгийн дуртай хотуудын нэг.",
+  "pos": "туслах үг",
+  "collocations_zh": "其中之一 / 之一"
+ },
+ {
+  "chinese": "火",
+  "pinyin": "huǒ",
+  "mongolian": "алдартай болох, эрчимтэй (ярианы үг); гал",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这家饭馆最近特别火。",
+  "exampleMongolian": "Энэ ресторан сүүлийн үед маш алдартай болсон.",
+  "pos": "тэмдэг нэр",
+  "collocations_zh": "火起来 / 很火"
+ },
+ {
+  "chinese": "好处",
+  "pinyin": "hǎochù",
+  "mongolian": "ашиг тус, сайн тал",
+  "hskLevel": "HSK4",
+  "exampleChinese": "多运动对身体有好处。",
+  "exampleMongolian": "Их хөдөлгөөн хийх нь биед ашигтай.",
+  "pos": "нэр үг",
+  "collocations_zh": "有好处 / 好处很多"
+ },
+ {
+  "chinese": "设备",
+  "pinyin": "shèbèi",
+  "mongolian": "тоног төхөөрөмж",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这里的设备很新。",
+  "exampleMongolian": "Энд тоног төхөөрөмж маш шинэ.",
+  "pos": "нэр үг",
+  "collocations_zh": "健身设备 / 新设备"
+ },
+ {
+  "chinese": "全身",
+  "pinyin": "quánshēn",
+  "mongolian": "бүх бие",
+  "hskLevel": "HSK4",
+  "exampleChinese": "游泳可以锻炼全身。",
+  "exampleMongolian": "Усанд сэлэх нь бүх биеийг дасгалжуулна.",
+  "pos": "нэр үг",
+  "collocations_zh": "锻炼全身 / 全身运动"
+ },
+ {
+  "chinese": "准确",
+  "pinyin": "zhǔnquè",
+  "mongolian": "үнэн зөв, нарийвчлалтай",
+  "hskLevel": "HSK4",
+  "exampleChinese": "他的发音很准确。",
+  "exampleMongolian": "Түүний дуудлага маш үнэн зөв.",
+  "pos": "тэмдэг нэр",
+  "collocations_zh": "动作准确 / 不准确"
+ },
+ {
+  "chinese": "仅仅",
+  "pinyin": "jǐnjǐn",
+  "mongolian": "зөвхөн, ердөө",
+  "hskLevel": "HSK4",
+  "exampleChinese": "他仅仅学了三个月中文。",
+  "exampleMongolian": "Тэр ердөө гурван сар хятад хэл сурсан.",
+  "pos": "дайвар үг",
+  "collocations_zh": "仅仅一个月 / 不仅仅"
+ },
+ {
+  "chinese": "表扬",
+  "pinyin": "biǎoyáng",
+  "mongolian": "магтах",
+  "hskLevel": "HSK4",
+  "exampleChinese": "老师表扬他学习很认真。",
+  "exampleMongolian": "Багш түүнийг маш хичээнгүй сурдаг гэж магтсан.",
+  "pos": "үйл үг",
+  "collocations_zh": "表扬学生 / 受到表扬"
+ },
+ {
+  "chinese": "进步",
+  "pinyin": "jìnbù",
+  "mongolian": "ахиц гаргах, дэвших; ахиц",
+  "hskLevel": "HSK4",
+  "exampleChinese": "你的中文进步很快。",
+  "exampleMongolian": "Чиний хятад хэл маш хурдан ахиж байна.",
+  "pos": "үйл үг / тэмдэг нэр",
+  "collocations_zh": "取得进步 / 进步很大"
+ },
+ {
+  "chinese": "鼓励",
+  "pinyin": "gǔlì",
+  "mongolian": "урамшуулах",
+  "hskLevel": "HSK4",
+  "exampleChinese": "朋友的话鼓励了我。",
+  "exampleMongolian": "Найзынхаа үг намайг урамшуулсан.",
+  "pos": "үйл үг",
+  "collocations_zh": "鼓励学生 / 受到鼓励"
+ },
+ {
+  "chinese": "帅",
+  "pinyin": "shuài",
+  "mongolian": "царайлаг, гоё (эрэгтэй хүнд)",
+  "hskLevel": "HSK4",
+  "exampleChinese": "他穿这件衣服特别帅。",
+  "exampleMongolian": "Тэр энэ хувцсыг өмсөхөөр маш царайлаг харагдана.",
+  "pos": "тэмдэг нэр",
+  "collocations_zh": "很帅 / 帅哥"
+ },
+ {
+  "chinese": "乒乓球",
+  "pinyin": "pīngpāngqiú",
+  "mongolian": "ширээний теннис",
+  "hskLevel": "HSK4",
+  "exampleChinese": "我们周末一起打乒乓球吧。",
+  "exampleMongolian": "Амралтын өдөр хамт ширээний теннис тоглоцгооё.",
+  "pos": "нэр үг",
+  "collocations_zh": "打乒乓球 / 乒乓球队"
+ },
+ {
+  "chinese": "队",
+  "pinyin": "duì",
+  "mongolian": "баг",
+  "hskLevel": "HSK4",
+  "exampleChinese": "我们班的篮球队很厉害。",
+  "exampleMongolian": "Манай ангийн сагсан бөмбөгийн баг маш хүчтэй.",
+  "pos": "нэр үг",
+  "collocations_zh": "国家队 / 足球队"
+ },
+ {
+  "chinese": "项",
+  "pinyin": "xiàng",
+  "mongolian": "төрөл, зүйл (тэмцээн, ажлын хэмжих үг)",
+  "hskLevel": "HSK4",
+  "exampleChinese": "他参加了三项比赛。",
+  "exampleMongolian": "Тэр гурван төрлийн тэмцээнд оролцсон.",
+  "pos": "хэмжих үг",
+  "collocations_zh": "各项比赛 / 一项运动"
+ },
+ {
+  "chinese": "赢得",
+  "pinyin": "yíngdé",
+  "mongolian": "хүртэх, ялж авах",
+  "hskLevel": "HSK4",
+  "exampleChinese": "他赢得了大家的喜爱。",
+  "exampleMongolian": "Тэр бүгдийн хайрыг хүртсэн.",
+  "pos": "үйл үг",
+  "collocations_zh": "赢得比赛 / 赢得喜爱"
+ },
+ {
+  "chinese": "叫作",
+  "pinyin": "jiàozuò",
+  "mongolian": "…гэж нэрлэгдэх",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这个城市被叫作“春城”。",
+  "exampleMongolian": "Энэ хотыг «Хаврын хот» гэж нэрлэдэг.",
+  "pos": "үйл үг",
+  "collocations_zh": "被叫作 / 叫作……"
+ },
+ {
+  "chinese": "梦",
+  "pinyin": "mèng",
+  "mongolian": "зүүд; зүүдлэх",
+  "hskLevel": "HSK4",
+  "exampleChinese": "我昨晚做了一个很长的梦。",
+  "exampleMongolian": "Би өчигдөр шөнө нэлээд урт зүүд зүүдэлсэн.",
+  "pos": "нэр үг / үйл үг",
+  "collocations_zh": "做梦 / 梦想"
+ },
+ {
+  "chinese": "不断",
+  "pinyin": "búduàn",
+  "mongolian": "тасралтгүй, байнга",
+  "hskLevel": "HSK4",
+  "exampleChinese": "随着学习，他的水平不断提高。",
+  "exampleMongolian": "Сурахын хэрээр түүний түвшин тасралтгүй дээшилж байна.",
+  "pos": "дайвар үг / үйл үг",
+  "collocations_zh": "不断提高 / 不断努力"
+ },
+ {
+  "chinese": "队员",
+  "pinyin": "duìyuán",
+  "mongolian": "багийн гишүүн, тамирчин",
+  "hskLevel": "HSK4",
+  "exampleChinese": "队员们每天都在训练。",
+  "exampleMongolian": "Багийн гишүүд өдөр бүр бэлтгэл хийж байна.",
+  "pos": "нэр үг",
+  "collocations_zh": "新队员 / 球队队员"
+ },
+ {
+  "chinese": "训练",
+  "pinyin": "xùnliàn",
+  "mongolian": "бэлтгэл хийх, сургуулилт хийх",
+  "hskLevel": "HSK4",
+  "exampleChinese": "他们每天下午都训练两个小时。",
+  "exampleMongolian": "Тэд өдөр бүр үдээс хойш хоёр цаг бэлтгэл хийдэг.",
+  "pos": "үйл үг",
+  "collocations_zh": "进行训练 / 每天训练"
+ },
+ {
+  "chinese": "球队",
+  "pinyin": "qiúduì",
+  "mongolian": "(бөмбөгийн тоглоомын) баг",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这支球队今年表现很好。",
+  "exampleMongolian": "Энэ баг энэ жил сайн тоглож байна.",
+  "pos": "нэр үг",
+  "collocations_zh": "一支球队 / 球队队员"
+ },
+ {
+  "chinese": "球迷",
+  "pinyin": "qiúmí",
+  "mongolian": "(бөмбөгийн) хөгжөөн дэмжигч, шүтэн бишрэгч",
+  "hskLevel": "HSK4",
+  "exampleChinese": "很多球迷来看这场比赛。",
+  "exampleMongolian": "Олон хөгжөөн дэмжигч энэ тоглолтыг үзэхээр ирсэн.",
+  "pos": "нэр үг",
+  "collocations_zh": "球迷们 / 足球球迷"
+ },
+ {
+  "chinese": "梦想",
+  "pinyin": "mèngxiǎng",
+  "mongolian": "мөрөөдөл; мөрөөдөх",
+  "hskLevel": "HSK4",
+  "exampleChinese": "他的梦想是当一名医生。",
+  "exampleMongolian": "Түүний мөрөөдөл эмч болох.",
+  "pos": "нэр үг / үйл үг",
+  "collocations_zh": "实现梦想 / 有梦想"
+ },
+ {
+  "chinese": "大赛",
+  "pinyin": "dàsài",
+  "mongolian": "том тэмцээн",
+  "hskLevel": "HSK4",
+  "exampleChinese": "他准备参加下个月的大赛。",
+  "exampleMongolian": "Тэр дараа сарын том тэмцээнд оролцохоор бэлдэж байна.",
+  "pos": "нэр үг",
+  "collocations_zh": "世界大赛 / 参加大赛"
+ },
+ {
+  "chinese": "赢",
+  "pinyin": "yíng",
+  "mongolian": "ялах",
+  "hskLevel": "HSK4",
+  "exampleChinese": "我们球队赢了这场比赛。",
+  "exampleMongolian": "Манай баг энэ тоглолтыг ялсан.",
+  "pos": "үйл үг",
+  "collocations_zh": "赢了 / 赢比赛"
+ },
+ {
+  "chinese": "连",
+  "pinyin": "lián",
+  "mongolian": "…ч гэсэн, …хүртэл",
+  "hskLevel": "HSK4",
+  "exampleChinese": "他连饭都没吃就走了。",
+  "exampleMongolian": "Тэр хоол ч идэлгүй гараад явчихсан.",
+  "pos": "угтвар үг",
+  "collocations_zh": "连……都…… / 连……也……"
+ }
+]

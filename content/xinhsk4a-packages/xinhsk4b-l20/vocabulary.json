@@ -1,0 +1,412 @@
+[
+ {
+  "chinese": "堵车",
+  "pinyin": "dǔchē",
+  "mongolian": "замын түгжрээнд орох",
+  "hskLevel": "HSK4",
+  "exampleChinese": "路上堵车，我们差点儿迟到了。",
+  "exampleMongolian": "Замд түгжирч, бид бараг хоцрох шахлаа.",
+  "pos": "үйл үг",
+  "collocations_zh": "路上堵车 / 堵车了"
+ },
+ {
+  "chinese": "乘",
+  "pinyin": "chéng",
+  "mongolian": "суух, (тээврийн хэрэгслээр) явах",
+  "hskLevel": "HSK4",
+  "exampleChinese": "我每天乘地铁去上班。",
+  "exampleMongolian": "Би өдөр бүр метроор ажилдаа явдаг.",
+  "pos": "үйл үг",
+  "collocations_zh": "乘地铁 / 乘车"
+ },
+ {
+  "chinese": "难道",
+  "pinyin": "nándào",
+  "mongolian": "юу гэж, үнэхээр … гэж үү (эсэргүүцсэн асуултыг хүчтэй болгоно)",
+  "hskLevel": "HSK4",
+  "exampleChinese": "难道你不知道今天放假吗？",
+  "exampleMongolian": "Чи өнөөдөр амарна гэдгийг мэдэхгүй гэж үү?",
+  "pos": "дайвар үг",
+  "collocations_zh": "难道……吗"
+ },
+ {
+  "chinese": "无",
+  "pinyin": "wú",
+  "mongolian": "байхгүй",
+  "hskLevel": "HSK4",
+  "exampleChinese": "他买的是无座票。",
+  "exampleMongolian": "Тэр суудалгүй билет авсан.",
+  "pos": "үйл үг",
+  "collocations_zh": "无座票 / 无人"
+ },
+ {
+  "chinese": "动车",
+  "pinyin": "dòngchē",
+  "mongolian": "өндөр хурдны галт тэрэг (动车)",
+  "hskLevel": "HSK4",
+  "exampleChinese": "我们坐动车去杭州。",
+  "exampleMongolian": "Бид өндөр хурдны галт тэргээр Ханьчжоу руу явна.",
+  "pos": "нэр үг",
+  "collocations_zh": "坐动车 / 动车票"
+ },
+ {
+  "chinese": "车速",
+  "pinyin": "chēsù",
+  "mongolian": "тээврийн хэрэгслийн хурд",
+  "hskLevel": "HSK4",
+  "exampleChinese": "高速公路上要注意车速。",
+  "exampleMongolian": "Хурдны замд хурдаа анхаарах хэрэгтэй.",
+  "pos": "нэр үг",
+  "collocations_zh": "车速很快 / 限制车速"
+ },
+ {
+  "chinese": "列",
+  "pinyin": "liè",
+  "mongolian": "эгнээ; галт тэрэгний хэмжих үг",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这列火车开往北京。",
+  "exampleMongolian": "Энэ галт тэрэг Бээжин рүү явна.",
+  "pos": "хэмжих үг",
+  "collocations_zh": "一列火车 / 一列"
+ },
+ {
+  "chinese": "晚餐",
+  "pinyin": "wǎncān",
+  "mongolian": "оройн хоол",
+  "hskLevel": "HSK4",
+  "exampleChinese": "我们在饭店吃晚餐。",
+  "exampleMongolian": "Бид зоогийн газар оройн хоол идлээ.",
+  "pos": "нэр үг",
+  "collocations_zh": "吃晚餐 / 准备晚餐"
+ },
+ {
+  "chinese": "夜",
+  "pinyin": "yè",
+  "mongolian": "шөнө",
+  "hskLevel": "HSK4",
+  "exampleChinese": "夜里的城市特别安静。",
+  "exampleMongolian": "Шөнийн хот маш нам гүм.",
+  "pos": "нэр үг / хэмжих үг",
+  "collocations_zh": "夜里 / 一夜"
+ },
+ {
+  "chinese": "大巴",
+  "pinyin": "dàbā",
+  "mongolian": "том автобус (холын замын)",
+  "hskLevel": "HSK4",
+  "exampleChinese": "我们坐大巴去机场。",
+  "exampleMongolian": "Бид том автобусаар нисэх онгоцны буудал руу явна.",
+  "pos": "нэр үг",
+  "collocations_zh": "坐大巴 / 旅游大巴"
+ },
+ {
+  "chinese": "安检",
+  "pinyin": "ānjiǎn",
+  "mongolian": "аюулгүй байдлын шалгалт хийх",
+  "hskLevel": "HSK4",
+  "exampleChinese": "进机场要先安检。",
+  "exampleMongolian": "Нисэх онгоцны буудалд ороход эхлээд аюулгүй байдлын шалгалт хийлгэнэ.",
+  "pos": "үйл үг",
+  "collocations_zh": "通过安检 / 安检口"
+ },
+ {
+  "chinese": "登机",
+  "pinyin": "dēngjī",
+  "mongolian": "онгоцонд суух",
+  "hskLevel": "HSK4",
+  "exampleChinese": "请带好护照登机。",
+  "exampleMongolian": "Паспортоо авч онгоцонд сууна уу.",
+  "pos": "үйл үг",
+  "collocations_zh": "登机牌 / 开始登机"
+ },
+ {
+  "chinese": "小说",
+  "pinyin": "xiǎoshuō",
+  "mongolian": "зохиол (роман, өгүүллэг)",
+  "hskLevel": "HSK4",
+  "exampleChinese": "我喜欢看中文小说。",
+  "exampleMongolian": "Би хятад зохиол унших дуртай.",
+  "pos": "нэр үг",
+  "collocations_zh": "看小说 / 长篇小说"
+ },
+ {
+  "chinese": "航班",
+  "pinyin": "hángbān",
+  "mongolian": "нислэг (хуваарьт)",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这个航班九点起飞。",
+  "exampleMongolian": "Энэ нислэг есөн цагт хөөрнө.",
+  "pos": "нэр үг",
+  "collocations_zh": "航班号 / 航班信息"
+ },
+ {
+  "chinese": "值机",
+  "pinyin": "zhíjī",
+  "mongolian": "нислэгийн бүртгэл хийх",
+  "hskLevel": "HSK4",
+  "exampleChinese": "请先在网上办理值机。",
+  "exampleMongolian": "Эхлээд онлайнаар нислэгийн бүртгэлээ хийлгээрэй.",
+  "pos": "үйл үг",
+  "collocations_zh": "办理值机 / 网上值机"
+ },
+ {
+  "chinese": "旅客",
+  "pinyin": "lǚkè",
+  "mongolian": "зорчигч, аялагч",
+  "hskLevel": "HSK4",
+  "exampleChinese": "机场里有许多旅客。",
+  "exampleMongolian": "Нисэх онгоцны буудалд олон зорчигч байна.",
+  "pos": "нэр үг",
+  "collocations_zh": "一位旅客 / 旅客们"
+ },
+ {
+  "chinese": "牌",
+  "pinyin": "pái",
+  "mongolian": "самбар, тэмдэг, карт",
+  "hskLevel": "HSK4",
+  "exampleChinese": "请拿好您的登机牌。",
+  "exampleMongolian": "Онгоцны суудлын картаа авна уу.",
+  "pos": "нэр үг",
+  "collocations_zh": "登机牌 / 名牌"
+ },
+ {
+  "chinese": "靠",
+  "pinyin": "kào",
+  "mongolian": "налах, ойр байх",
+  "hskLevel": "HSK4",
+  "exampleChinese": "我喜欢坐靠窗的座位。",
+  "exampleMongolian": "Би цонхны ойролцоох суудалд суух дуртай.",
+  "pos": "үйл үг",
+  "collocations_zh": "靠窗 / 靠边"
+ },
+ {
+  "chinese": "窗户",
+  "pinyin": "chuānghu",
+  "mongolian": "цонх",
+  "hskLevel": "HSK4",
+  "exampleChinese": "请把窗户关上。",
+  "exampleMongolian": "Цонхоо хаагаарай.",
+  "pos": "нэр үг",
+  "collocations_zh": "打开窗户 / 靠窗户"
+ },
+ {
+  "chinese": "转机",
+  "pinyin": "zhuǎnjī",
+  "mongolian": "нисэх онгоц дамжин солих",
+  "hskLevel": "HSK4",
+  "exampleChinese": "去那儿要在上海转机。",
+  "exampleMongolian": "Тийшээ очихын тулд Шанхайд онгоц солино.",
+  "pos": "үйл үг",
+  "collocations_zh": "在……转机 / 转机票"
+ },
+ {
+  "chinese": "从中",
+  "pinyin": "cóngzhōng",
+  "mongolian": "үүнээс, үүгээр дамжуулан",
+  "hskLevel": "HSK4",
+  "exampleChinese": "旅行让人从中学到很多。",
+  "exampleMongolian": "Аялал хүнд үүнээс маш их зүйл заадаг.",
+  "pos": "дайвар үг",
+  "collocations_zh": "从中了解 / 从中学到"
+ },
+ {
+  "chinese": "总结",
+  "pinyin": "zǒngjié",
+  "mongolian": "дүгнэх, нэгтгэн дүгнэх",
+  "hskLevel": "HSK4",
+  "exampleChinese": "我们总结了几条经验。",
+  "exampleMongolian": "Бид хэдэн туршлагыг нэгтгэн дүгнэлээ.",
+  "pos": "үйл үг",
+  "collocations_zh": "总结经验 / 工作总结"
+ },
+ {
+  "chinese": "道路",
+  "pinyin": "dàolù",
+  "mongolian": "зам",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这里的道路又宽又平。",
+  "exampleMongolian": "Энд зам өргөн бас тэгш.",
+  "pos": "нэр үг",
+  "collocations_zh": "道路交通 / 宽阔的道路"
+ },
+ {
+  "chinese": "特点",
+  "pinyin": "tèdiǎn",
+  "mongolian": "онцлог",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这个城市有什么特点？",
+  "exampleMongolian": "Энэ хотын онцлог юу вэ?",
+  "pos": "нэр үг",
+  "collocations_zh": "有特点 / 地方特点"
+ },
+ {
+  "chinese": "所有",
+  "pinyin": "suǒyǒu",
+  "mongolian": "бүх",
+  "hskLevel": "HSK4",
+  "exampleChinese": "所有人都到了。",
+  "exampleMongolian": "Бүх хүн ирлээ.",
+  "pos": "тэмдэг нэр",
+  "collocations_zh": "所有人 / 所有东西"
+ },
+ {
+  "chinese": "意见",
+  "pinyin": "yìjiàn",
+  "mongolian": "санал бодол; эсэргүүцэл",
+  "hskLevel": "HSK4",
+  "exampleChinese": "你对这个计划有意见吗？",
+  "exampleMongolian": "Чи энэ төлөвлөгөөнд санал бодолтой юу?",
+  "pos": "нэр үг",
+  "collocations_zh": "提意见 / 没有意见"
+ },
+ {
+  "chinese": "细",
+  "pinyin": "xì",
+  "mongolian": "нарийн, нямбай; нимгэн",
+  "hskLevel": "HSK4",
+  "exampleChinese": "他检查得很细。",
+  "exampleMongolian": "Тэр маш нямбай шалгасан.",
+  "pos": "тэмдэг нэр",
+  "collocations_zh": "细心 / 很细"
+ },
+ {
+  "chinese": "烦恼",
+  "pinyin": "fánnǎo",
+  "mongolian": "бухимдсан; зовлон",
+  "hskLevel": "HSK4",
+  "exampleChinese": "别为这点小事烦恼。",
+  "exampleMongolian": "Ийм жижиг зүйлд бүү бухимдаарай.",
+  "pos": "тэмдэг нэр",
+  "collocations_zh": "没有烦恼 / 烦恼少"
+ },
+ {
+  "chinese": "百分之",
+  "pinyin": "bǎifēnzhī",
+  "mongolian": "хувь",
+  "hskLevel": "HSK4",
+  "exampleChinese": "百分之五十的人同意这个办法。",
+  "exampleMongolian": "Хүмүүсийн тавин хувь нь энэ аргыг дэмжсэн.",
+  "pos": "тоо",
+  "collocations_zh": "百分之十 / 百分之几"
+ },
+ {
+  "chinese": "节省",
+  "pinyin": "jiéshěng",
+  "mongolian": "хэмнэх",
+  "hskLevel": "HSK4",
+  "exampleChinese": "坐地铁可以节省时间。",
+  "exampleMongolian": "Метроор явбал цаг хэмнэнэ.",
+  "pos": "үйл үг",
+  "collocations_zh": "节省时间 / 节省钱"
+ },
+ {
+  "chinese": "当",
+  "pinyin": "dàng",
+  "mongolian": "…гэж үзэх, …мэт авч үзэх",
+  "hskLevel": "HSK4",
+  "exampleChinese": "他把我当成了好朋友。",
+  "exampleMongolian": "Тэр намайг сайн найз гэж үзсэн.",
+  "pos": "үйл үг",
+  "collocations_zh": "当成 / 就当是……"
+ },
+ {
+  "chinese": "红包",
+  "pinyin": "hóngbāo",
+  "mongolian": "улаан дугтуй (мөнгөтэй бэлэг, урамшуулал)",
+  "hskLevel": "HSK4",
+  "exampleChinese": "过年时，孩子们收到了很多红包。",
+  "exampleMongolian": "Шинийн нэгний үеэр хүүхдүүд олон улаан дугтуй авсан.",
+  "pos": "нэр үг",
+  "collocations_zh": "发红包 / 收红包"
+ },
+ {
+  "chinese": "卷",
+  "pinyin": "juàn",
+  "mongolian": "боть, ширхэг (номын хэмжих үг)",
+  "hskLevel": "HSK4",
+  "exampleChinese": "读万卷书，行万里路。",
+  "exampleMongolian": "Мянга мянган ном унш, мянга мянган ли зам яв.",
+  "pos": "хэмжих үг",
+  "collocations_zh": "万卷书 / 一卷"
+ },
+ {
+  "chinese": "里",
+  "pinyin": "lǐ",
+  "mongolian": "ли (Хятадын уртын хэмжээ, ойролцоогоор 500 м)",
+  "hskLevel": "HSK4",
+  "exampleChinese": "行万里路比读书还重要。",
+  "exampleMongolian": "Арван мянган ли аялах нь ном уншихаас ч чухал.",
+  "pos": "хэмжих үг",
+  "collocations_zh": "万里路 / 万里长城"
+ },
+ {
+  "chinese": "要是",
+  "pinyin": "yàoshi",
+  "mongolian": "хэрэв",
+  "hskLevel": "HSK4",
+  "exampleChinese": "要是明天下雨，我就不去了。",
+  "exampleMongolian": "Хэрэв маргааш бороо орвол би явахгүй.",
+  "pos": "холбоос",
+  "collocations_zh": "要是……就……"
+ },
+ {
+  "chinese": "少数",
+  "pinyin": "shǎoshù",
+  "mongolian": "цөөнх, цөөн тоо",
+  "hskLevel": "HSK4",
+  "exampleChinese": "只有少数人不同意。",
+  "exampleMongolian": "Цөөхөн хүн л зөвшөөрөөгүй.",
+  "pos": "нэр үг",
+  "collocations_zh": "少数人 / 少数民族"
+ },
+ {
+  "chinese": "民族",
+  "pinyin": "mínzú",
+  "mongolian": "үндэстэн, ястан",
+  "hskLevel": "HSK4",
+  "exampleChinese": "中国有五十六个民族。",
+  "exampleMongolian": "Хятадад тавин зургаан үндэстэн бий.",
+  "pos": "нэр үг",
+  "collocations_zh": "少数民族 / 民族文化"
+ },
+ {
+  "chinese": "导游",
+  "pinyin": "dǎoyóu",
+  "mongolian": "аяллын хөтөч; хөтлөх",
+  "hskLevel": "HSK4",
+  "exampleChinese": "导游给我们介绍了这个景点。",
+  "exampleMongolian": "Хөтөч бидэнд энэ үзмэрийг танилцуулсан.",
+  "pos": "нэр үг / үйл үг",
+  "collocations_zh": "当导游 / 跟着导游"
+ },
+ {
+  "chinese": "解释",
+  "pinyin": "jiěshì",
+  "mongolian": "тайлбарлах",
+  "hskLevel": "HSK4",
+  "exampleChinese": "老师给我们解释了这个词。",
+  "exampleMongolian": "Багш бидэнд энэ үгийг тайлбарлаж өгсөн.",
+  "pos": "үйл үг",
+  "collocations_zh": "解释清楚 / 解释一下"
+ },
+ {
+  "chinese": "泼",
+  "pinyin": "pō",
+  "mongolian": "цацах",
+  "hskLevel": "HSK4",
+  "exampleChinese": "他不小心把水泼在地上了。",
+  "exampleMongolian": "Тэр санамсаргүй ус шалан дээр цацчихлаа.",
+  "pos": "үйл үг",
+  "collocations_zh": "泼水 / 泼水节"
+ },
+ {
+  "chinese": "流利",
+  "pinyin": "liúlì",
+  "mongolian": "чөлөөтэй, урсгалтай (хэл)",
+  "hskLevel": "HSK4",
+  "exampleChinese": "她的中文说得很流利。",
+  "exampleMongolian": "Тэр хятадаар маш чөлөөтэй ярьдаг.",
+  "pos": "тэмдэг нэр",
+  "collocations_zh": "说得很流利 / 流利的汉语"
+ }
+]

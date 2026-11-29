@@ -1,0 +1,128 @@
+{
+ "characters": [
+  {
+   "hanzi": "猜",
+   "pinyin": [
+    "cāi"
+   ],
+   "strokeCount": 11,
+   "radical": "犭",
+   "practice": "write",
+   "meaningMn": "таах",
+   "etymology_mn": "犭 (амьтан) + 青: амьтан шиг сэжиглэж шалгаж «таах»",
+   "exampleWords": [
+    "猜一猜",
+    "猜对"
+   ]
+  },
+  {
+   "hanzi": "拍",
+   "pinyin": [
+    "pāi"
+   ],
+   "strokeCount": 8,
+   "radical": "扌",
+   "practice": "write",
+   "meaningMn": "алгадах; авах",
+   "etymology_mn": "扌 (гар) + 白: гараар «алгадах», орчин үед зураг «авах»",
+   "exampleWords": [
+    "拍照",
+    "拍视频"
+   ]
+  },
+  {
+   "hanzi": "注",
+   "pinyin": [
+    "zhù"
+   ],
+   "strokeCount": 8,
+   "radical": "氵",
+   "practice": "write",
+   "meaningMn": "цутгах; анхаарах",
+   "etymology_mn": "氵 (ус) + 主: ус «цутгах», утга нь бичих, анхаарах",
+   "exampleWords": [
+    "注册",
+    "注意"
+   ]
+  },
+  {
+   "hanzi": "推",
+   "pinyin": [
+    "tuī"
+   ],
+   "strokeCount": 11,
+   "radical": "扌",
+   "practice": "write",
+   "meaningMn": "түлхэх",
+   "etymology_mn": "扌 (гар) + 隹: гараар «түлхэх»",
+   "exampleWords": [
+    "推门",
+    "推出"
+   ]
+  },
+  {
+   "hanzi": "费",
+   "pinyin": [
+    "fèi"
+   ],
+   "strokeCount": 9,
+   "radical": "贝",
+   "practice": "write",
+   "meaningMn": "зарцуулах; зардал",
+   "etymology_mn": "贝 (хясаа, эртний мөнгө) + 弗: мөнгө «зарцуулах»",
+   "exampleWords": [
+    "费用",
+    "免费"
+   ]
+  },
+  {
+   "hanzi": "厨",
+   "pinyin": [
+    "chú"
+   ],
+   "strokeCount": 12,
+   "radical": "厂",
+   "practice": "write",
+   "meaningMn": "гал тогоо",
+   "etymology_mn": "厂 (байшин) + 豆 + 寸: гал тогооны байшин",
+   "exampleWords": [
+    "厨师",
+    "厨房"
+   ]
+  }
+ ],
+ "confusables": [
+  {
+   "a": "拍",
+   "b": "怕",
+   "word_a": "拍照",
+   "word_b": "害怕",
+   "mn": "拍 — зураг авах; 怕 — айх",
+   "tip_mn": "拍-д 扌 (гар) байна: гараар хийдэг. 怕-д 忄 (зүрх) байна: сэтгэлийн айдас."
+  },
+  {
+   "a": "注",
+   "b": "住",
+   "word_a": "注册",
+   "word_b": "住宿",
+   "mn": "注 — бүртгүүлэх, анхаарах; 住 — амьдрах",
+   "tip_mn": "注-д 氵 (ус), 住-д 亻 (хүн): хүн амьдардаг, ус цутгадаг."
+  },
+  {
+   "a": "亲",
+   "b": "新",
+   "word_a": "亲戚",
+   "word_b": "新年",
+   "mn": "亲 — төрөл садан; 新 — шинэ",
+   "tip_mn": "亲-ийн дээд хэсэг 立, доод нь 木, 新-д 斤 байна. «亲» нь ойр дотно хүн."
+  },
+  {
+   "a": "取",
+   "b": "最",
+   "word_a": "取快递",
+   "word_b": "最好",
+   "mn": "取 — очиж авах; 最 — хамгийн",
+   "tip_mn": "取 нь 耳 + 又, 最 нь 日 + 取: 最 нь 取-ийн дээр 日 нэмсэн."
+  }
+ ]
+}

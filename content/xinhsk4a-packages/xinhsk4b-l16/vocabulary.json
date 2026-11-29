@@ -1,0 +1,402 @@
+[
+ {
+  "chinese": "本来",
+  "pinyin": "běnlái",
+  "mongolian": "анх, эхэндээ (ингэж төлөвлөсөн байсан)",
+  "hskLevel": "HSK4",
+  "exampleChinese": "本来都计划好了，可是昨天突然接到通知。",
+  "exampleMongolian": "Анх бүгдийг төлөвлөчихсөн байсан, гэтэл өчигдөр гэнэт мэдэгдэл авлаа.",
+  "pos": "дайвар үг",
+  "collocations_zh": "本来打算 / 本来就"
+ },
+ {
+  "chinese": "只好",
+  "pinyin": "zhǐhǎo",
+  "mongolian": "аргагүй, …-хаас өөр аргагүй",
+  "hskLevel": "HSK4",
+  "exampleChinese": "所以周末只好在家复习了。",
+  "exampleMongolian": "Тиймээс амралтын өдөр гэртээ давтахаас өөр аргагүй боллоо.",
+  "pos": "дайвар үг",
+  "collocations_zh": "只好等 / 只好……了"
+ },
+ {
+  "chinese": "赶上",
+  "pinyin": "gǎnshàng",
+  "mongolian": "гүйцэх, амжих",
+  "hskLevel": "HSK4",
+  "exampleChinese": "快一点儿，我们能赶上最后一班车。",
+  "exampleMongolian": "Хурдлаарай, бид сүүлчийн автобусанд амжина.",
+  "pos": "үйл үг",
+  "collocations_zh": "赶上车 / 赶不上"
+ },
+ {
+  "chinese": "旅行",
+  "pinyin": "lǚxíng",
+  "mongolian": "аялах; аялал",
+  "hskLevel": "HSK4",
+  "exampleChinese": "看来你的旅行计划只能推迟了。",
+  "exampleMongolian": "Чиний аяллын төлөвлөгөө хойшлогдохоос өөр аргагүй бололтой.",
+  "pos": "үйл үг / нэр үг",
+  "collocations_zh": "旅行计划 / 去旅行"
+ },
+ {
+  "chinese": "推迟",
+  "pinyin": "tuīchí",
+  "mongolian": "хойшлуулах",
+  "hskLevel": "HSK4",
+  "exampleChinese": "比赛因为下雨推迟了。",
+  "exampleMongolian": "Тэмцээн бороотой байснаас хойшиллоо.",
+  "pos": "үйл үг",
+  "collocations_zh": "推迟一周 / 推迟出发"
+ },
+ {
+  "chinese": "取消",
+  "pinyin": "qǔxiāo",
+  "mongolian": "цуцлах",
+  "hskLevel": "HSK4",
+  "exampleChinese": "我已经把机票和酒店取消了。",
+  "exampleMongolian": "Би онгоцны тасалбар, зочид буудлаа аль хэдийн цуцалчихлаа.",
+  "pos": "үйл үг",
+  "collocations_zh": "取消计划 / 取消预订"
+ },
+ {
+  "chinese": "可惜",
+  "pinyin": "kěxī",
+  "mongolian": "харамсалтай, харамсмаар",
+  "hskLevel": "HSK4",
+  "exampleChinese": "虽然有点可惜，但学习更重要。",
+  "exampleMongolian": "Жаахан харамсалтай ч сурах нь илүү чухал.",
+  "pos": "тэмдэг нэр",
+  "collocations_zh": "真可惜 / 太可惜了"
+ },
+ {
+  "chinese": "确实",
+  "pinyin": "quèshí",
+  "mongolian": "үнэхээр, үнэн хэрэгтээ",
+  "hskLevel": "HSK4",
+  "exampleChinese": "学习确实要放在第一位。",
+  "exampleMongolian": "Сурах нь үнэхээр нэгдүгээрт тавигдах ёстой.",
+  "pos": "дайвар үг",
+  "collocations_zh": "确实如此 / 确实不错"
+ },
+ {
+  "chinese": "等到",
+  "pinyin": "děngdào",
+  "mongolian": "…болтол хүлээгээд, … болмогц",
+  "hskLevel": "HSK4",
+  "exampleChinese": "等到考试结束后，你再找个时间去。",
+  "exampleMongolian": "Шалгалт дууссаны дараа чи цаг гаргаад яв.",
+  "pos": "угтвар үг",
+  "collocations_zh": "等到……再…… / 等到明天"
+ },
+ {
+  "chinese": "早晨",
+  "pinyin": "zǎochen",
+  "mongolian": "өглөө эрт",
+  "hskLevel": "HSK4",
+  "exampleChinese": "明天早晨的会议，时间改到下周了。",
+  "exampleMongolian": "Маргааш өглөөний хурлыг дараа долоо хоногт шилжүүллээ.",
+  "pos": "нэр үг",
+  "collocations_zh": "每天早晨 / 早晨起床"
+ },
+ {
+  "chinese": "忽然",
+  "pinyin": "hūrán",
+  "mongolian": "гэнэт",
+  "hskLevel": "HSK4",
+  "exampleChinese": "没想到忽然要改时间。",
+  "exampleMongolian": "Гэнэт цагийг өөрчлөх болно гэж санасангүй.",
+  "pos": "дайвар үг",
+  "collocations_zh": "忽然想起 / 忽然下雨"
+ },
+ {
+  "chinese": "增加",
+  "pinyin": "zēngjiā",
+  "mongolian": "нэмэх, нэмэгдэх",
+  "hskLevel": "HSK4",
+  "exampleChinese": "或者增加的会议内容。",
+  "exampleMongolian": "Эсвэл нэмэгдсэн хурлын агуулга.",
+  "pos": "үйл үг",
+  "collocations_zh": "增加内容 / 人数增加"
+ },
+ {
+  "chinese": "调整",
+  "pinyin": "tiáozhěng",
+  "mongolian": "тохируулах, өөрчлөн зохицуулах",
+  "hskLevel": "HSK4",
+  "exampleChinese": "会议材料还需要调整吗？",
+  "exampleMongolian": "Хурлын материалыг дахин тохируулах хэрэгтэй юу?",
+  "pos": "үйл үг",
+  "collocations_zh": "调整计划 / 调整时间"
+ },
+ {
+  "chinese": "错误",
+  "pinyin": "cuòwù",
+  "mongolian": "алдаа",
+  "hskLevel": "HSK4",
+  "exampleChinese": "再检查一下有没有细节上的错误。",
+  "exampleMongolian": "Нарийн ширийнд алдаа байгаа эсэхийг дахин шалгаарай.",
+  "pos": "нэр үг",
+  "collocations_zh": "犯错误 / 改正错误"
+ },
+ {
+  "chinese": "并且",
+  "pinyin": "bìngqiě",
+  "mongolian": "бас, түүнчлэн",
+  "hskLevel": "HSK4",
+  "exampleChinese": "他按时完成了任务，并且做得很好。",
+  "exampleMongolian": "Тэр даалгавраа цагт нь дуусгаж, бас сайн хийсэн.",
+  "pos": "холбоос",
+  "collocations_zh": "……，并且…… / 并且也"
+ },
+ {
+  "chinese": "例子",
+  "pinyin": "lìzi",
+  "mongolian": "жишээ",
+  "hskLevel": "HSK4",
+  "exampleChinese": "老师给我们举了很多例子。",
+  "exampleMongolian": "Багш бидэнд олон жишээ хэлж өгсөн.",
+  "pos": "нэр үг",
+  "collocations_zh": "举例子 / 一个例子"
+ },
+ {
+  "chinese": "关键",
+  "pinyin": "guānjiàn",
+  "mongolian": "гол, шийдвэрлэх хүчин зүйл",
+  "hskLevel": "HSK4",
+  "exampleChinese": "关键是我们怎么去适应变化。",
+  "exampleMongolian": "Гол нь бид өөрчлөлтөд хэрхэн дасан зохицох явдал.",
+  "pos": "нэр үг / тэмдэг нэр",
+  "collocations_zh": "关键是…… / 关键时刻"
+ },
+ {
+  "chinese": "详细",
+  "pinyin": "xiángxì",
+  "mongolian": "нарийвчилсан, дэлгэрэнгүй",
+  "hskLevel": "HSK4",
+  "exampleChinese": "他们会按照详细的时间表去完成任务。",
+  "exampleMongolian": "Тэд нарийвчилсан цагийн хуваарийн дагуу даалгавраа гүйцэтгэнэ.",
+  "pos": "тэмдэг нэр",
+  "collocations_zh": "详细介绍 / 详细的计划"
+ },
+ {
+  "chinese": "时间表",
+  "pinyin": "shíjiānbiǎo",
+  "mongolian": "цагийн хуваарь",
+  "hskLevel": "HSK4",
+  "exampleChinese": "老师给了我们一张考试时间表。",
+  "exampleMongolian": "Багш бидэнд шалгалтын цагийн хуваарь өгсөн.",
+  "pos": "нэр үг",
+  "collocations_zh": "做时间表 / 考试时间表"
+ },
+ {
+  "chinese": "把握",
+  "pinyin": "bǎwò",
+  "mongolian": "итгэл, баттай байдал; барих",
+  "hskLevel": "HSK4",
+  "exampleChinese": "他们觉得这样做更有把握。",
+  "exampleMongolian": "Тэд ингэвэл илүү итгэлтэй гэж үздэг.",
+  "pos": "нэр үг / үйл үг",
+  "collocations_zh": "有把握 / 没把握"
+ },
+ {
+  "chinese": "相反",
+  "pinyin": "xiāngfǎn",
+  "mongolian": "эсрэгээрээ, харин",
+  "hskLevel": "HSK4",
+  "exampleChinese": "相反，也有一部分人不爱做计划。",
+  "exampleMongolian": "Харин зарим хүн төлөвлөгөө гаргах дургүй.",
+  "pos": "тэмдэг нэр / холбоос",
+  "collocations_zh": "正相反 / 相反的意见"
+ },
+ {
+  "chinese": "部分",
+  "pinyin": "bùfen",
+  "mongolian": "хэсэг, зарим",
+  "hskLevel": "HSK4",
+  "exampleChinese": "也有一部分人不爱做计划。",
+  "exampleMongolian": "Бас нэг хэсэг хүн төлөвлөгөө гаргах дургүй.",
+  "pos": "нэр үг",
+  "collocations_zh": "一部分 / 大部分"
+ },
+ {
+  "chinese": "轻松",
+  "pinyin": "qīngsōng",
+  "mongolian": "амар, тайван, чөлөөтэй",
+  "hskLevel": "HSK4",
+  "exampleChinese": "感觉这样比较轻松。",
+  "exampleMongolian": "Ингэвэл арай амар санагдана.",
+  "pos": "тэмдэг нэр",
+  "collocations_zh": "轻松愉快 / 感到轻松"
+ },
+ {
+  "chinese": "标准",
+  "pinyin": "biāozhǔn",
+  "mongolian": "стандарт, жишиг",
+  "hskLevel": "HSK4",
+  "exampleChinese": "做计划是好是坏，没有标准答案。",
+  "exampleMongolian": "Төлөвлөгөө гаргах нь сайн уу, муу юу гэдэгт тодорхой хариулт байхгүй.",
+  "pos": "нэр үг / тэмдэг нэр",
+  "collocations_zh": "标准答案 / 标准不同"
+ },
+ {
+  "chinese": "严格",
+  "pinyin": "yángé",
+  "mongolian": "хатуу, чанга",
+  "hskLevel": "HSK4",
+  "exampleChinese": "严格按照计划做事，常常能取得不错的效果。",
+  "exampleMongolian": "Төлөвлөгөөний дагуу чанд ажиллавал ихэнхдээ сайн үр дүн гарна.",
+  "pos": "тэмдэг нэр / үйл үг",
+  "collocations_zh": "严格要求 / 严格按照"
+ },
+ {
+  "chinese": "取得",
+  "pinyin": "qǔdé",
+  "mongolian": "олж авах, гаргах (үр дүн)",
+  "hskLevel": "HSK4",
+  "exampleChinese": "常常能取得不错的效果。",
+  "exampleMongolian": "Ихэнхдээ сайн үр дүнд хүрч чаддаг.",
+  "pos": "үйл үг",
+  "collocations_zh": "取得成绩 / 取得进步"
+ },
+ {
+  "chinese": "说不定",
+  "pinyin": "shuōbudìng",
+  "mongolian": "магадгүй, бүр ч байж мэднэ",
+  "hskLevel": "HSK4",
+  "exampleChinese": "不做计划，说不定也会带来新的发现。",
+  "exampleMongolian": "Төлөвлөгөө гаргахгүй байвал магадгүй шинэ нээлт ч гарч магадгүй.",
+  "pos": "дайвар үг",
+  "collocations_zh": "说不定会…… / 说不定就……"
+ },
+ {
+  "chinese": "灵活",
+  "pinyin": "línghuó",
+  "mongolian": "уян хатан",
+  "hskLevel": "HSK4",
+  "exampleChinese": "又能根据情况灵活调整。",
+  "exampleMongolian": "Нөхцөл байдалд тохируулан уян хатан өөрчилж чаддаг.",
+  "pos": "тэмдэг нэр",
+  "collocations_zh": "灵活调整 / 头脑灵活"
+ },
+ {
+  "chinese": "一切",
+  "pinyin": "yíqiè",
+  "mongolian": "бүх зүйл",
+  "hskLevel": "HSK4",
+  "exampleChinese": "你准备好了一切，却突然出现了新情况。",
+  "exampleMongolian": "Чи бүхнээ бэлдчихсэн мөртлөө гэнэт шинэ нөхцөл байдал гарна.",
+  "pos": "төлөөний үг",
+  "collocations_zh": "一切顺利 / 一切都好"
+ },
+ {
+  "chinese": "却",
+  "pinyin": "què",
+  "mongolian": "харин, гэтэл",
+  "hskLevel": "HSK4",
+  "exampleChinese": "她长得很像她姐姐，性格却完全不同。",
+  "exampleMongolian": "Тэр эгчтэйгээ маш төстэй ч зан чанар нь огт өөр.",
+  "pos": "дайвар үг",
+  "collocations_zh": "……却…… / 却不"
+ },
+ {
+  "chinese": "不得不",
+  "pinyin": "bùdébù",
+  "mongolian": "заавал, аргагүй",
+  "hskLevel": "HSK4",
+  "exampleChinese": "让你不得不改变计划。",
+  "exampleMongolian": "Чамайг төлөвлөгөөгөө өөрчлөхөд хүргэнэ.",
+  "pos": "дайвар үг",
+  "collocations_zh": "不得不走 / 不得不承认"
+ },
+ {
+  "chinese": "约",
+  "pinyin": "yuē",
+  "mongolian": "тохиролцох, урьдчилан тохирох",
+  "hskLevel": "HSK4",
+  "exampleChinese": "约好见朋友，可能因为天气不好而推迟。",
+  "exampleMongolian": "Найзтайгаа уулзахаар тохирсон боловч цаг агаар муу байснаас хойшилж магадгүй.",
+  "pos": "үйл үг",
+  "collocations_zh": "约朋友 / 约好时间"
+ },
+ {
+  "chinese": "不便",
+  "pinyin": "búbiàn",
+  "mongolian": "эвгүй, тохиромжгүй",
+  "hskLevel": "HSK4",
+  "exampleChinese": "变化给我们带来不便。",
+  "exampleMongolian": "Өөрчлөлт бидэнд эвгүй байдал учруулдаг.",
+  "pos": "тэмдэг нэр",
+  "collocations_zh": "带来不便 / 行动不便"
+ },
+ {
+  "chinese": "失望",
+  "pinyin": "shīwàng",
+  "mongolian": "урам хугарах, найдвар тасрах",
+  "hskLevel": "HSK4",
+  "exampleChinese": "甚至让人感到失望。",
+  "exampleMongolian": "Бүр хүнийг урам хугарахад хүргэдэг.",
+  "pos": "тэмдэг нэр / үйл үг",
+  "collocations_zh": "感到失望 / 让人失望"
+ },
+ {
+  "chinese": "也许",
+  "pinyin": "yěxǔ",
+  "mongolian": "магадгүй, бололтой",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这些变化也许会给生活带来新的可能。",
+  "exampleMongolian": "Эдгээр өөрчлөлт амьдралд шинэ боломж авчирч магадгүй.",
+  "pos": "дайвар үг",
+  "collocations_zh": "也许是 / 也许会"
+ },
+ {
+  "chinese": "逛",
+  "pinyin": "guàng",
+  "mongolian": "зугаалах, тойрон хараад явах",
+  "hskLevel": "HSK4",
+  "exampleChinese": "在家门口的小公园逛了逛。",
+  "exampleMongolian": "Гэрийнхээ гадаахь жижиг цэцэрлэгт хүрээлэнгээр жаахан зугаалав.",
+  "pos": "үйл үг",
+  "collocations_zh": "逛街 / 逛公园"
+ },
+ {
+  "chinese": "有趣",
+  "pinyin": "yǒuqù",
+  "mongolian": "сонирхолтой",
+  "hskLevel": "HSK4",
+  "exampleChinese": "发现那里也很有趣。",
+  "exampleMongolian": "Тэр газар ч бас их сонирхолтой гэдгийг олж харав.",
+  "pos": "тэмдэг нэр",
+  "collocations_zh": "很有趣 / 有趣的故事"
+ },
+ {
+  "chinese": "观看",
+  "pinyin": "guānkàn",
+  "mongolian": "үзэх, харах (кино, тэмцээн)",
+  "hskLevel": "HSK4",
+  "exampleChinese": "在家观看了一部电影。",
+  "exampleMongolian": "Гэртээ нэг кино үзлээ.",
+  "pos": "үйл үг",
+  "collocations_zh": "观看比赛 / 观看电影"
+ },
+ {
+  "chinese": "无法",
+  "pinyin": "wúfǎ",
+  "mongolian": "…-х аргагүй, чадахгүй",
+  "hskLevel": "HSK4",
+  "exampleChinese": "生活中很多变化是无法提前知道的。",
+  "exampleMongolian": "Амьдрал дахь олон өөрчлөлтийг урьдчилан мэдэх аргагүй.",
+  "pos": "дайвар үг",
+  "collocations_zh": "无法理解 / 无法接受"
+ },
+ {
+  "chinese": "接受",
+  "pinyin": "jiēshòu",
+  "mongolian": "хүлээн авах, зөвшөөрөх",
+  "hskLevel": "HSK4",
+  "exampleChinese": "我们要学会接受变化、适应变化。",
+  "exampleMongolian": "Бид өөрчлөлтийг хүлээн авч, дасан зохицож сурах хэрэгтэй.",
+  "pos": "үйл үг",
+  "collocations_zh": "接受变化 / 接受建议"
+ }
+]

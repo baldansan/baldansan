@@ -1,0 +1,452 @@
+[
+ {
+  "chinese": "话剧",
+  "pinyin": "huàjù",
+  "mongolian": "жүжиг (хэлцэт драм)",
+  "hskLevel": "HSK4",
+  "exampleChinese": "我们班排了一个话剧。",
+  "exampleMongolian": "Манай анги нэг жүжиг бэлдсэн.",
+  "pos": "нэр үг",
+  "collocations_zh": "排话剧 / 演话剧"
+ },
+ {
+  "chinese": "排",
+  "pinyin": "pái",
+  "mongolian": "жүжиг, нэвтрүүлгээ тоглолтод бэлдэж давтах",
+  "hskLevel": "HSK4",
+  "exampleChinese": "他们每天下午都在排节目。",
+  "exampleMongolian": "Тэд өдөр бүр үдээс хойш нэвтрүүлгээ давтдаг.",
+  "pos": "үйл үг",
+  "collocations_zh": "排话剧 / 排节目"
+ },
+ {
+  "chinese": "艺术",
+  "pinyin": "yìshù",
+  "mongolian": "урлаг",
+  "hskLevel": "HSK4",
+  "exampleChinese": "我从小就喜欢艺术。",
+  "exampleMongolian": "Би багаасаа урлагт дуртай.",
+  "pos": "нэр үг",
+  "collocations_zh": "艺术节 / 艺术家"
+ },
+ {
+  "chinese": "内心",
+  "pinyin": "nèixīn",
+  "mongolian": "сэтгэлийн гүн, дотоод сэтгэл",
+  "hskLevel": "HSK4",
+  "exampleChinese": "我内心还是有些紧张。",
+  "exampleMongolian": "Би сэтгэл дотроо хөл алдаж байна.",
+  "pos": "нэр үг",
+  "collocations_zh": "内心紧张 / 内心世界"
+ },
+ {
+  "chinese": "自信",
+  "pinyin": "zìxìn",
+  "mongolian": "өөртөө итгэлтэй; өөртөө итгэх итгэл",
+  "hskLevel": "HSK4",
+  "exampleChinese": "放松些，再自信些！",
+  "exampleMongolian": "Сулраарай, өөртөө илүү итгэлтэй бай!",
+  "pos": "тэмдэг нэр / нэр үг / үйл үг",
+  "collocations_zh": "很自信 / 有自信"
+ },
+ {
+  "chinese": "少年",
+  "pinyin": "shàonián",
+  "mongolian": "өсвөр насны хүү охин",
+  "hskLevel": "HSK4",
+  "exampleChinese": "他是一个唱歌很好听的少年。",
+  "exampleMongolian": "Тэр дуулах нь маш сайхан өсвөр насны хүү.",
+  "pos": "нэр үг",
+  "collocations_zh": "少年歌手 / 少年时代"
+ },
+ {
+  "chinese": "歌手",
+  "pinyin": "gēshǒu",
+  "mongolian": "дуучин",
+  "hskLevel": "HSK4",
+  "exampleChinese": "她是一名很受欢迎的歌手。",
+  "exampleMongolian": "Тэр маш алдартай дуучин.",
+  "pos": "нэр үг",
+  "collocations_zh": "少年歌手 / 当歌手"
+ },
+ {
+  "chinese": "歌声",
+  "pinyin": "gēshēng",
+  "mongolian": "дууны хоолой, дуу",
+  "hskLevel": "HSK4",
+  "exampleChinese": "他的歌声美极了。",
+  "exampleMongolian": "Түүний дуу маш гоё.",
+  "pos": "нэр үг",
+  "collocations_zh": "美丽的歌声 / 好听的歌声"
+ },
+ {
+  "chinese": "度假",
+  "pinyin": "dùjià",
+  "mongolian": "амралт өнгөрүүлэх, амрах",
+  "hskLevel": "HSK4",
+  "exampleChinese": "夏天我们全家去海边度假。",
+  "exampleMongolian": "Зун бидний гэр бүл бүгдээрээ далайн эрэгт амрахаар явдаг.",
+  "pos": "үйл үг",
+  "collocations_zh": "去度假 / 海边度假"
+ },
+ {
+  "chinese": "演员",
+  "pinyin": "yǎnyuán",
+  "mongolian": "жүжигчин, жүжигчид",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这些演员都非常棒。",
+  "exampleMongolian": "Эдгээр жүжигчин бүгд гайхалтай.",
+  "pos": "нэр үг",
+  "collocations_zh": "青年演员 / 京剧演员"
+ },
+ {
+  "chinese": "演唱",
+  "pinyin": "yǎnchàng",
+  "mongolian": "тайзан дээр дуулах",
+  "hskLevel": "HSK4",
+  "exampleChinese": "她演唱得好听极了。",
+  "exampleMongolian": "Тэр маш гоё дуулсан.",
+  "pos": "үйл үг",
+  "collocations_zh": "演唱会 / 演唱歌曲"
+ },
+ {
+  "chinese": "留下",
+  "pinyin": "liúxià",
+  "mongolian": "үлдээх, үлдэх",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这次旅行给我留下了很深的印象。",
+  "exampleMongolian": "Энэ аялал надад маш гүн сэтгэгдэл үлдээсэн.",
+  "pos": "үйл үг",
+  "collocations_zh": "留下印象 / 留下礼物"
+ },
+ {
+  "chinese": "青年",
+  "pinyin": "qīngnián",
+  "mongolian": "залуу, залуучууд",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这个节目是青年演员们演的。",
+  "exampleMongolian": "Энэ тоглолтыг залуу жүжигчид тоглосон.",
+  "pos": "нэр үг",
+  "collocations_zh": "青年演员 / 青年人"
+ },
+ {
+  "chinese": "观众",
+  "pinyin": "guānzhòng",
+  "mongolian": "үзэгчид",
+  "hskLevel": "HSK4",
+  "exampleChinese": "要去看的观众也特别多。",
+  "exampleMongolian": "Үзэхээр очих үзэгч ч гэсэн маш олон.",
+  "pos": "нэр үг",
+  "collocations_zh": "电视观众 / 观众很多"
+ },
+ {
+  "chinese": "功课",
+  "pinyin": "gōngkè",
+  "mongolian": "хичээл, даалгавар; урьдчилан судлах ажил",
+  "hskLevel": "HSK4",
+  "exampleChinese": "咱们先做做功课，提前了解下。",
+  "exampleMongolian": "Бид эхлээд урьдчилж судалж, ойлголттой болъё.",
+  "pos": "нэр үг",
+  "collocations_zh": "做功课 / 学习功课"
+ },
+ {
+  "chinese": "转发",
+  "pinyin": "zhuǎnfā",
+  "mongolian": "дамжуулан илгээх (форвард хийх)",
+  "hskLevel": "HSK4",
+  "exampleChinese": "请把这条信息转发给大家。",
+  "exampleMongolian": "Энэ мэдээллийг бүгдэд дамжуулан илгээнэ үү.",
+  "pos": "үйл үг",
+  "collocations_zh": "转发消息 / 转发给朋友"
+ },
+ {
+  "chinese": "入口",
+  "pinyin": "rùkǒu",
+  "mongolian": "орох хаалга",
+  "hskLevel": "HSK4",
+  "exampleChinese": "到时候咱们在大剧院入口见。",
+  "exampleMongolian": "Тэр үед бид тайзны том театрын үүдэнд уулзъя.",
+  "pos": "нэр үг",
+  "collocations_zh": "地铁入口 / 在入口见面"
+ },
+ {
+  "chinese": "国家大剧院",
+  "pinyin": "Guójiā Dàjùyuàn",
+  "mongolian": "Үндэсний Их Театр (Бээжин)",
+  "hskLevel": "HSK4",
+  "exampleChinese": "国家大剧院在北京的中心。",
+  "exampleMongolian": "Үндэсний Их Театр Бээжингийн төвд байдаг.",
+  "pos": "өөрийн нэр",
+  "collocations_zh": "去国家大剧院 / 国家大剧院的演出"
+ },
+ {
+  "chinese": "京剧",
+  "pinyin": "jīngjù",
+  "mongolian": "Бээжингийн дуурь",
+  "hskLevel": "HSK4",
+  "exampleChinese": "京剧是中国的国粹。",
+  "exampleMongolian": "Бээжингийн дуурь бол Хятадын үндэсний гайхамшиг.",
+  "pos": "нэр үг",
+  "collocations_zh": "看京剧 / 京剧演员"
+ },
+ {
+  "chinese": "梅兰芳",
+  "pinyin": "Méi Lánfāng",
+  "mongolian": "Мэй Ланьфан (Бээжингийн дуурийн алдарт жүжигчин)",
+  "hskLevel": "HSK4",
+  "exampleChinese": "梅兰芳是著名的京剧艺术家。",
+  "exampleMongolian": "Мэй Ланьфан бол алдартай Бээжингийн дуурийн жүжигчин.",
+  "pos": "өөрийн нэр",
+  "collocations_zh": "梅兰芳先生 / 梅兰芳的演出"
+ },
+ {
+  "chinese": "入座",
+  "pinyin": "rùzuò",
+  "mongolian": "суудалдаа суух",
+  "hskLevel": "HSK4",
+  "exampleChinese": "观众们入座以后，演出就开始了。",
+  "exampleMongolian": "Үзэгчид суудалдаа суусны дараа тоглолт эхэллээ.",
+  "pos": "үйл үг",
+  "collocations_zh": "请入座 / 入座以后"
+ },
+ {
+  "chinese": "指",
+  "pinyin": "zhǐ",
+  "mongolian": "заах, хуруугаар заах",
+  "hskLevel": "HSK4",
+  "exampleChinese": "李文指着节目表说话。",
+  "exampleMongolian": "Ли Вэнь хөтөлбөрийн хуудсыг зааж ярив.",
+  "pos": "үйл үг",
+  "collocations_zh": "指着…… / 指一指"
+ },
+ {
+  "chinese": "功夫",
+  "pinyin": "gōngfu",
+  "mongolian": "ур чадвар, дадлага; кунг-фү",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这些演员功夫很深。",
+  "exampleMongolian": "Эдгээр жүжигчний ур чадвар гүн.",
+  "pos": "нэр үг",
+  "collocations_zh": "功夫很深 / 下功夫"
+ },
+ {
+  "chinese": "获奖",
+  "pinyin": "huòjiǎng",
+  "mongolian": "шагнал авах",
+  "hskLevel": "HSK4",
+  "exampleChinese": "她在比赛中获过很多奖。",
+  "exampleMongolian": "Тэр тэмцээнд олон шагнал авсан.",
+  "pos": "үйл үг",
+  "collocations_zh": "获奖作品 / 获奖演员"
+ },
+ {
+  "chinese": "奖",
+  "pinyin": "jiǎng",
+  "mongolian": "шагнал",
+  "hskLevel": "HSK4",
+  "exampleChinese": "有的还是国家大奖。",
+  "exampleMongolian": "Зарим нь бүр улсын том шагнал.",
+  "pos": "нэр үг",
+  "collocations_zh": "大奖 / 得奖"
+ },
+ {
+  "chinese": "期待",
+  "pinyin": "qīdài",
+  "mongolian": "хүлээх, хүсэн хүлээх",
+  "hskLevel": "HSK4",
+  "exampleChinese": "我特别期待这场演出。",
+  "exampleMongolian": "Би энэ тоглолтыг маш их хүлээж байна.",
+  "pos": "үйл үг",
+  "collocations_zh": "非常期待 / 期待已久"
+ },
+ {
+  "chinese": "鼓掌",
+  "pinyin": "gǔzhǎng",
+  "mongolian": "алга таших",
+  "hskLevel": "HSK4",
+  "exampleChinese": "观众们不断鼓掌。",
+  "exampleMongolian": "Үзэгчид тасралтгүй алга таших.",
+  "pos": "үйл үг",
+  "collocations_zh": "鼓掌欢迎 / 不断鼓掌"
+ },
+ {
+  "chinese": "邀请",
+  "pinyin": "yāoqǐng",
+  "mongolian": "урих; урилга",
+  "hskLevel": "HSK4",
+  "exampleChinese": "演员们邀请观众一起庆祝。",
+  "exampleMongolian": "Жүжигчид үзэгчдийг хамт тэмдэглэхийг урив.",
+  "pos": "үйл үг / нэр үг",
+  "collocations_zh": "邀请朋友 / 收到邀请"
+ },
+ {
+  "chinese": "庆祝",
+  "pinyin": "qìngzhù",
+  "mongolian": "тэмдэглэх, баярлан тэмдэглэх",
+  "hskLevel": "HSK4",
+  "exampleChinese": "我们一起庆祝演出成功。",
+  "exampleMongolian": "Бид хамтдаа тоглолтын амжилтыг тэмдэглэв.",
+  "pos": "үйл үг",
+  "collocations_zh": "庆祝生日 / 庆祝成功"
+ },
+ {
+  "chinese": "点头",
+  "pinyin": "diǎntóu",
+  "mongolian": "толгой дохих",
+  "hskLevel": "HSK4",
+  "exampleChinese": "李文点头说：“是啊。”",
+  "exampleMongolian": "Ли Вэнь толгой дохин «Тийм ээ» гэв.",
+  "pos": "үйл үг",
+  "collocations_zh": "点点头 / 点头同意"
+ },
+ {
+  "chinese": "作品",
+  "pinyin": "zuòpǐn",
+  "mongolian": "бүтээл (зохиол, уран бүтээл)",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这是一部影响很大的作品。",
+  "exampleMongolian": "Энэ нөлөө ихтэй нэг бүтээл.",
+  "pos": "нэр үг",
+  "collocations_zh": "文学作品 / 艺术作品"
+ },
+ {
+  "chinese": "作者",
+  "pinyin": "zuòzhě",
+  "mongolian": "зохиогч",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这本书的作者是一位老人。",
+  "exampleMongolian": "Энэ номын зохиогч нэг өндөр настан.",
+  "pos": "нэр үг",
+  "collocations_zh": "书的作者 / 作者介绍"
+ },
+ {
+  "chinese": "世纪",
+  "pinyin": "shìjì",
+  "mongolian": "зуун",
+  "hskLevel": "HSK4",
+  "exampleChinese": "13世纪的中国和今天很不一样。",
+  "exampleMongolian": "13-р зууны Хятад өнөөгийнхөөс их өөр.",
+  "pos": "нэр үг",
+  "collocations_zh": "20世纪 / 21世纪"
+ },
+ {
+  "chinese": "读者",
+  "pinyin": "dúzhě",
+  "mongolian": "уншигч",
+  "hskLevel": "HSK4",
+  "exampleChinese": "读者都很喜欢这本书。",
+  "exampleMongolian": "Уншигчид энэ номд маш их дуртай.",
+  "pos": "нэр үг",
+  "collocations_zh": "读者朋友 / 一名读者"
+ },
+ {
+  "chinese": "作家",
+  "pinyin": "zuòjiā",
+  "mongolian": "зохиолч",
+  "hskLevel": "HSK4",
+  "exampleChinese": "她小时候就想成为作家。",
+  "exampleMongolian": "Тэр багаасаа зохиолч болохыг хүссэн.",
+  "pos": "нэр үг",
+  "collocations_zh": "著名作家 / 青年作家"
+ },
+ {
+  "chinese": "版",
+  "pinyin": "bǎn",
+  "mongolian": "хэвлэл, хэвлэмэл",
+  "hskLevel": "HSK4",
+  "exampleChinese": "我买了中文版的小说。",
+  "exampleMongolian": "Би зохиолын хятад хэвлэлийг авсан.",
+  "pos": "нэр үг",
+  "collocations_zh": "中文版 / 新版"
+ },
+ {
+  "chinese": "文章",
+  "pinyin": "wénzhāng",
+  "mongolian": "өгүүллэг, нийтлэл, эсээ",
+  "hskLevel": "HSK4",
+  "exampleChinese": "我喜欢读他写的文章。",
+  "exampleMongolian": "Би түүний бичсэн нийтлэлийг унших дуртай.",
+  "pos": "нэр үг",
+  "collocations_zh": "写文章 / 读文章"
+ },
+ {
+  "chinese": "全部",
+  "pinyin": "quánbù",
+  "mongolian": "бүгд, бүх",
+  "hskLevel": "HSK4",
+  "exampleChinese": "他把全部时间都用在学习上。",
+  "exampleMongolian": "Тэр бүх цагаа суралцахад зарцуулдаг.",
+  "pos": "нэр үг / дайвар үг",
+  "collocations_zh": "全部东西 / 全部完成"
+ },
+ {
+  "chinese": "整理",
+  "pinyin": "zhěnglǐ",
+  "mongolian": "цэгцлэх, эмхлэх",
+  "hskLevel": "HSK4",
+  "exampleChinese": "我想把写过的日记整理一下。",
+  "exampleMongolian": "Би бичсэн өдрийн тэмдэглэлээ нэг цэгцлэхийг хүсэж байна.",
+  "pos": "үйл үг",
+  "collocations_zh": "整理房间 / 整理资料"
+ },
+ {
+  "chinese": "文字",
+  "pinyin": "wénzì",
+  "mongolian": "бичиг, бичвэр, үсэг",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这本书有很多文字和图片。",
+  "exampleMongolian": "Энэ номд олон бичвэр, зураг бий.",
+  "pos": "нэр үг",
+  "collocations_zh": "文字和图片 / 汉字文字"
+ },
+ {
+  "chinese": "图片",
+  "pinyin": "túpiàn",
+  "mongolian": "зураг, фото",
+  "hskLevel": "HSK4",
+  "exampleChinese": "请把这些图片发给我。",
+  "exampleMongolian": "Эдгээр зургийг надад явуулаарай.",
+  "pos": "нэр үг",
+  "collocations_zh": "一张图片 / 图片和文字"
+ },
+ {
+  "chinese": "报考",
+  "pinyin": "bàokǎo",
+  "mongolian": "шалгалтад бүртгүүлэх",
+  "hskLevel": "HSK4",
+  "exampleChinese": "我想报考研究生。",
+  "exampleMongolian": "Би магистрын шалгалтад бүртгүүлэхийг хүсэж байна.",
+  "pos": "үйл үг",
+  "collocations_zh": "报考大学 / 报考专业"
+ },
+ {
+  "chinese": "文学",
+  "pinyin": "wénxué",
+  "mongolian": "уран зохиол",
+  "hskLevel": "HSK4",
+  "exampleChinese": "我对中国文学很感兴趣。",
+  "exampleMongolian": "Би Хятадын уран зохиолыг их сонирхдог.",
+  "pos": "нэр үг",
+  "collocations_zh": "中国文学 / 文学作品"
+ },
+ {
+  "chinese": "马可·波罗",
+  "pinyin": "Mǎkě·Bōluó",
+  "mongolian": "Марко Поло (Италийн жуулчин)",
+  "hskLevel": "HSK4",
+  "exampleChinese": "马可·波罗是意大利旅行家。",
+  "exampleMongolian": "Марко Поло бол Италийн жуулчин.",
+  "pos": "өөрийн нэр",
+  "collocations_zh": "马可·波罗游记 / 马可·波罗的故事"
+ },
+ {
+  "chinese": "意大利",
+  "pinyin": "Yìdàlì",
+  "mongolian": "Итали",
+  "hskLevel": "HSK4",
+  "exampleChinese": "他是从意大利来的。",
+  "exampleMongolian": "Тэр Италиас ирсэн.",
+  "pos": "өөрийн нэр",
+  "collocations_zh": "意大利人 / 去意大利"
+ }
+]

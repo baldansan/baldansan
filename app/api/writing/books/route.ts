@@ -16,7 +16,7 @@ export const dynamic = "force-dynamic";
 
 type BookDef = { courseId: string; label: string; group: string };
 
-const XINHSK = new Set(["xinhsk1", "xinhsk2", "xinhsk3", "xinhsk4a"]);
+const XINHSK = new Set(["xinhsk1", "xinhsk2", "xinhsk3", "xinhsk4a", "xinhsk4b"]);
 
 const BOOKS: BookDef[] = [
   ...FAZHAN_HOME_LEVELS.filter((l) => XINHSK.has(l.courseId)).map((l) => ({

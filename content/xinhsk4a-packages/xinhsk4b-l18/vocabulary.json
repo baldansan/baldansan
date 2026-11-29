@@ -1,0 +1,392 @@
+[
+ {
+  "chinese": "猜",
+  "pinyin": "cāi",
+  "mongolian": "таах",
+  "hskLevel": "HSK4",
+  "exampleChinese": "你猜我今天买了什么？",
+  "exampleMongolian": "Чи таагаарай, би өнөөдөр юу авсан бэ?",
+  "pos": "үйл үг",
+  "collocations_zh": "猜一猜 / 猜对了"
+ },
+ {
+  "chinese": "共享单车",
+  "pinyin": "gòngxiǎng dānchē",
+  "mongolian": "хамтын дугуй (түрээсийн дугуй)",
+  "hskLevel": "HSK4",
+  "exampleChinese": "我每天骑共享单车去上课。",
+  "exampleMongolian": "Би өдөр бүр хамтын дугуйгаар хичээлдээ явдаг.",
+  "pos": "нэр үг",
+  "collocations_zh": "骑共享单车 / 扫共享单车"
+ },
+ {
+  "chinese": "出口",
+  "pinyin": "chūkǒu",
+  "mongolian": "гарц, гарах хаалга",
+  "hskLevel": "HSK4",
+  "exampleChinese": "地铁站有四个出口。",
+  "exampleMongolian": "Метроны буудалд дөрвөн гарц бий.",
+  "pos": "нэр үг",
+  "collocations_zh": "地铁出口 / 找出口"
+ },
+ {
+  "chinese": "推",
+  "pinyin": "tuī",
+  "mongolian": "түлхэх",
+  "hskLevel": "HSK4",
+  "exampleChinese": "他推开门走了进来。",
+  "exampleMongolian": "Тэр хаалгыг түлхэж орж ирэв.",
+  "pos": "үйл үг",
+  "collocations_zh": "推门 / 推车"
+ },
+ {
+  "chinese": "对",
+  "pinyin": "duì",
+  "mongolian": "(-д) хандах, чиглүүлэх",
+  "hskLevel": "HSK4",
+  "exampleChinese": "他对着镜子练习说中文。",
+  "exampleMongolian": "Тэр толинд хандан хятадаар ярих дасгал хийж байна.",
+  "pos": "үйл үг",
+  "collocations_zh": "对着…… / 对着镜子"
+ },
+ {
+  "chinese": "二维码",
+  "pinyin": "Èrwéimǎ",
+  "mongolian": "QR код",
+  "hskLevel": "HSK4",
+  "exampleChinese": "扫一下二维码就可以付钱了。",
+  "exampleMongolian": "QR кодыг нэг скан хийхэд л төлбөр төлж болно.",
+  "pos": "нэр үг",
+  "collocations_zh": "扫二维码 / 二维码支付"
+ },
+ {
+  "chinese": "注册",
+  "pinyin": "zhùcè",
+  "mongolian": "бүртгүүлэх",
+  "hskLevel": "HSK4",
+  "exampleChinese": "你在这个App上注册了吗？",
+  "exampleMongolian": "Чи энэ апп дээр бүртгүүлсэн үү?",
+  "pos": "үйл үг",
+  "collocations_zh": "注册账号 / 完成注册"
+ },
+ {
+  "chinese": "费用",
+  "pinyin": "fèiyòng",
+  "mongolian": "зардал, төлбөр",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这次旅行的费用不太高。",
+  "exampleMongolian": "Энэ удаагийн аяллын зардал тийм ч өндөр биш.",
+  "pos": "нэр үг",
+  "collocations_zh": "费用标准 / 支付费用"
+ },
+ {
+  "chinese": "说明",
+  "pinyin": "shuōmíng",
+  "mongolian": "тайлбар, заавар; тайлбарлах",
+  "hskLevel": "HSK4",
+  "exampleChinese": "请先看一下使用说明。",
+  "exampleMongolian": "Эхлээд хэрэглэх зааврыг нэг харна уу.",
+  "pos": "нэр үг / үйл үг",
+  "collocations_zh": "使用说明 / 说明一下"
+ },
+ {
+  "chinese": "办事",
+  "pinyin": "bànshì",
+  "mongolian": "ажил хэрэг явуулах, ажлаар явах",
+  "hskLevel": "HSK4",
+  "exampleChinese": "我下午要去银行办事。",
+  "exampleMongolian": "Би үдээс хойш банкинд ажлаар явна.",
+  "pos": "үйл үг",
+  "collocations_zh": "出去办事 / 办事的人"
+ },
+ {
+  "chinese": "差点儿",
+  "pinyin": "chàdiǎnr",
+  "mongolian": "өчүүхэн дутуу, бараг л",
+  "hskLevel": "HSK4",
+  "exampleChinese": "我差点儿忘了今天有课。",
+  "exampleMongolian": "Би өнөөдөр хичээлтэй гэдгээ бараг мартах дөхлөө.",
+  "pos": "дайвар үг",
+  "collocations_zh": "差点儿忘了 / 差点儿迟到"
+ },
+ {
+  "chinese": "拍",
+  "pinyin": "pāi",
+  "mongolian": "зураг, видео авах; алгадах",
+  "hskLevel": "HSK4",
+  "exampleChinese": "他用手机拍了很多照片。",
+  "exampleMongolian": "Тэр утсаараа маш олон зураг авсан.",
+  "pos": "үйл үг",
+  "collocations_zh": "拍照 / 拍视频"
+ },
+ {
+  "chinese": "各个",
+  "pinyin": "gègè",
+  "mongolian": "тус бүр, бүх, янз бүрийн",
+  "hskLevel": "HSK4",
+  "exampleChinese": "各个小组都完成了作业。",
+  "exampleMongolian": "Бүх бүлэг даалгавраа хийж дууслаа.",
+  "pos": "төлөөний үг / дайвар үг",
+  "collocations_zh": "各个小组 / 各个国家"
+ },
+ {
+  "chinese": "小组",
+  "pinyin": "xiǎozǔ",
+  "mongolian": "бүлэг (жижиг)",
+  "hskLevel": "HSK4",
+  "exampleChinese": "我们小组有四个人。",
+  "exampleMongolian": "Манай бүлэгт дөрвөн хүн бий.",
+  "pos": "нэр үг",
+  "collocations_zh": "小组讨论 / 学习小组"
+ },
+ {
+  "chinese": "讨论",
+  "pinyin": "tǎolùn",
+  "mongolian": "хэлэлцэх, ярилцах",
+  "hskLevel": "HSK4",
+  "exampleChinese": "大家正在讨论周末去哪儿。",
+  "exampleMongolian": "Бүгд амралтын өдөр хаашаа явахаа ярилцаж байна.",
+  "pos": "үйл үг",
+  "collocations_zh": "小组讨论 / 讨论问题"
+ },
+ {
+  "chinese": "演",
+  "pinyin": "yǎn",
+  "mongolian": "тоглох (дүр), үзүүлэх",
+  "hskLevel": "HSK4",
+  "exampleChinese": "她在电影里演医生。",
+  "exampleMongolian": "Тэр кинонд эмчийн дүр бүтээсэн.",
+  "pos": "үйл үг",
+  "collocations_zh": "演厨师 / 演电影"
+ },
+ {
+  "chinese": "厨师",
+  "pinyin": "chúshī",
+  "mongolian": "тогооч",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这家饭店的厨师很有名。",
+  "exampleMongolian": "Энэ рестораны тогооч маш алдартай.",
+  "pos": "нэр үг",
+  "collocations_zh": "著名厨师 / 当厨师"
+ },
+ {
+  "chinese": "各地",
+  "pinyin": "gèdì",
+  "mongolian": "орон бүр, газар бүр",
+  "hskLevel": "HSK4",
+  "exampleChinese": "各地的小吃都不一样。",
+  "exampleMongolian": "Газар бүрийн түргэн хоол бүгд өөр өөр.",
+  "pos": "нэр үг",
+  "collocations_zh": "各地小吃 / 世界各地"
+ },
+ {
+  "chinese": "著名",
+  "pinyin": "zhùmíng",
+  "mongolian": "алдартай, нэртэй",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这是一所著名的大学。",
+  "exampleMongolian": "Энэ бол нэр сайтай их сургууль.",
+  "pos": "тэмдэг нэр",
+  "collocations_zh": "著名的小吃 / 著名景点"
+ },
+ {
+  "chinese": "小吃",
+  "pinyin": "xiǎochī",
+  "mongolian": "түргэн хоол, зууш",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这条街上有很多好吃的小吃。",
+  "exampleMongolian": "Энэ гудамжинд амттай зууш их бий.",
+  "pos": "нэр үг",
+  "collocations_zh": "地方小吃 / 街边小吃"
+ },
+ {
+  "chinese": "互联网",
+  "pinyin": "hùliánwǎng",
+  "mongolian": "интернэт",
+  "hskLevel": "HSK4",
+  "exampleChinese": "互联网让生活越来越方便。",
+  "exampleMongolian": "Интернэт амьдралыг улам тохь тухтай болгож байна.",
+  "pos": "нэр үг",
+  "collocations_zh": "互联网技术 / 上互联网"
+ },
+ {
+  "chinese": "点赞",
+  "pinyin": "diǎnzàn",
+  "mongolian": "лайк дарах",
+  "hskLevel": "HSK4",
+  "exampleChinese": "朋友们都给我的照片点赞了。",
+  "exampleMongolian": "Найзууд маань миний зурагт лайк дарсан.",
+  "pos": "үйл үг",
+  "collocations_zh": "点赞 / 给……点赞"
+ },
+ {
+  "chinese": "AI眼镜",
+  "pinyin": "AI yǎnjìng",
+  "mongolian": "AI нүдний шил (ухаалаг нүдний шил)",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这副AI眼镜可以帮你翻译。",
+  "exampleMongolian": "Энэ AI нүдний шил чамайг орчуулахад тусална.",
+  "pos": "нэр үг",
+  "collocations_zh": "戴AI眼镜 / 智能眼镜"
+ },
+ {
+  "chinese": "3D打印机",
+  "pinyin": "3D dǎyìnjī",
+  "mongolian": "3D принтер",
+  "hskLevel": "HSK4",
+  "exampleChinese": "学校里有一台3D打印机。",
+  "exampleMongolian": "Сургууль дээр нэг 3D принтер бий.",
+  "pos": "нэр үг",
+  "collocations_zh": "3D打印机 / 用3D打印机做"
+ },
+ {
+  "chinese": "上门",
+  "pinyin": "shàngmén",
+  "mongolian": "гэрт нь очих, гэрт ирж үйлчлэх",
+  "hskLevel": "HSK4",
+  "exampleChinese": "快递员明天会上门取东西。",
+  "exampleMongolian": "Шуудангийн ажилтан маргааш гэрт ирж юмаа авна.",
+  "pos": "үйл үг",
+  "collocations_zh": "上门服务 / 上门做饭"
+ },
+ {
+  "chinese": "到底",
+  "pinyin": "dàodǐ",
+  "mongolian": "яг, эцсийн дүндээ",
+  "hskLevel": "HSK4",
+  "exampleChinese": "你到底去不去？",
+  "exampleMongolian": "Чи яг явах уу, үгүй юу?",
+  "pos": "дайвар үг",
+  "collocations_zh": "到底是…… / 到底怎么样"
+ },
+ {
+  "chinese": "仅",
+  "pinyin": "jǐn",
+  "mongolian": "зөвхөн, дан",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这本书我仅用三天就看完了。",
+  "exampleMongolian": "Энэ номыг би гуравхан хоногт уншиж дуусгасан.",
+  "pos": "дайвар үг",
+  "collocations_zh": "仅用…… / 仅有"
+ },
+ {
+  "chinese": "多样",
+  "pinyin": "duōyàng",
+  "mongolian": "олон янзын, элдэв төрлийн",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这里的菜品丰富多样。",
+  "exampleMongolian": "Энд хоолны төрөл олон янз.",
+  "pos": "тэмдэг нэр",
+  "collocations_zh": "丰富多样 / 多样的生活"
+ },
+ {
+  "chinese": "推出",
+  "pinyin": "tuīchū",
+  "mongolian": "шинээр гаргах, танилцуулах",
+  "hskLevel": "HSK4",
+  "exampleChinese": "这家公司推出了一个新产品。",
+  "exampleMongolian": "Энэ компани шинэ бүтээгдэхүүн гаргалаа.",
+  "pos": "үйл үг",
+  "collocations_zh": "推出新产品 / 新推出"
+ },
+ {
+  "chinese": "预约",
+  "pinyin": "yùyuē",
+  "mongolian": "урьдчилан цаг захиалах",
+  "hskLevel": "HSK4",
+  "exampleChinese": "我想预约明天下午的医生。",
+  "exampleMongolian": "Би маргааш үдээс хойших эмчийн цаг захиалмаар байна.",
+  "pos": "үйл үг",
+  "collocations_zh": "网上预约 / 预约时间"
+ },
+ {
+  "chinese": "取",
+  "pinyin": "qǔ",
+  "mongolian": "авах (очиж авах)",
+  "hskLevel": "HSK4",
+  "exampleChinese": "我去超市取快递。",
+  "exampleMongolian": "Би дэлгүүр лүү илгээмжээ авахаар явна.",
+  "pos": "үйл үг",
+  "collocations_zh": "取快递 / 取东西"
+ },
+ {
+  "chinese": "原因",
+  "pinyin": "yuányīn",
+  "mongolian": "шалтгаан",
+  "hskLevel": "HSK4",
+  "exampleChinese": "他今天没来，有什么原因吗？",
+  "exampleMongolian": "Тэр өнөөдөр ирсэнгүй, ямар нэг шалтгаан байна уу?",
+  "pos": "нэр үг",
+  "collocations_zh": "工作原因 / 原因是……"
+ },
+ {
+  "chinese": "然而",
+  "pinyin": "ránér",
+  "mongolian": "гэвч, харин",
+  "hskLevel": "HSK4",
+  "exampleChinese": "他很努力，然而成绩还是不太好。",
+  "exampleMongolian": "Тэр маш их хичээсэн, гэвч дүн нь өнөөх л сайнгүй хэвээр.",
+  "pos": "холбоос",
+  "collocations_zh": "……，然而……"
+ },
+ {
+  "chinese": "不必",
+  "pinyin": "bùbì",
+  "mongolian": "хэрэггүй, шаардлагагүй",
+  "hskLevel": "HSK4",
+  "exampleChinese": "你不必等我，先走吧。",
+  "exampleMongolian": "Чи намайг хүлээх хэрэггүй, түрүүлж яв.",
+  "pos": "дайвар үг",
+  "collocations_zh": "不必担心 / 不必再……"
+ },
+ {
+  "chinese": "亲戚",
+  "pinyin": "qīnqī",
+  "mongolian": "хамаатан садан",
+  "hskLevel": "HSK4",
+  "exampleChinese": "过年的时候，亲戚们都来我家。",
+  "exampleMongolian": "Шинийн нэгнээр хамаатан садан бүгд манайд ирдэг.",
+  "pos": "нэр үг",
+  "collocations_zh": "亲戚朋友 / 走亲戚"
+ },
+ {
+  "chinese": "按",
+  "pinyin": "Àn",
+  "mongolian": "(-ын дагуу), дагуу",
+  "hskLevel": "HSK4",
+  "exampleChinese": "我们按老师的要求完成了作业。",
+  "exampleMongolian": "Бид багшийн шаардлагын дагуу даалгавраа хийсэн.",
+  "pos": "угтвар үг",
+  "collocations_zh": "按要求 / 按说明"
+ },
+ {
+  "chinese": "提出",
+  "pinyin": "tíchū",
+  "mongolian": "дэвшүүлэх, тавих",
+  "hskLevel": "HSK4",
+  "exampleChinese": "他提出了一个好建议。",
+  "exampleMongolian": "Тэр нэг сайн санал дэвшүүллээ.",
+  "pos": "үйл үг",
+  "collocations_zh": "提出要求 / 提出问题"
+ },
+ {
+  "chinese": "大大",
+  "pinyin": "dàdà",
+  "mongolian": "асар, ихээр",
+  "hskLevel": "HSK4",
+  "exampleChinese": "手机大大方便了我们的生活。",
+  "exampleMongolian": "Гар утас бидний амьдралыг асар тохь тухтай болгосон.",
+  "pos": "дайвар үг",
+  "collocations_zh": "大大提高 / 大大减轻"
+ },
+ {
+  "chinese": "现有",
+  "pinyin": "xiànyǒu",
+  "mongolian": "одоо байгаа",
+  "hskLevel": "HSK4",
+  "exampleChinese": "现有的方法不太好用。",
+  "exampleMongolian": "Одоо байгаа арга төдийлөн хэрэгтэй биш.",
+  "pos": "тэмдэг нэр",
+  "collocations_zh": "现有服务人员 / 现有条件"
+ }
+]
