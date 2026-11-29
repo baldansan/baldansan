@@ -227,7 +227,7 @@ dump("lesson.json", {
     "chineseTitle": src.TITLE_ZH, "targetTitle": src.TITLE_ZH, "mongolianTitle": src.TITLE_MN,
     "subtitle": " · ".join(g["mongolian"].split(" — ")[0] for g in src.GRAMMAR),
     "description": "%d текст + %d шинэ үг + %d дүрэм (%s) + ханз + %d асуулттай сорил" % (len(src.TEXTS), len(src.VOCAB), len(src.GRAMMAR), gram_names, len(src.QUIZ)),
-    "duration": "40 min", "status": "draft", "orderIndex": src.N, "icon": getattr(src, "ICON", "📘"), "sourceNote": SRC_NOTE,
+    "duration": "40 min", "status": "draft", "mediaStatus": "ready" if (HAS_AUDIO or HAS_IMAGES) else "missing", "orderIndex": src.N, "icon": getattr(src, "ICON", "📘"), "sourceNote": SRC_NOTE,
     "hook": {"teacher_mn": src.HOOK[0], "warmup_mn": src.HOOK[1]},
     "exercises_textbook": {"sections": sections},
     "collocations": colloc_lesson,

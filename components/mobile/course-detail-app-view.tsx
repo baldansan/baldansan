@@ -6,6 +6,7 @@ import { MobileCard } from "@/components/mobile/mobile-card";
 import { CourseLessonList } from "@/app/courses/hsk5/hsk5-lesson-list";
 import { courseCardAccentClass } from "@/lib/course-display";
 import { Hsk1PronunciationIntroCard } from "@/components/mobile/hsk1-pronunciation-intro-card";
+import { CourseIntroCard } from "@/components/mobile/course-intro-card";
 
 type Props = {
   courseId: string;
@@ -46,6 +47,7 @@ export function CourseDetailAppView({
       </div>
 
       {courseId === "hsk1" ? <Hsk1PronunciationIntroCard /> : null}
+      <CourseIntroCard courseId={courseId} />
 
       <section>
         {lessons.length === 0 ? (
