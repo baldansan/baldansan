@@ -11,6 +11,8 @@ import { MockTestListeningAudioOnce } from "@/components/mock-test/mock-test-lis
 import { MockTestQuestion } from "@/components/mock-test/mock-test-question";
 import { MockTestResultView } from "@/components/mock-test/mock-test-result-view";
 import { MockTestSectionReady } from "@/components/mock-test/mock-test-section-ready";
+import { TemeeTestGuideCard } from "@/components/mock-test/temee-test-guide";
+import type { TestGuide } from "@/lib/mock-test/temee-test-guide";
 import { MockTestWritingGrade } from "@/components/mock-test/mock-test-writing-grade";
 import { MobileAppShell } from "@/components/mobile/mobile-app-shell";
 import {
@@ -63,6 +65,8 @@ type Props = {
   questions: MockTestQuestionRow[];
   lessonTitles: LessonTitleRow[];
   returnTo?: string;
+  /** Тэмээ багшийн шалгалтын заавар (HSK 3.0 шалгалтад) — байхгүй бол карт гарахгүй. */
+  guide?: TestGuide | null;
 };
 
 type ShellOptions = {
@@ -105,6 +109,7 @@ export function MockTestExamClient({
   questions,
   lessonTitles,
   returnTo = "/test",
+  guide = null,
 }: Props) {
   useActivityTracker("mock", test.id);
   const router = useRouter();
@@ -578,6 +583,8 @@ export function MockTestExamClient({
             </strong>
           </p>
         </div>
+
+        {guide ? <TemeeTestGuideCard guide={guide} /> : null}
 
         <p className="bs-mt-mode-label mt-5">Горим сонгох</p>
         <div className="bs-mt-mode-grid">

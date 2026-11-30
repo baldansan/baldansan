@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { MockTestExamClient } from "@/components/mock-test/mock-test-exam-client";
 import { collectTargetLessonIds } from "@/lib/mock-test/weak-lessons";
+import { testGuideFor } from "@/lib/mock-test/temee-test-guide";
 import {
   fetchAvailableLessonsByIds,
   fetchMockTestById,
@@ -43,6 +44,7 @@ export default async function TestExamPage({ params, searchParams }: Props) {
       questions={questions}
       lessonTitles={lessonTitles}
       returnTo={returnTo}
+      guide={testGuideFor(test.id, test.hsk_level)}
     />
   );
 }

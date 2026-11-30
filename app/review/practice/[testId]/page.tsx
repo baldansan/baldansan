@@ -5,6 +5,7 @@ import {
   withDemoTutorNote,
 } from "@/lib/mock-test/dev-demo-tutor-note";
 import { collectTargetLessonIds } from "@/lib/mock-test/weak-lessons";
+import { testGuideFor } from "@/lib/mock-test/temee-test-guide";
 import {
   fetchAvailableLessonsByIds,
   fetchMockTestById,
@@ -59,6 +60,7 @@ export default async function MockTestPracticePage({ params, searchParams }: Pro
       test={test}
       questions={questions}
       lessonTitles={lessonTitles}
+      guide={testGuideFor(test.id, test.hsk_level)}
     />
   );
 }

@@ -2033,3 +2033,6 @@ html[data-theme="dark"] .bs-hz-role--pho{background:#232a52;color:#a9b6ff;border
 .bs-extra-btn{min-height:46px;padding:0 14px;border-radius:14px;font-size:14px;font-weight:800}
 .bs-extra-btn--again{background:var(--bs-card);border:1.5px solid var(--bs-line);color:var(--bs-ink)}
 .bs-extra-btn--know{background:var(--app-primary);color:#fff}
+/* Сурах горим: хэсгийн мөр + Тэмээ багшийн заавар чип */
+.bs-mtp-row-wrap{display:flex;flex-direction:column;gap:4px}
+.bs-mtp-row-guide{align-self:flex-start;margin:0 0 4px 44px;padding:4px 10px;border:1px solid var(--bs-line);border-radius:999px;background:var(--bs-card);font-family:inherit;font-size:12px;font-weight:700;color:var(--bs-ink-2);cursor:pointer}

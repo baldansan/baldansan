@@ -22,14 +22,18 @@ import {
 } from "@/lib/mock-test/practice-feedback";
 import { SKILL_LABELS_MN, type MockTestQuestionRow, type MockTestRow } from "@/lib/mock-test/types";
 import type { LessonTitleRow } from "@/lib/mock-test/weak-lessons";
+import { TemeePartGuide } from "@/components/mock-test/temee-test-guide";
+import { findGuidePart, guidePartSeenKey, type TestGuide } from "@/lib/mock-test/temee-test-guide";
 
 type Props = {
   test: MockTestRow;
   questions: MockTestQuestionRow[];
   lessonTitles: LessonTitleRow[];
+  /** Тэмээ багшийн шалгалтын заавар (HSK 3.0) — хэсэг эхлэхийн өмнө анх удаа гарна. */
+  guide?: TestGuide | null;
 };
 
-type Phase = "pick" | "run" | "done";
+type Phase = "pick" | "guide" | "run" | "done";
 
 type Answered = {
   qNo: number;
@@ -81,7 +85,7 @@ function buildGroups(
   });
 }
 
-export function MockTestPracticeClient({ test, questions, lessonTitles }: Props) {
+export function MockTestPracticeClient({ test, questions, lessonTitles, guide = null }: Props) {
   useActivityTracker("mock", test.id);
 
   const groups = useMemo(() => buildGroups(test, questions), [test, questions]);
@@ -142,15 +146,33 @@ export function MockTestPracticeClient({ test, questions, lessonTitles }: Props)
   const correctCount = answered.filter((row) => row.isCorrect === true).length;
   const wrongCount = answered.filter((row) => row.isCorrect === false).length;
 
-  const startGroup = useCallback((key: string) => {
-    setGroupKey(key);
-    setIndex(0);
-    setAnswer(null);
-    setRevealed(false);
-    setFeedback(null);
-    setAnswered([]);
-    setPhase("run");
-  }, []);
+  const startGroup = useCallback(
+    (key: string, opts: { forceGuide?: boolean; skipGuide?: boolean } = {}) => {
+      setGroupKey(key);
+      setIndex(0);
+      setAnswer(null);
+      setRevealed(false);
+      setFeedback(null);
+      setAnswered([]);
+      // Тэмээ багшийн заавар: энэ төрлийг анх удаа хийж байгаа бол (эсвэл «Заавар» дарсан бол) эхлээд гарна.
+      const g = groups.find((item) => item.key === key);
+      const part = g ? findGuidePart(guide, g.skill, g.part) : null;
+      if (part && !opts.skipGuide) {
+        let seen = false;
+        try {
+          seen = window.localStorage.getItem(guidePartSeenKey(guide!.level, g!.skill, g!.part)) === "1";
+        } catch {
+          /* ignore */
+        }
+        if (opts.forceGuide || !seen) {
+          setPhase("guide");
+          return;
+        }
+      }
+      setPhase("run");
+    },
+    [groups, guide]
+  );
 
   const record = useCallback(
     (current: MockTestQuestionRow, value: string | null, isCorrect: boolean | null) => {
@@ -269,6 +291,28 @@ export function MockTestPracticeClient({ test, questions, lessonTitles }: Props)
     phase === "run" && revealed && feedback?.isCorrect === true && index + 1 < activeQuestions.length;
   useAutoAdvance(autoNext, index, goNext);
 
+  if (phase === "guide" && activeGroup && guide) {
+    const part = findGuidePart(guide, activeGroup.skill, activeGroup.part);
+    if (part) {
+      return (
+        <MobileAppShell activeTab="study" showBottomNav>
+          <div className="bs-mtp-wrap">
+            <button type="button" className="bs-mtp-back" onClick={() => setPhase("pick")}>
+              ← Хэсгүүд
+            </button>
+            <TemeePartGuide
+              key={activeGroup.key}
+              guide={guide}
+              part={part}
+              onSkip={() => startGroup(activeGroup.key, { skipGuide: true })}
+              onDone={() => startGroup(activeGroup.key, { skipGuide: true })}
+            />
+          </div>
+        </MobileAppShell>
+      );
+    }
+  }
+
   if (phase === "pick" || !activeGroup || !question) {
     const doneCount = groups.filter((g) => doneGroups[g.key]).length;
     const nextGroup = groups.find((g) => !doneGroups[g.key]) ?? groups[0];
@@ -326,9 +370,10 @@ export function MockTestPracticeClient({ test, questions, lessonTitles }: Props)
                     .filter((g) => g.skill === skill)
                     .map((group) => {
                       const done = Boolean(doneGroups[group.key]);
+                      const guidePart = findGuidePart(guide, group.skill, group.part);
                       return (
+                        <div key={group.key} className="bs-mtp-row-wrap">
                         <button
-                          key={group.key}
                           type="button"
                           className={`bs-mtp-row${done ? " bs-mtp-row--done" : ""}`}
                           onClick={() => startGroup(group.key)}
@@ -347,6 +392,16 @@ export function MockTestPracticeClient({ test, questions, lessonTitles }: Props)
                             ›
                           </span>
                         </button>
+                        {guidePart ? (
+                          <button
+                            type="button"
+                            className="bs-mtp-row-guide"
+                            onClick={() => startGroup(group.key, { forceGuide: true })}
+                          >
+                            🐫 Тэмээ багшийн заавар
+                          </button>
+                        ) : null}
+                        </div>
                       );
                     })}
                 </div>

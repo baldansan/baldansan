@@ -1,0 +1,45 @@
+/* Тэмээ багшийн шалгалтын заавар (temee-test-guide.tsx) — tm-* суурь дээр */
+.ttg-card{margin:16px 0 0;border-radius:18px;background:var(--bs-card);box-shadow:var(--bs-shadow);overflow:hidden}
+.ttg-card--open{padding:10px 12px 4px}
+.ttg-card-head{display:flex;align-items:center;gap:10px;width:100%;padding:12px 14px;border:0;background:transparent;text-align:left;cursor:pointer;font-family:inherit}
+.ttg-card-img{flex:none;width:48px;height:48px;object-fit:contain}
+.ttg-card-title{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ttg-card-title b{font-size:15px;font-weight:900;color:var(--bs-ink)}
+.ttg-card-title span{font-size:12.5px;font-weight:600;color:var(--bs-muted)}
+.ttg-card-body{padding:4px 14px 16px;border-top:1px solid var(--bs-line)}
+.ttg-sec{margin:14px 2px 6px;font-size:11.5px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--bs-muted)}
+.ttg-changes,.ttg-tips{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ttg-changes li{display:flex;gap:10px;font-size:14px;line-height:1.5;color:var(--bs-ink)}
+.ttg-changes li>span:first-child{flex:none;font-size:18px}
+.ttg-changes b{font-weight:900}
+.ttg-tips li{position:relative;padding-left:18px;font-size:14px;line-height:1.5;color:var(--bs-ink)}
+.ttg-tips li::before{content:"✓";position:absolute;left:0;color:var(--bs-green);font-weight:900}
+.ttg-parts{display:flex;flex-direction:column;gap:6px}
+.ttg-part{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border:1px solid var(--bs-line);border-radius:14px;background:var(--bs-card);text-align:left;cursor:pointer;font-family:inherit}
+.ttg-part.is-done{opacity:.75}
+.ttg-part-badge{flex:none;width:28px;height:28px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:var(--bs-green-50);color:var(--bs-green-700);font-size:13px;font-weight:900}
+.ttg-part.is-done .ttg-part-badge{background:var(--bs-green);color:#fff}
+.ttg-part-body{flex:1;min-width:0;display:flex;flex-direction:column}
+.ttg-part-title{font-size:14px;font-weight:800;color:var(--bs-ink)}
+.ttg-part-meta{font-size:12px;font-weight:600;color:var(--bs-muted)}
+
+.ttg .tm-title{font-size:21px}
+.ttg-q{margin:0 0 10px}
+.ttg-listen{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;padding:10px 14px;border:0;border-radius:12px;background:var(--bs-green);color:#fff;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.ttg-listen.is-on{opacity:.8}
+.ttg-stem{margin:0 0 10px;font-family:var(--bs-zh),var(--bs-ui);font-size:17px;font-weight:700;line-height:1.55;color:var(--bs-ink);white-space:pre-line}
+.ttg-opt{display:flex;align-items:center;gap:10px;font-size:16px;min-height:46px}
+.ttg-opt.is-picked{border-color:var(--bs-green)}
+.ttg-opt-key{flex:none;width:24px;height:24px;border-radius:7px;display:flex;align-items:center;justify-content:center;background:var(--bs-line);font-family:var(--bs-ui);font-size:12px;font-weight:900}
+.ttg-reveal{display:block;width:100%;min-height:46px;margin:4px 0 10px;border:1px dashed var(--bs-green);border-radius:14px;background:transparent;color:var(--bs-green-700);font-family:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.ttg-answer{margin:10px 0 0;padding:10px 12px;border-radius:14px;background:var(--bs-green-50)}
+.ttg-answer-label{margin:0;font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--bs-green-700)}
+.ttg-answer-text{margin:4px 0 0;font-family:var(--bs-zh),var(--bs-ui);font-size:17px;font-weight:800;line-height:1.5;color:var(--bs-ink);white-space:pre-line}
+.ttg-transcript{margin-top:8px;font-size:13px;color:var(--bs-muted)}
+.ttg-transcript summary{cursor:pointer;font-weight:700}
+.ttg-transcript pre{margin:6px 0 0;white-space:pre-wrap;font-family:var(--bs-zh),var(--bs-ui);font-size:14px;line-height:1.6;color:var(--bs-ink)}
+.ttg-steps{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:10px}
+.ttg-steps li{display:flex;gap:10px;font-size:15px;line-height:1.5;color:var(--bs-ink)}
+.ttg-step-n{flex:none;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--bs-green);color:#fff;font-size:13px;font-weight:900}
+.ttg-trap{display:flex;gap:10px;align-items:flex-start;margin:0 0 14px;padding:10px 12px;border-radius:14px;background:rgba(220,38,38,.08);font-size:14px;line-height:1.5;color:var(--bs-ink)}
+.ttg-trap-label{flex:none;padding:2px 8px;border-radius:8px;background:#dc2626;color:#fff;font-size:11px;font-weight:900;letter-spacing:.04em}
