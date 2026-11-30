@@ -116,7 +116,13 @@ export default function LessonPathPlayer({
    * Тэмээ багшийн дасгалын дараа номын (хуучин) дасгалыг «нэмэлт» болгож санал болгоно:
    * "temee" → Тэмээ багшийн дасгал, "offer" → нэмж хийх үү гэж асуух, "extra" → номын дасгал.
    */
-  const hasDictation = useMemo(() => lessonSupportsDictation(lessonId, lesson), [lessonId, lesson]);
+  // 听写 зөвхөн «Шинэ үгс» үеэ дуусгасан хүнд — үгээ үзээгүй байж сонсоод бичих нь хэцүү.
+  const hasDictation = useMemo(
+    () =>
+      lessonSupportsDictation(lessonId, lesson) &&
+      progress.completedStageIds.includes("vocabulary"),
+    [lessonId, lesson, progress.completedStageIds]
+  );
   const [practicePhase, setPracticePhase] = useState<"dictation" | "temee" | "offer" | "extra">(
     hasDictation ? "dictation" : "temee"
   );
