@@ -36,6 +36,7 @@ import { LessonPathHub } from "./lesson-path-hub";
 import { LessonPathWarmupStage } from "./lesson-path-warmup-stage";
 import { LessonPathQuizStage } from "./lesson-path-quiz-stage";
 import { LessonPathSummaryStage } from "./lesson-path-summary-stage";
+import LessonDictationStage, { lessonSupportsDictation } from "./lesson-dictation-stage";
 import { baldanLine } from "@/lib/temee/baldan-lines";
 import "./lesson-fresh.css";
 import VocabularyCard from "./modules/VocabularyCard";
@@ -115,7 +116,10 @@ export default function LessonPathPlayer({
    * Тэмээ багшийн дасгалын дараа номын (хуучин) дасгалыг «нэмэлт» болгож санал болгоно:
    * "temee" → Тэмээ багшийн дасгал, "offer" → нэмж хийх үү гэж асуух, "extra" → номын дасгал.
    */
-  const [practicePhase, setPracticePhase] = useState<"temee" | "offer" | "extra">("temee");
+  const hasDictation = useMemo(() => lessonSupportsDictation(lessonId, lesson), [lessonId, lesson]);
+  const [practicePhase, setPracticePhase] = useState<"dictation" | "temee" | "offer" | "extra">(
+    hasDictation ? "dictation" : "temee"
+  );
   /** Сорилын үе: "main" → үндсэн сорил, "offer" → номын сорил өгөх үү, "extra" → номын сорил. */
   const [quizPhase, setQuizPhase] = useState<"main" | "offer" | "extra">("main");
   /** Эх бичвэрийн үе: "before" → Балдан чиглүүлнэ, "read" → унших, "after" → ойлголт шалгах. */
@@ -219,14 +223,14 @@ export default function LessonPathPlayer({
         setPracticeFooter(null);
         practiceFooterActionRef.current = null;
       }
-      setPracticePhase("temee");
+      setPracticePhase(hasDictation ? "dictation" : "temee");
       setQuizPhase("main");
       setTextPhase("before");
       setActiveStage(stage);
       setView("stage");
       setLessonPathLastStage(lessonId, stage.id);
     },
-    [lessonId]
+    [lessonId, hasDictation]
   );
 
   const completeStage = useCallback(
@@ -432,6 +436,20 @@ export default function LessonPathPlayer({
           />
         );
       case "practice":
+        if (practicePhase === "dictation") {
+          return (
+            <LessonDictationStage
+              key="practice-dictation"
+              lessonId={lessonId}
+              lesson={lesson}
+              onDone={() => {
+                if (temee?.practice?.length) setPracticePhase("temee");
+                else if (pathPlan.practiceSource) setPracticePhase("extra");
+                else finishModuleStage();
+              }}
+            />
+          );
+        }
         if (temee?.practice?.length && practicePhase === "temee") {
           return (
             <TemeePracticePlayer
