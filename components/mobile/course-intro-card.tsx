@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { courseIntro } from "@/lib/course-intro";
 import { temeePoseSrc } from "@/lib/temee/poses";
+import { CoursePassportPanel } from "@/components/mobile/course-passport-panel";
 
 /**
  * Курсын хуудасны дээр гарах «Оршил» карт — Тэмээ багш номыг танилцуулна.
@@ -75,6 +76,8 @@ export function CourseIntroCard({ courseId }: { courseId: string }) {
               </li>
             ))}
           </ul>
+
+          <CoursePassportPanel courseId={courseId} />
 
           <p className="mt-4 text-xs font-extrabold uppercase tracking-wide text-[var(--app-muted)]">
             Хичээл бүр ингэж явна

@@ -1,0 +1,733 @@
+{
+ "xinhsk1": {
+  "level": 1,
+  "lessons": 15,
+  "wordsTotal": 328,
+  "levelWords": {
+   "covered": 285,
+   "total": 304
+  },
+  "lowerWords": 0,
+  "higherWords": 5,
+  "otherWords": 19,
+  "grammar": {
+   "covered": 15,
+   "total": 70,
+   "bookPoints": 49
+  },
+  "byLesson": [
+   {
+    "id": "xinhsk1-l01",
+    "words": 13,
+    "levelWords": 12,
+    "lowerWords": 0,
+    "higherWords": 0,
+    "otherWords": 1,
+    "grammar": 4
+   },
+   {
+    "id": "xinhsk1-l02",
+    "words": 15,
+    "levelWords": 15,
+    "lowerWords": 0,
+    "higherWords": 0,
+    "otherWords": 0,
+    "grammar": 4
+   },
+   {
+    "id": "xinhsk1-l03",
+    "words": 22,
+    "levelWords": 19,
+    "lowerWords": 0,
+    "higherWords": 0,
+    "otherWords": 3,
+    "grammar": 3
+   },
+   {
+    "id": "xinhsk1-l04",
+    "words": 21,
+    "levelWords": 20,
+    "lowerWords": 0,
+    "higherWords": 0,
+    "otherWords": 2,
+    "grammar": 4
+   },
+   {
+    "id": "xinhsk1-l05",
+    "words": 22,
+    "levelWords": 22,
+    "lowerWords": 0,
+    "higherWords": 0,
+    "otherWords": 1,
+    "grammar": 3
+   },
+   {
+    "id": "xinhsk1-l06",
+    "words": 23,
+    "levelWords": 20,
+    "lowerWords": 0,
+    "higherWords": 0,
+    "otherWords": 1,
+    "grammar": 4
+   },
+   {
+    "id": "xinhsk1-l07",
+    "words": 27,
+    "levelWords": 23,
+    "lowerWords": 0,
+    "higherWords": 0,
+    "otherWords": 1,
+    "grammar": 4
+   },
+   {
+    "id": "xinhsk1-l08",
+    "words": 24,
+    "levelWords": 18,
+    "lowerWords": 0,
+    "higherWords": 1,
+    "otherWords": 1,
+    "grammar": 3
+   },
+   {
+    "id": "xinhsk1-l09",
+    "words": 23,
+    "levelWords": 18,
+    "lowerWords": 0,
+    "higherWords": 0,
+    "otherWords": 2,
+    "grammar": 3
+   },
+   {
+    "id": "xinhsk1-l10",
+    "words": 23,
+    "levelWords": 20,
+    "lowerWords": 0,
+    "higherWords": 1,
+    "otherWords": 1,
+    "grammar": 3
+   },
+   {
+    "id": "xinhsk1-l11",
+    "words": 25,
+    "levelWords": 22,
+    "lowerWords": 0,
+    "higherWords": 0,
+    "otherWords": 1,
+    "grammar": 3
+   },
+   {
+    "id": "xinhsk1-l12",
+    "words": 23,
+    "levelWords": 23,
+    "lowerWords": 0,
+    "higherWords": 1,
+    "otherWords": 0,
+    "grammar": 3
+   },
+   {
+    "id": "xinhsk1-l13",
+    "words": 20,
+    "levelWords": 15,
+    "lowerWords": 0,
+    "higherWords": 0,
+    "otherWords": 2,
+    "grammar": 4
+   },
+   {
+    "id": "xinhsk1-l14",
+    "words": 27,
+    "levelWords": 25,
+    "lowerWords": 0,
+    "higherWords": 0,
+    "otherWords": 0,
+    "grammar": 3
+   },
+   {
+    "id": "xinhsk1-l15",
+    "words": 20,
+    "levelWords": 13,
+    "lowerWords": 0,
+    "higherWords": 2,
+    "otherWords": 3,
+    "grammar": 1
+   }
+  ]
+ },
+ "xinhsk2": {
+  "level": 2,
+  "lessons": 15,
+  "wordsTotal": 214,
+  "levelWords": {
+   "covered": 192,
+   "total": 207
+  },
+  "lowerWords": 0,
+  "higherWords": 8,
+  "otherWords": 13,
+  "grammar": {
+   "covered": 13,
+   "total": 78,
+   "bookPoints": 45
+  },
+  "byLesson": [
+   {
+    "id": "xinhsk2-l01",
+    "words": 15,
+    "levelWords": 13,
+    "lowerWords": 0,
+    "higherWords": 1,
+    "otherWords": 1,
+    "grammar": 3
+   },
+   {
+    "id": "xinhsk2-l02",
+    "words": 17,
+    "levelWords": 15,
+    "lowerWords": 0,
+    "higherWords": 0,
+    "otherWords": 2,
+    "grammar": 3
+   },
+   {
+    "id": "xinhsk2-l03",
+    "words": 15,
+    "levelWords": 15,
+    "lowerWords": 0,
+    "higherWords": 0,
+    "otherWords": 0,
+    "grammar": 3
+   },
+   {
+    "id": "xinhsk2-l04",
+    "words": 16,
+    "levelWords": 13,
+    "lowerWords": 0,
+    "higherWords": 2,
+    "otherWords": 1,
+    "grammar": 3
+   },
+   {
+    "id": "xinhsk2-l05",
+    "words": 18,
+    "levelWords": 16,
+    "lowerWords": 0,
+    "higherWords": 1,
+    "otherWords": 2,
+    "grammar": 3
+   },
+   {
+    "id": "xinhsk2-l06",
+    "words": 14,
+    "levelWords": 11,
+    "lowerWords": 0,
+    "higherWords": 1,
+    "otherWords": 1,
+    "grammar": 3
+   },
+   {
+    "id": "xinhsk2-l07",
+    "words": 15,
+    "levelWords": 14,
+    "lowerWords": 0,
+    "higherWords": 0,
+    "otherWords": 1,
+    "grammar": 3
+   },
+   {
+    "id": "xinhsk2-l08",
+    "words": 16,
+    "levelWords": 13,
+    "lowerWords": 0,
+    "higherWords": 0,
+    "otherWords": 3,
+    "grammar": 3
+   },
+   {
+    "id": "xinhsk2-l09",
+    "words": 13,
+    "levelWords": 14,
+    "lowerWords": 0,
+    "higherWords": 0,
+    "otherWords": 0,
+    "grammar": 3
+   },
+   {
+    "id": "xinhsk2-l10",
+    "words": 14,
+    "levelWords": 13,
+    "lowerWords": 0,
+    "higherWords": 0,
+    "otherWords": 0,
+    "grammar": 3
+   },
+   {
+    "id": "xinhsk2-l11",
+    "words": 13,
+    "levelWords": 13,
+    "lowerWords": 0,
+    "higherWords": 0,
+    "otherWords": 0,
+    "grammar": 3
+   },
+   {
+    "id": "xinhsk2-l12",
+    "words": 11,
+    "levelWords": 10,
+    "lowerWords": 0,
+    "higherWords": 0,
+    "otherWords": 1,
+    "grammar": 3
+   },
+   {
+    "id": "xinhsk2-l13",
+    "words": 13,
+    "levelWords": 10,
+    "lowerWords": 0,
+    "higherWords": 1,
+    "otherWords": 0,
+    "grammar": 3
+   },
+   {
+    "id": "xinhsk2-l14",
+    "words": 12,
+    "levelWords": 12,
+    "lowerWords": 0,
+    "higherWords": 1,
+    "otherWords": 0,
+    "grammar": 3
+   },
+   {
+    "id": "xinhsk2-l15",
+    "words": 12,
+    "levelWords": 10,
+    "lowerWords": 0,
+    "higherWords": 1,
+    "otherWords": 1,
+    "grammar": 3
+   }
+  ]
+ },
+ "xinhsk3": {
+  "level": 3,
+  "lessons": 18,
+  "wordsTotal": 490,
+  "levelWords": {
+   "covered": 452,
+   "total": 509
+  },
+  "lowerWords": 2,
+  "higherWords": 17,
+  "otherWords": 18,
+  "grammar": {
+   "covered": 45,
+   "total": 96,
+   "bookPoints": 63
+  },
+  "byLesson": [
+   {
+    "id": "xinhsk3-l01",
+    "words": 27,
+    "levelWords": 25,
+    "lowerWords": 0,
+    "higherWords": 0,
+    "otherWords": 2,
+    "grammar": 3
+   },
+   {
+    "id": "xinhsk3-l02",
+    "words": 28,
+    "levelWords": 27,
+    "lowerWords": 0,
+    "higherWords": 1,
+    "otherWords": 0,
+    "grammar": 3
+   },
+   {
+    "id": "xinhsk3-l03",
+    "words": 26,
+    "levelWords": 25,
+    "lowerWords": 0,
+    "higherWords": 0,
+    "otherWords": 1,
+    "grammar": 3
+   },
+   {
+    "id": "xinhsk3-l04",
+    "words": 27,
+    "levelWords": 25,
+    "lowerWords": 0,
+    "higherWords": 2,
+    "otherWords": 0,
+    "grammar": 3
+   },
+   {
+    "id": "xinhsk3-l05",
+    "words": 27,
+    "levelWords": 25,
+    "lowerWords": 0,
+    "higherWords": 0,
+    "otherWords": 2,
+    "grammar": 4
+   },
+   {
+    "id": "xinhsk3-l06",
+    "words": 27,
+    "levelWords": 24,
+    "lowerWords": 0,
+    "higherWords": 0,
+    "otherWords": 3,
+    "grammar": 3
+   },
+   {
+    "id": "xinhsk3-l07",
+    "words": 27,
+    "levelWords": 27,
+    "lowerWords": 0,
+    "higherWords": 0,
+    "otherWords": 0,
+    "grammar": 4
+   },
+   {
+    "id": "xinhsk3-l08",
+    "words": 28,
+    "levelWords": 26,
+    "lowerWords": 1,
+    "higherWords": 1,
+    "otherWords": 0,
+    "grammar": 4
+   },
+   {
+    "id": "xinhsk3-l09",
+    "words": 28,
+    "levelWords": 25,
+    "lowerWords": 0,
+    "higherWords": 1,
+    "otherWords": 2,
+    "grammar": 3
+   },
+   {
+    "id": "xinhsk3-l10",
+    "words": 28,
+    "levelWords": 28,
+    "lowerWords": 0,
+    "higherWords": 0,
+    "otherWords": 0,
+    "grammar": 3
+   },
+   {
+    "id": "xinhsk3-l11",
+    "words": 27,
+    "levelWords": 26,
+    "lowerWords": 0,
+    "higherWords": 0,
+    "otherWords": 1,
+    "grammar": 4
+   },
+   {
+    "id": "xinhsk3-l12",
+    "words": 27,
+    "levelWords": 25,
+    "lowerWords": 0,
+    "higherWords": 1,
+    "otherWords": 0,
+    "grammar": 4
+   },
+   {
+    "id": "xinhsk3-l13",
+    "words": 28,
+    "levelWords": 26,
+    "lowerWords": 0,
+    "higherWords": 1,
+    "otherWords": 2,
+    "grammar": 3
+   },
+   {
+    "id": "xinhsk3-l14",
+    "words": 27,
+    "levelWords": 27,
+    "lowerWords": 0,
+    "higherWords": 1,
+    "otherWords": 0,
+    "grammar": 3
+   },
+   {
+    "id": "xinhsk3-l15",
+    "words": 26,
+    "levelWords": 23,
+    "lowerWords": 0,
+    "higherWords": 1,
+    "otherWords": 2,
+    "grammar": 4
+   },
+   {
+    "id": "xinhsk3-l16",
+    "words": 26,
+    "levelWords": 21,
+    "lowerWords": 0,
+    "higherWords": 4,
+    "otherWords": 0,
+    "grammar": 4
+   },
+   {
+    "id": "xinhsk3-l17",
+    "words": 27,
+    "levelWords": 24,
+    "lowerWords": 1,
+    "higherWords": 2,
+    "otherWords": 0,
+    "grammar": 4
+   },
+   {
+    "id": "xinhsk3-l18",
+    "words": 29,
+    "levelWords": 23,
+    "lowerWords": 0,
+    "higherWords": 2,
+    "otherWords": 3,
+    "grammar": 4
+   }
+  ]
+ },
+ "xinhsk4a": {
+  "level": 4,
+  "lessons": 10,
+  "wordsTotal": 403,
+  "levelWords": {
+   "covered": 350,
+   "total": 1019
+  },
+  "lowerWords": 2,
+  "higherWords": 33,
+  "otherWords": 15,
+  "grammar": {
+   "covered": 35,
+   "total": 95,
+   "bookPoints": 40
+  },
+  "byLesson": [
+   {
+    "id": "xinhsk4a-l01",
+    "words": 40,
+    "levelWords": 39,
+    "lowerWords": 0,
+    "higherWords": 1,
+    "otherWords": 0,
+    "grammar": 4
+   },
+   {
+    "id": "xinhsk4a-l02",
+    "words": 37,
+    "levelWords": 36,
+    "lowerWords": 0,
+    "higherWords": 1,
+    "otherWords": 0,
+    "grammar": 4
+   },
+   {
+    "id": "xinhsk4a-l03",
+    "words": 42,
+    "levelWords": 32,
+    "lowerWords": 1,
+    "higherWords": 6,
+    "otherWords": 3,
+    "grammar": 4
+   },
+   {
+    "id": "xinhsk4a-l04",
+    "words": 39,
+    "levelWords": 37,
+    "lowerWords": 0,
+    "higherWords": 1,
+    "otherWords": 1,
+    "grammar": 4
+   },
+   {
+    "id": "xinhsk4a-l05",
+    "words": 44,
+    "levelWords": 33,
+    "lowerWords": 0,
+    "higherWords": 4,
+    "otherWords": 6,
+    "grammar": 4
+   },
+   {
+    "id": "xinhsk4a-l06",
+    "words": 39,
+    "levelWords": 37,
+    "lowerWords": 0,
+    "higherWords": 2,
+    "otherWords": 0,
+    "grammar": 4
+   },
+   {
+    "id": "xinhsk4a-l07",
+    "words": 39,
+    "levelWords": 34,
+    "lowerWords": 1,
+    "higherWords": 3,
+    "otherWords": 1,
+    "grammar": 4
+   },
+   {
+    "id": "xinhsk4a-l08",
+    "words": 40,
+    "levelWords": 34,
+    "lowerWords": 0,
+    "higherWords": 4,
+    "otherWords": 2,
+    "grammar": 4
+   },
+   {
+    "id": "xinhsk4a-l09",
+    "words": 40,
+    "levelWords": 38,
+    "lowerWords": 0,
+    "higherWords": 2,
+    "otherWords": 0,
+    "grammar": 4
+   },
+   {
+    "id": "xinhsk4a-l10",
+    "words": 43,
+    "levelWords": 30,
+    "lowerWords": 0,
+    "higherWords": 9,
+    "otherWords": 2,
+    "grammar": 4
+   }
+  ],
+  "combined": "xinhsk4"
+ },
+ "xinhsk4b": {
+  "level": 4,
+  "lessons": 10,
+  "wordsTotal": 413,
+  "levelWords": {
+   "covered": 354,
+   "total": 1019
+  },
+  "lowerWords": 1,
+  "higherWords": 38,
+  "otherWords": 18,
+  "grammar": {
+   "covered": 45,
+   "total": 95,
+   "bookPoints": 40
+  },
+  "byLesson": [
+   {
+    "id": "xinhsk4b-l11",
+    "words": 43,
+    "levelWords": 40,
+    "lowerWords": 0,
+    "higherWords": 1,
+    "otherWords": 2,
+    "grammar": 4
+   },
+   {
+    "id": "xinhsk4b-l12",
+    "words": 43,
+    "levelWords": 41,
+    "lowerWords": 0,
+    "higherWords": 1,
+    "otherWords": 1,
+    "grammar": 4
+   },
+   {
+    "id": "xinhsk4b-l13",
+    "words": 43,
+    "levelWords": 34,
+    "lowerWords": 0,
+    "higherWords": 7,
+    "otherWords": 2,
+    "grammar": 4
+   },
+   {
+    "id": "xinhsk4b-l14",
+    "words": 41,
+    "levelWords": 33,
+    "lowerWords": 0,
+    "higherWords": 5,
+    "otherWords": 3,
+    "grammar": 4
+   },
+   {
+    "id": "xinhsk4b-l15",
+    "words": 37,
+    "levelWords": 32,
+    "lowerWords": 0,
+    "higherWords": 5,
+    "otherWords": 0,
+    "grammar": 4
+   },
+   {
+    "id": "xinhsk4b-l16",
+    "words": 40,
+    "levelWords": 36,
+    "lowerWords": 0,
+    "higherWords": 4,
+    "otherWords": 0,
+    "grammar": 4
+   },
+   {
+    "id": "xinhsk4b-l17",
+    "words": 41,
+    "levelWords": 37,
+    "lowerWords": 0,
+    "higherWords": 3,
+    "otherWords": 1,
+    "grammar": 4
+   },
+   {
+    "id": "xinhsk4b-l18",
+    "words": 39,
+    "levelWords": 33,
+    "lowerWords": 0,
+    "higherWords": 4,
+    "otherWords": 1,
+    "grammar": 4
+   },
+   {
+    "id": "xinhsk4b-l19",
+    "words": 45,
+    "levelWords": 36,
+    "lowerWords": 0,
+    "higherWords": 4,
+    "otherWords": 4,
+    "grammar": 4
+   },
+   {
+    "id": "xinhsk4b-l20",
+    "words": 41,
+    "levelWords": 32,
+    "lowerWords": 1,
+    "higherWords": 4,
+    "otherWords": 4,
+    "grammar": 4
+   }
+  ],
+  "combined": "xinhsk4"
+ },
+ "xinhsk4": {
+  "level": 4,
+  "lessons": 20,
+  "wordsTotal": 816,
+  "levelWords": {
+   "covered": 702,
+   "total": 1019
+  },
+  "lowerWords": 3,
+  "higherWords": 71,
+  "otherWords": 33,
+  "grammar": {
+   "covered": 64,
+   "total": 95,
+   "bookPoints": 80
+  },
+  "byLesson": [],
+  "parts": [
+   "xinhsk4a",
+   "xinhsk4b"
+  ]
+ }
+}
