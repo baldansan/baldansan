@@ -130,11 +130,13 @@ export function TemeePartGuide({
   part,
   onDone,
   onSkip,
+  doneLabel = "Жинхэнэ асуултууд руу →",
 }: {
   guide: TestGuide;
   part: TestGuidePart;
   onDone: () => void;
   onSkip?: () => void;
+  doneLabel?: string;
 }) {
   const [screen, setScreen] = useState<0 | 1 | 2>(0);
   const [exampleReveal, setExampleReveal] = useState(false);
@@ -249,7 +251,7 @@ export function TemeePartGuide({
               ←
             </button>
             <button type="button" className="tm-nav-next" onClick={finish} disabled={!reveal}>
-              Жинхэнэ асуултууд руу →
+              {doneLabel}
             </button>
           </div>
           {!reveal ? <p className="tm-nav-hint">Эхлээд хариулаад үз.</p> : null}
@@ -289,6 +291,7 @@ export function TemeeTestGuideCard({ guide }: { guide: TestGuide }) {
           guide={guide}
           part={activePart}
           onSkip={() => setActivePart(null)}
+          doneLabel={nextPart ? "Дараагийн төрөл →" : "Болсон, шалгалт руу →"}
           onDone={() => {
             setSeen((s) => ({ ...s, [`${activePart.skill}:${activePart.part}`]: true }));
             setActivePart(nextPart);
