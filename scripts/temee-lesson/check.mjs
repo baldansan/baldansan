@@ -35,7 +35,7 @@ for (const file of readdirSync(DIR).filter((f) => f.endsWith(".json") && !f.star
   if (`${id}.json` !== file) err(`lessonId (${id}) файлын нэртэй таарахгүй`);
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) err("lessonId зөвхөн жижиг латин үсэг, тоо, зураас байна");
   if (L.status !== "draft" && L.status !== "live") err('status нь "draft" эсвэл "live" байх ёстой');
-  if (!L.intro_mn || L.intro_mn.length > 260) err("intro_mn байхгүй эсвэл хэт урт (2–3 өгүүлбэр)");
+  if (!L.intro_mn || L.intro_mn.length > 900) err("intro_mn байхгүй эсвэл хэт урт (номын 目标 + 2–3 өгүүлбэр, ≤900)");
 
   const screens = new Map();
   const sections = [L.teach, L.sounds].filter(Boolean);
