@@ -16,6 +16,7 @@ import {
 } from "@/lib/lesson/lesson-path-reflection";
 import { coursePath } from "@/lib/content";
 import { lessonPreviewPath } from "@/lib/lesson-publish";
+import { courseFinishSuggestion } from "@/lib/hsk/hsk30-mock-for-course";
 import { saveLessonWordsBatch } from "@/lib/supabase/saved-words";
 import { SavedWordsHint } from "@/components/review/saved-words-hint";
 import { markTodayHanzi } from "@/lib/today/today-path";
@@ -175,13 +176,19 @@ export function LessonPathSummaryStage({
     }
   }
 
+  const finish = nextLessonId ? null : courseFinishSuggestion(courseId);
+
   const nextHref = nextLessonId
     ? lessonPreviewPath(nextLessonId, { adminPreview, subpath: "watch" })
-    : coursePath(courseId);
+    : finish
+      ? finish.href
+      : coursePath(courseId);
 
   const nextLabel = nextLessonId
     ? "Дараагийн хичээл рүү →"
-    : "Курс руу буцах →";
+    : finish
+      ? finish.label
+      : "Курс руу буцах →";
 
   return (
     <div className="bs-path-summary">
@@ -371,9 +378,24 @@ export function LessonPathSummaryStage({
 
       <LessonDifficultyFeedback lessonId={lessonId} />
 
+      {finish?.kind === "mock" ? (
+        <div className="bs-path-finish-card">
+          <p className="bs-path-finish-kicker">Ном дууслаа 🎉</p>
+          <p className="bs-path-finish-text">
+            Одоо HSK {finish.level} 3.0 загвар шалгалтаар мэдлэгээ хэмж. Буруу хариулсан асуулт бүр
+            холбогдох хичээл рүүгээ буцааж өгнө.
+          </p>
+        </div>
+      ) : null}
+
       <Link href={nextHref} className="bs-cta bs-path-summary-next">
         {nextLabel}
       </Link>
+      {finish ? (
+        <Link href={coursePath(courseId)} className="bs-path-finish-back">
+          Курс руу буцах
+        </Link>
+      ) : null}
     </div>
   );
 }

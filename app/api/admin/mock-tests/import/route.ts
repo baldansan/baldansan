@@ -161,6 +161,7 @@ const PATCHABLE = new Set([
   "stem",
   "options",
   "correct_answer",
+  "target_lesson_id",
 ]);
 
 async function patchQuestions(supabase: Client, raw: unknown) {

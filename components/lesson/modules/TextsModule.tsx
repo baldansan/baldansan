@@ -11,6 +11,7 @@ import { CommonSayingCard } from "@/components/lesson/modules/CommonSayingCard";
 import { WritingSampleCard } from "@/components/lesson/modules/WritingSampleCard";
 import { resolveLessonPackagePlayableUrl } from "@/lib/lesson/package-audio-resolve";
 import { speakText, stopSpeaking } from "@/lib/tts/speech";
+import { playChineseWordAudio } from "@/lib/tts/play-chinese-word-audio";
 import {
   buildSentenceTimeWindows,
   findActiveSentenceIndex,
@@ -116,6 +117,23 @@ export default function TextsModule({
     audio.stopIf(trackId);
     stopTts();
   }, [audio, trackId, stopTts]);
+
+  /**
+   * «Өөрөө хэлж үз»-д багшийн дуу: хадмалын цаг байвал 课文 аудионы тэр хэсгийг,
+   * үгүй бол өгүүлбэрийг TTS-ээр уншина.
+   */
+  const sentenceTeacher = useCallback(
+    async (si: number, zh: string) => {
+      const win = sentenceWindows?.[si];
+      if (src && win && !fileFailed && win.end > win.start) {
+        audio.stopIf(trackId);
+        const ok = await playAudioSegment(src, win.start, win.end, speed);
+        if (ok) return;
+      }
+      await playChineseWordAudio(zh, speed);
+    },
+    [sentenceWindows, src, fileFailed, audio, trackId, speed]
+  );
 
   async function playAudio() {
     if (useTts || !src) {
@@ -229,6 +247,7 @@ export default function TextsModule({
             vocabulary={lesson.vocabulary}
             activeSentenceIndex={playing ? activeSentence : null}
             lessonId={lessonId}
+            sentenceTeacher={sentenceTeacher}
           />
         </>
       ) : null}
@@ -254,4 +273,45 @@ export default function TextsModule({
       </div>
     </div>
   );
+}
+
+/** Аудио файлын [start,end) хэсгийг тоглуулна — «өөрөө хэлж үз»-ийн багшийн дуу. */
+function playAudioSegment(src: string, start: number, end: number, rate = 1): Promise<boolean> {
+  return new Promise((resolve) => {
+    const el = new Audio(src);
+    el.preload = "auto";
+    el.playbackRate = rate;
+    let done = false;
+    const finish = (ok: boolean) => {
+      if (done) return;
+      done = true;
+      el.pause();
+      el.removeAttribute("src");
+      resolve(ok);
+    };
+    el.addEventListener("timeupdate", () => {
+      if (el.currentTime >= end - 0.05) finish(true);
+    });
+    el.addEventListener("ended", () => finish(true));
+    el.addEventListener("error", () => finish(false));
+    el.addEventListener("loadedmetadata", () => {
+      try {
+        el.currentTime = Math.max(0, start);
+      } catch {
+        /* үл тооно */
+      }
+    });
+    el.play()
+      .then(() => {
+        if (el.readyState >= 1) {
+          try {
+            el.currentTime = Math.max(0, start);
+          } catch {
+            /* үл тооно */
+          }
+        }
+      })
+      .catch(() => finish(false));
+    window.setTimeout(() => finish(true), Math.max(1000, ((end - start) / rate) * 1000 + 4000));
+  });
 }

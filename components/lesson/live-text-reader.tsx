@@ -18,6 +18,7 @@ import { MnGrammarTermText } from "@/components/lesson/mn-grammar-term-text";
 import { coalesceSentenceTokens } from "@/lib/lesson/coalesce-text-tokens";
 import "@/components/lesson/lesson-fresh.css";
 import { playChineseWordAudio } from "@/lib/tts/play-chinese-word-audio";
+import { VoiceCompare } from "@/components/speech/voice-compare";
 import {
   loadTextReaderShowMn,
   loadTextReaderShowPinyin,
@@ -57,6 +58,8 @@ type Props = {
   activeSentenceIndex?: number | null;
   /** Ойлголтын асуултын (text.exercises) аналитикт — байхгүй бол асуулт харуулахгүй. */
   lessonId?: string;
+  /** «Өөрөө хэлж үз» — мөрийн багшийн дууг тоглуулагч (байхгүй бол TTS). */
+  sentenceTeacher?: (si: number, zh: string) => Promise<unknown>;
 };
 
 /** Текст бүрийн ойлголтын асуулт — grammar-ийн choice/judge UI-г дахин ашиглана. */
@@ -93,6 +96,7 @@ export function LiveTextReader({
   vocabulary = [],
   activeSentenceIndex = null,
   lessonId,
+  sentenceTeacher,
 }: Props) {
   const vocabByZh = useMemo(() => buildVocabMap(vocabulary), [vocabulary]);
   const vocabWords = useMemo(() => [...vocabByZh.keys()], [vocabByZh]);
@@ -102,6 +106,8 @@ export function LiveTextReader({
   const [showMn, setShowMn] = useState(true);
   const [prefsReady, setPrefsReady] = useState(false);
   const [openNotes, setOpenNotes] = useState<Set<number>>(() => new Set());
+  /** Аль мөрийн «Өөрөө хэлж үз» нээлттэй вэ (нэг удаад нэг). */
+  const [openSay, setOpenSay] = useState<number | null>(null);
   const [pickedWord, setPickedWord] = useState<WordTapPayload | null>(null);
   const [wordTapAnchor, setWordTapAnchor] = useState<WordTapAnchorRect | null>(
     null
@@ -290,7 +296,43 @@ export function LiveTextReader({
           </div>
         ) : null}
         {renderSentenceNote(sentence, si, hasNote, noteOpen)}
+        {renderSentenceSay(sentence, si)}
       </div>
+    );
+  }
+
+  /** «🎤 Хэлж үз» — мөр бүрийн доор; дарахад бичээд багшийнхтай зэрэгцүүлж сонсох хэсэг нээгдэнэ. */
+  function renderSentenceSay(sentence: HskPackageTextSentence, si: number) {
+    const zh = (sentence.zh ?? "").replace(/^[^:：]{1,24}[:：]\s*/, "").trim();
+    if (!zh) return null;
+    const open = openSay === si;
+    const label = zh.length > 14 ? `${zh.slice(0, 14)}…` : zh;
+    return (
+      <>
+        <button
+          type="button"
+          className={`bs-txt-say-toggle${open ? " is-on" : ""}`}
+          onClick={() => setOpenSay(open ? null : si)}
+          aria-expanded={open}
+        >
+          <span aria-hidden>🎤</span>
+          {open ? "Хаах" : "Хэлж үз"}
+        </button>
+        {open ? (
+          <VoiceCompare
+            key={`say-${text.id}-${si}`}
+            className="bs-txt-say"
+            targets={[
+              {
+                label,
+                urls: [],
+                teacher: () =>
+                  sentenceTeacher ? sentenceTeacher(si, zh) : playChineseWordAudio(zh),
+              },
+            ]}
+          />
+        ) : null}
+      </>
     );
   }
 

@@ -488,3 +488,9 @@
 .bs-hanzi-prompt-chars span{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;background:var(--bs-green-50,#f1ebfc);color:var(--bs-ink);font-size:26px;font-weight:700}
 .bs-hanzi-prompt-chars em{align-self:center;font-style:normal;font-size:13px;font-weight:800;color:var(--bs-ink-2)}
 .bs-hanzi-prompt-skip{margin-top:12px;padding:10px;width:100%;border:0;background:transparent;font-family:inherit;font-size:14px;font-weight:800;color:var(--bs-ink-2);text-decoration:underline;cursor:pointer}
+
+/* Номын төгсгөл → HSK 3.0 загвар шалгалт */
+.bs-path-finish-card{margin:8px 4px 4px;padding:14px 16px;border-radius:16px;background:var(--bs-card);box-shadow:var(--bs-shadow)}
+.bs-path-finish-kicker{margin:0 0 4px;font-size:12px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--bs-green)}
+.bs-path-finish-text{margin:0;font-size:14.5px;font-weight:600;line-height:1.45;color:var(--bs-ink)}
+.bs-path-finish-back{display:block;margin:-10px 4px 20px;text-align:center;font-size:13.5px;font-weight:700;color:var(--bs-muted);text-decoration:none}
