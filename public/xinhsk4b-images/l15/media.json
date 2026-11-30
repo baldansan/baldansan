@@ -1,0 +1,60 @@
+{
+ "images": [
+  {
+   "id": "hero",
+   "file": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l15/l15-hero.webp",
+   "url": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l15/l15-hero.webp",
+   "title": "15-р хичээл",
+   "role": "hero",
+   "section": "teacher-intro"
+  },
+  {
+   "id": "l15-w1",
+   "file": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l15/l15-w1.webp",
+   "url": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l15/l15-w1.webp",
+   "title": "工厂 gōngchǎng — үйлдвэр",
+   "role": "illustration",
+   "section": "warmup"
+  },
+  {
+   "id": "l15-w2",
+   "file": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l15/l15-w2.webp",
+   "url": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l15/l15-w2.webp",
+   "title": "镜子 jìngzi — толь",
+   "role": "illustration",
+   "section": "warmup"
+  },
+  {
+   "id": "l15-w3",
+   "file": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l15/l15-w3.webp",
+   "url": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l15/l15-w3.webp",
+   "title": "理发 lǐfà — үс засуулах",
+   "role": "illustration",
+   "section": "warmup"
+  },
+  {
+   "id": "l15-w4",
+   "file": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l15/l15-w4.webp",
+   "url": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l15/l15-w4.webp",
+   "title": "面试 miànshì — ярилцлага (ажлын)",
+   "role": "illustration",
+   "section": "warmup"
+  },
+  {
+   "id": "l15-w5",
+   "file": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l15/l15-w5.webp",
+   "url": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l15/l15-w5.webp",
+   "title": "短信 duǎnxìn — богино мессеж",
+   "role": "illustration",
+   "section": "warmup"
+  },
+  {
+   "id": "l15-w6",
+   "file": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l15/l15-w6.webp",
+   "url": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l15/l15-w6.webp",
+   "title": "毕业生 bìyèshēng — төгсөгч",
+   "role": "illustration",
+   "section": "warmup"
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "images": [
+  {
+   "id": "hero",
+   "file": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l17/l17-hero.webp",
+   "url": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l17/l17-hero.webp",
+   "title": "17-р хичээл",
+   "role": "hero",
+   "section": "teacher-intro"
+  },
+  {
+   "id": "l17-w1",
+   "file": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l17/l17-w1.webp",
+   "url": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l17/l17-w1.webp",
+   "title": "酸奶 suānnǎi — тараг",
+   "role": "illustration",
+   "section": "warmup"
+  },
+  {
+   "id": "l17-w2",
+   "file": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l17/l17-w2.webp",
+   "url": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l17/l17-w2.webp",
+   "title": "饼干 bǐnggān — жигнэмэг",
+   "role": "illustration",
+   "section": "warmup"
+  },
+  {
+   "id": "l17-w3",
+   "file": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l17/l17-w3.webp",
+   "url": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l17/l17-w3.webp",
+   "title": "果汁 guǒzhī — жимсний шүүс",
+   "role": "illustration",
+   "section": "warmup"
+  },
+  {
+   "id": "l17-w4",
+   "file": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l17/l17-w4.webp",
+   "url": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l17/l17-w4.webp",
+   "title": "教练 jiàoliàn — дасгалжуулагч",
+   "role": "illustration",
+   "section": "warmup"
+  },
+  {
+   "id": "l17-w5",
+   "file": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l17/l17-w5.webp",
+   "url": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l17/l17-w5.webp",
+   "title": "操场 cāochǎng — спортын талбай",
+   "role": "illustration",
+   "section": "warmup"
+  },
+  {
+   "id": "l17-w6",
+   "file": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l17/l17-w6.webp",
+   "url": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l17/l17-w6.webp",
+   "title": "健身房 jiànshēnfáng — фитнес заал",
+   "role": "illustration",
+   "section": "warmup"
+  }
+ ]
+}

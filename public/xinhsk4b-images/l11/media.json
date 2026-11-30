@@ -1,0 +1,60 @@
+{
+ "images": [
+  {
+   "id": "hero",
+   "file": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l11/l11-hero.webp",
+   "url": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l11/l11-hero.webp",
+   "title": "11-р хичээл",
+   "role": "hero",
+   "section": "teacher-intro"
+  },
+  {
+   "id": "l11-w1",
+   "file": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l11/l11-w1.webp",
+   "url": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l11/l11-w1.webp",
+   "title": "分数 fēnshù — оноо",
+   "role": "illustration",
+   "section": "warmup"
+  },
+  {
+   "id": "l11-w2",
+   "file": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l11/l11-w2.webp",
+   "url": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l11/l11-w2.webp",
+   "title": "资料 zīliào — материал, баримт",
+   "role": "illustration",
+   "section": "warmup"
+  },
+  {
+   "id": "l11-w3",
+   "file": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l11/l11-w3.webp",
+   "url": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l11/l11-w3.webp",
+   "title": "自学 zìxué — өөрөө сурах",
+   "role": "illustration",
+   "section": "warmup"
+  },
+  {
+   "id": "l11-w4",
+   "file": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l11/l11-w4.webp",
+   "url": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l11/l11-w4.webp",
+   "title": "钢琴 gāngqín — төгөлдөр хуур",
+   "role": "illustration",
+   "section": "warmup"
+  },
+  {
+   "id": "l11-w5",
+   "file": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l11/l11-w5.webp",
+   "url": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l11/l11-w5.webp",
+   "title": "网页 wǎngyè — вэб хуудас",
+   "role": "illustration",
+   "section": "warmup"
+  },
+  {
+   "id": "l11-w6",
+   "file": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l11/l11-w6.webp",
+   "url": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l11/l11-w6.webp",
+   "title": "家长 jiāzhǎng — эцэг эх",
+   "role": "illustration",
+   "section": "warmup"
+  }
+ ]
+}

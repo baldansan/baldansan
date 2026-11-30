@@ -1,0 +1,60 @@
+{
+ "images": [
+  {
+   "id": "hero",
+   "file": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l12/l12-hero.webp",
+   "url": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l12/l12-hero.webp",
+   "title": "12-р хичээл",
+   "role": "hero",
+   "section": "teacher-intro"
+  },
+  {
+   "id": "l12-w1",
+   "file": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l12/l12-w1.webp",
+   "url": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l12/l12-w1.webp",
+   "title": "打折 dǎzhé — хямдрал",
+   "role": "illustration",
+   "section": "warmup"
+  },
+  {
+   "id": "l12-w2",
+   "file": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l12/l12-w2.webp",
+   "url": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l12/l12-w2.webp",
+   "title": "毛衣 máoyī — ноосон цамц",
+   "role": "illustration",
+   "section": "warmup"
+  },
+  {
+   "id": "l12-w3",
+   "file": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l12/l12-w3.webp",
+   "url": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l12/l12-w3.webp",
+   "title": "鼻子 bízi — хамар",
+   "role": "illustration",
+   "section": "warmup"
+  },
+  {
+   "id": "l12-w4",
+   "file": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l12/l12-w4.webp",
+   "url": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l12/l12-w4.webp",
+   "title": "勇敢 yǒnggǎn — зоригтой",
+   "role": "illustration",
+   "section": "warmup"
+  },
+  {
+   "id": "l12-w5",
+   "file": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l12/l12-w5.webp",
+   "url": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l12/l12-w5.webp",
+   "title": "脱 tuō — тайлах (хувцас)",
+   "role": "illustration",
+   "section": "warmup"
+  },
+  {
+   "id": "l12-w6",
+   "file": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l12/l12-w6.webp",
+   "url": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l12/l12-w6.webp",
+   "title": "伤心 shāngxīn — гуньсан, сэтгэл шаналсан",
+   "role": "illustration",
+   "section": "warmup"
+  }
+ ]
+}

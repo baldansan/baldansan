@@ -1,0 +1,60 @@
+{
+ "images": [
+  {
+   "id": "hero",
+   "file": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l16/l16-hero.webp",
+   "url": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l16/l16-hero.webp",
+   "title": "16-р хичээл",
+   "role": "hero",
+   "section": "teacher-intro"
+  },
+  {
+   "id": "l16-w1",
+   "file": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l16/l16-w1.webp",
+   "url": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l16/l16-w1.webp",
+   "title": "时间表 shíjiānbiǎo — цагийн хуваарь",
+   "role": "illustration",
+   "section": "warmup"
+  },
+  {
+   "id": "l16-w2",
+   "file": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l16/l16-w2.webp",
+   "url": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l16/l16-w2.webp",
+   "title": "观看 guānkàn — үзэх",
+   "role": "illustration",
+   "section": "warmup"
+  },
+  {
+   "id": "l16-w3",
+   "file": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l16/l16-w3.webp",
+   "url": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l16/l16-w3.webp",
+   "title": "增加 zēngjiā — нэмэгдэх",
+   "role": "illustration",
+   "section": "warmup"
+  },
+  {
+   "id": "l16-w4",
+   "file": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l16/l16-w4.webp",
+   "url": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l16/l16-w4.webp",
+   "title": "早晨 zǎochen — өглөө эрт",
+   "role": "illustration",
+   "section": "warmup"
+  },
+  {
+   "id": "l16-w5",
+   "file": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l16/l16-w5.webp",
+   "url": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l16/l16-w5.webp",
+   "title": "旅行 lǚxíng — аялах",
+   "role": "illustration",
+   "section": "warmup"
+  },
+  {
+   "id": "l16-w6",
+   "file": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l16/l16-w6.webp",
+   "url": "https://surtsgaay.buunduu.mn/xinhsk4b-images/l16/l16-w6.webp",
+   "title": "失望 shīwàng — урам хугарах",
+   "role": "illustration",
+   "section": "warmup"
+  }
+ ]
+}
