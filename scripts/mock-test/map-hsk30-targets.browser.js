@@ -7,8 +7,12 @@ window.mapHsk30Targets = async function (testIds, { dry = true, minScore = 2 } =
   const report = {};
   for (const testId of testIds) {
     const level = testId.match(/^M(\d)/)?.[1];
-    const lessons = index[level];
-    if (!lessons) {
+    // Тухайн түвшин + доод түвшний бүх хичээл нэр дэвшинэ (тухайн түвшний хичээл давуу).
+    const lessons = {};
+    for (let lv = 1; lv <= Number(level); lv++) {
+      for (const [lid, words] of Object.entries(index[lv] ?? {})) lessons[lid] = { words, own: lv === Number(level) };
+    }
+    if (!Object.keys(lessons).length) {
       report[testId] = "түвшин байхгүй";
       continue;
     }
@@ -29,19 +33,20 @@ window.mapHsk30Targets = async function (testIds, { dry = true, minScore = 2 } =
       let best = null;
       let bestScore = 0;
       let second = 0;
-      for (const [lid, words] of Object.entries(lessons)) {
+      for (const [lid, { words, own }] of Object.entries(lessons)) {
         let score = 0;
         for (const w of words) {
           if (w.length < 2) continue;
           if (text.includes(w)) score += w.length >= 3 ? 2 : 1;
         }
+        if (own) score *= 1.25;
         if (score > bestScore) {
           second = bestScore;
           bestScore = score;
           best = lid;
         } else if (score > second) second = score;
       }
-      if (best && bestScore >= minScore) patch.push({ q_no: q.q_no, target_lesson_id: best, _score: bestScore, _second: second });
+      if (best && bestScore >= minScore && (bestScore > second || bestScore >= 4)) patch.push({ q_no: q.q_no, target_lesson_id: best, _score: bestScore, _second: second });
       else unmatched.push(q.q_no);
     }
     report[testId] = { total: rows.length, mapped: patch.length, unmatched };
