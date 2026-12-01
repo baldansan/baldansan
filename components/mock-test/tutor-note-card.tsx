@@ -7,6 +7,7 @@ import { useUiLocale } from "@/lib/i18n/ui-locale";
 import { replayPracticeAudio } from "@/lib/mock-test/practice-audio-store";
 import { isTutorKeyLine, type TutorNote } from "@/lib/mock-test/tutor-note";
 import type { MockTestQuestionRow } from "@/lib/mock-test/types";
+import { temeePoseSrc } from "@/lib/temee/poses";
 
 /**
  * «🎓 Багшийн тайлбар» (私教讲解) — асуулт бүрийн бүтэцтэй тайлбар.
@@ -320,6 +321,22 @@ export function TutorNoteCard({
 
   return (
     <div className={`bs-tn bs-tn--${tone}`}>
+      {note.say ? (
+        <>
+          <p className="bs-tn-head bs-tn-head--temee">{tr(locale, "🐫 Тэмээ багшийн тайлбар")}</p>
+          <div className="bs-tn-say">
+            {/* eslint-disable-next-line @next/next/no-img-element -- жижиг статик зураг */}
+            <img
+              src={temeePoseSrc(isCorrect === true ? "thumbsup" : isCorrect === false ? "encourage" : "teach", "sm")}
+              alt=""
+              className="bs-tn-say-img"
+            />
+            <p className="bs-tn-say-bubble" translate="no">
+              {note.say}
+            </p>
+          </div>
+        </>
+      ) : (
       <p className="bs-tn-head">
         {tr(locale, "🎓 Багшийн тайлбар")}
         {locale !== "zh" ? (
@@ -328,6 +345,7 @@ export function TutorNoteCard({
           </span>
         ) : null}
       </p>
+      )}
 
       <div className="bs-tn-verdict">
         <p className="bs-tn-verdict-title">{headline}</p>

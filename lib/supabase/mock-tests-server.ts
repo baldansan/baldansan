@@ -14,6 +14,7 @@ import {
 } from "@/lib/mock-test/hsk-scoring";
 import { scoreResultFromSavedResponses } from "@/lib/mock-test/scoring";
 import { mapQuestion } from "@/lib/mock-test/map-question";
+import { withTemeeNotes } from "@/lib/mock-test/temee-test-notes";
 import type {
   MockTestQuestionRow,
   MockTestRow,
@@ -218,13 +219,13 @@ export async function fetchMockTestQuestions(testId: string): Promise<MockTestQu
   if (!hasServerSupabaseConfig) return [];
   try {
     const cached = await fetchMockTestQuestionsCached(testId);
-    if (cached.length > 0) return cached;
+    if (cached.length > 0) return withTemeeNotes(cached);
   } catch {
     // кэш ажиллахгүй бол шууд уншина
   }
   const client = await createServerSupabaseClient();
   if (!client) return [];
-  return fetchMockTestQuestionsWith(client, testId);
+  return withTemeeNotes(await fetchMockTestQuestionsWith(client, testId));
 }
 
 /** Олон тестээс сонгосон асуултуудыг id-ээр татна (өдрийн сонсгол, алдааны дэвтэр). */
@@ -241,7 +242,7 @@ export async function fetchMockTestQuestionsByIds(
     .in("id", ids);
 
   if (error || !data) return [];
-  return data.map((row) => mapQuestion(row as Record<string, unknown>));
+  return withTemeeNotes(data.map((row) => mapQuestion(row as Record<string, unknown>)));
 }
 
 /**

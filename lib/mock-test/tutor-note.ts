@@ -21,6 +21,8 @@ export type TutorWord = {
 };
 
 export type TutorNote = {
+  /** Тэмээ багшийн эхний үг — асуултад яаж хандахыг заана (mn). Байвал карт Тэмээ багшийн дүрээр гарна. */
+  say?: string;
   /** Сонсгол: юу гэж хэлсэн, мөр мөрөөр. */
   transcript?: TutorTranscriptLine[];
   /** Хариултыг шийдсэн нэг өгүүлбэр/хэллэг (zh). */
@@ -154,6 +156,11 @@ export function parseTutorNote(input: unknown): TutorNote | null {
     if (typeof raw.trap !== "string") return null;
     const trap = optionalText(raw.trap);
     if (trap) note.trap = trap;
+  }
+  if (raw.say != null) {
+    if (typeof raw.say !== "string") return null;
+    const say = optionalText(raw.say);
+    if (say) note.say = say;
   }
   if (raw.tip != null) {
     if (typeof raw.tip !== "string") return null;

@@ -1197,6 +1197,10 @@ html.bs-bichleg-fs-root,html.bs-bichleg-fs-root body{overflow:hidden}
 .bs-tn--pending{border-color:#f5d9ac}
 .bs-tn-head{display:flex;align-items:center;gap:6px;margin:0;font-size:12px;font-weight:900;letter-spacing:.03em;text-transform:uppercase;color:var(--bs-green-700)}
 .bs-tn-head-zh{margin-left:auto;font-size:12px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--bs-muted)}
+.bs-tn-head--temee{color:var(--bs-purple-700,#5b2bd6)}
+.bs-tn-say{display:flex;align-items:flex-end;gap:8px;margin:8px 0 2px}
+.bs-tn-say-img{flex:none;width:60px;height:60px;object-fit:contain}
+.bs-tn-say-bubble{flex:1;min-width:0;margin:0;padding:10px 12px;border-radius:16px 16px 16px 5px;background:var(--bs-card);box-shadow:0 2px 8px rgba(80,40,160,.10);font-size:15px;font-weight:700;line-height:1.45;color:var(--bs-ink)}
 .bs-tn-verdict{margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--bs-card);border:1px solid var(--bs-line)}
 .bs-tn--ok .bs-tn-verdict{background:#F4F0FB;border-color:#D9C8FF}
 .bs-tn--bad .bs-tn-verdict{background:#fef6f6;border-color:#f3c0c0}
