@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { readDailyStreak } from "@/lib/mock-test/daily-streak";
 import { temeePoseSrc } from "@/lib/temee/poses";
 
 const LEVEL_KEY = "bs-hsk-daily-level";
@@ -59,6 +60,7 @@ export function HskDailyPicker() {
   const [saved, setSaved] = useState<number | null>(null);
   const [examDate, setExamDate] = useState("");
   const [minDate, setMinDate] = useState("");
+  const [streak, setStreak] = useState<{ count: number; doneToday: boolean }>({ count: 0, doneToday: false });
   useEffect(() => {
     try {
       const value = Number(window.localStorage.getItem(LEVEL_KEY));
@@ -67,6 +69,7 @@ export function HskDailyPicker() {
       else setSaved(levelFromCourse());
       setExamDate(window.localStorage.getItem(EXAM_DATE_KEY) ?? "");
       setMinDate(todayIso());
+      setStreak(readDailyStreak());
       /* eslint-enable react-hooks/set-state-in-effect */
     } catch {
       /* ignore */
@@ -102,6 +105,13 @@ export function HskDailyPicker() {
           тайлбарлаж өгнө. 5 минут л болно.
         </p>
       </div>
+
+      {streak.count > 0 ? (
+        <p className="bs-hskdaily-streak">
+          🔥 {streak.count} өдөр дараалан
+          {streak.doneToday ? " · өнөөдрийнхөө хийсэн ✓" : " · өнөөдрийнхөө хийгээгүй байна"}
+        </p>
+      ) : null}
 
       {saved && savedLabel ? (
         <Link href={`/review/hsk-daily?level=${saved}`} className="bs-trapmap-cta" prefetch={false}>

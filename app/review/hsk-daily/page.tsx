@@ -24,7 +24,7 @@ export default async function HskDailyPage({
   const level = Number(raw);
   if (Number.isInteger(level) && level >= 1 && level <= 7) {
     const pick = await pickDailyQuestions(level, ulaanbaatarDayIndex());
-    if (pick) redirect(`/review/practice/${pick.testId}?q=${pick.qNos.join(",")}`);
+    if (pick) redirect(`/review/practice/${pick.testId}?q=${pick.qNos.join(",")}&daily=1`);
   }
   return (
     <ReviewSubScreen>

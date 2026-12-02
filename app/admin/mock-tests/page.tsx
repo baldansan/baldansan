@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { AdminPageHeader } from "@/components/admin/admin-page-header";
 import { MockTestsActiveClient } from "@/components/admin/mock-tests-active-client";
 import { fetchMockTests } from "@/lib/supabase/mock-tests-server";
@@ -18,6 +19,12 @@ export default async function AdminMockTestsPage() {
         title="Жинхэнэ шалгалтууд (真题)"
         description="Түвшин бүрийн тестийг суралцагчид харуулах/нуух. HSK 1–2-т 10 орчим тест хангалттай; үлдсэнийг нууна (084 migration)."
       />
+      <Link
+        href="/admin/mock-tests/missed"
+        className="self-start rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-900 hover:bg-slate-50"
+      >
+        📊 Хамгийн их алддаг асуулт, урхи →
+      </Link>
       <MockTestsActiveClient
         tests={tests.map((t) => ({
           id: t.id,

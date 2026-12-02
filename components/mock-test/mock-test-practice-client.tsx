@@ -1,5 +1,7 @@
 "use client";
 
+import { markDailyDone } from "@/lib/mock-test/daily-streak";
+import { PaceChip, readingTargetSec } from "@/components/mock-test/pace-chip";
 import { displayTestTitle } from "@/lib/mock-test/test-id-meta";
 import { useAutoAdvance } from "@/lib/hooks/use-auto-advance";
 import Link from "next/link";
@@ -294,6 +296,8 @@ export function MockTestPracticeClient({ test, questions, lessonTitles, guide = 
           return next;
         });
       }
+      // «Өдрийн 5 асуулт»-аас ирсэн бол тасралтгүй өдрийн тоонд тэмдэглэнэ.
+      if (typeof window !== "undefined" && /[?&]daily=1/.test(window.location.search)) markDailyDone();
       setPhase("done");
       return;
     }
@@ -618,6 +622,9 @@ export function MockTestPracticeClient({ test, questions, lessonTitles, guide = 
           </section>
         ) : null}
 
+        {question.skill === "reading" && (question.options?.length ?? 0) > 0 ? (
+          <PaceChip key={`pace-${question.id}`} targetSec={readingTargetSec(test.hsk_level)} stopped={revealed} />
+        ) : null}
         <MockTestPracticeQuestion
           key={question.id}
           question={question}

@@ -2102,3 +2102,11 @@ html[data-theme="dark"] .bs-hz-role--pho{background:#232a52;color:#a9b6ff;border
 .bs-trapmap-score{margin-top:12px}
 .bs-trapmap-score-row{display:flex;justify-content:space-between;font-size:15px;color:var(--bs-ink)}
 .bs-trapmap-score-sub{margin:4px 0 0;font-size:12.5px;color:var(--bs-muted)}
+
+/* Уншлагын хурдны хэмжүүр */
+.bs-pace{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 8px}
+.bs-pace-chip{padding:4px 10px;border-radius:999px;background:#F1EBFF;color:var(--bs-purple-700,#5b2bd6);font-size:12.5px;font-weight:900;font-variant-numeric:tabular-nums}
+.bs-pace-chip.is-over{background:#ffe3e3;color:#b42318}
+.bs-pace-note{font-size:12.5px;font-weight:700;color:#b42318}
+.bs-pace-note--ok{color:#1f7a44}
+.bs-hskdaily-streak{margin:0;padding:10px 14px;border-radius:12px;background:#fff4e0;color:#8a4b00;font-size:14.5px;font-weight:900}
