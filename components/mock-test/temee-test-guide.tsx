@@ -140,6 +140,7 @@ export function TemeePartGuide({
 }) {
   const [screen, setScreen] = useState<0 | 1 | 2>(0);
   const [exampleReveal, setExampleReveal] = useState(false);
+  const [examplePicked, setExamplePicked] = useState<string | null>(null);
   const [picked, setPicked] = useState<string | null>(null);
   const [reveal, setReveal] = useState(false);
   const isWriting = part.skill === "writing" || part.practice.options.length === 0;
@@ -172,7 +173,16 @@ export function TemeePartGuide({
         <>
           <TemeeSay lines={part.say} />
           <p className="ttg-sec">Жишээ</p>
-          <GuideQuestion q={part.example} skill={part.skill} picked={null} reveal={exampleReveal} />
+          <GuideQuestion
+            q={part.example}
+            skill={part.skill}
+            picked={examplePicked}
+            reveal={exampleReveal}
+            onPick={(key) => {
+              setExamplePicked(key);
+              setExampleReveal(true);
+            }}
+          />
           {!exampleReveal ? (
             <button type="button" className="ttg-reveal" onClick={() => setExampleReveal(true)}>
               Хариултыг харах
