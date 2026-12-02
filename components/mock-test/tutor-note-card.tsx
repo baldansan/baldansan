@@ -1,7 +1,6 @@
 "use client";
 
-import Link from "next/link";
-import { useEffect, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { tr } from "@/lib/i18n/translate";
 import { useUiLocale } from "@/lib/i18n/ui-locale";
 import { replayPracticeAudio } from "@/lib/mock-test/practice-audio-store";
@@ -9,8 +8,6 @@ import { isTutorKeyLine, type TutorNote } from "@/lib/mock-test/tutor-note";
 import type { MockTestQuestionRow } from "@/lib/mock-test/types";
 import { temeePoseSrc } from "@/lib/temee/poses";
 import { trapLabel } from "@/lib/mock-test/trap-types";
-import { speakText, stopSpeaking } from "@/lib/tts/speech";
-import { GuideQuestion } from "@/components/mock-test/temee-test-guide";
 import {
   WordTapSheet,
   type WordTapAnchorRect,
@@ -89,21 +86,6 @@ function TranscriptSection({
 }) {
   const [showPinyin, setShowPinyin] = useState(true);
   const [showMn, setShowMn] = useState(true);
-  const [slow, setSlow] = useState(false);
-  const [speakingIndex, setSpeakingIndex] = useState<number | null>(null);
-  useEffect(() => () => stopSpeaking(), []);
-  const speakLine = async (index: number, zh: string) => {
-    stopSpeaking();
-    setSpeakingIndex(index);
-    try {
-      await speakText(zh.replace(/^(男|女|问|男的|女的)\s*[:：]\s*/, "").trim(), {
-        lang: "zh-CN",
-        rate: slow ? 0.6 : 0.9,
-      });
-    } finally {
-      setSpeakingIndex((value) => (value === index ? null : value));
-    }
-  };
   const lines = note.transcript ?? [];
   const canReplay = Boolean(question.audio_url);
   const hasPinyin = lines.some((line) => line.pinyin);
@@ -151,16 +133,7 @@ function TranscriptSection({
             {tr(locale, "Утга")}
           </button>
         ) : null}
-        <button
-          type="button"
-          className={`bs-tn-toggle${slow ? " bs-tn-toggle--on" : ""}`}
-          aria-pressed={slow}
-          onClick={() => setSlow((value) => !value)}
-        >
-          🐢 {tr(locale, "Удаан")}
-        </button>
       </div>
-      <p className="bs-tn-line-hint">{tr(locale, "Өгүүлбэр дээр дарвал тэр өгүүлбэрийг л уншиж өгнө (хөтчийн дуу).")}</p>
 
       <ol className="bs-tn-lines">
         {lines.map((line, index) => {
@@ -170,16 +143,7 @@ function TranscriptSection({
               key={`${index}-${line.zh}`}
               className={`bs-tn-line${isKey ? " bs-tn-line--key" : ""}`}
             >
-              <p
-                className={`bs-tn-line-zh bs-tn-line-zh--tap hanzi${speakingIndex === index ? " is-speaking" : ""}`}
-                translate="no"
-                role="button"
-                tabIndex={0}
-                onClick={() => void speakLine(index, line.zh)}
-              >
-                <span className="bs-tn-line-spk" aria-hidden>
-                  🔊
-                </span>
+              <p className="bs-tn-line-zh hanzi" translate="no">
                 {isKey ? (
                   <span className="bs-tn-key-mark" aria-label="Түлхүүр">
                     🔑
@@ -359,48 +323,6 @@ function WordsSection({ note, locale }: { note: TutorNote; locale: Locale }) {
   );
 }
 
-/** «Одоо чи өөрөө» — ижил төрөл, ижил урхитай шинэ жижиг асуулт. Буруу хариулсан бол шууд нээлттэй. */
-function AgainSection({
-  note,
-  skill,
-  locale,
-  openByDefault,
-}: {
-  note: TutorNote;
-  skill: string;
-  locale: Locale;
-  openByDefault: boolean;
-}) {
-  const again = note.again;
-  const [open, setOpen] = useState(openByDefault);
-  const [picked, setPicked] = useState<string | null>(null);
-  if (!again) return null;
-  if (!open) {
-    return (
-      <button type="button" className="bs-tn-again-open" onClick={() => setOpen(true)}>
-        🐫 {tr(locale, "Ижил төрлийн асуулт туршиж үзэх")}
-      </button>
-    );
-  }
-  const ok = picked != null && picked === again.answer;
-  return (
-    <section className="bs-tn-sec bs-tn-sec--open bs-tn-sec--static bs-tn-again">
-      <p className="bs-tn-sec-title bs-tn-sec-title--static">
-        <span aria-hidden>🐫 </span>
-        {tr(locale, "Одоо чи өөрөө")}
-      </p>
-      <p className="bs-tn-line-hint">{tr(locale, "Ижил урхитай шинэ асуулт. Оноонд орохгүй.")}</p>
-      <GuideQuestion q={{ ...again, stem: again.stem ?? "" }} skill={skill} picked={picked} reveal={picked != null} onPick={setPicked} />
-      {picked != null ? (
-        <p className={`bs-tn-again-fb${ok ? " is-ok" : " is-bad"}`} translate="no">
-          <b>{ok ? tr(locale, "Зөв. Урхинд орсонгүй.") : tr(locale, "Дахиад урхинд орлоо.")}</b>{" "}
-          {again.explain}
-        </p>
-      ) : null}
-    </section>
-  );
-}
-
 export function TutorNoteCard({
   question,
   note,
@@ -445,13 +367,6 @@ export function TutorNoteCard({
   });
   if (note.trap || note.tip) {
     sections.push({ id: "trap", label: tr(locale, "Урхи"), node: <TrapTip note={note} locale={locale} /> });
-  }
-  if (note.again) {
-    sections.push({
-      id: "again",
-      label: tr(locale, "Одоо чи өөрөө"),
-      node: <AgainSection note={note} skill={question.skill} locale={locale} openByDefault={isCorrect === false || stepwise} />,
-    });
   }
   if ((note.words?.length ?? 0) > 0) {
     sections.push({

@@ -138,12 +138,7 @@ export function TemeePartGuide({
   onSkip?: () => void;
   doneLabel?: string;
 }) {
-  const [screen, setScreen] = useState<0 | 1 | 2>(0);
-  const [exampleReveal, setExampleReveal] = useState(false);
-  const [examplePicked, setExamplePicked] = useState<string | null>(null);
-  const [picked, setPicked] = useState<string | null>(null);
-  const [reveal, setReveal] = useState(false);
-  const isWriting = part.skill === "writing" || part.practice.options.length === 0;
+  const [screen, setScreen] = useState<0 | 1>(0);
 
   const markSeen = useCallback(() => {
     try {
@@ -159,37 +154,18 @@ export function TemeePartGuide({
   };
 
   const skillLabel = SKILL_LABELS_MN[part.skill] ?? part.skill;
-  const correct = picked != null && picked === part.practice.answer;
 
   return (
     <div className="tm-root ttg">
       <p className="tm-kicker">
         {skillLabel} · {part.part}-р хэсэг
-        <span>{screen + 1}/3</span>
+        <span>{screen + 1}/2</span>
       </p>
       <h2 className="tm-title">{part.title}</h2>
 
       {screen === 0 ? (
         <>
           <TemeeSay lines={part.say} />
-          <p className="ttg-sec">Жишээ</p>
-          <GuideQuestion
-            q={part.example}
-            skill={part.skill}
-            picked={examplePicked}
-            reveal={exampleReveal}
-            onPick={(key) => {
-              setExamplePicked(key);
-              setExampleReveal(true);
-            }}
-          />
-          {!exampleReveal ? (
-            <button type="button" className="ttg-reveal" onClick={() => setExampleReveal(true)}>
-              Хариултыг харах
-            </button>
-          ) : part.example.note ? (
-            <TemeeSay lines={[part.example.note]} pose="point" />
-          ) : null}
           <div className="tm-nav">
             {onSkip ? (
               <button type="button" className="tm-nav-back" onClick={onSkip}>
@@ -222,49 +198,10 @@ export function TemeePartGuide({
             <button type="button" className="tm-nav-back" onClick={() => setScreen(0)}>
               ←
             </button>
-            <button type="button" className="tm-nav-next" onClick={() => setScreen(2)}>
-              Өөрөө нэг үз →
-            </button>
-          </div>
-        </>
-      ) : null}
-
-      {screen === 2 ? (
-        <>
-          <p className="ttg-sec">Дасгал · оноонд орохгүй</p>
-          <GuideQuestion
-            q={part.practice}
-            skill={part.skill}
-            picked={picked}
-            reveal={reveal}
-            onPick={(k) => {
-              setPicked(k);
-              setReveal(true);
-            }}
-          />
-          {isWriting && !reveal ? (
-            <button type="button" className="ttg-reveal" onClick={() => setReveal(true)}>
-              Бичсэн бол жишиг хариуг харах
-            </button>
-          ) : null}
-          {reveal ? (
-            <TemeeSay
-              pose={isWriting ? "teach" : correct ? "thumbsup" : "teach"}
-              lines={[
-                isWriting ? "Жишигтэй харьцуул. Утга, бүтэц, ханз гурав." : correct ? "Болж байна." : "Зүгээр. Энийг олон хүн андуурдаг.",
-                ...(part.practice.explain ? [part.practice.explain] : []),
-              ]}
-            />
-          ) : null}
-          <div className="tm-nav">
-            <button type="button" className="tm-nav-back" onClick={() => setScreen(1)}>
-              ←
-            </button>
-            <button type="button" className="tm-nav-next" onClick={finish} disabled={!reveal}>
+            <button type="button" className="tm-nav-next" onClick={finish}>
               {doneLabel}
             </button>
           </div>
-          {!reveal ? <p className="tm-nav-hint">Эхлээд хариулаад үз.</p> : null}
         </>
       ) : null}
     </div>
