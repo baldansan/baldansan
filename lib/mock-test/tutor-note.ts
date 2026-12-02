@@ -83,7 +83,7 @@ function parseTranscript(value: unknown): TutorTranscriptLine[] | undefined {
     const pinyin = optionalText(item.pinyin);
     const mn = optionalText(item.mn);
     if (pinyin) line.pinyin = pinyin;
-    if (mn) line.mn = mn;
+    if (mn) line.mn = cleanSpeakerLabel(mn);
     lines.push(line);
   }
   return lines.length > 0 ? lines : undefined;
@@ -113,7 +113,7 @@ function parseWords(value: unknown): TutorWord[] | undefined {
     words.push({
       zh,
       pinyin: optionalText(item.pinyin) ?? "",
-      mn: cleanSpeakerLabel(optionalText(item.mn) ?? ""),
+      mn: optionalText(item.mn) ?? "",
     });
   }
   return words.length > 0 ? words : undefined;
