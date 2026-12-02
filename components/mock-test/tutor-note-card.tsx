@@ -50,7 +50,7 @@ const SectionOpenContext = createContext<boolean | null>(null);
 function markAnswerWords(zh: string, good?: string | null, bad?: string | null): ReactNode {
   const marks: { text: string; cls: string }[] = [];
   const usable = (value?: string | null) => {
-    const text = (value ?? "").trim();
+    const text = (value ?? "").replace(/^[A-Fa-f][.．、:：)\s]+/, "").trim();
     return text.length >= 2 && text.length <= 12 && zh.includes(text) ? text : null;
   };
   const g = usable(good);
