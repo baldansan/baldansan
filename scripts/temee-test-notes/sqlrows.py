@@ -39,6 +39,14 @@ def parse(path):
         d['q_no']=int(d['q_no']); d['part']=int(d['part'])
         out.append(d)
     return out
+def load(tid, root):
+    """Асуултын мөрүүд: HSK 3.0 (M…) бол repo дахь SQL-ээс; бусад нь TEMEE_SRC хавтас дахь <TID>.json (live-аас татсан)."""
+    import os
+    sql = os.path.join(root, "scripts/hsk30-moni/sql", tid + ".sql")
+    if os.path.exists(sql): return parse(sql)
+    src = os.path.join(os.environ.get("TEMEE_SRC", "/home/claude/work/h"), tid + ".json")
+    return json.load(open(src, encoding="utf8"))["questions"]
+
 if __name__=='__main__':
     r=parse(sys.argv[1]); print(len(r))
     for d in r:

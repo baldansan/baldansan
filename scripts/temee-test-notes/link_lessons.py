@@ -5,13 +5,13 @@
 import glob, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
-from sqlrows import parse
+from sqlrows import load
 
-def index(level):
+def index(level, new):
     idx = {}
     def add(word, lesson):
         if word and word not in idx: idx[word] = lesson
-    if level == 4:
+    if level == 4 and new:
         for d in sorted(glob.glob(os.path.join(ROOT, "content/xinhsk4a-packages/*/"))):
             try:
                 lid = json.load(open(d + "manifest.json", encoding="utf8"))["lessonId"]
@@ -26,10 +26,10 @@ def index(level):
     return idx
 
 for tid in sys.argv[1:]:
-    level = int(tid[1]); idx = index(level)
+    level = int(tid[1]); idx = index(level, tid[0] == "M")
     path = os.path.join(ROOT, "content/temee-test-notes", tid + ".json")
     notes = json.load(open(path, encoding="utf8")); n = 0
-    for row in parse(os.path.join(ROOT, "scripts/hsk30-moni/sql", tid + ".sql")):
+    for row in load(tid, ROOT):
         e = notes.get(str(row["q_no"]))
         if not e: continue
         e.pop("lesson", None)
