@@ -189,7 +189,7 @@
     "say": "Өгүүлбэрт хэдэн мэдээлэл байгааг тоол: хэн, юу хийж байна, сэтгэл ямар. Тус бүрийг зурагтай тулга.",
     "trapType": "sameword",
     "again": {
-      "transcript": "我哥哥做饭很好吃，妈妈很高兴。",
+      "transcript": "我哥哥做的饭很好吃，妈妈很高兴。",
       "stem": "🖼 Нэг хүн гал тогоонд хоол хийж байна, ээж нь хажууд инээмсэглэж байна",
       "options": [
         {
@@ -202,7 +202,7 @@
         }
       ],
       "answer": "√",
-      "explain": "«做饭» = хоол хийх, «高兴» = баярлах. Хоол хийж буй хүн, инээмсэглэж буй ээж зурагт байгаа тул таарна."
+      "explain": "«做的饭» = хийсэн хоол, «高兴» = баярлах. Хоол хийж буй хүн, инээмсэглэж буй ээж зурагт байгаа тул таарна."
     },
     "lesson": "hsk2-l03"
   },
@@ -260,7 +260,7 @@
     "say": "Үнийн тухай ярьж байна. Хоёр хүн юуг өгч, юуг авч буйг төсөөлж зургийн дүртэй тулга.",
     "trapType": "guess",
     "again": {
-      "transcript": "女：这个多少钱？\n男：二十块，您给我二十块就行。",
+      "transcript": "女：这个多少钱？\n男：二十块。\n女：好，给您钱。",
       "stem": "Сонсоод тохирох зургийн тайлбарыг сонго.",
       "options": [
         {
@@ -277,7 +277,7 @@
         }
       ],
       "answer": "B",
-      "explain": "«多少钱» = «хэд вэ», «二十块» = хорин юань. Мөнгө дамжуулж буй зураг таарна."
+      "explain": "«多少钱» = «хэд вэ», «二十块» = хорин юань, «给您钱» = мөнгөө өгье. Мөнгө дамжуулж буй зураг таарна."
     }
   },
   "14": {
@@ -466,7 +466,7 @@
       "options": [
         {
           "key": "A",
-          "text": "他的哥哥 tā dī gē gē"
+          "text": "他的哥哥 tā de gē ge"
         },
         {
           "key": "B",
@@ -500,8 +500,8 @@
           "text": "买票 mǎi piào"
         }
       ],
-      "answer": "C",
-      "explain": "«火车票» = галт тэрэгний тасалбар. Тасалбартай цагт галт тэргэнд суух нь зүй ёсны. «买票» нь аль хэдийн авсан тул биш."
+      "answer": "B",
+      "explain": "«火车票是…上午九点的» = өглөөний 9 цагийн галт тэрэгний тасалбар. Тиймээс 9 цагт «坐火车». Тасалбар аль хэдийн байгаа тул «买票» биш."
     }
   },
   "23": {
@@ -536,7 +536,7 @@
       "options": [
         {
           "key": "A",
-          "text": "衣服 yī fú"
+          "text": "衣服 yī fu"
         },
         {
           "key": "B",
@@ -547,7 +547,7 @@
           "text": "电脑 diàn nǎo"
         }
       ],
-      "answer": "B",
+      "answer": "A",
       "explain": "«裤子» = өмд нь «衣服» (хувцас)-ын нэг төрөл. «洗了» (угаасан) гэсэн нь хувцастай таарна."
     },
     "lesson": "hsk2-l10"
@@ -564,14 +564,14 @@
         },
         {
           "key": "B",
-          "text": "想休息 xiǎng xiū xī"
+          "text": "想休息 xiǎng xiū xi"
         },
         {
           "key": "C",
           "text": "很渴 hěn kě"
         }
       ],
-      "answer": "C",
+      "answer": "B",
       "explain": "Эм «不渴» (цангаагүй), «想坐一会儿» (жаахан суухыг хүсч байна) гэсэн. Тиймээс амрах гэж байна."
     },
     "lesson": "hsk2-l10"
@@ -584,15 +584,15 @@
       "options": [
         {
           "key": "A",
-          "text": "在北京学习的时候 zài běi jīng xué xí de shí hòu"
+          "text": "在北京学习的时候 zài běi jīng xué xí de shí hou"
         },
         {
           "key": "B",
-          "text": "吃饭的时候 chī fàn de shí hòu"
+          "text": "吃饭的时候 chī fàn de shí hou"
         },
         {
           "key": "C",
-          "text": "回国的时候 huí guó de shí hòu"
+          "text": "回国的时候 huí guó de shí hou"
         }
       ],
       "answer": "A",
@@ -619,8 +619,8 @@
           "text": "时间不多 shí jiān bù duō"
         }
       ],
-      "answer": "B",
-      "explain": "«不难» = хэцүү биш. «都做完了» = бүгдийг хийж дууссан. Тиймээс шалгалт хялбар байсан."
+      "answer": "A",
+      "explain": "«不难» = хэцүү биш, «都做完了» = бүгдийг хийж дууссан. Тиймээс эм шалгалтыг «不难» гэж үзсэн."
     },
     "lesson": "hsk2-l09"
   },
@@ -643,7 +643,7 @@
           "text": "蛋糕太甜 dàn gāo tài tián"
         }
       ],
-      "answer": "C",
+      "answer": "B",
       "explain": "«不饿» = өлсөөгүй. Эр өглөө их идсэн гэж шалтгаанаа хэлсэн. «甜», «钱» ярианд гараагүй."
     },
     "lesson": "hsk2-l10"
@@ -703,7 +703,7 @@
       "options": [
         {
           "key": "A",
-          "text": "一小时 yī xiǎo shí"
+          "text": "一小时 yì xiǎo shí"
         },
         {
           "key": "B",
@@ -714,7 +714,7 @@
           "text": "半小时 bàn xiǎo shí"
         }
       ],
-      "answer": "C",
+      "answer": "B",
       "explain": "Эр өөрөө «走路十分钟». «半小时» нь дүүгийн сургуулийн тухай. Асуулт эрийн тухай."
     }
   },
@@ -761,8 +761,8 @@
           "text": "十点 shí diǎn"
         }
       ],
-      "answer": "B",
-      "explain": "Эхлээд «九点» гэсэн ч менежер «八点半到» гэж өөрчилсөн. Тэд 8:30-д очно."
+      "answer": "A",
+      "explain": "Хурал «九点» ч менежер «八点半到» гэсэн, эм «那我们八点半到公司» гэж зөвшөөрсөн. Тэд 8:30-д очно."
     },
     "lesson": "hsk2-l04"
   },
@@ -785,7 +785,7 @@
           "text": "工作 gōng zuò"
         }
       ],
-      "answer": "C",
+      "answer": "B",
       "explain": "«比昨天好多了» = өчигдрөөс хавьгүй сайн. Юу гэхээр «小狗» (гөлөг), өвдөхөө больсон."
     },
     "lesson": "hsk2-l02"
@@ -798,7 +798,7 @@
       "options": [
         {
           "key": "A",
-          "text": "朋友要来 péng yǒu yào lái"
+          "text": "朋友要来 péng you yào lái"
         },
         {
           "key": "B",
@@ -818,7 +818,7 @@
     "say": "Өгүүлбэр ярианы хэв маягтай. Хэн хэнтэй хэрхэн харилцаж буйг бод: утсаар уу, нүүр тулж уу.",
     "trapType": "sameword",
     "again": {
-      "stem": "喂，我是王老师，你在哪儿？ wèi, wǒ shì wáng lǎo shī, nǐ zài nǎ ér?",
+      "stem": "喂，我是王老师，你在哪儿？ wèi, wǒ shì wáng lǎo shī, nǐ zài nǎr?",
       "options": [
         {
           "key": "A",
@@ -890,7 +890,7 @@
     "say": "Баярын үгийг барь. Зурагт тэр баярын онцлог зүйл байгаа эсэхийг хар.",
     "trapType": "sameword",
     "again": {
-      "stem": "今天是妹妹的生日，我给她买了一个蛋糕。 jīn tiān shì mèi mèi de shēng rì, wǒ gěi tā mǎi le yí gè dàn gāo.",
+      "stem": "今天是妹妹的生日，我给她买了一个蛋糕。 jīn tiān shì mèi mei de shēng rì, wǒ gěi tā mǎi le yí ge dàn gāo.",
       "options": [
         {
           "key": "A",
@@ -914,7 +914,7 @@
     "say": "Дуудлагын үгийг барь. Зурагт хэн хэнтэй ямар харилцаатай, юу хийж байгааг шалга.",
     "trapType": "guess",
     "again": {
-      "stem": "妈妈，我穿这件新衣服，漂亮吗？ mā mā, wǒ chuān zhè jiàn xīn yī fú, piào liàng ma?",
+      "stem": "妈妈，我穿这件新衣服，漂亮吗？ mā ma, wǒ chuān zhè jiàn xīn yī fu, piào liang ma?",
       "options": [
         {
           "key": "A",
@@ -937,7 +937,7 @@
     "say": "Хоосон зайны өмнө «太» байна. «太»-ийн ард ямар аймгийн үг орох вэ гэж бод.",
     "trapType": "collocation",
     "again": {
-      "stem": "他跑得太（　），我跟不上。 tā pǎo dé tài ___, wǒ gēn bù shàng.",
+      "stem": "他跑得太（　），我跟不上。 tā pǎo de tài ___, wǒ gēn bu shàng.",
       "options": [
         {
           "key": "A",
@@ -965,7 +965,7 @@
     "say": "Хоосон зайны өмнө «的» байна. Ард нь «ямар өнгөтэй» гэсэн асуулт. Юуны өнгийг асууж байгааг бод.",
     "trapType": "collocation",
     "again": {
-      "stem": "弟弟的（　）是红色的，很漂亮。 dì di de ___ shì hóng sè de, hěn piào liàng.",
+      "stem": "弟弟的（　）是红色的，很漂亮。 dì di de ___ shì hóng sè de, hěn piào liang.",
       "options": [
         {
           "key": "A",
@@ -993,7 +993,7 @@
     "say": "Өгүүлбэр хоёр хэсэгтэй. Хоёр хэсэг утгаараа хэрхэн холбогдохыг бод.",
     "trapType": "link",
     "again": {
-      "stem": "这个手机很好看，（　）有点儿贵。 zhè ge shǒu jī hěn hǎo kàn,___ yǒu diǎn ér guì.",
+      "stem": "这个手机很好看，（　）有点儿贵。 zhè ge shǒu jī hěn hǎo kàn,___ yǒu diǎnr guì.",
       "options": [
         {
           "key": "A",
@@ -1021,7 +1021,7 @@
     "say": "Хоосон зайны өмнө «一件», ард «的事情» байна. Тэр дунд ямар төрлийн үг орох вэ.",
     "trapType": "collocation",
     "again": {
-      "stem": "妈妈说，学汉语是一件很（　）的事情。 mā mā shuō, xué hàn yǔ shì yī jiàn hěn ___ de shì qíng.",
+      "stem": "妈妈说，学汉语是一件很（　）的事情。 mā ma shuō, xué hàn yǔ shì yí jiàn hěn ___ de shì qing.",
       "options": [
         {
           "key": "A",
@@ -1033,7 +1033,7 @@
         },
         {
           "key": "C",
-          "text": "漂亮 piào liàng"
+          "text": "漂亮 piào liang"
         },
         {
           "key": "D",
@@ -1077,7 +1077,7 @@
     "say": "★ өгүүлбэр эх бичвэрийг өөр үгээр хэлж магадгүй. Үнэ, чанарын мэдээллийг утгаар нь тулга.",
     "trapType": "sameword",
     "again": {
-      "stem": "这件衣服不便宜，一百五十块。 zhè jiàn yī fú bù biàn yí, yì bǎi wǔ shí kuài.\n★ 这件衣服很贵。 zhè jiàn yī fú hěn guì.",
+      "stem": "这件衣服不便宜，一百五十块。 zhè jiàn yī fu bù piányi, yì bǎi wǔ shí kuài.\n★ 这件衣服很贵。 zhè jiàn yī fu hěn guì.",
       "options": [
         {
           "key": "√",
@@ -1097,7 +1097,7 @@
     "say": "Цагийн дараалал: хэн өмнө нь хүрсэн, хэн хойно. Дараа нь ★ өгүүлбэрээс дүгнэ.",
     "trapType": "time",
     "again": {
-      "stem": "我到学校的时候，老师已经在教室里了。 wǒ dào xué xiào de shí hòu, lǎo shī yǐ jīng zài jiào shì lǐ le.\n★ 老师来得很晚。 lǎo shī lái de hěn wǎn.",
+      "stem": "我到学校的时候，老师已经在教室里了。 wǒ dào xué xiào de shí hou, lǎo shī yǐ jīng zài jiào shì lǐ le.\n★ 老师来得很晚。 lǎo shī lái de hěn wǎn.",
       "options": [
         {
           "key": "√",
@@ -1116,7 +1116,7 @@
   "48": {
     "say": "Шалтгаан, шийдвэрийг хар: ямар байдал байсан, дараа нь юу хийхээр шийдсэн. Тэгээд ★-д тулга.",
     "again": {
-      "stem": "今天我有点儿不舒服，不想去上课，就在家休息了。 jīn tiān wǒ yǒu diǎn ér bù shū fú, bù xiǎng qù shàng kè, jiù zài jiā xiū xī le.\n★ 他今天没去上课。 tā jīn tiān méi qù shàng kè.",
+      "stem": "今天我有点儿不舒服，不想去上课，就在家休息了。 jīn tiān wǒ yǒu diǎnr bù shū fu, bù xiǎng qù shàng kè, jiù zài jiā xiū xi le.\n★ 他今天没去上课。 tā jīn tiān méi qù shàng kè.",
       "options": [
         {
           "key": "√",
@@ -1135,7 +1135,7 @@
     "say": "★ өгүүлбэрт «只» гэж байна. Ийм хязгаарлах үг эх бичвэрт хэлэгдсэн үү гэж шалга.",
     "trapType": "extreme",
     "again": {
-      "stem": "我家的小狗很喜欢吃肉，也喜欢吃米饭。 wǒ jiā de xiǎo gǒu hěn xǐ huān chī ròu, yě xǐ huān chī mǐ fàn.\n★ 小狗只吃肉。 xiǎo gǒu zhǐ chī ròu.",
+      "stem": "我家的小狗很喜欢吃肉，也喜欢吃米饭。 wǒ jiā de xiǎo gǒu hěn xǐ huan chī ròu, yě xǐ huan chī mǐ fàn.\n★ 小狗只吃肉。 xiǎo gǒu zhǐ chī ròu.",
       "options": [
         {
           "key": "√",
@@ -1179,11 +1179,11 @@
       "options": [
         {
           "key": "A",
-          "text": "我昨天下午去公园玩儿了。 wǒ zuó tiān xià wǔ qù gōng yuán wán ér le."
+          "text": "我昨天下午去公园玩儿了。 wǒ zuó tiān xià wǔ qù gōng yuán wánr le."
         },
         {
           "key": "B",
-          "text": "明天我们去商店看看吧。 míng tiān wǒ men qù shāng diàn kàn kàn ba."
+          "text": "明天我们去商店看看吧。 míng tiān wǒ men qù shāng diàn kàn kan ba."
         },
         {
           "key": "C",
@@ -1203,7 +1203,7 @@
     "say": "Хүсэлт тавьсан өгүүлбэр. Хариу нь юу бичихийг заасан эсэхийг хар.",
     "trapType": "sameword",
     "again": {
-      "stem": "能把你的电话号码写在这儿吗？ néng bǎ nǐ de diàn huà hào mǎ xiě zài zhè ér ma?",
+      "stem": "能把你的电话号码写在这儿吗？ néng bǎ nǐ de diàn huà hào mǎ xiě zài zhèr ma?",
       "options": [
         {
           "key": "A",
@@ -1222,7 +1222,7 @@
           "text": "我家有三口人。 wǒ jiā yǒu sān kǒu rén."
         }
       ],
-      "answer": "D",
+      "answer": "C",
       "explain": "«电话号码» = утасны дугаар. «可以» гэж зөвшөөрөөд дугаараа хэлсэн нь асуултад шууд хариулна."
     }
   },
@@ -1258,7 +1258,7 @@
     "say": "Өрөө, байрны тухай. Өгүүлбэрээс эхлээд асуудлыг ойлгож, түүнд тохирох хариуг сонго.",
     "trapType": "sameword",
     "again": {
-      "stem": "这个房间只有一张床，有点儿小。 zhè ge fáng jiān zhǐ yǒu yī zhāng chuáng, yǒu diǎn ér xiǎo.",
+      "stem": "这个房间只有一张床，有点儿小。 zhè ge fáng jiān zhǐ yǒu yì zhāng chuáng, yǒu diǎnr xiǎo.",
       "options": [
         {
           "key": "A",
@@ -1266,18 +1266,18 @@
         },
         {
           "key": "B",
-          "text": "请给我一杯咖啡。 qǐng gěi wǒ yī bēi kā fēi."
+          "text": "请给我一杯咖啡。 qǐng gěi wǒ yì bēi kā fēi."
         },
         {
           "key": "C",
-          "text": "那我们再看看别的房间吧。 nà wǒ men zài kàn kàn bié de fáng jiān ba."
+          "text": "那我们再看看别的房间吧。 nà wǒ men zài kàn kan bié de fáng jiān ba."
         },
         {
           "key": "D",
           "text": "我的生日是八月二号。 wǒ de shēng rì shì bā yuè èr hào."
         }
       ],
-      "answer": "D",
+      "answer": "C",
       "explain": "«房间有点儿小» = өрөө жаахан жижиг. Тиймээс «别的房间» (өөр өрөө) үзэх санал таарна."
     },
     "lesson": "hsk2-l03"
@@ -1286,26 +1286,26 @@
     "say": "Танилцуулсан бол хариу нь мэндчилгээ байх магадлалтай. Хэн хэнтэй уулзаж байгааг бод.",
     "trapType": "sameword",
     "again": {
-      "stem": "他是我的新同事，你们认识一下吧。 tā shì wǒ de xīn tóng shì, nǐ men rèn shí yī xià ba.",
+      "stem": "他是我的新同事，你们认识一下吧。 tā shì wǒ de xīn tóng shì, nǐ men rèn shi yí xià ba.",
       "options": [
         {
           "key": "A",
-          "text": "你好，很高兴认识你。 nǐ hǎo, hěn gāo xìng rèn shí nǐ."
+          "text": "你好，很高兴认识你。 nǐ hǎo, hěn gāo xìng rèn shi nǐ."
         },
         {
           "key": "B",
-          "text": "我今天不太舒服。 wǒ jīn tiān bù tài shū fú."
+          "text": "我今天不太舒服。 wǒ jīn tiān bù tài shū fu."
         },
         {
           "key": "C",
-          "text": "火车站离这儿很远。 huǒ chē zhàn lí zhè ér hěn yuǎn."
+          "text": "火车站离这儿很远。 huǒ chē zhàn lí zhèr hěn yuǎn."
         },
         {
           "key": "D",
           "text": "这个多少钱？ zhè ge duō shǎo qián?"
         }
       ],
-      "answer": "B",
+      "answer": "A",
       "explain": "«认识一下» = танилцаарай. «很高兴认识你» нь танилцахад хэлэх зохистой хариу."
     },
     "lesson": "hsk2-l04"
@@ -1318,7 +1318,7 @@
       "options": [
         {
           "key": "A",
-          "text": "我最喜欢打篮球。 wǒ zuì xǐ huān dǎ lán qiú."
+          "text": "我最喜欢打篮球。 wǒ zuì xǐ huan dǎ lán qiú."
         },
         {
           "key": "B",
@@ -1333,7 +1333,7 @@
           "text": "我在北京工作了三年。 wǒ zài běi jīng gōng zuò le sān nián."
         }
       ],
-      "answer": "D",
+      "answer": "C",
       "explain": "«够吃吗» = хүрэлцэх үү. «够了» гэж шууд хариулсан. Бусад нь сэдэвтэй хамаагүй."
     },
     "lesson": "hsk2-l05"
@@ -1342,7 +1342,7 @@
     "say": "«服务员» гэж дуудсан. Хэн хэнтэй ярьж байгааг бод. Үйлчлэгчийн хариу хүндэтгэлтэй байна.",
     "trapType": "who",
     "again": {
-      "stem": "服务员，请再给我一瓶水。 fú wù yuán, qǐng zài gěi wǒ yī píng shuǐ.",
+      "stem": "服务员，请再给我一瓶水。 fú wù yuán, qǐng zài gěi wǒ yì píng shuǐ.",
       "options": [
         {
           "key": "A",
@@ -1358,10 +1358,10 @@
         },
         {
           "key": "D",
-          "text": "这是我姐姐的书。 zhè shì wǒ jiě jiě de shū."
+          "text": "这是我姐姐的书。 zhè shì wǒ jiě jie de shū."
         }
       ],
-      "answer": "C",
+      "answer": "B",
       "explain": "Үйлчлэгч хэрэглэгчид «好的，请等一下，马上来» гэж хариулна. Бусад нь холбоогүй."
     },
     "lesson": "hsk2-l08"
@@ -1370,7 +1370,7 @@
     "say": "Асуулт «хэр удаан» гэж байна. Он сарыг шууд хэлсэн хариуг ялга.",
     "trapType": "time",
     "again": {
-      "stem": "你学汉语学了多长时间了？ nǐ xué hàn yǔ xué le duō zhǎng shí jiān le?",
+      "stem": "你学汉语学了多长时间了？ nǐ xué hàn yǔ xué le duō cháng shí jiān le?",
       "options": [
         {
           "key": "A",
@@ -1386,7 +1386,7 @@
         },
         {
           "key": "D",
-          "text": "我喜欢红色。 wǒ xǐ huān hóng sè."
+          "text": "我喜欢红色。 wǒ xǐ huan hóng sè."
         }
       ],
       "answer": "A",
@@ -1397,7 +1397,7 @@
     "say": "Дэлгүүрийн яриа. Хэн хэнийг үйлчилж байгааг бод.",
     "trapType": "sameword",
     "again": {
-      "stem": "这件衣服多少钱？我想买一件。 zhè jiàn yī fú duō shǎo qián? wǒ xiǎng mǎi yī jiàn.",
+      "stem": "这件衣服多少钱？我想买一件。 zhè jiàn yī fu duō shǎo qián? wǒ xiǎng mǎi yí jiàn.",
       "options": [
         {
           "key": "A",
@@ -1405,7 +1405,7 @@
         },
         {
           "key": "B",
-          "text": "我不知道他在哪儿。 wǒ bù zhī dào tā zài nǎ ér."
+          "text": "我不知道他在哪儿。 wǒ bù zhī dào tā zài nǎr."
         },
         {
           "key": "C",
@@ -1416,7 +1416,7 @@
           "text": "我们在家看电视。 wǒ men zài jiā kàn diàn shì."
         }
       ],
-      "answer": "B",
+      "answer": "A",
       "explain": "Худалдагч үнэ хэлж, өнгө асууж байгаа тул «三百块，您要什么颜色的？» таарна."
     },
     "lesson": "hsk2-l03"
@@ -1444,7 +1444,7 @@
           "text": "我明天早上六点起床。 wǒ míng tiān zǎo shàng liù diǎn qǐ chuáng."
         }
       ],
-      "answer": "D",
+      "answer": "C",
       "explain": "«了没有» = «…сан уу?». «已经起来了» нь аль хэдийн босчихсон гэсэн хариу. «明天» нь ирээдүй, өөр асуултад хариулна."
     },
     "lesson": "hsk2-l02"

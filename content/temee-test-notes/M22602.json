@@ -367,15 +367,15 @@
       "options": [
         {
           "key": "A",
-          "text": "书店 shū diàn"
+          "text": "书店 shūdiàn"
         },
         {
           "key": "B",
-          "text": "饭店 fàn diàn"
+          "text": "饭店 fàndiàn"
         },
         {
           "key": "C",
-          "text": "学校 xué xiào"
+          "text": "学校 xuéxiào"
         }
       ],
       "answer": "A",
@@ -391,15 +391,15 @@
       "options": [
         {
           "key": "A",
-          "text": "买衣服 mǎi yī fú"
+          "text": "买衣服 mǎi yīfu"
         },
         {
           "key": "B",
-          "text": "带女的去商店 dài nǚ de qù shāng diàn"
+          "text": "带女的去商店 dài nǚ de qù shāngdiàn"
         },
         {
           "key": "C",
-          "text": "在家休息 zài jiā xiū xī"
+          "text": "在家休息 zài jiā xiūxi"
         }
       ],
       "answer": "B",
@@ -419,7 +419,7 @@
         },
         {
           "key": "B",
-          "text": "买东西 mǎi dōng xī"
+          "text": "买东西 mǎi dōngxi"
         },
         {
           "key": "C",
@@ -443,11 +443,11 @@
         },
         {
           "key": "B",
-          "text": "睡觉 shuì jiào"
+          "text": "睡觉 shuìjiào"
         },
         {
           "key": "C",
-          "text": "吃东西 chī dōng xī"
+          "text": "吃东西 chī dōngxi"
         }
       ],
       "answer": "C",
@@ -487,15 +487,15 @@
       "options": [
         {
           "key": "A",
-          "text": "生病了 shēng bìng le"
+          "text": "生病了 shēngbìng le"
         },
         {
           "key": "B",
-          "text": "去北京了 qù běi jīng le"
+          "text": "去北京了 qù Běijīng le"
         },
         {
           "key": "C",
-          "text": "在家学习 zài jiā xué xí"
+          "text": "在家学习 zài jiā xuéxí"
         }
       ],
       "answer": "B",
@@ -511,7 +511,7 @@
       "options": [
         {
           "key": "A",
-          "text": "公司 gōng sī"
+          "text": "公司 gōngsī"
         },
         {
           "key": "B",
@@ -519,7 +519,7 @@
         },
         {
           "key": "C",
-          "text": "火车站 huǒ chē zhàn"
+          "text": "火车站 huǒchēzhàn"
         }
       ],
       "answer": "C",
@@ -535,15 +535,15 @@
       "options": [
         {
           "key": "A",
-          "text": "看电视 kàn diàn shì"
+          "text": "看电视 kàn diànshì"
         },
         {
           "key": "B",
-          "text": "去公园 qù gōng yuán"
+          "text": "去公园 qù gōngyuán"
         },
         {
           "key": "C",
-          "text": "穿衣服 chuān yī fú"
+          "text": "穿衣服 chuān yīfu"
         }
       ],
       "answer": "B",
@@ -563,7 +563,7 @@
         },
         {
           "key": "B",
-          "text": "五点五十五 wǔ diǎn wǔ shí wǔ"
+          "text": "五点五十五 wǔ diǎn wǔshíwǔ"
         },
         {
           "key": "C",
@@ -587,11 +587,11 @@
         },
         {
           "key": "B",
-          "text": "洗衣服 xǐ yī fú"
+          "text": "洗衣服 xǐ yīfu"
         },
         {
           "key": "C",
-          "text": "买东西 mǎi dōng xī"
+          "text": "买东西 mǎi dōngxi"
         }
       ],
       "answer": "B",
@@ -603,7 +603,7 @@
     "say": "Өгүүлбэр ямар сэтгэлээр хэлэгдсэнийг бод: асууж, зөөлөн ярьж байна уу. Тэр сэтгэлтэй зургийг ол.",
     "tip": "Асууж зөөлөн ярьж байвал тайвшруулах дүр зургийг хай.",
     "again": {
-      "stem": "你今天不太高兴，怎么了？ nǐ jīn tiān bù tài gāo xìng zěn me le",
+      "stem": "你今天不太高兴，怎么了？ nǐ jīntiān bú tài gāoxìng, zěnme le",
       "options": [
         {
           "key": "A",
@@ -627,7 +627,7 @@
     "say": "Хоёр хүн нэг юмыг хамт харж ярьж буй дүр зургийг бод. «你看» гэдэг нь заасан үг.",
     "tip": "«你看» гэж заасан бол хоёр хүн нэг зүйлийг хамт харж буйг төсөөл.",
     "again": {
-      "stem": "你看，这个字我不认识。你知道吗？ nǐ kàn zhè ge zì wǒ bù rèn shí nǐ zhī dào ma",
+      "stem": "你看，这个字我不认识。你知道吗？ nǐ kàn, zhège zì wǒ bú rènshi. nǐ zhīdào ma",
       "options": [
         {
           "key": "A",
@@ -650,7 +650,7 @@
     "say": "Өгүүлбэрт хоёр үйлдэл зэрэг байна. Хоёуланг нь зургаас шалга, нэгийг нь л таарсан зураг хангалтгүй.",
     "trapType": "sameword",
     "again": {
-      "stem": "她喜欢听着音乐做饭。 tā xǐ huān tīng zhe yīn yuè zuò fàn",
+      "stem": "她喜欢听着音乐做饭。 tā xǐhuan tīngzhe yīnyuè zuò fàn",
       "options": [
         {
           "key": "A",
@@ -673,7 +673,7 @@
   "29": {
     "say": "«是…的» бүтэц нь хэн хийснийг онцолно. Хэн хэнд юуг заасныг барь.",
     "again": {
-      "stem": "我的汉语是王老师教的。 wǒ de hàn yǔ shì wáng lǎo shī jiào de",
+      "stem": "我的汉语是王老师教的。 wǒ de Hànyǔ shì Wáng lǎoshī jiāo de",
       "options": [
         {
           "key": "A",
@@ -697,7 +697,7 @@
     "say": "Өгүүлбэр сануулж байна. Юуг хийж болохгүй, яагаад гэдгийг уншаад зургаас тэр үйлдлийг хай.",
     "tip": "«别…» гэж сануулсан үйлдлийг зурагнаас ол.",
     "again": {
-      "stem": "别喝太多咖啡，对身体不好。 bié hē tài duō kā fēi duì shēn tǐ bù hǎo",
+      "stem": "别喝太多咖啡，对身体不好。 bié hē tài duō kāfēi, duì shēntǐ bù hǎo",
       "options": [
         {
           "key": "A",
@@ -721,23 +721,23 @@
     "say": "Хоосон зайны өмнө үйл үг байна. Үйл үгийн ард ямар чиглэл ордгийг өгүүлбэрийн утгаар бод.",
     "trapType": "collocation",
     "again": {
-      "stem": "我的书在楼下，你帮我拿（　）好吗？ wǒ de shū zài lóu xià nǐ bāng wǒ ná ___ hǎo ma",
+      "stem": "我的书在楼下，你帮我拿（　）好吗？ wǒ de shū zài lóu xià, nǐ bāng wǒ ná ___ hǎo ma",
       "options": [
         {
           "key": "A",
-          "text": "上来 shàng lái"
+          "text": "上来 shànglái"
         },
         {
           "key": "B",
-          "text": "下去 xià qù"
+          "text": "下去 xiàqù"
         },
         {
           "key": "C",
-          "text": "进去 jìn qù"
+          "text": "进去 jìnqù"
         },
         {
           "key": "D",
-          "text": "出来 chū lái"
+          "text": "出来 chūlái"
         }
       ],
       "answer": "A",
@@ -748,23 +748,23 @@
     "say": "Энэ нь цээжилсэн хослол. «想» гэсэн үгтэй «санаж орох» утга өгөх чиглэлийн үгийг бод.",
     "trapType": "collocation",
     "again": {
-      "stem": "我想（　）了，他是我的小学同学。 wǒ xiǎng ___ le tā shì wǒ de xiǎo xué tóng xué",
+      "stem": "我想（　）了，他是我的小学同学。 wǒ xiǎng ___ le, tā shì wǒ de xiǎoxué tóngxué",
       "options": [
         {
           "key": "A",
-          "text": "出去 chū qù"
+          "text": "出去 chūqù"
         },
         {
           "key": "B",
-          "text": "起来 qǐ lái"
+          "text": "起来 qǐlái"
         },
         {
           "key": "C",
-          "text": "回去 huí qù"
+          "text": "回去 huíqù"
         },
         {
           "key": "D",
-          "text": "进来 jìn lái"
+          "text": "进来 jìnlái"
         }
       ],
       "answer": "B",
@@ -776,23 +776,23 @@
     "say": "Хоосон зайны өмнө нэр үг («书包») байна. Нэр үгийн ард байршил заах үг орох болов уу, чиглэлийн үг үү гэдгийг ялга.",
     "trapType": "collocation",
     "again": {
-      "stem": "我的手机在书包（　），你看看。 wǒ de shǒu jī zài shū bāo ___ nǐ kàn kàn",
+      "stem": "我的手机在书包（　），你看看。 wǒ de shǒujī zài shūbāo ___, nǐ kànkan",
       "options": [
         {
           "key": "A",
-          "text": "出来 chū lái"
+          "text": "出来 chūlái"
         },
         {
           "key": "B",
-          "text": "回去 huí qù"
+          "text": "回去 huíqù"
         },
         {
           "key": "C",
-          "text": "里面 lǐ miàn"
+          "text": "里面 lǐmiàn"
         },
         {
           "key": "D",
-          "text": "进去 jìn qù"
+          "text": "进去 jìnqù"
         }
       ],
       "answer": "C",
@@ -804,23 +804,23 @@
     "say": "Гадаа ямар байгааг уншаад, хэн хаашаа орох, гарахыг хэлж байгааг бод.",
     "trapType": "collocation",
     "again": {
-      "stem": "你站在门口干什么？外面下雨了，快（　）吧。 nǐ zhàn zài mén kǒu gàn shén me wài miàn xià yǔ le kuài ___ ba",
+      "stem": "你站在门口干什么？外面下雨了，快（　）吧。 nǐ zhàn zài ménkǒu gàn shénme? wàimiàn xià yǔ le, kuài ___ ba",
       "options": [
         {
           "key": "A",
-          "text": "出去 chū qù"
+          "text": "出去 chūqù"
         },
         {
           "key": "B",
-          "text": "进来 jìn lái"
+          "text": "进来 jìnlái"
         },
         {
           "key": "C",
-          "text": "上去 shàng qù"
+          "text": "上去 shàngqù"
         },
         {
           "key": "D",
-          "text": "回去 huí qù"
+          "text": "回去 huíqù"
         }
       ],
       "answer": "B",
@@ -832,23 +832,23 @@
     "say": "Хоосон зайны ард «的» байна. «的»-ийн өмнө байршил заасан үг орж чадна. Тэр үгийг ол.",
     "trapType": "collocation",
     "again": {
-      "stem": "请看（　）的黑板。 qǐng kàn ___ de hēi bǎn",
+      "stem": "请看（　）的黑板。 qǐng kàn ___ de hēibǎn",
       "options": [
         {
           "key": "A",
-          "text": "下来 xià lái"
+          "text": "下来 xiàlái"
         },
         {
           "key": "B",
-          "text": "前面 qián miàn"
+          "text": "前面 qiánmiàn"
         },
         {
           "key": "C",
-          "text": "回去 huí qù"
+          "text": "回去 huíqù"
         },
         {
           "key": "D",
-          "text": "起来 qǐ lái"
+          "text": "起来 qǐlái"
         }
       ],
       "answer": "B",
@@ -860,23 +860,23 @@
     "say": "Хариу татгалзаж байна. Шалтгааныг нь хараад ямар урилга, санал байсныг бод.",
     "trapType": "link",
     "again": {
-      "stem": "谢谢你，但是我下午要上课。 xiè xiè nǐ dàn shì wǒ xià wǔ yào shàng kè",
+      "stem": "谢谢你，但是我下午要上课。 xièxie nǐ, dànshì wǒ xiàwǔ yào shàngkè",
       "options": [
         {
           "key": "A",
-          "text": "你喝茶还是喝咖啡？ nǐ hē chá hái shì hē kā fēi"
+          "text": "你喝茶还是喝咖啡？ nǐ hē chá háishi hē kāfēi"
         },
         {
           "key": "B",
-          "text": "这个多少钱？ zhè ge duō shǎo qián"
+          "text": "这个多少钱？ zhège duōshao qián"
         },
         {
           "key": "C",
-          "text": "下午我们去公园玩儿，你去吗？ xià wǔ wǒ men qù gōng yuán wán ér nǐ qù ma"
+          "text": "下午我们去公园玩儿，你去吗？ xiàwǔ wǒmen qù gōngyuán wánr, nǐ qù ma"
         },
         {
           "key": "D",
-          "text": "你的手机在哪儿？ nǐ de shǒu jī zài nǎ ér"
+          "text": "你的手机在哪儿？ nǐ de shǒujī zài nǎr"
         }
       ],
       "answer": "C",
@@ -887,19 +887,19 @@
   "37": {
     "say": "Хариу нь харьцуулалт, үнэлгээ байна. Өмнөх өгүүлбэр ямар сэтгэл, үнэлгээ илэрхийлсэнийг бод.",
     "again": {
-      "stem": "是啊，比以前高多了。 shì a bǐ yǐ qián gāo duō le",
+      "stem": "是啊，比以前高多了。 shì a, bǐ yǐqián gāo duō le",
       "options": [
         {
           "key": "A",
-          "text": "小明现在真高啊！ xiǎo míng xiàn zài zhēn gāo a"
+          "text": "小明现在真高啊！ Xiǎo Míng xiànzài zhēn gāo a"
         },
         {
           "key": "B",
-          "text": "这件衣服多少钱？ zhè jiàn yī fú duō shǎo qián"
+          "text": "这件衣服多少钱？ zhè jiàn yīfu duōshao qián"
         },
         {
           "key": "C",
-          "text": "你明天几点起床？ nǐ míng tiān jǐ diǎn qǐ chuáng"
+          "text": "你明天几点起床？ nǐ míngtiān jǐ diǎn qǐchuáng"
         }
       ],
       "answer": "A",
@@ -910,7 +910,7 @@
   "38": {
     "say": "Хариуны цаг хугацааг заасан үгийг ол. Тэр цагт хариулж болох асуулт «хэзээ» гэсэн хэлбэртэй.",
     "again": {
-      "stem": "下个星期三，我在学校门口等你。 xià gè xīng qī sān wǒ zài xué xiào mén kǒu děng nǐ",
+      "stem": "下个星期三，我在学校门口等你。 xià ge xīngqīsān, wǒ zài xuéxiào ménkǒu děng nǐ",
       "options": [
         {
           "key": "A",
@@ -918,11 +918,11 @@
         },
         {
           "key": "B",
-          "text": "你的书在哪儿？ nǐ de shū zài nǎ ér"
+          "text": "你的书在哪儿？ nǐ de shū zài nǎr"
         },
         {
           "key": "C",
-          "text": "我们什么时候去看电影？ wǒ men shén me shí hòu qù kàn diàn yǐng"
+          "text": "我们什么时候去看电影？ wǒmen shénme shíhou qù kàn diànyǐng"
         }
       ],
       "answer": "C",
@@ -933,7 +933,7 @@
   "39": {
     "say": "Хариу «хараахан» гэж эхэлж байна. Ямар зүйлийг хийсэн эсэхийг асуусныг бод.",
     "again": {
-      "stem": "还没呢，我正在写。 hái méi ne wǒ zhèng zài xiě",
+      "stem": "还没呢，我正在写。 hái méi ne, wǒ zhèngzài xiě",
       "options": [
         {
           "key": "A",
@@ -941,7 +941,7 @@
         },
         {
           "key": "B",
-          "text": "你写完作业了吗？ nǐ xiě wán zuò yè le ma"
+          "text": "你写完作业了吗？ nǐ xiěwán zuòyè le ma"
         },
         {
           "key": "C",
@@ -949,7 +949,7 @@
         },
         {
           "key": "D",
-          "text": "你喜欢什么颜色？ nǐ xǐ huān shén me yán sè"
+          "text": "你喜欢什么颜色？ nǐ xǐhuan shénme yánsè"
         }
       ],
       "answer": "B",
@@ -959,19 +959,19 @@
   "40": {
     "say": "Хариуны «хэн» гэсэн таамагт анхаар. Тэр хүний тухай асуулт аль нь вэ.",
     "again": {
-      "stem": "我也不知道，可能是他的哥哥。 wǒ yě bù zhī dào kě néng shì tā dī gē gē",
+      "stem": "我也不知道，可能是他的哥哥。 wǒ yě bù zhīdào, kěnéng shì tā de gēge",
       "options": [
         {
           "key": "A",
-          "text": "你想喝什么？ nǐ xiǎng hē shén me"
+          "text": "你想喝什么？ nǐ xiǎng hē shénme"
         },
         {
           "key": "B",
-          "text": "你几点睡觉？ nǐ jǐ diǎn shuì jiào"
+          "text": "你几点睡觉？ nǐ jǐ diǎn shuìjiào"
         },
         {
           "key": "C",
-          "text": "那个穿红衣服的男孩儿是谁？ nà ge chuān hóng yī fú de nán hái er shì shuí"
+          "text": "那个穿红衣服的男孩儿是谁？ nàge chuān hóng yīfu de nánháir shì shéi"
         }
       ],
       "answer": "C",
@@ -982,15 +982,15 @@
   "41": {
     "say": "Хариу «хэрэггүй, өөрөө хийнэ» гэсэн утгатай. Өмнө нь тусламж санал болгосон байж болно.",
     "again": {
-      "stem": "不用，我自己能拿。 bù yòng wǒ zì jǐ néng ná",
+      "stem": "不用，我自己能拿。 bú yòng, wǒ zìjǐ néng ná",
       "options": [
         {
           "key": "A",
-          "text": "你想吃什么？ nǐ xiǎng chī shén me"
+          "text": "你想吃什么？ nǐ xiǎng chī shénme"
         },
         {
           "key": "B",
-          "text": "现在几点了？ xiàn zài jǐ diǎn le"
+          "text": "现在几点了？ xiànzài jǐ diǎn le"
         },
         {
           "key": "C",
@@ -998,7 +998,7 @@
         },
         {
           "key": "D",
-          "text": "他是你的老师吗？ tā shì nǐ de lǎo shī ma"
+          "text": "他是你的老师吗？ tā shì nǐ de lǎoshī ma"
         }
       ],
       "answer": "C",
@@ -1013,19 +1013,19 @@
       "options": [
         {
           "key": "A",
-          "text": "你去哪儿？ nǐ qù nǎ ér"
+          "text": "你去哪儿？ nǐ qù nǎr"
         },
         {
           "key": "B",
-          "text": "他在哪儿工作？ tā zài nǎ ér gōng zuò"
+          "text": "他在哪儿工作？ tā zài nǎr gōngzuò"
         },
         {
           "key": "C",
-          "text": "你想喝咖啡还是喝茶？ nǐ xiǎng hē kā fēi hái shì hē chá"
+          "text": "你想喝咖啡还是喝茶？ nǐ xiǎng hē kāfēi háishi hē chá"
         },
         {
           "key": "D",
-          "text": "这个字怎么读？ zhè ge zì zěn me dú"
+          "text": "这个字怎么读？ zhège zì zěnme dú"
         }
       ],
       "answer": "C",
@@ -1036,23 +1036,23 @@
   "43": {
     "say": "Нэг хүн орж ирээд хэн нэгнийг хайж байна. Түүнд угтах асуулт аль нь вэ.",
     "again": {
-      "stem": "我找李老师，有一点儿事。 wǒ zhǎo lǐ lǎo shī yǒu yì diǎn ér shì",
+      "stem": "我找李老师，有一点儿事。 wǒ zhǎo Lǐ lǎoshī, yǒu yìdiǎnr shì",
       "options": [
         {
           "key": "A",
-          "text": "这个多少钱？ zhè ge duō shǎo qián"
+          "text": "这个多少钱？ zhège duōshao qián"
         },
         {
           "key": "B",
-          "text": "你想喝什么？ nǐ xiǎng hē shén me"
+          "text": "你想喝什么？ nǐ xiǎng hē shénme"
         },
         {
           "key": "C",
-          "text": "你在哪儿学习？ nǐ zài nǎ ér xué xí"
+          "text": "你在哪儿学习？ nǐ zài nǎr xuéxí"
         },
         {
           "key": "D",
-          "text": "请进，你找谁？ qǐng jìn nǐ zhǎo shuí"
+          "text": "请进，你找谁？ qǐng jìn, nǐ zhǎo shéi"
         }
       ],
       "answer": "D",
@@ -1063,23 +1063,23 @@
   "44": {
     "say": "Хариу үнэ хэлж байна. Үнэ асуусан асуултыг ол.",
     "again": {
-      "stem": "三块五一斤，很便宜。 sān kuài wǔ yī jīn hěn pián yi",
+      "stem": "三块五一斤，很便宜。 sān kuài wǔ yì jīn, hěn piányi",
       "options": [
         {
           "key": "A",
-          "text": "今天几号？ jīn tiān jǐ hào"
+          "text": "今天几号？ jīntiān jǐ hào"
         },
         {
           "key": "B",
-          "text": "这个西瓜怎么卖？ zhè ge xī guā zěn me mài"
+          "text": "这个西瓜怎么卖？ zhège xīguā zěnme mài"
         },
         {
           "key": "C",
-          "text": "你叫什么名字？ nǐ jiào shén me míng zì"
+          "text": "你叫什么名字？ nǐ jiào shénme míngzi"
         },
         {
           "key": "D",
-          "text": "你在哪儿工作？ nǐ zài nǎ ér gōng zuò"
+          "text": "你在哪儿工作？ nǐ zài nǎr gōngzuò"
         }
       ],
       "answer": "B",
@@ -1091,23 +1091,23 @@
     "say": "Хариу нь тайлбар шалтгаан хэлж байна. «Яагаад?» гэж гайхсан асуултыг ол.",
     "trapType": "link",
     "again": {
-      "stem": "我的手机坏了，所以没给你打电话。 wǒ de shǒu jī huài le suǒ yǐ méi gěi nǐ dǎ diàn huà",
+      "stem": "我的手机坏了，所以没给你打电话。 wǒ de shǒujī huài le, suǒyǐ méi gěi nǐ dǎ diànhuà",
       "options": [
         {
           "key": "A",
-          "text": "你喜欢什么运动？ nǐ xǐ huān shén me yùn dòng"
+          "text": "你喜欢什么运动？ nǐ xǐhuan shénme yùndòng"
         },
         {
           "key": "B",
-          "text": "你家离学校远吗？ nǐ jiā lí xué xiào yuǎn ma"
+          "text": "你家离学校远吗？ nǐ jiā lí xuéxiào yuǎn ma"
         },
         {
           "key": "C",
-          "text": "这件衣服怎么样？ zhè jiàn yī fú zěn me yàng"
+          "text": "这件衣服怎么样？ zhè jiàn yīfu zěnmeyàng"
         },
         {
           "key": "D",
-          "text": "你昨天怎么没给我打电话？ nǐ zuó tiān zěn me méi gěi wǒ dǎ diàn huà"
+          "text": "你昨天怎么没给我打电话？ nǐ zuótiān zěnme méi gěi wǒ dǎ diànhuà"
         }
       ],
       "answer": "D",
@@ -1119,19 +1119,19 @@
     "say": "Асуулт «би»-ийн тухай, эхэд эхлээд «тэр»-ийн тухай гарна. Хэн хэнээс хол, ойр вэ гэдгийг харьцуул.",
     "trapType": "who",
     "again": {
-      "stem": "他家走路五分钟就到公司，我家比他远多了。 tā jiā zǒu lù wǔ fēn zhōng jiù dào gōng sī wǒ jiā bǐ tā yuǎn duō le\n★ “我”家： wǒ jiā",
+      "stem": "他家走路五分钟就到公司，我家比他远多了。 tā jiā zǒulù wǔ fēnzhōng jiù dào gōngsī, wǒ jiā bǐ tā yuǎn duō le\n★ “我”家： wǒ jiā",
       "options": [
         {
           "key": "A",
-          "text": "在公司旁边 zài gōng sī páng biān"
+          "text": "在公司旁边 zài gōngsī pángbiān"
         },
         {
           "key": "B",
-          "text": "离公司很近 lí gōng sī hěn jìn"
+          "text": "离公司很近 lí gōngsī hěn jìn"
         },
         {
           "key": "C",
-          "text": "离公司比较远 lí gōng sī bǐ jiào yuǎn"
+          "text": "离公司比较远 lí gōngsī bǐjiào yuǎn"
         }
       ],
       "answer": "C",
@@ -1143,19 +1143,19 @@
     "say": "Хоёр өөр тоо гарч байна: долоо хоног, удаа. Асуулт аль нэгийг нь асууж байгааг шалга.",
     "tip": "Давтамж («一个星期两次») ба нэг удаагийн хугацаа («每次…») хоёрыг бүү андуур.",
     "again": {
-      "stem": "我一个星期游两次泳，每次一个小时。 wǒ yí gè xīng qī yóu liǎng cì yǒng měi cì yí gè xiǎo shí\n★ 他： tā",
+      "stem": "我一个星期游两次泳，每次一个小时。 wǒ yí ge xīngqī yóu liǎng cì yǒng, měi cì yí ge xiǎoshí\n★ 他： tā",
       "options": [
         {
           "key": "A",
-          "text": "一个星期游一次泳 yí gè xīng qī yóu yī cì yǒng"
+          "text": "一个星期游一次泳 yí ge xīngqī yóu yí cì yǒng"
         },
         {
           "key": "B",
-          "text": "一次游泳两个小时 yī cì yóu yǒng liǎng gè xiǎo shí"
+          "text": "一次游泳两个小时 yí cì yóuyǒng liǎng ge xiǎoshí"
         },
         {
           "key": "C",
-          "text": "每次游泳一个小时 měi cì yóu yǒng yí gè xiǎo shí"
+          "text": "每次游泳一个小时 měi cì yóuyǒng yí ge xiǎoshí"
         }
       ],
       "answer": "C",
@@ -1167,7 +1167,7 @@
     "say": "Хүмүүс инээж байна. Инээх, баярлах үгс сэтгэлийн байдлыг шууд хэлдэг гэдгийг санаж, аль сонголт таарахыг бод.",
     "tip": "Инээх, баярлах, «有意思» гэсэн үгс байвал сэтгэл гэрэлтэй гэж бод.",
     "again": {
-      "stem": "大家都在笑，说今天真有意思。 dà jiā dōu zài xiào shuō jīn tiān zhēn yǒu yì si\n★ 大家： dà jiā",
+      "stem": "大家都在笑，说今天真有意思。 dàjiā dōu zài xiào, shuō jīntiān zhēn yǒu yìsi\n★ 大家： dàjiā",
       "options": [
         {
           "key": "A",
@@ -1179,7 +1179,7 @@
         },
         {
           "key": "C",
-          "text": "很高兴 hěn gāo xìng"
+          "text": "很高兴 hěn gāoxìng"
         }
       ],
       "answer": "C",
@@ -1191,7 +1191,7 @@
     "say": "Давтамжийн үгс («заримдаа», «байнга») ялгаатай. Сонголт эхтэй яг ижил давтамжтай эсэхийг шалга.",
     "trapType": "extreme",
     "again": {
-      "stem": "小李有时候不在家吃饭，但是他喜欢做饭。 xiǎo lǐ yǒu shí hòu bù zài jiā chī fàn dàn shì tā xǐ huān zuò fàn\n★ 小李： xiǎo lǐ",
+      "stem": "小李有时候不在家吃饭，但是他喜欢做饭。 Xiǎo Lǐ yǒu shíhou bú zài jiā chī fàn, dànshì tā xǐhuan zuò fàn\n★ 小李： Xiǎo Lǐ",
       "options": [
         {
           "key": "A",
@@ -1199,11 +1199,11 @@
         },
         {
           "key": "B",
-          "text": "经常不在家吃饭 jīng cháng bù zài jiā chī fàn"
+          "text": "经常不在家吃饭 jīngcháng bú zài jiā chī fàn"
         },
         {
           "key": "C",
-          "text": "有时不在家吃饭 yǒu shí bù zài jiā chī fàn"
+          "text": "有时不在家吃饭 yǒushí bú zài jiā chī fàn"
         }
       ],
       "answer": "C",
@@ -1217,11 +1217,11 @@
     "trap": "«忙» гэдэг үг сонголтод байгаа ч «ажил ихтэй» гэсэн утга эхэд байхгүй. «忙着做晚饭» нь хоол хийхээр завгүй гэсэн үг.",
     "tip": "«忙着+үйл үг» = тухайн үйлдлээр завгүй байна.",
     "again": {
-      "stem": "妈妈一下班就忙着做晚饭。 mā mā yī xià bān jiù máng zhe zuò wǎn fàn\n★ 妈妈： mā mā",
+      "stem": "妈妈一下班就忙着做晚饭。 māma yí xiàbān jiù mángzhe zuò wǎnfàn\n★ 妈妈： māma",
       "options": [
         {
           "key": "A",
-          "text": "工作很忙 gōng zuò hěn máng"
+          "text": "工作很忙 gōngzuò hěn máng"
         },
         {
           "key": "B",

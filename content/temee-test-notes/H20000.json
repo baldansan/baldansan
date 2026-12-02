@@ -596,7 +596,7 @@
         },
         {
           "key": "C",
-          "text": "12楼 shíèr lóu"
+          "text": "12楼 shí'èr lóu"
         }
       ],
       "answer": "C",
@@ -1093,7 +1093,7 @@
   "47": {
     "say": "Эх дэх үгийг ★ -д ойролцоо утгатай өөр үгээр сольсон байж болно. Утгыг нь шалга.",
     "again": {
-      "stem": "哥哥现在在北京工作，他每个月都给爸爸妈妈打电话。\nGēge xiànzài zài Běijīng gōngzuò, tā měi ge yuè dōu gěi bàba māma dǎ diànhuà.\n★ 哥哥常常给家里打电话。\n   Gēge chángcháng gěi jiāli dǎ diànhuà.",
+      "stem": "哥哥现在在北京工作，他每天都给爸爸妈妈打电话。\nGēge xiànzài zài Běijīng gōngzuò, tā měi tiān dōu gěi bàba māma dǎ diànhuà.\n★ 哥哥常常给家里打电话。\n   Gēge chángcháng gěi jiāli dǎ diànhuà.",
       "options": [
         {
           "key": "√",
@@ -1105,7 +1105,7 @@
         }
       ],
       "answer": "√",
-      "explain": "«每个月都打电话» = сар бүр залгана, ★ «常常» = байнга. Утга нь ойролцоо."
+      "explain": "«每天都打电话» нь өдөр бүр залгадаг гэсэн, ★ «常常» нь байнга. Утга нь таарна."
     },
     "lesson": "hsk2-l09"
   },
