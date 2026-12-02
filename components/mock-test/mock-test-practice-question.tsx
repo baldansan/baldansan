@@ -23,6 +23,7 @@ import {
 import type { MockOption, MockTestQuestionRow } from "@/lib/mock-test/types";
 import { TapZh } from "@/components/mock-test/tap-zh";
 import { TutorNoteCard } from "@/components/mock-test/tutor-note-card";
+import { temeePoseSrc } from "@/lib/temee/poses";
 import { WritingScoreGuide } from "@/components/mock-test/writing-score-guide";
 
 type Props = {
@@ -605,6 +606,7 @@ export function MockTestPracticeQuestion({
         <p className="bs-tap-zh-hint">Мэдэхгүй үг дээрээ дарвал утга нь гарч, цээжлэх үгэнд нэмж болно.</p>
       ) : null}
       <WritingScoreGuide question={question} />
+      {!revealed && question.tutor_note?.say ? <TemeeHint say={question.tutor_note.say} /> : null}
       {body}
       {/* Багшийн тайлбар өөрийн бичвэртэй бол автомат бичвэрийг давхардуулахгүй. */}
       {revealed &&
@@ -632,6 +634,7 @@ export function MockTestPracticeQuestion({
           yourText={feedback.yourText}
           correctText={feedback.correctText}
           selfGraded={selfGraded}
+          stepwise
           footer={
             <>
               {feedback.tags.length > 0 ? (
@@ -661,6 +664,27 @@ export function MockTestPracticeQuestion({
           answer={answer}
         />
       ) : null}
+    </div>
+  );
+}
+
+/** «Сэжүүр авах» — хариулахаас өмнө Тэмээ багш асуултад яаж хандахыг заана (хариуг хэлэхгүй). */
+function TemeeHint({ say }: { say: string }) {
+  const [open, setOpen] = useState(false);
+  if (!open) {
+    return (
+      <button type="button" className="bs-tn-hint-btn" onClick={() => setOpen(true)}>
+        🐫 Сэжүүр авах
+      </button>
+    );
+  }
+  return (
+    <div className="bs-tn-say">
+      {/* eslint-disable-next-line @next/next/no-img-element -- жижиг статик зураг */}
+      <img src={temeePoseSrc("think", "sm")} alt="" className="bs-tn-say-img" />
+      <p className="bs-tn-say-bubble" translate="no">
+        {say}
+      </p>
     </div>
   );
 }

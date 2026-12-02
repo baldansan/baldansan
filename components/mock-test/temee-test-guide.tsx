@@ -44,7 +44,7 @@ function TemeeSay({ lines, pose = "teach" }: { lines: string[]; pose?: "teach" |
   );
 }
 
-function GuideQuestion({
+export function GuideQuestion({
   q,
   skill,
   picked,
@@ -146,7 +146,7 @@ export function TemeePartGuide({
 
   const markSeen = useCallback(() => {
     try {
-      window.localStorage.setItem(guidePartSeenKey(guide.level, part.skill, part.part), "1");
+      window.localStorage.setItem(guidePartSeenKey(guide, part.skill, part.part), "1");
     } catch {
       /* ignore */
     }
@@ -271,7 +271,7 @@ export function TemeeTestGuideCard({ guide }: { guide: TestGuide }) {
     const next: Record<string, boolean> = {};
     try {
       for (const p of guide.parts) {
-        next[`${p.skill}:${p.part}`] = window.localStorage.getItem(guidePartSeenKey(guide.level, p.skill, p.part)) === "1";
+        next[`${p.skill}:${p.part}`] = window.localStorage.getItem(guidePartSeenKey(guide, p.skill, p.part)) === "1";
       }
     } catch {
       /* ignore */
@@ -309,7 +309,7 @@ export function TemeeTestGuideCard({ guide }: { guide: TestGuide }) {
         <span className="ttg-card-title">
           <b>Тэмээ багш: энэ шалгалт яаж өгөх вэ</b>
           <span>
-            HSK 3.0 юу өөрчлөгдсөн · {guide.parts.length} төрлийн заавар
+            {guide.old ? "Хуучин бүтэц шинээс юугаараа өөр" : "HSK 3.0 юу өөрчлөгдсөн"} · {guide.parts.length} төрлийн заавар
             {seenCount ? ` · ${seenCount}/${guide.parts.length} үзсэн` : ""}
           </span>
         </span>
@@ -318,7 +318,7 @@ export function TemeeTestGuideCard({ guide }: { guide: TestGuide }) {
       {open ? (
         <div className="ttg-card-body">
           <TemeeSay lines={guide.intro.say} />
-          <p className="ttg-sec">HSK 3.0 — өмнөхөөс юу өөрчлөгдсөн</p>
+          <p className="ttg-sec">{guide.old ? "Энэ бүтэц шинэ HSK 3.0-оос юугаараа өөр" : "HSK 3.0 — өмнөхөөс юу өөрчлөгдсөн"}</p>
           <ul className="ttg-changes">
             {guide.intro.changes.map((c) => (
               <li key={c.title}>

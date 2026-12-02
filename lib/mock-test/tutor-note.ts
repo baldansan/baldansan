@@ -20,7 +20,20 @@ export type TutorWord = {
   mn: string;
 };
 
+/** «Одоо чи өөрөө» — ижил төрөл, ижил урхитай шинэ жижиг асуулт (Тэмээ багш). */
+export type TutorAgain = {
+  stem?: string;
+  /** Сонсгол: хөтчийн дуугаар уншина. */
+  transcript?: string;
+  options: { key: string; text: string }[];
+  answer: string;
+  explain?: string;
+};
+
 export type TutorNote = {
+  /** Урхины төрөл (lib/mock-test/trap-types.ts) — дүнгийн «урхины дүгнэлт»-д. */
+  trapType?: string;
+  again?: TutorAgain;
   /** Тэмээ багшийн эхний үг — асуултад яаж хандахыг заана (mn). Байвал карт Тэмээ багшийн дүрээр гарна. */
   say?: string;
   /** Сонсгол: юу гэж хэлсэн, мөр мөрөөр. */
@@ -161,6 +174,23 @@ export function parseTutorNote(input: unknown): TutorNote | null {
     if (typeof raw.say !== "string") return null;
     const say = optionalText(raw.say);
     if (say) note.say = say;
+  }
+  if (typeof raw.trapType === "string" && raw.trapType.trim()) note.trapType = raw.trapType.trim();
+  if (isRecord(raw.again) && Array.isArray(raw.again.options)) {
+    const options = raw.again.options
+      .filter(isRecord)
+      .map((o) => ({ key: String(o.key ?? "").trim(), text: String(o.text ?? "").trim() }))
+      .filter((o) => o.key && o.text);
+    const answer = optionalText(raw.again.answer);
+    if (options.length >= 2 && answer && options.some((o) => o.key === answer)) {
+      note.again = {
+        stem: optionalText(raw.again.stem),
+        transcript: optionalText(raw.again.transcript),
+        options,
+        answer,
+        explain: optionalText(raw.again.explain),
+      };
+    }
   }
   if (raw.tip != null) {
     if (typeof raw.tip !== "string") return null;

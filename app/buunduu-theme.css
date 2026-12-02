@@ -1201,6 +1201,28 @@ html.bs-bichleg-fs-root,html.bs-bichleg-fs-root body{overflow:hidden}
 .bs-tn-say{display:flex;align-items:flex-end;gap:8px;margin:8px 0 2px}
 .bs-tn-say-img{flex:none;width:60px;height:60px;object-fit:contain}
 .bs-tn-say-bubble{flex:1;min-width:0;margin:0;padding:10px 12px;border-radius:16px 16px 16px 5px;background:var(--bs-card);box-shadow:0 2px 8px rgba(80,40,160,.10);font-size:15px;font-weight:700;line-height:1.45;color:var(--bs-ink)}
+.bs-tn-line-hint{margin:6px 0 8px;font-size:12px;line-height:1.4;color:var(--bs-muted)}
+.bs-tn-line-zh--tap{cursor:pointer}
+.bs-tn-line-zh--tap.is-speaking{color:var(--bs-purple-700,#5b2bd6)}
+.bs-tn-line-spk{margin-right:6px;font-size:13px;opacity:.7}
+.bs-tn-step{animation:bs-tn-in .25s ease-out}
+@keyframes bs-tn-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.bs-tn-next-row{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:12px}
+.bs-tn-next{width:100%;min-height:48px;padding:10px 14px;border:0;border-radius:14px;background:var(--bs-purple-600,#7c4ddb);color:#fff;font-family:inherit;font-size:15px;font-weight:900;cursor:pointer}
+.bs-tn-all{border:0;background:none;padding:6px 10px;font-family:inherit;font-size:13px;font-weight:700;color:var(--bs-muted);text-decoration:underline;cursor:pointer}
+.bs-tn-again-open{display:block;width:100%;margin-top:10px;min-height:46px;padding:10px 14px;border:2px dashed #cdbcf7;border-radius:14px;background:#fff;font-family:inherit;font-size:14px;font-weight:800;color:var(--bs-purple-700,#5b2bd6);cursor:pointer}
+.bs-tn-again{border-color:#cdbcf7}
+.bs-tn-again-fb{margin:8px 0 0;padding:10px 12px;border-radius:12px;font-size:14px;line-height:1.5}
+.bs-tn-again-fb.is-ok{background:rgba(22,163,74,.10);color:#14532d}
+.bs-tn-again-fb.is-bad{background:rgba(220,38,38,.08);color:#7f1d1d}
+button.bs-tn-word{font-family:inherit;cursor:pointer;text-align:left}
+.bs-tn-hint-btn{display:inline-flex;align-items:center;gap:6px;margin:4px 0 10px;padding:8px 14px;border:2px dashed #cdbcf7;border-radius:999px;background:#fff;font-family:inherit;font-size:13px;font-weight:800;color:var(--bs-purple-700,#5b2bd6);cursor:pointer}
+.bs-tn-trapsum{margin-top:16px;padding:14px;border-radius:16px;background:#FCFAFF;border:1px solid #D9C8FF}
+.bs-tn-trapsum-title{margin:0 0 4px;font-size:15px;font-weight:900;color:var(--bs-ink)}
+.bs-tn-trapsum-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;font-size:14px;font-weight:800;color:var(--bs-ink)}
+.bs-tn-trapsum-count{flex:none;padding:2px 10px;border-radius:999px;background:#fde8e8;color:#b91c1c;font-size:12px;font-weight:900}
+.bs-tn-trapsum-advice{margin:2px 0 0;font-size:13px;line-height:1.45;color:var(--bs-muted)}
+.bs-tn-drill{display:block;margin-top:12px;min-height:48px;line-height:48px;border-radius:14px;background:var(--bs-purple-600,#7c4ddb);color:#fff;text-align:center;font-size:15px;font-weight:900;text-decoration:none}
 .bs-tn-verdict{margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--bs-card);border:1px solid var(--bs-line)}
 .bs-tn--ok .bs-tn-verdict{background:#F4F0FB;border-color:#D9C8FF}
 .bs-tn--bad .bs-tn-verdict{background:#fef6f6;border-color:#f3c0c0}

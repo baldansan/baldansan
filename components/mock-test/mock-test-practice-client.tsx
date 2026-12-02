@@ -23,6 +23,8 @@ import {
 import { SKILL_LABELS_MN, type MockTestQuestionRow, type MockTestRow } from "@/lib/mock-test/types";
 import type { LessonTitleRow } from "@/lib/mock-test/weak-lessons";
 import { TemeePartGuide } from "@/components/mock-test/temee-test-guide";
+import { TrapSummary } from "@/components/mock-test/trap-summary";
+import { summarizeTraps } from "@/lib/mock-test/trap-types";
 import { findGuidePart, guidePartSeenKey, type TestGuide } from "@/lib/mock-test/temee-test-guide";
 
 type Props = {
@@ -31,6 +33,8 @@ type Props = {
   lessonTitles: LessonTitleRow[];
   /** Тэмээ багшийн шалгалтын заавар (HSK 3.0) — хэсэг эхлэхийн өмнө анх удаа гарна. */
   guide?: TestGuide | null;
+  /** «Алдаагаа давтах»: зөвхөн эдгээр дугаартай асуултыг шууд эхлүүлнэ (?q=3,7,12). */
+  drillQNos?: number[];
 };
 
 type Phase = "pick" | "guide" | "run" | "done";
@@ -50,6 +54,8 @@ type PracticeGroup = {
   desc: string;
   questions: MockTestQuestionRow[];
 };
+
+const DRILL_KEY = "drill";
 
 function partDescription(test: MockTestRow, skill: string, part: number): string {
   const section = test.sections.find((item) => item.skill === skill);
@@ -85,17 +91,28 @@ function buildGroups(
   });
 }
 
-export function MockTestPracticeClient({ test, questions, lessonTitles, guide = null }: Props) {
+export function MockTestPracticeClient({ test, questions, lessonTitles, guide = null, drillQNos }: Props) {
   useActivityTracker("mock", test.id);
 
-  const groups = useMemo(() => buildGroups(test, questions), [test, questions]);
+  const drillKey = (drillQNos ?? []).join(",");
+  const groups = useMemo(() => {
+    const base = buildGroups(test, questions);
+    const wanted = new Set(drillKey ? drillKey.split(",").map(Number) : []);
+    const drill = questions.filter((q) => wanted.has(q.q_no));
+    if (drill.length === 0) return base;
+    return [
+      { key: DRILL_KEY, skill: "drill", part: 0, desc: "Алдаагаа Тэмээ багштай давтах", questions: drill },
+      ...base,
+    ];
+  }, [test, questions, drillKey]);
+  const hasDrill = groups[0]?.key === DRILL_KEY;
   const lessonTitleById = useMemo(
     () => new Map(lessonTitles.map((row) => [row.id, row.title])),
     [lessonTitles]
   );
 
-  const [phase, setPhase] = useState<Phase>("pick");
-  const [groupKey, setGroupKey] = useState<string | null>(null);
+  const [phase, setPhase] = useState<Phase>(hasDrill ? "run" : "pick");
+  const [groupKey, setGroupKey] = useState<string | null>(hasDrill ? DRILL_KEY : null);
   const [index, setIndex] = useState(0);
   const [answer, setAnswer] = useState<string | null>(null);
   const [revealed, setRevealed] = useState(false);
@@ -160,7 +177,7 @@ export function MockTestPracticeClient({ test, questions, lessonTitles, guide = 
       if (part && !opts.skipGuide) {
         let seen = false;
         try {
-          seen = window.localStorage.getItem(guidePartSeenKey(guide!.level, g!.skill, g!.part)) === "1";
+          seen = window.localStorage.getItem(guidePartSeenKey(guide!, g!.skill, g!.part)) === "1";
         } catch {
           /* ignore */
         }
@@ -314,16 +331,17 @@ export function MockTestPracticeClient({ test, questions, lessonTitles, guide = 
   }
 
   if (phase === "pick" || !activeGroup || !question) {
-    const doneCount = groups.filter((g) => doneGroups[g.key]).length;
-    const nextGroup = groups.find((g) => !doneGroups[g.key]) ?? groups[0];
-    const totalQuestions = groups.reduce((sum, g) => sum + g.questions.length, 0);
+    const partGroups = groups.filter((g) => g.key !== DRILL_KEY);
+    const doneCount = partGroups.filter((g) => doneGroups[g.key]).length;
+    const nextGroup = partGroups.find((g) => !doneGroups[g.key]) ?? partGroups[0];
+    const totalQuestions = partGroups.reduce((sum, g) => sum + g.questions.length, 0);
     const SKILL_META: Record<string, { icon: string; tone: string }> = {
       listening: { icon: "🎧", tone: "violet" },
       reading: { icon: "📖", tone: "blue" },
       writing: { icon: "✍️", tone: "amber" },
     };
     const skillOrder = ["listening", "reading", "writing"].filter((sk) =>
-      groups.some((g) => g.skill === sk)
+      partGroups.some((g) => g.skill === sk)
     );
     /** Хэсгийг хийхэд ойролцоогоор хэдэн минут (сонсгол/унших ~35с, бичих ~3 мин нэг асуулт). */
     const minutes = (g: (typeof groups)[number]) =>
@@ -340,19 +358,19 @@ export function MockTestPracticeClient({ test, questions, lessonTitles, guide = 
             <p className="bs-mtp-hero-kicker">Сурах горим · цаг хэмжихгүй</p>
             <h1 className="bs-mtp-hero-title">{displayTestTitle(test.id, test.title)}</h1>
             <p className="bs-mtp-hero-sub">
-              {totalQuestions} асуулт · {groups.length} богино хэсэг. Хариулт сонгонгуут зөв нь, яагаад гэдэг
+              {totalQuestions} асуулт · {partGroups.length} богино хэсэг. Хариулт сонгонгуут зөв нь, яагаад гэдэг
               тайлбар шууд гарна.
             </p>
             <div className="bs-mtp-hero-bar" aria-hidden>
-              <span style={{ width: `${groups.length ? (doneCount / groups.length) * 100 : 0}%` }} />
+              <span style={{ width: `${partGroups.length ? (doneCount / partGroups.length) * 100 : 0}%` }} />
             </div>
             <div className="bs-mtp-hero-foot">
               <span>
-                {doneCount}/{groups.length} хэсэг хийсэн
+                {doneCount}/{partGroups.length} хэсэг хийсэн
               </span>
               {nextGroup ? (
                 <button type="button" className="bs-mtp-hero-btn" onClick={() => startGroup(nextGroup.key)}>
-                  {doneCount === 0 ? "Эхлэх" : doneCount >= groups.length ? "Дахин хийх" : "Үргэлжлүүлэх"} →
+                  {doneCount === 0 ? "Эхлэх" : doneCount >= partGroups.length ? "Дахин хийх" : "Үргэлжлүүлэх"} →
                 </button>
               ) : null}
             </div>
@@ -366,7 +384,7 @@ export function MockTestPracticeClient({ test, questions, lessonTitles, guide = 
                   <span aria-hidden>{meta.icon}</span> {SKILL_LABELS_MN[skill] ?? skill}
                 </h2>
                 <div className="bs-mtp-rows">
-                  {groups
+                  {partGroups
                     .filter((g) => g.skill === skill)
                     .map((group) => {
                       const done = Boolean(doneGroups[group.key]);
@@ -427,7 +445,7 @@ export function MockTestPracticeClient({ test, questions, lessonTitles, guide = 
         <div className="bs-mtp-wrap">
           <h1 className="bs-mtp-title">{activeGroup.desc}</h1>
           <p className="bs-mtp-sub">
-            {SKILL_LABELS_MN[activeGroup.skill] ?? activeGroup.skill} ·{" "}
+            {SKILL_LABELS_MN[activeGroup.skill] ?? (activeGroup.key === DRILL_KEY ? "Давталт" : activeGroup.skill)} ·{" "}
             {activeQuestions.length} асуулт
           </p>
 
@@ -439,6 +457,13 @@ export function MockTestPracticeClient({ test, questions, lessonTitles, guide = 
               {correctCount} зөв · {wrongCount} буруу
             </p>
           </div>
+
+          <TrapSummary
+            rows={summarizeTraps(
+              activeQuestions,
+              wrong.map((row) => row.questionId)
+            )}
+          />
 
           {wrong.length > 0 ? (
             <div className="bs-mtp-wrong">
@@ -545,7 +570,7 @@ export function MockTestPracticeClient({ test, questions, lessonTitles, guide = 
         </div>
 
         <p className="bs-mtp-group-line">
-          {SKILL_LABELS_MN[activeGroup.skill] ?? activeGroup.skill} ·{" "}
+          {SKILL_LABELS_MN[activeGroup.skill] ?? (activeGroup.key === DRILL_KEY ? "Давталт" : activeGroup.skill)} ·{" "}
           {activeGroup.desc}
         </p>
 

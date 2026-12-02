@@ -29,6 +29,8 @@ import {
 
 import type { WeakLessonRecommendation } from "@/lib/mock-test/weak-lessons";
 import { buildTagBreakdown, weakTags } from "@/lib/mock-test/tag-breakdown";
+import { TrapSummary } from "@/components/mock-test/trap-summary";
+import { summarizeTraps } from "@/lib/mock-test/trap-types";
 
 
 
@@ -215,6 +217,17 @@ export function MockTestResultView({
       </div>
 
 
+
+      <TrapSummary rows={summarizeTraps(questions, wrongDetails.map((detail) => detail.questionId))} />
+
+      {wrongDetails.some((detail) => questionById.get(detail.questionId)?.tutor_note?.say) ? (
+        <Link
+          href={`/review/practice/${test.id}?q=${wrongDetails.map((detail) => detail.qNo).join(",")}`}
+          className="bs-tn-drill"
+        >
+          🐫 Тэмээ багштай алдаагаа давтъя ({wrongDetails.length})
+        </Link>
+      ) : null}
 
       {wrongDetails.length > 0 ? (
 

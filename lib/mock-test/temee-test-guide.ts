@@ -9,6 +9,9 @@ import hsk3 from "@/content/temee-test-guide/hsk3.json";
 import hsk4 from "@/content/temee-test-guide/hsk4.json";
 import hsk5 from "@/content/temee-test-guide/hsk5.json";
 import hsk6 from "@/content/temee-test-guide/hsk6.json";
+import hsk4old from "@/content/temee-test-guide/hsk4-old.json";
+import hsk5old from "@/content/temee-test-guide/hsk5-old.json";
+import hsk6old from "@/content/temee-test-guide/hsk6-old.json";
 import { isHsk30TestId } from "@/lib/mock-test/test-id-meta";
 
 export type TestGuideOption = { key: string; text: string };
@@ -35,6 +38,8 @@ export type TestGuidePart = {
 };
 
 export type TestGuide = {
+  /** true бол хуучин HSK 2.0 бүтцийн (H…) заавар. */
+  old?: boolean;
   level: number;
   testIds: string[];
   intro: {
@@ -54,10 +59,18 @@ const GUIDES: Record<number, TestGuide> = {
   6: hsk6 as TestGuide,
 };
 
-/** Шалгалтын id + түвшнээс заавар — зөвхөн HSK 3.0 (M…) шалгалтад. */
+/** Хуучин HSK 2.0 бүтцийн (H… жинхэнэ шалгалт) заавар — одоогоор HSK 4–6. */
+const OLD_GUIDES: Record<number, TestGuide> = {
+  4: { ...(hsk4old as TestGuide), old: true },
+  5: { ...(hsk5old as TestGuide), old: true },
+  6: { ...(hsk6old as TestGuide), old: true },
+};
+
+/** Шалгалтын id + түвшнээс заавар — HSK 3.0 (M…) шалгалтад шинэ, H… шалгалтад хуучин бүтцийн заавар. */
 export function testGuideFor(testId: string, hskLevel: number): TestGuide | null {
-  if (!isHsk30TestId(testId)) return null;
-  return GUIDES[hskLevel] ?? null;
+  if (isHsk30TestId(testId)) return GUIDES[hskLevel] ?? null;
+  if (/^H\d/i.test(testId.trim())) return OLD_GUIDES[hskLevel] ?? null;
+  return null;
 }
 
 export function findGuidePart(guide: TestGuide | null, skill: string, part: number): TestGuidePart | null {
@@ -65,6 +78,6 @@ export function findGuidePart(guide: TestGuide | null, skill: string, part: numb
   return guide.parts.find((p) => p.skill === skill && p.part === part) ?? null;
 }
 
-export function guidePartSeenKey(level: number, skill: string, part: number): string {
-  return `temee-test-guide-seen:${level}:${skill}:${part}`;
+export function guidePartSeenKey(guide: Pick<TestGuide, "level" | "old">, skill: string, part: number): string {
+  return `temee-test-guide-seen:${guide.level}${guide.old ? "o" : ""}:${skill}:${part}`;
 }

@@ -32,9 +32,13 @@ export async function generateMetadata({ params }: Props) {
 export default async function MockTestPracticePage({ params, searchParams }: Props) {
   const { testId } = await params;
   // Зөвхөн хөгжүүлэлт: ?demoTutor=1 → эхний асуултад жишээ тайлбар (production-д үйлчлэхгүй).
-  const demoTutor =
-    process.env.NODE_ENV !== "production" &&
-    (await searchParams).demoTutor === "1";
+  const sp = await searchParams;
+  const demoTutor = process.env.NODE_ENV !== "production" && sp.demoTutor === "1";
+  const drillQNos = (typeof sp.q === "string" ? sp.q : "")
+    .split(",")
+    .map((value) => Number(value))
+    .filter((value) => Number.isInteger(value) && value > 0)
+    .slice(0, 120);
 
   let test = await fetchMockTestById(testId);
   let loaded = test ? await fetchMockTestQuestions(test.id) : [];
@@ -61,6 +65,7 @@ export default async function MockTestPracticePage({ params, searchParams }: Pro
       questions={questions}
       lessonTitles={lessonTitles}
       guide={testGuideFor(test.id, test.hsk_level)}
+      drillQNos={drillQNos}
     />
   );
 }
