@@ -22,6 +22,7 @@ import {
 } from "@/lib/mock-test/sentence-order";
 import type { MockOption, MockTestQuestionRow } from "@/lib/mock-test/types";
 import { TapZh } from "@/components/mock-test/tap-zh";
+import { replayPracticeAudio } from "@/lib/mock-test/practice-audio-store";
 import { TutorNoteCard } from "@/components/mock-test/tutor-note-card";
 import { temeePoseSrc } from "@/lib/temee/poses";
 import { WritingScoreGuide } from "@/components/mock-test/writing-score-guide";
@@ -42,6 +43,8 @@ type Props = {
   hideAudio?: boolean;
   /** Дараагийн асуултуудын аудио url — урьдчилж татахад. */
   prefetchAudioUrls?: Array<string | null | undefined>;
+  /** Сонсголын эхний буруу сонголт: бичвэр харуулахын өмнө дахин нэг сонсгож, дахин сонгуулна. */
+  retryWrongKey?: string | null;
 };
 
 /** Сонголт бүрийн харагдах төлөв — будаж харуулахад хэрэглэнэ. */
@@ -253,7 +256,19 @@ export function PracticeAudio({
   );
 }
 
-function Stem({ question }: { question: MockTestQuestionRow }) {
+/** Уншлагын эх дотор хариулт нуугдаж буй хэсэг (Тэмээ багшийн «түлхүүр»), хариулсны дараа тодруулна. */
+function stemKeyParts(question: MockTestQuestionRow, revealed: boolean): [string, string, string] | null {
+  if (!revealed || question.skill === "listening" || !question.stem) return null;
+  const raw = question.tutor_note?.key;
+  const key = (typeof raw === "string" ? raw : "").trim();
+  if (key.length < 4 || key.length > question.stem.length * 0.8) return null;
+  const at = question.stem.indexOf(key);
+  if (at < 0) return null;
+  return [question.stem.slice(0, at), key, question.stem.slice(at + key.length)];
+}
+
+function Stem({ question, revealed = false }: { question: MockTestQuestionRow; revealed?: boolean }) {
+  const parts = stemKeyParts(question, revealed);
   return (
     <>
       {question.image_url ? (
@@ -261,8 +276,21 @@ function Stem({ question }: { question: MockTestQuestionRow }) {
         <img src={question.image_url} alt="" className="bs-mtp-image" />
       ) : null}
       {question.stem ? (
-        <p className={`bs-mtp-stem hanzi${question.stem.length > 120 ? " bs-mt-q-text--long" : ""}`} translate="no"><TapZh text={question.stem} /></p>
+        <p className={`bs-mtp-stem hanzi${question.stem.length > 120 ? " bs-mt-q-text--long" : ""}`} translate="no">
+          {parts ? (
+            <>
+              {parts[0] ? <TapZh text={parts[0]} /> : null}
+              <mark className="bs-mtp-stem-key">
+                <TapZh text={parts[1]} />
+              </mark>
+              {parts[2] ? <TapZh text={parts[2]} /> : null}
+            </>
+          ) : (
+            <TapZh text={question.stem} />
+          )}
+        </p>
       ) : null}
+      {parts ? <p className="bs-mtp-stem-key-note">🔑 Шараар будсан хэсэгт хариулт байна.</p> : null}
     </>
   );
 }
@@ -516,6 +544,7 @@ export function MockTestPracticeQuestion({
   feedback,
   hideAudio = false,
   prefetchAudioUrls = [],
+  retryWrongKey = null,
 }: Props) {
   const options = question.options ?? [];
   const hasImageOptions = options.some((opt) => opt.image_url);
@@ -525,6 +554,8 @@ export function MockTestPracticeQuestion({
   // Сонголт дарангуут шууд илчилнэ — тусдаа «Илгээх» товч байхгүй.
   const pick = (value: string) => {
     if (revealed) return;
+    // Хоёр дахь оролдлогод өмнөх буруу сонголтоо дахин дарж болохгүй.
+    if (retryWrongKey && value === retryWrongKey) return;
     onAnswer(value);
   };
 
@@ -601,11 +632,33 @@ export function MockTestPracticeQuestion({
           prefetchUrls={prefetchAudioUrls}
         />
       ) : null}
-      <Stem question={question} />
+      <Stem question={question} revealed={revealed} />
       {question.stem ? (
         <p className="bs-tap-zh-hint">Мэдэхгүй үг дээрээ дарвал утга нь гарч, цээжлэх үгэнд нэмж болно.</p>
       ) : null}
       <WritingScoreGuide question={question} />
+      {!revealed && retryWrongKey ? (
+        <div className="bs-tn-say bs-mtp-retry">
+          {/* eslint-disable-next-line @next/next/no-img-element -- жижиг статик зураг */}
+          <img src={temeePoseSrc("encourage", "sm")} alt="" className="bs-tn-say-img" />
+          <div className="bs-tn-say-bubble">
+            <p className="bs-mtp-retry-text">
+              «{retryWrongKey}» биш байна. Бичвэрийг харахаасаа өмнө дахин нэг сонсоод өөр хариу сонго.
+            </p>
+            {question.audio_url ? (
+              <button
+                type="button"
+                className="bs-tn-toggle bs-tn-toggle--on"
+                onClick={() =>
+                  replayPracticeAudio(question.audio_url as string, question.audio_start_sec, question.audio_end_sec)
+                }
+              >
+                🔊 Дахин сонс
+              </button>
+            ) : null}
+          </div>
+        </div>
+      ) : null}
       {!revealed && question.tutor_note?.say ? <TemeeHint say={question.tutor_note.say} /> : null}
       {body}
       {/* Багшийн тайлбар өөрийн бичвэртэй бол автомат бичвэрийг давхардуулахгүй. */}

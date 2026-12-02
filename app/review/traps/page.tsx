@@ -37,6 +37,34 @@ export default async function TrapMapPage() {
           </p>
         </div>
 
+        {map.score ? (
+          <section className="bs-trapmap-card">
+            <div className="bs-trapmap-head">
+              <span className="bs-trapmap-name">📊 Оноо таамаглал · HSK {map.score.level === 7 ? "7–9" : map.score.level}</span>
+            </div>
+            {map.score.parts.map((part) => (
+              <div key={part.skill} className="bs-trapmap-score">
+                <div className="bs-trapmap-score-row">
+                  <span>{part.label}</span>
+                  <b>{part.score != null ? `≈ ${part.score} / 100` : "өгөгдөл дутуу"}</b>
+                </div>
+                <div className="bs-trapmap-bar" aria-hidden>
+                  <span style={{ width: `${part.score ?? 0}%` }} />
+                </div>
+                <p className="bs-trapmap-score-sub">
+                  {part.score != null
+                    ? `${part.answered} асуултаас ${part.correct} зөв`
+                    : `${part.answered} асуулт бодсон. Таамаглахад дор хаяж 15 хэрэгтэй.`}
+                </p>
+              </div>
+            ))}
+            <p className="bs-trapmap-advice">
+              Энэ бол бодсон асуултуудын чинь зөв хариултын хувь. Жинхэнэ оноо биш, ойролцоо баримжаа. Бичих хэсэг
+              ороогүй.
+            </p>
+          </section>
+        ) : null}
+
         {map.rows.length > 0 ? (
           <p className="bs-trapmap-stat">
             Одоо буруу байгаа: <b>{map.wrongCount}</b> асуулт

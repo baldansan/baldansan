@@ -117,6 +117,7 @@ export function MockTestPracticeClient({ test, questions, lessonTitles, guide = 
   const [answer, setAnswer] = useState<string | null>(null);
   const [revealed, setRevealed] = useState(false);
   const [feedback, setFeedback] = useState<PracticeFeedback | null>(null);
+  const [retry, setRetry] = useState<{ questionId: string; wrongKey: string } | null>(null);
   const [answered, setAnswered] = useState<Answered[]>([]);
   /** Дуусгасан хэсгүүд (энэ төхөөрөмж дээр) — жагсаалтад ✓ тэмдэг, ахиц харуулна. */
   const doneKey = `bs.mtp.done.v1:${test.id}`;
@@ -170,6 +171,7 @@ export function MockTestPracticeClient({ test, questions, lessonTitles, guide = 
       setAnswer(null);
       setRevealed(false);
       setFeedback(null);
+      setRetry(null);
       setAnswered([]);
       // Тэмээ багшийн заавар: энэ төрлийг анх удаа хийж байгаа бол (эсвэл «Заавар» дарсан бол) эхлээд гарна.
       const g = groups.find((item) => item.key === key);
@@ -214,11 +216,33 @@ export function MockTestPracticeClient({ test, questions, lessonTitles, guide = 
     (value: string) => {
       if (!question || revealed) return;
       const built = buildPracticeFeedback(question, value);
+      const selfGraded = isSelfGradedPracticeQuestion(question);
+      const secondTry = retry?.questionId === question.id;
+
+      // Сонсгол: эхний удаа буруу сонговол бичвэр, хариуг шууд харуулахгүй — дахин нэг сонсоод сонгоно.
+      // Оноонд эхний (буруу) хариу тооцогдоно.
+      if (
+        !secondTry &&
+        !selfGraded &&
+        !built.isCorrect &&
+        question.skill === "listening" &&
+        question.tutor_note &&
+        (question.options?.length ?? 0) >= 3
+      ) {
+        record(question, value, false);
+        setAnswered((prev) => [
+          ...prev,
+          { qNo: question.q_no, questionId: question.id, answer: value, isCorrect: false },
+        ]);
+        setRetry({ questionId: question.id, wrongKey: value });
+        return;
+      }
+
       setAnswer(value);
       setFeedback(built);
       setRevealed(true);
 
-      if (!isSelfGradedPracticeQuestion(question)) {
+      if (!selfGraded && !secondTry) {
         record(question, value, built.isCorrect);
         setAnswered((prev) => [
           ...prev,
@@ -231,7 +255,7 @@ export function MockTestPracticeClient({ test, questions, lessonTitles, guide = 
         ]);
       }
     },
-    [question, revealed, record]
+    [question, revealed, record, retry]
   );
 
   const handleSelfGrade = useCallback(
@@ -277,6 +301,7 @@ export function MockTestPracticeClient({ test, questions, lessonTitles, guide = 
     setAnswer(null);
     setRevealed(false);
     setFeedback(null);
+    setRetry(null);
   }, [index, activeQuestions.length, groupKey, doneKey]);
 
   // «Мэдэхгүй» гэдэг нь бодит мэдээлэл — алдаатай адилаар бүртгэнэ, ингэснээр
@@ -601,6 +626,7 @@ export function MockTestPracticeClient({ test, questions, lessonTitles, guide = 
           onAnswer={handleAnswer}
           onSelfGrade={handleSelfGrade}
           feedback={feedback}
+          retryWrongKey={retry?.questionId === question.id ? retry.wrongKey : null}
           hideAudio={Boolean(sharedAudioUrl)}
           prefetchAudioUrls={activeQuestions
             .slice(index + 1, index + 3)

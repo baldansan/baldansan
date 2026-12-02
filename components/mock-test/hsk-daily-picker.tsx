@@ -5,6 +5,45 @@ import { useEffect, useState } from "react";
 import { temeePoseSrc } from "@/lib/temee/poses";
 
 const LEVEL_KEY = "bs-hsk-daily-level";
+const EXAM_DATE_KEY = "bs-hsk-exam-date";
+/** Хэрэглэгчийн сонгосон ном (жнь «xinhsk4a», «hsk5») — түвшнийг эндээс таамаглана. */
+const COURSE_KEYS = ["buunduu-selected-course-id-v1", "buunduu-selected-course-id"];
+
+function levelFromCourse(): number | null {
+  try {
+    for (let i = 0; i < window.localStorage.length; i += 1) {
+      const key = window.localStorage.key(i) ?? "";
+      if (!COURSE_KEYS.includes(key) && !/selected-?course/i.test(key)) continue;
+      const match = /hsk[-_]?(\d)/i.exec(window.localStorage.getItem(key) ?? "");
+      if (match) return Math.min(7, Math.max(1, Number(match[1])));
+    }
+  } catch {
+    /* ignore */
+  }
+  return null;
+}
+
+function todayIso(): string {
+  const now = new Date();
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+}
+
+function daysUntil(iso: string): number | null {
+  const target = new Date(`${iso}T00:00:00`);
+  if (Number.isNaN(target.getTime())) return null;
+  const today = new Date(`${todayIso()}T00:00:00`);
+  return Math.round((target.getTime() - today.getTime()) / 86400000);
+}
+
+/** Үлдсэн хоногоос хамаарсан энгийн төлөвлөгөө. */
+function examPlan(days: number): string {
+  if (days < 0) return "Шалгалтын өдөр өнгөрсөн байна. Дараагийн шалгалтын өдрөө оруулаарай.";
+  if (days === 0) return "Өнөөдөр шалгалтын өдөр. Тайван бай, урхинаас болгоомжил. Амжилт!";
+  if (days <= 7) return "Сүүлийн долоо хоног: шинэ юм сурахгүй. Өдөр бүр 5 асуулт, урхины зургаа нэг давт, эрт унт.";
+  if (days <= 30) return "Өдөр бүр 5 асуулт, долоо хоногт 2 бүтэн тест цагтай өг. Тест бүрийн дараа алдаагаа Тэмээ багштай давт.";
+  if (days <= 90) return "Өдөр бүр 5 асуулт, долоо хоногт 1 бүтэн тест. Урхины зурагтаа хамгийн их унасан төрлөө эхэлж зас.";
+  return "Хугацаа хангалттай. Өдөр бүр 5 асуулт бодож, хичээлээ үргэлжлүүл. 2 долоо хоногт 1 бүтэн тест хангалттай.";
+}
 const LEVELS = [
   { level: 1, label: "HSK 1" },
   { level: 2, label: "HSK 2" },
@@ -18,15 +57,31 @@ const LEVELS = [
 /** «Өдрийн 5 асуулт»-ын түвшин сонгогч. Сонгосон түвшнийг санаж, дараа нь эхэнд нь тод харуулна. */
 export function HskDailyPicker() {
   const [saved, setSaved] = useState<number | null>(null);
+  const [examDate, setExamDate] = useState("");
+  const [minDate, setMinDate] = useState("");
   useEffect(() => {
     try {
       const value = Number(window.localStorage.getItem(LEVEL_KEY));
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- хөтчийн санах ойг зөвхөн клиент дээр уншина
+      /* eslint-disable react-hooks/set-state-in-effect -- хөтчийн санах ойг зөвхөн клиент дээр уншина */
       if (value >= 1 && value <= 7) setSaved(value);
+      else setSaved(levelFromCourse());
+      setExamDate(window.localStorage.getItem(EXAM_DATE_KEY) ?? "");
+      setMinDate(todayIso());
+      /* eslint-enable react-hooks/set-state-in-effect */
     } catch {
       /* ignore */
     }
   }, []);
+  const changeExamDate = (value: string) => {
+    setExamDate(value);
+    try {
+      if (value) window.localStorage.setItem(EXAM_DATE_KEY, value);
+      else window.localStorage.removeItem(EXAM_DATE_KEY);
+    } catch {
+      /* ignore */
+    }
+  };
+  const daysLeft = examDate ? daysUntil(examDate) : null;
   const remember = (level: number) => {
     try {
       window.localStorage.setItem(LEVEL_KEY, String(level));
@@ -53,6 +108,28 @@ export function HskDailyPicker() {
           Өнөөдрийн 5 асуулт · {savedLabel} →
         </Link>
       ) : null}
+
+      <section className="bs-trapmap-card">
+        <div className="bs-trapmap-head">
+          <span className="bs-trapmap-name">📅 Шалгалтын өдөр</span>
+          {daysLeft != null && daysLeft >= 0 ? (
+            <span className="bs-tn-trapsum-count">{daysLeft === 0 ? "Өнөөдөр" : `${daysLeft} хоног үлдлээ`}</span>
+          ) : null}
+        </div>
+        <input
+          type="date"
+          className="bs-hskdaily-date"
+          value={examDate}
+          min={minDate || undefined}
+          onChange={(event) => changeExamDate(event.target.value)}
+          aria-label="HSK шалгалт өгөх өдөр"
+        />
+        <p className="bs-trapmap-advice">
+          {daysLeft != null
+            ? examPlan(daysLeft)
+            : "HSK өгөх өдрөө оруулбал хэдэн хоног үлдсэн, өдөрт юу хийхийг хэлж өгнө."}
+        </p>
+      </section>
 
       <p className="bs-trapmap-again">{saved ? "Өөр түвшин сонгох:" : "Түвшнээ сонго:"}</p>
       <div className="bs-hskdaily-grid">
