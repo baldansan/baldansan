@@ -38,24 +38,128 @@ async function loadNotes(testId: string): Promise<TemeeNotes | null> {
   return notes;
 }
 
+type TrapIndex = Record<string, [string, number][]>;
+const trapIndexCache = new Map<string, TrapIndex | null>();
+
+/** Түвшний (H4, M5 …) урхины индекс — scripts/temee-test-notes/build_trap_index.py. */
+async function loadTrapIndex(family: string): Promise<TrapIndex | null> {
+  if (!/^[A-Z][0-9]$/.test(family)) return null;
+  if (trapIndexCache.has(family)) return trapIndexCache.get(family) ?? null;
+  let index: TrapIndex | null = null;
+  try {
+    index = ((await import(`@/content/temee-trap-index/${family}.json`)) as { default: TrapIndex }).default;
+  } catch {
+    index = null;
+  }
+  trapIndexCache.set(family, index);
+  return index;
+}
+
+/** Ижил урхитай, шалгалтын ижил хэсгийн (дугаар ойролцоо) ӨӨР тестийн жинхэнэ асуулт. */
+function pickSimilar(index: TrapIndex | null, testId: string, qNo: number, trapType: string | undefined) {
+  const list = trapType ? index?.[trapType] : undefined;
+  if (!list) return undefined;
+  const near = list.filter(([t, n]) => t !== testId && Math.abs(n - qNo) <= 3);
+  if (near.length === 0) return undefined;
+  let hash = qNo * 31;
+  for (const ch of testId) hash = (hash * 33 + ch.charCodeAt(0)) >>> 0;
+  const [similarTest, similarNo] = near[hash % near.length];
+  return { testId: similarTest, qNo: similarNo };
+}
+
+type AudioTimes = Record<string, ([number, number] | null)[]>;
+const audioCache = new Map<string, AudioTimes | null>();
+
+/** Сонсголын өгүүлбэр бүрийн жинхэнэ бичлэг дээрх цаг — content/temee-test-audio/<TEST_ID>.json. */
+async function loadAudioTimes(testId: string): Promise<AudioTimes | null> {
+  if (!/^[A-Za-z0-9]+$/.test(testId)) return null;
+  if (audioCache.has(testId)) return audioCache.get(testId) ?? null;
+  let times: AudioTimes | null = null;
+  try {
+    times = ((await import(`@/content/temee-test-audio/${testId}.json`)) as { default: AudioTimes }).default;
+  } catch {
+    times = null;
+  }
+  audioCache.set(testId, times);
+  return times;
+}
+
 export async function withTemeeNotes(questions: MockTestQuestionRow[]): Promise<MockTestQuestionRow[]> {
   const ids = [...new Set(questions.map((q) => q.test_id))];
   const byTest = new Map<string, TemeeNotes | null>();
-  await Promise.all(ids.map(async (id) => byTest.set(id, await loadNotes(id))));
+  const timesByTest = new Map<string, AudioTimes | null>();
+  const indexByFamily = new Map<string, TrapIndex | null>();
+  await Promise.all([
+    ...ids.map(async (id) => byTest.set(id, await loadNotes(id))),
+    ...ids.map(async (id) => timesByTest.set(id, await loadAudioTimes(id))),
+    ...[...new Set(ids.map((id) => id.slice(0, 2)))].map(async (family) =>
+      indexByFamily.set(family, await loadTrapIndex(family))
+    ),
+  ]);
   return questions.map((q) => {
     const extra = byTest.get(q.test_id)?.[String(q.q_no)];
     if (!extra || !q.tutor_note) return q;
+    const trapType = extra.trapType ?? q.tutor_note.trapType;
+    const times = timesByTest.get(q.test_id)?.[String(q.q_no)];
+    const transcript =
+      times && q.tutor_note.transcript && times.length === q.tutor_note.transcript.length
+        ? q.tutor_note.transcript.map((line, i) => (times[i] ? { ...line, t: times[i] as [number, number] } : line))
+        : q.tutor_note.transcript;
     return {
       ...q,
       tutor_note: {
         ...q.tutor_note,
+        transcript,
         say: extra.say ?? q.tutor_note.say,
         trap: q.tutor_note.trap ?? extra.trap,
         tip: q.tutor_note.tip ?? extra.tip,
-        trapType: extra.trapType ?? q.tutor_note.trapType,
-        again: extra.again ?? q.tutor_note.again,
+        trapType,
+        // `again` (зохиомол асуулт)-ыг хэрэглэгч рүү илгээхгүй: зөвхөн жинхэнэ асуулт.
+        similar: pickSimilar(indexByFamily.get(q.test_id.slice(0, 2)) ?? null, q.test_id, Number(q.q_no), trapType),
       },
       target_lesson_id: q.target_lesson_id ?? extra.lesson ?? null,
     };
   });
+}
+
+/** Нэг тестийн асуултын дугаар → урхины төрөл (урхины зурагт). */
+export async function loadTrapTypes(testId: string): Promise<Record<string, string>> {
+  const notes = await loadNotes(testId);
+  const out: Record<string, string> = {};
+  for (const [qNo, note] of Object.entries(notes ?? {})) {
+    if (note.trapType) out[qNo] = note.trapType;
+  }
+  return out;
+}
+
+/**
+ * «Өдрийн 5 асуулт»: тухайн түвшний урхины индексээс өдөр бүр өөр нэг тест, 5 жинхэнэ асуулт сонгоно.
+ * Шалгалтын эхнээс төгсгөл хүртэл тараана (сонсгол, уншлага холилдоно). Ижил өдөр ижил үр дүн.
+ */
+export async function pickDailyQuestions(
+  level: number,
+  dayIndex: number
+): Promise<{ testId: string; qNos: number[] } | null> {
+  const families = [`H${level}`, `M${level}`];
+  const byTest = new Map<string, number[]>();
+  for (const family of families) {
+    const index = await loadTrapIndex(family);
+    for (const list of Object.values(index ?? {})) {
+      for (const [testId, qNo] of list) byTest.set(testId, [...(byTest.get(testId) ?? []), qNo]);
+    }
+  }
+  const tests = [...byTest.keys()].sort();
+  if (tests.length === 0) return null;
+  const testId = tests[dayIndex % tests.length];
+  const all = (byTest.get(testId) ?? []).sort((a, b) => a - b);
+  if (all.length === 0) return null;
+  const round = Math.floor(dayIndex / tests.length);
+  const count = Math.min(5, all.length);
+  const qNos: number[] = [];
+  for (let i = 0; i < count; i += 1) {
+    const from = Math.floor((all.length * i) / count);
+    const size = Math.max(1, Math.floor(all.length / count));
+    qNos.push(all[from + ((round * 7 + i * 3) % size)]);
+  }
+  return { testId, qNos: [...new Set(qNos)] };
 }

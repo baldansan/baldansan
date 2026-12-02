@@ -12,6 +12,8 @@ export type TutorTranscriptLine = {
   pinyin?: string;
   /** Монгол утга. */
   mn?: string;
+  /** Жинхэнэ бичлэг дээрх энэ өгүүлбэрийн эхлэл, төгсгөл (сек) — content/temee-test-audio. */
+  t?: [number, number];
 };
 
 export type TutorWord = {
@@ -34,6 +36,8 @@ export type TutorNote = {
   /** Урхины төрөл (lib/mock-test/trap-types.ts) — дүнгийн «урхины дүгнэлт»-д. */
   trapType?: string;
   again?: TutorAgain;
+  /** Ижил урхитай өөр жинхэнэ HSK асуулт (content/temee-trap-index). */
+  similar?: { testId: string; qNo: number };
   /** Тэмээ багшийн эхний үг — асуултад яаж хандахыг заана (mn). Байвал карт Тэмээ багшийн дүрээр гарна. */
   say?: string;
   /** Сонсгол: юу гэж хэлсэн, мөр мөрөөр. */

@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import Link from "next/link";
+import { createContext, useContext, useState, type ReactNode } from "react";
 import { tr } from "@/lib/i18n/translate";
 import { useUiLocale } from "@/lib/i18n/ui-locale";
 import { replayPracticeAudio } from "@/lib/mock-test/practice-audio-store";
@@ -42,6 +43,43 @@ export type TutorNoteCardProps = {
 
 type Locale = ReturnType<typeof useUiLocale>;
 
+/** Тэмээ багшийн товч картад хэсэг бүр анхнаасаа нээлттэй эсэх. */
+const SectionOpenContext = createContext<boolean | null>(null);
+
+/** Яриан дотор зөв хариултын үгийг ногооноор, буруу сонгосон үгийг улаанаар тодруулна. */
+function markAnswerWords(zh: string, good?: string | null, bad?: string | null): ReactNode {
+  const marks: { text: string; cls: string }[] = [];
+  const usable = (value?: string | null) => {
+    const text = (value ?? "").trim();
+    return text.length >= 2 && text.length <= 12 && zh.includes(text) ? text : null;
+  };
+  const g = usable(good);
+  const b = usable(bad);
+  if (g) marks.push({ text: g, cls: "bs-tn-hl bs-tn-hl--good" });
+  if (b && b !== g) marks.push({ text: b, cls: "bs-tn-hl bs-tn-hl--bad" });
+  if (marks.length === 0) return zh;
+  const out: ReactNode[] = [];
+  let rest = zh;
+  let guard = 0;
+  while (rest && guard++ < 20) {
+    let best: { at: number; mark: (typeof marks)[number] } | null = null;
+    for (const mark of marks) {
+      const at = rest.indexOf(mark.text);
+      if (at >= 0 && (!best || at < best.at)) best = { at, mark };
+    }
+    if (!best) break;
+    if (best.at > 0) out.push(rest.slice(0, best.at));
+    out.push(
+      <mark key={`${guard}-${best.mark.text}`} className={best.mark.cls}>
+        {best.mark.text}
+      </mark>
+    );
+    rest = rest.slice(best.at + best.mark.text.length);
+  }
+  if (rest) out.push(rest);
+  return out;
+}
+
 function Collapsible({
   title,
   defaultOpen = true,
@@ -53,7 +91,8 @@ function Collapsible({
   icon?: string;
   children: ReactNode;
 }) {
-  const [open, setOpen] = useState(defaultOpen);
+  const fromContext = useContext(SectionOpenContext);
+  const [open, setOpen] = useState(fromContext ?? defaultOpen);
   return (
     <section className={`bs-tn-sec${open ? " bs-tn-sec--open" : ""}`}>
       <button
@@ -79,10 +118,14 @@ function TranscriptSection({
   question,
   note,
   locale,
+  goodText,
+  badText,
 }: {
   question: MockTestQuestionRow;
   note: TutorNote;
   locale: Locale;
+  goodText?: string | null;
+  badText?: string | null;
 }) {
   const [showPinyin, setShowPinyin] = useState(true);
   const [showMn, setShowMn] = useState(true);
@@ -90,13 +133,13 @@ function TranscriptSection({
   const canReplay = Boolean(question.audio_url);
   const hasPinyin = lines.some((line) => line.pinyin);
   const hasMn = lines.some((line) => line.mn);
+  const hasLineAudio = lines.some((line) => line.t);
 
   return (
-    <section className="bs-tn-sec bs-tn-sec--open bs-tn-sec--static">
-      <p className="bs-tn-sec-title bs-tn-sec-title--static">
-        <span aria-hidden>🎧 </span>
-        {tr(locale, "Юу гэж хэлсэн бэ")}
-      </p>
+    <Collapsible title={tr(locale, "Юу гэж хэлсэн бэ")} icon="🎧">
+      {canReplay && hasLineAudio ? (
+        <p className="bs-tn-line-hint">{tr(locale, "Өгүүлбэр дээр дарвал жинхэнэ бичлэгийн тэр хэсэг л тоглоно.")}</p>
+      ) : null}
       <div className="bs-tn-toolbar">
         {canReplay ? (
           <button
@@ -143,13 +186,26 @@ function TranscriptSection({
               key={`${index}-${line.zh}`}
               className={`bs-tn-line${isKey ? " bs-tn-line--key" : ""}`}
             >
-              <p className="bs-tn-line-zh hanzi" translate="no">
+              <p
+                className={`bs-tn-line-zh hanzi${canReplay && line.t ? " bs-tn-line-zh--tap" : ""}`}
+                translate="no"
+                onClick={
+                  canReplay && line.t
+                    ? () => replayPracticeAudio(question.audio_url as string, line.t![0], line.t![1])
+                    : undefined
+                }
+              >
                 {isKey ? (
                   <span className="bs-tn-key-mark" aria-label="Түлхүүр">
                     🔑
                   </span>
                 ) : null}
-                {line.zh}
+                {markAnswerWords(line.zh, goodText, badText)}
+                {canReplay && line.t ? (
+                  <span className="bs-tn-line-play" aria-hidden>
+                    🔊
+                  </span>
+                ) : null}
               </p>
               {showPinyin && line.pinyin ? (
                 <p className="bs-tn-line-py" translate="no">
@@ -165,7 +221,7 @@ function TranscriptSection({
           );
         })}
       </ol>
-    </section>
+    </Collapsible>
   );
 }
 
@@ -348,35 +404,44 @@ export function TutorNoteCard({
     showTranscript &&
     (note.transcript ?? []).some((line) => isTutorKeyLine(line, note.key));
 
-  const [step, setStep] = useState(1);
-  const sections: { id: string; label: string; node: ReactNode }[] = [];
-  if (showTranscript) {
-    sections.push({
-      id: "transcript",
-      label: tr(locale, "Юу гэж хэлсэн бэ"),
-      node: <TranscriptSection question={question} note={note} locale={locale} />,
-    });
-  }
-  if (!keyShownInTranscript && note.key) {
-    sections.push({ id: "key", label: tr(locale, "Түлхүүр өгүүлбэр"), node: <KeyLine note={note} locale={locale} /> });
+  // Тэмээ багшийн товч карт: үг → дүн → урхи нээлттэй; бусад хэсэг дарахад нээгдэнэ.
+  // Буруу хариулсан бол «яагаад» хэсэг шууд нээлттэй.
+  const compact = stepwise && Boolean(note.say);
+  const sections: { id: string; open: boolean; node: ReactNode }[] = [];
+  if (note.trap || note.tip) {
+    sections.push({ id: "trap", open: true, node: <TrapTip note={note} locale={locale} /> });
   }
   sections.push({
     id: "why",
-    label: tr(locale, "Яагаад зөв бэ"),
+    open: isCorrect !== true,
     node: <WhySection note={note} locale={locale} isCorrect={isCorrect} yourKey={yourKey} />,
   });
-  if (note.trap || note.tip) {
-    sections.push({ id: "trap", label: tr(locale, "Урхи"), node: <TrapTip note={note} locale={locale} /> });
-  }
-  if ((note.words?.length ?? 0) > 0) {
+  if (showTranscript) {
     sections.push({
-      id: "words",
-      label: tr(locale, "Түлхүүр үгс"),
-      node: <WordsSection note={note} locale={locale} />,
+      id: "transcript",
+      open: false,
+      node: (
+        <TranscriptSection
+          question={question}
+          note={note}
+          locale={locale}
+          goodText={correctText}
+          badText={isCorrect === false ? yourText : null}
+        />
+      ),
     });
   }
-  const useSteps = stepwise && Boolean(note.say);
-  const visible = useSteps ? Math.min(step, sections.length) : sections.length;
+  if (!keyShownInTranscript && note.key) {
+    sections.push({ id: "key", open: true, node: <KeyLine note={note} locale={locale} /> });
+  }
+  if ((note.words?.length ?? 0) > 0) {
+    sections.push({ id: "words", open: false, node: <WordsSection note={note} locale={locale} /> });
+  }
+  if (!compact) {
+    // Хуучин (Тэмээ багшгүй) карт: яриа эхэндээ, бүгд нээлттэй.
+    sections.sort((x, y) => (x.id === "transcript" ? -1 : y.id === "transcript" ? 1 : 0));
+  }
+  const similar = note.similar;
 
   return (
     <div className={`bs-tn bs-tn--${tone}`}>
@@ -424,21 +489,21 @@ export function TutorNoteCard({
         </p>
       </div>
 
-      {sections.slice(0, visible).map((section) => (
-        <div key={section.id} className={useSteps ? "bs-tn-step" : undefined}>
+      {sections.map((section) => (
+        <SectionOpenContext.Provider key={section.id} value={compact ? section.open : true}>
           {section.node}
-        </div>
+        </SectionOpenContext.Provider>
       ))}
 
-      {useSteps && visible < sections.length ? (
-        <div className="bs-tn-next-row">
-          <button type="button" className="bs-tn-next" onClick={() => setStep((value) => value + 1)}>
-            {tr(locale, "Цааш")} · {sections[visible].label} →
-          </button>
-          <button type="button" className="bs-tn-all" onClick={() => setStep(sections.length)}>
-            {tr(locale, "Бүгдийг харах")}
-          </button>
-        </div>
+      {compact && similar ? (
+        <Link href={`/review/practice/${similar.testId}?q=${similar.qNo}`} className="bs-tn-similar">
+          <span className="bs-tn-similar-main">
+            🎯 {tr(locale, "Ижил урхитай өөр жинхэнэ асуулт бодох")}
+          </span>
+          <span className="bs-tn-similar-sub" translate="no">
+            {similar.testId} · №{similar.qNo} →
+          </span>
+        </Link>
       ) : null}
 
       {footer}

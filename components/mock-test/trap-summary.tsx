@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { temeePoseSrc } from "@/lib/temee/poses";
 import type { TrapSummaryRow } from "@/lib/mock-test/trap-types";
 
@@ -26,6 +27,9 @@ export function TrapSummary({ rows }: { rows: TrapSummaryRow[] }) {
           {index > 0 ? <p className="bs-tn-trapsum-advice">{row.advice}</p> : null}
         </div>
       ))}
+      <Link href="/review/traps" className="bs-tn-trapsum-more">
+        Бүх тестийн урхины зургаа харах →
+      </Link>
     </section>
   );
 }

@@ -2062,3 +2062,33 @@ html[data-theme="dark"] .bs-hz-role--pho{background:#232a52;color:#a9b6ff;border
 /* Сурах горим: хэсгийн мөр + Тэмээ багшийн заавар чип */
 .bs-mtp-row-wrap{display:flex;flex-direction:column;gap:4px}
 .bs-mtp-row-guide{align-self:flex-start;margin:0 0 4px 44px;padding:4px 10px;border:1px solid var(--bs-line);border-radius:999px;background:var(--bs-card);font-family:inherit;font-size:12px;font-weight:700;color:var(--bs-ink-2);cursor:pointer}
+
+/* Тэмээ багшийн тайлбар: хариултын үг тодруулах, мөрөөр жинхэнэ бичлэг, ижил урхитай асуулт */
+.bs-tn-hl{padding:0 3px;border-radius:5px;color:inherit;font-weight:900}
+.bs-tn-hl--good{background:#c9f2d6;box-shadow:inset 0 -2px 0 #2f9e57}
+.bs-tn-hl--bad{background:#ffd9d9;box-shadow:inset 0 -2px 0 #d64545}
+.bs-tn-line-play{margin-left:6px;font-size:13px;opacity:.7}
+.bs-tn-line-zh--tap:active{opacity:.6}
+.bs-tn-similar{display:flex;flex-direction:column;gap:2px;margin-top:12px;padding:12px 14px;border-radius:14px;border:1.5px dashed var(--bs-purple-300,#c9b4f5);background:var(--bs-purple-50,#f5f0ff);text-decoration:none}
+.bs-tn-similar-main{font-size:15px;font-weight:900;color:var(--bs-purple-700,#5b2bd6)}
+.bs-tn-similar-sub{font-size:12.5px;font-weight:700;color:#6b6480}
+
+/* Миний урхины зураг */
+.bs-trapmap{display:flex;flex-direction:column;gap:12px;padding-bottom:24px}
+.bs-trapmap-title{margin:0;font-size:22px;font-weight:900;color:var(--bs-ink)}
+.bs-trapmap-lead{margin:0;font-size:14px;line-height:1.5;color:var(--bs-muted)}
+.bs-trapmap-stat{margin:0;font-size:14px;color:var(--bs-ink)}
+.bs-trapmap-card{padding:14px;border-radius:16px;background:#fff;border:1px solid #E6DDFA}
+.bs-trapmap-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bs-trapmap-name{font-size:16px;font-weight:900;color:var(--bs-ink)}
+.bs-trapmap-bar{height:8px;margin-top:8px;border-radius:999px;background:#F1EBFF;overflow:hidden}
+.bs-trapmap-bar span{display:block;height:100%;border-radius:999px;background:var(--bs-purple-600,#7c4ddb)}
+.bs-trapmap-advice{margin:8px 0 0;font-size:13.5px;line-height:1.5;color:var(--bs-muted)}
+.bs-trapmap-again{margin:10px 0 6px;font-size:13px;font-weight:800;color:var(--bs-ink)}
+.bs-trapmap-links{display:flex;flex-wrap:wrap;gap:8px}
+.bs-trapmap-link{padding:8px 12px;border-radius:12px;background:var(--bs-purple-50,#f5f0ff);color:var(--bs-purple-700,#5b2bd6);font-size:13.5px;font-weight:800;text-decoration:none}
+.bs-trapmap-cta{display:block;margin-top:4px;padding:14px;border-radius:14px;background:var(--bs-purple-600,#7c4ddb);color:#fff;font-size:15px;font-weight:900;text-align:center;text-decoration:none}
+.bs-tn-trapsum-more{display:block;margin-top:12px;font-size:13.5px;font-weight:900;color:var(--bs-purple-700,#5b2bd6);text-decoration:none}
+.bs-hskdaily-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.bs-hskdaily-level{padding:16px 6px;border-radius:14px;background:#fff;border:1.5px solid #E6DDFA;color:var(--bs-ink);font-size:15px;font-weight:900;text-align:center;text-decoration:none}
+.bs-hskdaily-level.is-saved{border-color:var(--bs-purple-600,#7c4ddb);background:var(--bs-purple-50,#f5f0ff);color:var(--bs-purple-700,#5b2bd6)}

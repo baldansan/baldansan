@@ -324,6 +324,22 @@ export function ReviewMenuHubClient({
         </PrefetchLink>
 
         <p className="bs-tm-sec" style={{ marginTop: 18 }}>{tr(locale, "Шалгалт")}</p>
+        <PrefetchLink href="/review/hsk-daily" className="bs-tm-card">
+          <span className="bs-tm-card-ic bs-tm-card-ic--3d" aria-hidden><img src="/icons3d/flame.webp" alt="" width={44} height={44} /></span>
+          <span className="bs-tm-card-body">
+            <span className="bs-tm-card-title">{tr(locale, "Өдрийн 5 асуулт")}</span>
+            <span className="bs-tm-card-sub">{tr(locale, "Жинхэнэ HSK асуулт · Тэмээ багшийн тайлбартай · 5 минут")}</span>
+          </span>
+          <span className="bs-tm-card-chev" aria-hidden>›</span>
+        </PrefetchLink>
+        <PrefetchLink href="/review/traps" className="bs-tm-card">
+          <span className="bs-tm-card-ic bs-tm-card-ic--3d" aria-hidden><img src="/icons3d/puzzle.webp" alt="" width={44} height={44} /></span>
+          <span className="bs-tm-card-body">
+            <span className="bs-tm-card-title">{tr(locale, "Миний урхины зураг")}</span>
+            <span className="bs-tm-card-sub">{tr(locale, "HSK тестэд аль урхинд хамгийн их унаж байгаагаа хар")}</span>
+          </span>
+          <span className="bs-tm-card-chev" aria-hidden>›</span>
+        </PrefetchLink>
         <PrefetchLink href="/review/tests" className="bs-tm-card">
           <span className="bs-tm-card-ic bs-tm-card-ic--3d" aria-hidden><img src="/icons3d/trophy.webp" alt="" width={44} height={44} /></span>
           <span className="bs-tm-card-body">

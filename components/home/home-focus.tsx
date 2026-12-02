@@ -201,6 +201,9 @@ export function HomeFocus({ loggedIn, own, onChangeBook, catalog, fazhanCatalog,
           <span aria-hidden>📚</span> {t("Ном солих")}
         </button>
       </div>
+      <Link href="/review/hsk-daily" className={`${smallButton} mt-2 w-full`}>
+        <span aria-hidden>🎯</span> {t("Өдрийн 5 HSK асуулт")}
+      </Link>
       <details className="bs-home-plan mt-3">
         <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between rounded-2xl px-1 text-sm font-semibold text-[var(--app-muted)] [&::-webkit-details-marker]:hidden">
           {t("Өнөөдрийн бүтэн төлөвлөгөө")}
