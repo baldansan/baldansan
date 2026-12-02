@@ -113,7 +113,7 @@ function parseWords(value: unknown): TutorWord[] | undefined {
     words.push({
       zh,
       pinyin: optionalText(item.pinyin) ?? "",
-      mn: optionalText(item.mn) ?? "",
+      mn: cleanSpeakerLabel(optionalText(item.mn) ?? ""),
     });
   }
   return words.length > 0 ? words : undefined;
@@ -126,6 +126,13 @@ function parseWords(value: unknown): TutorWord[] | undefined {
  * Хатуу дүрэм: сонголттой талбар БАЙГАА боловч буруу төрөлтэй бол бүхэлд нь
  * null — админы импорт дээр алдааг нуухгүйн тулд.
  */
+/** Орчуулгын эхэнд шошго давхардсан («Эр: Эр: …», «Асуулт: Асуулт: …») бол нэгийг нь үлдээнэ. */
+function cleanSpeakerLabel(mn: string): string {
+  return mn
+    .replace(/^(Эр|Эм|Асуулт)\s*[:：]\s*(?:\1|Мөн)\s*[:：]\s*/, "$1: ")
+    .trim();
+}
+
 export function parseTutorNote(input: unknown): TutorNote | null {
   let raw: unknown = input;
   if (typeof raw === "string") {

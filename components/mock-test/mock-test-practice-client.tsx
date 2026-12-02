@@ -303,9 +303,14 @@ export function MockTestPracticeClient({ test, questions, lessonTitles, guide = 
   }, [question, revealed, record]);
 
   // ---------------------------------------------------------------- pick ---
-  // Зөв хариулбал «Дараагийн асуулт» дарахгүйгээр өөрөө шилжинэ; алдсан бол тайлбараа уншихаар зогсоно.
+  // Тэмээ багшийн тайлбартай асуулт дээр зөв хариулсан ч өөрөө шилжихгүй: тайлбараа уншаад «Дараагийн асуулт» дарна.
+  // Тайлбаргүй асуулт л зөв хариулахад өөрөө шилжинэ.
   const autoNext =
-    phase === "run" && revealed && feedback?.isCorrect === true && index + 1 < activeQuestions.length;
+    phase === "run" &&
+    revealed &&
+    feedback?.isCorrect === true &&
+    index + 1 < activeQuestions.length &&
+    !question?.tutor_note;
   useAutoAdvance(autoNext, index, goNext);
 
   if (phase === "guide" && activeGroup && guide) {
