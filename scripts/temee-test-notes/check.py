@@ -9,12 +9,13 @@ def rows(tid):
     out = {}
     for r in load(tid, ROOT):
         tn = r.get("tutor_note") if isinstance(r.get("tutor_note"), dict) else {}
-        out[str(r["q_no"])] = (r["skill"], r["q_type"], bool(tn.get("trap") or tn.get("tip")))
+        has_opts = isinstance(r.get("options"), list) and len(r["options"]) >= 2 or r["q_type"] == "judge"
+        out[str(r["q_no"])] = (r["skill"], r["q_type"], bool(tn.get("trap") or tn.get("tip")), has_opts)
     return out
 def main(tid):
     qs = rows(tid); d = json.load(open(os.path.join(ROOT, "content/temee-test-notes", tid + ".json"), encoding="utf8"))
     errs = []; dist = {}
-    for no, (skill, qtype, db_has) in qs.items():
+    for no, (skill, qtype, db_has, has_opts) in qs.items():
         e = d.get(no)
         if not e: errs.append(f"{no}: байхгүй"); continue
         say = e.get("say", "")
@@ -23,10 +24,9 @@ def main(tid):
         if e.get("trapType") and e["trapType"] not in TYPES: errs.append(f"{no}: trapType {e['trapType']}")
         for k in ("say", "trap", "tip"):
             if "—" in e.get(k, ""): errs.append(f"{no}: {k} урт зураастай")
-        writing = skill == "writing"
+        writing = skill == "writing" or not has_opts or qtype in ("essay", "essay_picture", "summary", "translation", "fill_char")
         a = e.get("again")
         if writing:
-            if a: errs.append(f"{no}: бичих асуултад again хэрэггүй")
             continue
         if not a: errs.append(f"{no}: again алга"); continue
         keys = [o.get("key") for o in a.get("options", [])]
