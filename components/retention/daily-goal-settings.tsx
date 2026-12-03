@@ -58,7 +58,7 @@ export function DailyGoalSettings({ isLoggedIn, onSaved }: Props) {
           [
             ["lessonsPerDay", "Хичээл / өдөр"],
             ["wordsPerDay", "Үг / өдөр"],
-            ["quizzesPerDay", "Quiz / өдөр"],
+            ["quizzesPerDay", "Сорил / өдөр"],
           ] as const
         ).map(([key, label]) => (
           <label key={key} className="flex flex-col gap-1 text-sm">

@@ -30,7 +30,7 @@ export function HomeEngagementSection() {
   }, []);
 
   const cards = [
-    { title: "Streak", value: `${streak} өдөр`, href: "/dashboard" },
+    { title: "Дараалсан өдөр", value: `${streak} өдөр`, href: "/dashboard" },
     { title: "Daily goal", value: `${goalPercent}%`, href: "/dashboard" },
     { title: "Reminders", value: String(reminders), href: "/reminders" },
     { title: "Weekly", value: `${activeDays}/7`, href: "/weekly-report" },

@@ -666,7 +666,7 @@ export function PracticeMenuCard({
   const strokeHref = `/games/stroke?lessonId=${encodeURIComponent(lessonId)}`;
   const items = [
     { label: "Үгийн сан давтах", href: `${vocabHref}?view=flashcard`, icon: "📇", bg: HSK_PLAYER.softBlue },
-    { label: "Quiz өгөх", href: quizHref, icon: "📝", bg: HSK_PLAYER.softPink },
+    { label: "Сорил өгөх", href: quizHref, icon: "📝", bg: HSK_PLAYER.softPink },
     ...(workbookHref
       ? [{ label: "Ажлын дэвтрийн дасгал", href: workbookHref, icon: "📘", bg: HSK_PLAYER.softYellow }]
       : []),
@@ -780,7 +780,7 @@ export function LessonCompleteCard({
           </Link>
         ) : null}
         <Link href={quizHref} className="app-btn-primary w-full text-center">
-          {tr(locale, "Quiz өгөх")}
+          {tr(locale, "Сорил өгөх")}
         </Link>
         <Link href={vocabHref} className="app-btn-secondary w-full text-center">
           {tr(locale, "Үгийн сан давтах")}

@@ -81,7 +81,7 @@ export function SettingsAppView() {
         <p className="mt-1 text-xs text-[var(--app-muted)]">
           {tr(
             uiLocale,
-            "Апп ямар хэлээр харагдахыг сонгоно (хичээлийн контент өөрчлөгдөхгүй)"
+            "Апп ямар хэлээр харагдахыг сонгоно (хичээлийн агуулга өөрчлөгдөхгүй)"
           )}
         </p>
         <div className="mt-3 flex gap-2">

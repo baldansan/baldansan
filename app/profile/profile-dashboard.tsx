@@ -149,7 +149,7 @@ export function ProfileDashboard() {
           </h1>
           <p className="mt-2 text-base text-slate-600">
             {authUser
-              ? "Аккаунт болон энэ төхөөрөмж дээрх ахиц."
+              ? "Бүртгэл болон энэ төхөөрөмж дээрх ахиц."
               : "Энэ төхөөрөмж дээр хадгалагдсан ахиц."}
           </p>
           <div className="mt-3">
@@ -161,7 +161,7 @@ export function ProfileDashboard() {
             </p>
           ) : (
             <p className="mt-3 text-sm leading-6 text-slate-600">
-              Нэвтэрсний дараа хичээл, үг, quiz ахицыг аккаунтаар хадгална. Одоогоор
+              Нэвтэрсний дараа хичээл, үг, сорилын ахицыг бүртгэлээрээ хадгална. Одоогоор
               зөвхөн энэ төхөөрөмж дээр хадгалагдана.
             </p>
           )}
@@ -263,7 +263,7 @@ export function ProfileDashboard() {
                 Одоогоор нэвтрээгүй байна.
               </h2>
               <p className="mt-2 text-sm text-slate-600">
-                Нэвтэрсний дараа ахицаа аккаунтаар хадгална.
+                Нэвтэрсний дараа ахицаа бүртгэлээрээ хадгална.
               </p>
               <Link
                 href="/login"
@@ -278,7 +278,7 @@ export function ProfileDashboard() {
         {authUser && (accountSummary || accountVocabCount !== null) ? (
           <section className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-emerald-200 sm:p-6">
             <h2 className="text-lg font-semibold text-slate-900">
-              Аккаунттай холбогдсон ахиц
+              Бүртгэлтэй холбогдсон ахиц
             </h2>
             <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
               {accountSummary ? (
@@ -307,7 +307,7 @@ export function ProfileDashboard() {
                     {accountVocabCount}
                   </p>
                   <p className="mt-1 text-xs font-medium text-slate-600">
-                    Аккаунтанд хадгалсан үг
+                    Бүртгэлд хадгалсан үг
                   </p>
                 </div>
               ) : null}

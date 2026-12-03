@@ -96,8 +96,8 @@ export function LessonStepResult({
           <p className="mt-2 max-w-full break-words text-sm text-slate-600">
             {stepsCompleted} / {totalSteps} {tr(locale, "алхам")} ·{" "}
             {quizTotal > 0
-              ? `Quiz ${quizCorrect}/${quizTotal} (${quizPercent}%)`
-              : tr(locale, "Quiz байхгүй")}
+              ? `Сорил ${quizCorrect}/${quizTotal} (${quizPercent}%)`
+              : tr(locale, "Сорил байхгүй")}
           </p>
         ) : null}
         {!simplified ? (
@@ -133,7 +133,7 @@ export function LessonStepResult({
           <>
             {quizTotal > 0 ? (
               <Link href={quizHref} className="app-btn-secondary w-full">
-                {tr(locale, "Quiz өгөх")}
+                {tr(locale, "Сорил өгөх")}
               </Link>
             ) : null}
             <button

@@ -134,7 +134,7 @@ export function ComboBadge({ combo, multiplier }: { combo: number; multiplier: n
   if (combo < 2) return null;
   return (
     <span key={combo} className={`bs-gj-combo${multiplier > 1 ? " bs-gj-combo--hot" : ""}`}>
-      🔥 {tr(locale, "Combo")} {combo}
+      🔥 {combo} {tr(locale, "дараалан зөв")}
       {multiplier > 1 ? <b>×{multiplier}</b> : null}
     </span>
   );

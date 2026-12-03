@@ -79,7 +79,7 @@ export function BichlegSeriesPickerClient({
             {tr(locale, "Өнөөдөр юу үзэх вэ? 📺")}
           </p>
           <p className="bs-tm-bichleg-greet-sub">
-            {tr(locale, "Тэмээ багштай хамт хятад контент үзээрэй")}
+            {tr(locale, "Тэмээ багштай хамт хятад бичлэг үзээрэй")}
           </p>
         </div>
       </div>

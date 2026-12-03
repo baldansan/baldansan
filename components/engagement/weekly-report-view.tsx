@@ -44,7 +44,7 @@ export function WeeklyReportView() {
         {[
           { label: "Lessons completed", value: report.lessonsCompleted },
           { label: "Words learned", value: report.wordsLearned },
-          { label: "Quiz attempts", value: report.quizAttempts },
+          { label: "Сорилын оролдлого", value: report.quizAttempts },
           {
             label: "Avg quiz score",
             value: report.averageQuizScore != null ? `${report.averageQuizScore}%` : "—",

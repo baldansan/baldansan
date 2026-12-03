@@ -63,7 +63,7 @@ export function ProgressSyncCard({ onSynced }: Props) {
     if (!result.ok) {
       setError(
         result.error ??
-          "Аккаунт руу хадгалахад алдаа гарлаа. Дахин оролдоно уу."
+          "Бүртгэл рүү хадгалахад алдаа гарлаа. Дахин оролдоно уу."
       );
       return;
     }
@@ -84,7 +84,7 @@ export function ProgressSyncCard({ onSynced }: Props) {
       <section className="rounded-2xl bg-emerald-50 p-5 ring-1 ring-emerald-200 sm:p-6">
         <p className="text-sm font-semibold text-emerald-800">Амжилттай хадгаллаа</p>
         <p className="mt-1 text-sm text-emerald-700">
-          Энэ төхөөрөмж дээрх ахиц таны аккаунт руу холбогдлоо.
+          Энэ төхөөрөмж дээрх ахиц таны бүртгэлтэй холбогдлоо.
         </p>
       </section>
     );
@@ -97,7 +97,7 @@ export function ProgressSyncCard({ onSynced }: Props) {
   return (
     <section className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-emerald-200 sm:p-6">
       <h2 className="text-lg font-semibold text-slate-900">
-        Энэ төхөөрөмж дээрх ахицаа аккаунттай холбох уу?
+        Энэ төхөөрөмж дээрх ахицаа бүртгэлтэйгээ холбох уу?
       </h2>
       <p className="mt-2 text-sm text-slate-600">
         Guest үед сурсан ахицаа account дээрээ хадгалж болно.

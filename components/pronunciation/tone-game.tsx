@@ -125,7 +125,7 @@ export function ToneGame({ items }: Props) {
     return (
       <div className="app-card p-4">
         <p className="text-sm leading-6 text-[var(--app-text)]">
-          {tr(locale, "Үеийг сонсоод аль аялгуу болохыг таа. 10 раунд, зөв бүрд оноо, дараалан зөв бол цуврал.")}
+          {tr(locale, "Үеийг сонсоод аль аялгуу болохыг таа. 10 удаа, зөв бүрд оноо, дараалан зөв бол цуврал.")}
         </p>
         {stats.games > 0 ? (
           <p className="mt-2 text-xs font-semibold text-[var(--app-muted)]">

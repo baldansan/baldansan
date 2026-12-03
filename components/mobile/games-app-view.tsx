@@ -50,7 +50,7 @@ const CHINESE_HSK_GAMES: GameCard[] = [
     desc: "Давтах үгээ 6 төрлөөр шалгана · SRS-тэй",
     icon: "🎯",
     gradient: "linear-gradient(145deg, #521DAF, #41178A)",
-    badge: "Quiz",
+    badge: "Сорил",
     global: true,
   },
   {

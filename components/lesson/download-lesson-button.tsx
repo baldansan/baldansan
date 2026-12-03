@@ -173,10 +173,10 @@ export function DownloadLessonButton({ lessonId }: { lessonId: string }) {
         ? `Татаж байна… ${state.done}/${state.total}`
         : "Бэлдэж байна…"
       : state.kind === "done"
-        ? `✓ Татагдсан — оффлайн үзэж болно${state.files > 0 ? ` (${state.files} файл)` : ""}`
+        ? `✓ Татагдсан — интернэтгүй үзэж болно${state.files > 0 ? ` (${state.files} файл)` : ""}`
         : state.kind === "error"
           ? "Алдаа гарлаа — интернэтээ шалгаад дахин дарна уу"
-          : "⬇ Хичээл татах (оффлайн үзэх)";
+          : "⬇ Хичээл татах (интернэтгүй үзэх)";
 
   return (
     <button

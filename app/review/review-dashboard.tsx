@@ -210,7 +210,7 @@ export function ReviewDashboard({ lessons, lessonIds }: Props) {
           <span className="min-w-0 flex-1">
             <span className="block font-bold text-[var(--app-text)]">Ярилцах</span>
             <span className="block text-sm text-[var(--app-muted)]">
-              Дэлгүүр, гуанз, такси… 7 сценар — хятадаар ярьж хариул, 🎤 дуудлагаа шалгуул.
+              Дэлгүүр, гуанз, такси… 7 нөхцөл байдал: хятадаар ярьж хариул, 🎤 дуудлагаа шалгуул.
             </span>
           </span>
           <span className="text-lg text-[var(--app-muted)]">›</span>

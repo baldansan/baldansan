@@ -398,7 +398,7 @@ export function TalkClient({ scenario }: { scenario: TalkScenario }) {
               ↻ {tr(locale, "Дахин ярилцах")}
             </button>
             <Link href="/talk" className="bs-talk-btn">
-              {tr(locale, "Өөр сценар")}
+              {tr(locale, "Өөр нөхцөл байдал")}
             </Link>
           </div>
         </div>

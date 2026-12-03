@@ -188,9 +188,9 @@ export function LearnerDashboard({ hsk5LessonIds, trackLabel }: Props) {
         {[
           { label: "Дууссан хичээл", value: stats.completedLessons },
           { label: "Сурсан үг", value: stats.learnedWords },
-          { label: "Quiz оролдлого", value: stats.quizAttempts },
+          { label: "Сорилын оролдлого", value: stats.quizAttempts },
           {
-            label: "Quiz дундаж",
+            label: "Сорилын дундаж",
             value:
               stats.averageQuizPercent != null
                 ? `${stats.averageQuizPercent}%`

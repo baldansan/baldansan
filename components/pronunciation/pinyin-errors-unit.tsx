@@ -434,7 +434,7 @@ function Drill({
       <div className="app-card p-4 text-center">
         <p className="text-xs font-extrabold text-slate-700">🎯 {tr(locale, "Дасгал")}</p>
         <p className="mt-1 text-sm font-semibold leading-6 text-slate-700">
-          {section.drill === "tone" ? tr(locale, "8 раунд: сонсоод 2-р эсвэл 3-р аялгуу алийг нь вэ?") : tr(locale, "8 раунд: сонсоод алийг нь хэлснийг сонго.")}
+          {section.drill === "tone" ? tr(locale, "8 удаа: сонсоод 2-р эсвэл 3-р аялгуу алийг нь вэ?") : tr(locale, "8 удаа: сонсоод алийг нь хэлснийг сонго.")}
         </p>
         {best != null ? (
           <p className="mt-1 text-xs font-bold text-[var(--app-muted)]">

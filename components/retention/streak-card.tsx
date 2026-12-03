@@ -50,7 +50,7 @@ export function StreakCard({ summary, showDailyReview = true }: Props) {
         </div>
         <p className="mt-2 text-xs text-emerald-50">
           Хичээл {summary.today.lessonEvents}/{summary.goal.lessonsPerDay} · Үг{" "}
-          {summary.today.wordEvents}/{summary.goal.wordsPerDay} · Quiz{" "}
+          {summary.today.wordEvents}/{summary.goal.wordsPerDay} · Сорил{" "}
           {summary.today.quizEvents}/{summary.goal.quizzesPerDay}
         </p>
       </div>

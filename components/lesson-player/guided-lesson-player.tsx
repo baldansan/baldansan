@@ -355,10 +355,10 @@ export function GuidedLessonPlayer({
         return session.practiceIndex < currentStep.questions.length - 1
           ? "Дараагийнх"
           : isLesson0
-            ? "Quiz эхлэх"
+            ? "Сорил эхлэх"
             : "Үргэлжлүүлэх";
       case "quiz_intro":
-        return "Quiz эхлэх";
+        return "Сорил эхлэх";
       case "quiz_question":
         if (!quizRevealed) return "Хариултаа сонгоно уу";
         return currentStep.index < currentStep.total - 1
