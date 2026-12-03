@@ -23,6 +23,7 @@ import {
 import type { MockOption, MockTestQuestionRow } from "@/lib/mock-test/types";
 import { TapZh } from "@/components/mock-test/tap-zh";
 import { replayPracticeAudio } from "@/lib/mock-test/practice-audio-store";
+import { DrawInputSheet } from "@/components/dictionary/draw-input-sheet";
 import { TutorNoteCard } from "@/components/mock-test/tutor-note-card";
 import { temeePoseSrc } from "@/lib/temee/poses";
 import { WritingScoreGuide } from "@/components/mock-test/writing-score-guide";
@@ -497,6 +498,8 @@ function FreeTextAnswer({
   multiline: boolean;
 }) {
   const [draft, setDraft] = useState("");
+  // Хятад гаргүй утсан дээр ханз бичих боломжгүй байсан тул гараар зурж оруулах цонх.
+  const [drawOpen, setDrawOpen] = useState(false);
 
   if (revealed) {
     return (
@@ -523,6 +526,10 @@ function FreeTextAnswer({
           onChange={(event) => setDraft(event.target.value)}
         />
       )}
+      <button type="button" className="bs-mtp-draw" onClick={() => setDrawOpen(true)}>
+        ✍️ Ханзыг гараар зурж оруулах
+      </button>
+      <p className="bs-mtp-draw-note">Хятад гаргүй бол зураад сонго. Ханз хайрцагт нэмэгдэнэ.</p>
       <button
         type="button"
         className="bs-mtp-check"
@@ -531,6 +538,11 @@ function FreeTextAnswer({
       >
         Шалгах
       </button>
+      <DrawInputSheet
+        open={drawOpen}
+        onClose={() => setDrawOpen(false)}
+        onPick={(char) => setDraft((value) => `${value}${char}`)}
+      />
     </div>
   );
 }

@@ -58,10 +58,10 @@ export function LessonProgressCard({ lessonId, quizCount = 0 }: Props) {
         <span className="app-stat-pill">{lessonStatusLabel(status)}</span>
         <span className="app-stat-pill">{studiedWords} үг сурсан</span>
         {quizDetail && quizDetail !== "Эхлээгүй" ? (
-          <span className="app-stat-pill app-stat-pill-accent">Quiz: {quizDetail}</span>
+          <span className="app-stat-pill app-stat-pill-accent">Сорил: {quizDetail}</span>
         ) : bestScore != null ? (
           <span className="app-stat-pill app-stat-pill-accent">
-            Quiz: {bestScore}%
+            Сорил: {bestScore}%
           </span>
         ) : null}
       </div>

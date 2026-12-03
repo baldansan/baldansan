@@ -13,6 +13,7 @@ export default function robots(): MetadataRoute.Robots {
           "/deployment-check",
           "/demo",
           "/invite",
+          "/baljmaa",
         ],
       },
     ],

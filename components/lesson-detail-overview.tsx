@@ -165,7 +165,7 @@ export function LessonDetailOverview({
           <span className="app-stat-pill">{learnedCount} үг сурсан</span>
           {bestScore != null ? (
             <span className="app-stat-pill app-stat-pill-accent">
-              Quiz: {bestScore}%
+              Сорил: {bestScore}%
             </span>
           ) : null}
         </div>

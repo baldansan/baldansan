@@ -61,7 +61,7 @@ export function LessonWorkbookClient({ lesson, sections, adminPreview = false }:
           <p className="text-xs font-semibold uppercase tracking-wide text-slate-500" translate="no">
             {lesson.chineseTitle || lesson.title}
           </p>
-          <h1 className="mt-1 text-xl font-bold text-slate-900">Workbook дасгал</h1>
+          <h1 className="mt-1 text-xl font-bold text-slate-900">Ажлын дэвтрийн дасгал</h1>
           <p className="mt-1 text-sm text-slate-600">
             {sections.length > 0
               ? `Номын дасгал — ${sections.length} хэсэг`

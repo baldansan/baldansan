@@ -65,6 +65,12 @@ export function StartWizard({ catalog, fazhanCatalog, onDone, onClose }: Props) 
   const books = useMemo<BookChoice[]>(() => {
     const bookLevel = Math.min(6, Math.max(1, level));
     const list: BookChoice[] = [];
+    // Шинэ HSK 3.0 шалгалтын ном (1–4-р түвшинд бий) — одоогийн шалгалтад таарах тул эхэнд.
+    const xinId = ({ 1: "xinhsk1", 2: "xinhsk2", 3: "xinhsk3", 4: "xinhsk4a" } as Record<number, string>)[bookLevel];
+    const xin = xinId
+      ? fazhanCatalog.find((e) => e.courseId === xinId && e.available && e.lessons.length > 0)
+      : undefined;
+    if (xin) list.push({ series: "fazhan", entry: xin });
     const std = catalog.find((e) => e.courseId === `hsk${bookLevel}` && e.available && e.lessons.length > 0);
     if (std) list.push({ series: "standard", entry: std });
     const fz = fazhanCatalog.find(
@@ -244,7 +250,11 @@ export function StartWizard({ catalog, fazhanCatalog, onDone, onClose }: Props) 
                     </span>
                     <span className="block text-sm text-[var(--app-muted)]">
                       {choice.entry.lessons.length} {tr(locale, "хичээл")}
-                      {choice.series === "fazhan" ? ` · ${tr(locale, "Хөх хотын бэлтгэл ангийн ном")}` : ""}
+                      {choice.entry.courseId.startsWith("xinhsk")
+                        ? ` · ${tr(locale, "Шинэ HSK 3.0 шалгалтын ном")}`
+                        : choice.series === "fazhan"
+                          ? ` · ${tr(locale, "Хөх хотын бэлтгэл ангийн ном")}`
+                          : ""}
                     </span>
                   </span>
                   <span className="text-[var(--app-muted)]">›</span>

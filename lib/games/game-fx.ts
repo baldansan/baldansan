@@ -246,6 +246,6 @@ export function getDailyMissions(state = readDailyMissionState()): DailyMission[
   return [
     { id: "play3", label: "3 тоглоом тогло", current: Math.min(3, state.gamesPlayed), target: 3, done: state.gamesPlayed >= 3 },
     { id: "correct20", label: "20 үг зөв хариул", current: Math.min(20, state.correctAnswers), target: 20, done: state.correctAnswers >= 20 },
-    { id: "combo5", label: "Combo 5 хий", current: Math.min(5, state.bestCombo), target: 5, done: state.bestCombo >= 5 },
+    { id: "combo5", label: "5 дараалан зөв хариул", current: Math.min(5, state.bestCombo), target: 5, done: state.bestCombo >= 5 },
   ];
 }

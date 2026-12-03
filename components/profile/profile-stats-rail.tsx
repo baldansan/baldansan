@@ -94,7 +94,7 @@ export function ProfileStatsRail() {
             </div>
             <div>
               <b>🏅 {summary.longestStreak}</b>
-              <span>{tr(locale, "дээд streak")}</span>
+              <span>{tr(locale, "хамгийн урт дараалал")}</span>
             </div>
             <div>
               <b>{summary.activeDaysThisWeek}/7</b>

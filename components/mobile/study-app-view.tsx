@@ -181,7 +181,7 @@ export function StudyAppView({ allLessons }: Props) {
                     <div className="app-menu-row flex-wrap gap-2 sm:flex-nowrap">
                       <Link href={lessonPath(lesson.id)} className="flex min-w-0 flex-1 items-center gap-3">
                         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-xs font-bold text-emerald-700">
-                          {lesson.id}
+                          {Number(/-l(\d+)/.exec(lesson.id)?.[1] ?? 0) || "•"}
                         </span>
                         <span className="min-w-0 flex-1" translate="no">
                           <span className="block truncate font-semibold text-[var(--app-text)]">

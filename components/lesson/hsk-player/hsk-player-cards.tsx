@@ -668,7 +668,7 @@ export function PracticeMenuCard({
     { label: "Үгийн сан давтах", href: `${vocabHref}?view=flashcard`, icon: "📇", bg: HSK_PLAYER.softBlue },
     { label: "Quiz өгөх", href: quizHref, icon: "📝", bg: HSK_PLAYER.softPink },
     ...(workbookHref
-      ? [{ label: "Workbook дасгал", href: workbookHref, icon: "📘", bg: HSK_PLAYER.softYellow }]
+      ? [{ label: "Ажлын дэвтрийн дасгал", href: workbookHref, icon: "📘", bg: HSK_PLAYER.softYellow }]
       : []),
     { label: "Сонсож давтах", href: vocabHref, icon: "🔊", bg: HSK_PLAYER.softGreen },
     { label: "Ханз бичих", href: strokeHref, icon: "字", bg: HSK_PLAYER.softYellow },
