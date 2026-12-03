@@ -113,12 +113,17 @@ function applyKnownDataFixes(q: MockTestQuestionRow): MockTestQuestionRow {
     next = {
       ...next,
       options: q.options?.map((option) =>
-        option.text === "关爱能增近两个人的感情" ? { ...option, text: "关爱能增进两个人的感情" } : option
+        option.text?.includes("增近") ? { ...option, text: option.text.replace("增近", "增进") } : option
       ) ?? q.options,
+      // Тайлбарт үлдсэн «增近» (хэвлэлийн алдааны тухай тэмдэглэл)-ийг мөн цэвэрлэнэ.
       tutor_note: replaceInNote(
-        q.tutor_note,
-        " A: 增近 нь PDF-ийн эх хэвээр бөгөөд хэвлэлийн алдаа байж болох ч (зөв нь 增进) асуултын гол алдаа D дээр.",
-        ""
+        replaceInNote(
+          q.tutor_note,
+          " A: 增近 нь PDF-ийн эх хэвээр бөгөөд хэвлэлийн алдаа байж болох ч (зөв нь 增进) асуултын гол алдаа D дээр.",
+          ""
+        ),
+        /增近/g,
+        "增进"
       ),
     };
   }
