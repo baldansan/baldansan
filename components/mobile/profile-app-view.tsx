@@ -27,7 +27,7 @@ import { hasSupabaseConfig, signOut } from "@/lib/supabase/auth";
 import { ProfileSrsStats } from "@/components/profile/profile-srs-stats";
 import { ProfileSummary } from "@/components/profile/profile-summary";
 import { ReminderQuickRow } from "@/components/profile/reminder-quick-row";
-import { countCompletedLessonsAll } from "@/lib/progress";
+import { countCompletedLessonsAll, countCompletedLessonsSmart } from "@/lib/progress";
 import { getStreakUnified } from "@/lib/retention/retention-service";
 import type { AuthUser } from "@/types/auth";
 import { exitKidMode } from "@/lib/kids/client";
@@ -153,6 +153,7 @@ export function ProfileAppView() {
 
     try {
       setCompletedLessons(countCompletedLessonsAll());
+      void countCompletedLessonsSmart().then(setCompletedLessons).catch(() => undefined);
 
       if (!hasSupabaseConfig) {
         authDevLog("profile: supabase not configured, showing guest state");

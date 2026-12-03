@@ -12,7 +12,7 @@ import {
   formatDuration,
   type TimelineDay,
 } from "@/lib/points/report";
-import { countCompletedLessonsAll } from "@/lib/progress";
+import { countCompletedLessonsAll, countCompletedLessonsSmart } from "@/lib/progress";
 import { getStreakUnified } from "@/lib/retention/retention-service";
 import { getAuthenticatedUserId, hasSupabaseConfig } from "@/lib/supabase/auth";
 import {
@@ -61,6 +61,7 @@ export function MyProgressView() {
     let alive = true;
     void (async () => {
       setLessons(countCompletedLessonsAll());
+      void countCompletedLessonsSmart().then((n) => alive && setLessons(n)).catch(() => undefined);
       const userId = hasSupabaseConfig ? (await getAuthenticatedUserId()).userId : null;
       const [t, p, s, r, st] = await Promise.all([
         userId ? fetchStudentTimeline({ days: 14 }).catch(() => []) : Promise.resolve([]),

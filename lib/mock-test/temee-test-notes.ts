@@ -127,6 +127,18 @@ function applyKnownDataFixes(q: MockTestQuestionRow): MockTestQuestionRow {
       ),
     };
   }
+  if (q.test_id === "M52602" && qNo === 5 && q.tutor_note) {
+    // Яриа «都是彩色的» гэж шууд хэлдэггүй: хасах аргаар гардаг асуулт. Тайлбар, зангыг үүнд тааруулав.
+    next = {
+      ...next,
+      tutor_note: {
+        ...q.tutor_note,
+        why: "Яриа «бүгд өнгөтэй» гэж шууд хэлдэггүй. Эрэгтэй «培养孩子对色彩的感受力» (өнгө мэдрэх чадварыг төлөвшүүлнэ) гэснээс оньсого өнгөтэй гэж дүгнэнэ. Үлдсэн гурав нь ярианд шууд үгүйсгэгдэнэ, тиймээс хасах аргаар A үлдэнэ.",
+        trap: "Шууд хэлээгүй хариуг хасах аргаар ол: буруу нь тодорхой гурвыг хасаад үлдсэнийг сонго.",
+        trapType: undefined,
+      },
+    };
+  }
   const hasAnnouncement = (text: string | null | undefined) =>
     Boolean(text && text.includes("请选出正确答案。现在开始第"));
   if (hasAnnouncement(next.stem) || hasAnnouncement(next.audio_transcript)) {

@@ -356,6 +356,30 @@ export function countCompletedLessonsAll(): number {
   ).length;
 }
 
+/**
+ * Дууссан хичээлийн тоо: нэвтэрсэн бол серверийн ахицтай нийлүүлнэ.
+ * Хичээлийн жагсаалттай ижил дүрэм (серверийн мөр нь төхөөрөмжийнхөөс давуу).
+ */
+export async function countCompletedLessonsSmart(): Promise<number> {
+  const merged: Record<string, LessonStatus> = {};
+  for (const [id, progress] of Object.entries(getAllLessonProgress())) {
+    merged[id] = progress.status;
+  }
+  const count = () => Object.values(merged).filter((status) => status === "completed").length;
+  try {
+    const { getCurrentUser } = await import("@/lib/supabase/auth");
+    const { data: user } = await getCurrentUser();
+    if (!user?.id) return count();
+    const { getUserLessonProgress, normalizeLessonStatus } = await import("@/lib/supabase/progress");
+    const { data, error } = await getUserLessonProgress(user.id);
+    if (error || !data) return count();
+    for (const row of data) merged[row.lesson_id] = normalizeLessonStatus(row.status);
+  } catch {
+    // сүлжээгүй үед төхөөрөмжийн тоогоор
+  }
+  return count();
+}
+
 export function hasAnyProgress(): boolean {
   const store = readStore();
   const hasLesson = Object.values(store.lessons).some(
