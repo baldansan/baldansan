@@ -2064,7 +2064,7 @@ html[data-theme="dark"] .bs-hz-role--pho{background:#232a52;color:#a9b6ff;border
 .bs-mtp-row-guide{align-self:flex-start;margin:0 0 4px 44px;padding:4px 10px;border:1px solid var(--bs-line);border-radius:999px;background:var(--bs-card);font-family:inherit;font-size:12px;font-weight:700;color:var(--bs-ink-2);cursor:pointer}
 
 /* Тэмээ багшийн тайлбар: хариултын үг тодруулах, мөрөөр жинхэнэ бичлэг, ижил урхитай асуулт */
-.bs-tn-hl{padding:0 3px;border-radius:5px;color:inherit;font-weight:900}
+.bs-tn-hl{padding:0 3px;border-radius:5px;color:#2A1F45;font-weight:900}
 .bs-tn-hl--good{background:#c9f2d6;box-shadow:inset 0 -2px 0 #2f9e57}
 .bs-tn-hl--bad{background:#ffd9d9;box-shadow:inset 0 -2px 0 #d64545}
 .bs-tn-line-play{margin-left:6px;font-size:13px;opacity:.7}
@@ -2078,10 +2078,10 @@ html[data-theme="dark"] .bs-hz-role--pho{background:#232a52;color:#a9b6ff;border
 .bs-trapmap-title{margin:0;font-size:22px;font-weight:900;color:var(--bs-ink)}
 .bs-trapmap-lead{margin:0;font-size:14px;line-height:1.5;color:var(--bs-muted)}
 .bs-trapmap-stat{margin:0;font-size:14px;color:var(--bs-ink)}
-.bs-trapmap-card{padding:14px;border-radius:16px;background:#fff;border:1px solid #E6DDFA}
+.bs-trapmap-card{padding:14px;border-radius:16px;background:var(--bs-card);border:1px solid var(--bs-line)}
 .bs-trapmap-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .bs-trapmap-name{font-size:16px;font-weight:900;color:var(--bs-ink)}
-.bs-trapmap-bar{height:8px;margin-top:8px;border-radius:999px;background:#F1EBFF;overflow:hidden}
+.bs-trapmap-bar{height:8px;margin-top:8px;border-radius:999px;background:var(--bs-line);overflow:hidden}
 .bs-trapmap-bar span{display:block;height:100%;border-radius:999px;background:var(--bs-purple-600,#7c4ddb)}
 .bs-trapmap-advice{margin:8px 0 0;font-size:13.5px;line-height:1.5;color:var(--bs-muted)}
 .bs-trapmap-again{margin:10px 0 6px;font-size:13px;font-weight:800;color:var(--bs-ink)}
@@ -2090,15 +2090,15 @@ html[data-theme="dark"] .bs-hz-role--pho{background:#232a52;color:#a9b6ff;border
 .bs-trapmap-cta{display:block;margin-top:4px;padding:14px;border-radius:14px;background:var(--bs-purple-600,#7c4ddb);color:#fff;font-size:15px;font-weight:900;text-align:center;text-decoration:none}
 .bs-tn-trapsum-more{display:block;margin-top:12px;font-size:13.5px;font-weight:900;color:var(--bs-purple-700,#5b2bd6);text-decoration:none}
 .bs-hskdaily-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.bs-hskdaily-level{padding:16px 6px;border-radius:14px;background:#fff;border:1.5px solid #E6DDFA;color:var(--bs-ink);font-size:15px;font-weight:900;text-align:center;text-decoration:none}
+.bs-hskdaily-level{padding:16px 6px;border-radius:14px;background:var(--bs-card);border:1.5px solid var(--bs-line);color:var(--bs-ink);font-size:15px;font-weight:900;text-align:center;text-decoration:none}
 .bs-hskdaily-level.is-saved{border-color:var(--bs-purple-600,#7c4ddb);background:var(--bs-purple-50,#f5f0ff);color:var(--bs-purple-700,#5b2bd6)}
 
 /* Уншлагын эх дэх хариултын хэсэг, сонсголын хоёр дахь оролдлого */
-.bs-mtp-stem-key{background:#fff1b8;box-shadow:inset 0 -2px 0 #e0a800;border-radius:5px;color:inherit;padding:1px 0}
-.bs-mtp-stem-key-note{margin:6px 0 0;font-size:12.5px;font-weight:800;color:#8a6500}
+.bs-mtp-stem-key{background:#fff1b8;box-shadow:inset 0 -2px 0 #e0a800;border-radius:5px;color:#2A1F45;padding:1px 0}
+.bs-mtp-stem-key-note{margin:6px 0 0;font-size:12.5px;font-weight:800;color:#b8860b}
 .bs-mtp-retry{margin:10px 0}
 .bs-mtp-retry-text{margin:0 0 8px;font-weight:800}
-.bs-hskdaily-date{width:100%;margin-top:10px;padding:12px;border-radius:12px;border:1.5px solid #E6DDFA;background:#fff;font-size:16px;font-weight:800;color:var(--bs-ink)}
+.bs-hskdaily-date{width:100%;margin-top:10px;padding:12px;border-radius:12px;border:1.5px solid var(--bs-line);background:var(--bs-card);font-size:16px;font-weight:800;color:var(--bs-ink)}
 .bs-trapmap-score{margin-top:12px}
 .bs-trapmap-score-row{display:flex;justify-content:space-between;font-size:15px;color:var(--bs-ink)}
 .bs-trapmap-score-sub{margin:4px 0 0;font-size:12.5px;color:var(--bs-muted)}
@@ -2112,7 +2112,7 @@ html[data-theme="dark"] .bs-hz-role--pho{background:#232a52;color:#a9b6ff;border
 .bs-hskdaily-streak{margin:0;padding:10px 14px;border-radius:12px;background:#fff4e0;color:#8a4b00;font-size:14.5px;font-weight:900}
 
 /* Хаанаас ч нээгддэг толь бичиг */
-.bs-fdict-btn{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 12px;border-radius:999px;border:1px solid #E6DDFA;background:rgba(255,255,255,.94);color:var(--bs-purple-700,#5b2bd6);font-size:13px;font-weight:900;box-shadow:0 2px 8px rgba(60,30,120,.12);backdrop-filter:blur(6px)}
+.bs-fdict-btn{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--bs-line);background:rgba(255,255,255,.94);color:var(--bs-purple-700,#5b2bd6);font-size:13px;font-weight:900;box-shadow:0 2px 8px rgba(60,30,120,.12);backdrop-filter:blur(6px)}
 .bs-fdict-btn:active{transform:scale(.96)}
 .bs-fdict{position:fixed;inset:0;z-index:90;display:none}
 .bs-fdict.is-open{display:block}
@@ -2120,6 +2120,13 @@ html[data-theme="dark"] .bs-hz-role--pho{background:#232a52;color:#a9b6ff;border
 .bs-fdict-sheet{position:absolute;inset:max(28px,env(safe-area-inset-top)) 0 0 0;display:flex;flex-direction:column;border-radius:22px 22px 0 0;background:var(--bs-bg,#f6f2ff);box-shadow:0 -8px 30px rgba(20,10,50,.25);overflow:hidden}
 .bs-fdict-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px 8px 18px}
 .bs-fdict-title{margin:0;font-size:18px;font-weight:900;color:var(--bs-ink)}
-.bs-fdict-close{width:40px;height:40px;border-radius:999px;border:0;background:#fff;color:var(--bs-ink);font-size:18px;font-weight:900;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.bs-fdict-close{width:40px;height:40px;border-radius:999px;border:0;background:var(--bs-card);color:var(--bs-ink);font-size:18px;font-weight:900;box-shadow:0 1px 4px rgba(0,0,0,.12)}
 .bs-fdict-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 14px calc(24px + env(safe-area-inset-bottom))}
 .bs-fdict-loading{padding:24px 4px;font-size:14px;color:var(--bs-muted)}
+/* Харанхуй горим: шинэ хэсгүүд */
+html[data-theme="dark"] .bs-mtp-stem-key .bs-tap-zh,html[data-theme="dark"] .bs-mtp-stem-key{color:#2A1F45}
+html[data-theme="dark"] .bs-tn-similar,html[data-theme="dark"] .bs-trapmap-link,html[data-theme="dark"] .bs-hskdaily-level.is-saved{background:#241F33}
+html[data-theme="dark"] .bs-tn-similar-main,html[data-theme="dark"] .bs-trapmap-link,html[data-theme="dark"] .bs-tn-trapsum-more{color:#cdb8ff}
+html[data-theme="dark"] .bs-tn-similar-sub{color:#b9b0d0}
+html[data-theme="dark"] .bs-fdict-sheet{background:#17131f}
+html[data-theme="dark"] .bs-tn-hint-btn{background:#241F33;color:#cdb8ff;border-color:#4a3d6e}

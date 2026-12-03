@@ -34,32 +34,40 @@ export type TrapMap = {
   score: ScoreEstimate | null;
   /** Одоо буруу хэвээр байгаа асуултын тоо. */
   wrongCount: number;
+  /** Буруу байгаа ч урхины төрөл тэмдэглэгдээгүй асуултын тоо. */
+  untypedCount: number;
   /** Нэг удаа буруу бодоод дараа нь зөв бодсон асуултын тоо. */
   fixedCount: number;
   rows: TrapMapRow[];
 };
 
 export async function fetchTrapMap(): Promise<TrapMap> {
-  const empty: TrapMap = { signedIn: false, score: null, wrongCount: 0, fixedCount: 0, rows: [] };
+  const empty: TrapMap = { signedIn: false, score: null, wrongCount: 0, untypedCount: 0, fixedCount: 0, rows: [] };
   const client = await createServerSupabaseClient();
   if (!client) return empty;
   const { data: auth } = await client.auth.getUser();
   const user = auth?.user;
   if (!user) return empty;
 
-  const { data: attempts } = await client
-    .from("question_attempts")
-    .select("question_id,is_correct,created_at")
-    .eq("user_id", user.id)
-    .eq("stage", "mock_exam")
-    .like("question_id", "mock:%")
-    .order("created_at", { ascending: false })
-    .limit(ATTEMPT_LIMIT);
+  // Supabase нэг хүсэлтэд 1000 мөр л өгдөг тул хуудаслаж уншина.
+  const attempts: { question_id: string; is_correct: boolean | null }[] = [];
+  for (let from = 0; from < ATTEMPT_LIMIT; from += 1000) {
+    const { data } = await client
+      .from("question_attempts")
+      .select("question_id,is_correct,created_at")
+      .eq("user_id", user.id)
+      .eq("stage", "mock_exam")
+      .like("question_id", "mock:%")
+      .order("created_at", { ascending: false })
+      .range(from, from + 999);
+    attempts.push(...((data ?? []) as { question_id: string; is_correct: boolean | null }[]));
+    if ((data?.length ?? 0) < 1000) break;
+  }
 
   // Шинээс хуучин руу: асуулт бүрийн эхний мөр = хамгийн сүүлийн оролдлого.
   const latest = new Map<string, boolean>();
   const everWrong = new Set<string>();
-  for (const row of attempts ?? []) {
+  for (const row of attempts) {
     const id = String(row.question_id).slice(5);
     if (!latest.has(id)) latest.set(id, row.is_correct === true);
     if (row.is_correct === false) everWrong.add(id);
@@ -67,7 +75,7 @@ export async function fetchTrapMap(): Promise<TrapMap> {
   const wrongSet = new Set([...latest.entries()].filter(([, ok]) => !ok).map(([id]) => id));
   const fixedCount = [...everWrong].filter((id) => latest.get(id) === true).length;
   const allIds = [...latest.keys()];
-  if (allIds.length === 0) return { signedIn: true, score: null, wrongCount: 0, fixedCount, rows: [] };
+  if (allIds.length === 0) return { signedIn: true, score: null, wrongCount: 0, untypedCount: 0, fixedCount, rows: [] };
 
   const located: { testId: string; qNo: number }[] = [];
   // Түвшин → ур чадвар → [бодсон, зөв]
@@ -114,7 +122,7 @@ export async function fetchTrapMap(): Promise<TrapMap> {
     score = { level: best[0], parts: [part("listening", "Сонсгол"), part("reading", "Уншлага")] };
   }
   const wrongIds = [...wrongSet];
-  if (wrongIds.length === 0) return { signedIn: true, score, wrongCount: 0, fixedCount, rows: [] };
+  if (wrongIds.length === 0) return { signedIn: true, score, wrongCount: 0, untypedCount: 0, fixedCount, rows: [] };
 
   const testIds = [...new Set(located.map((row) => row.testId))];
   const typesByTest = new Map<string, Record<string, string>>();
@@ -143,5 +151,6 @@ export async function fetchTrapMap(): Promise<TrapMap> {
     })
     .sort((a, b) => b.count - a.count);
 
-  return { signedIn: true, score, wrongCount: wrongIds.length, fixedCount, rows };
+  const typed = rows.reduce((sum, row) => sum + row.count, 0);
+  return { signedIn: true, score, wrongCount: wrongIds.length, untypedCount: wrongIds.length - typed, fixedCount, rows };
 }

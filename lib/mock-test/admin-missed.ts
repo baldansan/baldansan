@@ -37,26 +37,33 @@ export async function fetchMissedReport(): Promise<MissedReport> {
   const admin = await getAdminServiceRoleSupabaseClient();
   if (!admin.ok) return { ...empty, error: admin.error };
 
-  const { data: attempts, error } = await admin.client
-    .from("question_attempts")
-    .select("question_id,is_correct,user_id,created_at")
-    .eq("stage", "mock_exam")
-    .like("question_id", "mock:%")
-    .order("created_at", { ascending: false })
-    .limit(ATTEMPT_LIMIT);
-  if (error) return { ...empty, error: error.message };
+  // Supabase нэг хүсэлтэд 1000 мөр л өгдөг тул хуудаслаж уншина.
+  type AttemptRow = { question_id: string; is_correct: boolean | null; user_id: string | null; created_at: string };
+  const attempts: AttemptRow[] = [];
+  for (let from = 0; from < ATTEMPT_LIMIT; from += 1000) {
+    const { data, error } = await admin.client
+      .from("question_attempts")
+      .select("question_id,is_correct,user_id,created_at")
+      .eq("stage", "mock_exam")
+      .like("question_id", "mock:%")
+      .order("created_at", { ascending: false })
+      .range(from, from + 999);
+    if (error) return { ...empty, error: error.message };
+    attempts.push(...((data ?? []) as AttemptRow[]));
+    if ((data?.length ?? 0) < 1000) break;
+  }
 
   const stats = new Map<string, { attempts: number; wrong: number; users: Set<string> }>();
   const allUsers = new Set<string>();
-  for (const row of attempts ?? []) {
+  for (const row of attempts) {
     const id = String(row.question_id).slice(5);
     const cell = stats.get(id) ?? { attempts: 0, wrong: 0, users: new Set<string>() };
     cell.attempts += 1;
     if (row.is_correct === false) cell.wrong += 1;
-    if (row.user_id) {
-      cell.users.add(String(row.user_id));
-      allUsers.add(String(row.user_id));
-    }
+    // Нэвтрээгүй зочны хариулт user_id-гүй: нэг «зочин» гэж тоолно.
+    const who = row.user_id ? String(row.user_id) : "guest";
+    cell.users.add(who);
+    if (row.user_id) allUsers.add(who);
     stats.set(id, cell);
   }
 
@@ -93,9 +100,10 @@ export async function fetchMissedReport(): Promise<MissedReport> {
       questions.push({ ...info, attempts: cell.attempts, wrong: cell.wrong, users: cell.users.size, trapLabel: label });
     }
   }
-  questions.sort((a, b) => b.wrong / b.attempts - a.wrong / a.attempts || b.wrong - a.wrong);
+  // Олон сурагч алдсан асуулт эхэнд; дараа нь алдааны хувиар.
+  questions.sort((a, b) => b.users - a.users || b.wrong / b.attempts - a.wrong / a.attempts || b.wrong - a.wrong);
 
-  const rows = attempts ?? [];
+  const rows = attempts;
   return {
     ok: true,
     totalAttempts: rows.length,

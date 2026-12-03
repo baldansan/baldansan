@@ -68,6 +68,7 @@ export default async function TrapMapPage() {
         {map.rows.length > 0 ? (
           <p className="bs-trapmap-stat">
             Одоо буруу байгаа: <b>{map.wrongCount}</b> асуулт
+            {map.untypedCount > 0 ? <> (үүнээс {map.untypedCount} нь урхины төрөлгүй)</> : null}
             {map.fixedCount > 0 ? (
               <>
                 {" "}
