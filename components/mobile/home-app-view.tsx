@@ -1,5 +1,6 @@
 "use client";
 
+import { getOwnProfile } from "@/lib/social/profile";
 import Image from "next/image";
 import Link from "next/link";
 import { PrefetchLink } from "@/components/navigation/prefetch-link";
@@ -348,6 +349,13 @@ export function HomeAppView({
         if (!alive) return;
         isLoggedIn = Boolean(data);
         name = data?.email?.split("@")[0] ?? "Суралцагч";
+        // Профайлд өөрөө тавьсан нэр байвал түүгээр мэндчилнэ (өмнө нь үргэлж и-мэйлийн эхний хэсгээр дууддаг байсан).
+        if (data?.id) {
+          const own = await getOwnProfile(data.id).catch(() => null);
+          if (!alive) return;
+          const chosen = own?.data?.display_name?.trim();
+          if (chosen) name = chosen;
+        }
         setLoggedIn(isLoggedIn);
         setDisplayName(name);
       }

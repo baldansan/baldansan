@@ -37,23 +37,21 @@ async function getExistingAchievementKeys(): Promise<Set<string>> {
 }
 
 async function notifyAchievementUnlocked(title: string, description: string) {
-  addLocalNotification({
-    notificationType: "achievement",
-    title: `Achievement unlocked: ${title}`,
+  const notification = {
+    notificationType: "achievement" as const,
+    title: `Шинэ амжилт: ${title}`,
     message: description,
     actionHref: "/profile",
-  });
-
-  if (!hasSupabaseConfig) return;
-  const { userId } = await getAuthenticatedUserId();
-  if (!userId) return;
-
-  await createUserNotification({
-    notificationType: "achievement",
-    title: `Achievement unlocked: ${title}`,
-    message: description,
-    actionHref: "/profile",
-  });
+  };
+  // Нэвтэрсэн хүнд зөвхөн серверт хадгална; төхөөрөмж дээр давхар бичвэл мэдэгдэл хоёр удаа харагддаг байсан.
+  if (hasSupabaseConfig) {
+    const { userId } = await getAuthenticatedUserId();
+    if (userId) {
+      await createUserNotification(notification);
+      return;
+    }
+  }
+  addLocalNotification(notification);
 }
 
 async function grantAchievement(key: string): Promise<boolean> {

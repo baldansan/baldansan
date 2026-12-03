@@ -40,7 +40,7 @@ export function formatMongoliaDateTime(
   const date = parseTimestamp(value);
   if (!date) return "";
 
-  return new Intl.DateTimeFormat("mn-MN", buildFormatOptions(format)).format(
+  return new Intl.DateTimeFormat("en-CA", { ...buildFormatOptions(format), hourCycle: "h23" }).format(
     date
   );
 }

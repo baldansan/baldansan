@@ -12,6 +12,11 @@ const COURSE_KEYS = ["buunduu-selected-course-id-v1", "buunduu-selected-course-i
 
 function levelFromCourse(): number | null {
   try {
+    // Апп өөрөө хадгалдаг идэвхтэй HSK түвшин (жнь «5»).
+    const active = Number(window.localStorage.getItem("activeHskLevel"));
+    if (active >= 1 && active <= 7) return active;
+    const preferred = /hsk[-_]?(\d)/i.exec(window.localStorage.getItem("buunduu-preferred-course-v1") ?? "");
+    if (preferred) return Math.min(7, Math.max(1, Number(preferred[1])));
     for (let i = 0; i < window.localStorage.length; i += 1) {
       const key = window.localStorage.key(i) ?? "";
       if (!COURSE_KEYS.includes(key) && !/selected-?course/i.test(key)) continue;

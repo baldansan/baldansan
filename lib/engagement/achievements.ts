@@ -19,33 +19,33 @@ export const ACHIEVEMENTS: Record<string, AchievementDefinition> = {
   },
   first_quiz_completed: {
     key: "first_quiz_completed",
-    title: "Анхны quiz",
-    description: "Анхны quiz-ээ дуусгалаа.",
+    title: "Анхны сорил",
+    description: "Анхны сорилоо дуусгалаа.",
   },
   first_100_score: {
     key: "first_100_score",
     title: "100 оноо",
-    description: "Quiz дээр 100% авлаа.",
+    description: "Сорилд 100% авлаа.",
   },
   five_words_learned: {
     key: "five_words_learned",
     title: "5 үг сурлаа",
-    description: "5 vocabulary learned болголоо.",
+    description: "Эхний 5 үгээ сурлаа.",
   },
   seven_day_streak: {
     key: "seven_day_streak",
-    title: "7 өдрийн streak",
+    title: "7 өдөр дараалан",
     description: "7 өдөр дараалан суралцлаа.",
   },
   lesson_completed: {
     key: "lesson_completed",
     title: "Хичээл дуусгалаа",
-    description: "Нэг хичээлийн flow-г дуусгалаа.",
+    description: "Нэг хичээлийг эхнээс нь дуустал үзлээ.",
   },
   review_started: {
     key: "review_started",
     title: "Давталт эхэллээ",
-    description: "Review хэсгээ ашиглаж эхэллээ.",
+    description: "Давтах хэсгээ ашиглаж эхэллээ.",
   },
 };
 

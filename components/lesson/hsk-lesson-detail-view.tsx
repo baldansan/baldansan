@@ -79,12 +79,13 @@ export function HskLessonDetailView({ lesson, adminPreview = false, temeeMeta = 
     return () => window.removeEventListener("focus", load);
   }, [lesson.id, quizCount]);
 
-  const lastDoneIndex = PATH_STAGES.reduce(
-    (max, st, idx) => (doneStageIds.includes(st.id) ? idx : max),
-    -1
-  );
-  const allDone = lastDoneIndex >= PATH_STAGES.length - 1;
-  const currentIndex = allDone ? -1 : lastDoneIndex + 1;
+  // Үе бүрийг тус тусад нь тооцно («Хичээлийн зам» дэлгэцтэй яг ижил). Өмнө нь хамгийн сүүлд дууссан үеэс
+  // өмнөх бүгдийг дууссанд тооцдог байсан тул 3/7 үе хийсэн хичээл «бүгд дууссан» гэж харагддаг байв.
+  const isStageDone = (id: string) => doneStageIds.includes(id);
+  const doneCount = PATH_STAGES.filter((st) => isStageDone(st.id)).length;
+  const allDone = PATH_STAGES.length > 0 && doneCount >= PATH_STAGES.length;
+  const currentIndex = allDone ? -1 : PATH_STAGES.findIndex((st) => !isStageDone(st.id));
+  const lastDoneIndex = doneCount > 0 ? 0 : -1;
   const ctaLabel = allDone
     ? "Дахин үзэх"
     : lastDoneIndex < 0
@@ -119,7 +120,7 @@ export function HskLessonDetailView({ lesson, adminPreview = false, temeeMeta = 
       <MobileCard padding="lg">
         <ol className="bs-home-path">
           {PATH_STAGES.map((st, idx) => {
-            const done = allDone || idx <= lastDoneIndex;
+            const done = allDone || isStageDone(st.id);
             const cur = idx === currentIndex;
             return (
               <li key={st.id} className={done ? "is-done" : cur ? "is-cur" : undefined}>

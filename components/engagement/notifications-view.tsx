@@ -40,6 +40,19 @@ function groupLabel(iso: string): string {
   return "Өмнөх";
 }
 
+/** Өмнө нь англиар хадгалагдсан мэдэгдлийг харуулах үед монгол болгоно. */
+function cleanOldText(text: string): string {
+  return text
+    .replace(/^Achievement unlocked:\s*/i, "Шинэ амжилт: ")
+    .replace("5 vocabulary learned болголоо.", "Эхний 5 үгээ сурлаа.")
+    .replace("7 өдрийн streak", "7 өдөр дараалан")
+    .replace("Анхны quiz-ээ дуусгалаа.", "Анхны сорилоо дуусгалаа.")
+    .replace("Анхны quiz", "Анхны сорил")
+    .replace("Quiz дээр 100% авлаа.", "Сорилд 100% авлаа.")
+    .replace("Нэг хичээлийн flow-г дуусгалаа.", "Нэг хичээлийг эхнээс нь дуустал үзлээ.")
+    .replace("Review хэсгээ ашиглаж эхэллээ.", "Давтах хэсгээ ашиглаж эхэллээ.");
+}
+
 export function NotificationsView() {
   const [ready, setReady] = useState(false);
   const [notifications, setNotifications] = useState<UserNotification[]>([]);
@@ -160,9 +173,9 @@ export function NotificationsView() {
                             <span className="h-2 w-2 rounded-full bg-emerald-500" aria-label="Уншаагүй" />
                           ) : null}
                         </div>
-                        <p className="mt-0.5 font-semibold leading-snug text-[var(--app-text)]">{item.title}</p>
+                        <p className="mt-0.5 font-semibold leading-snug text-[var(--app-text)]">{cleanOldText(item.title)}</p>
                         {item.message ? (
-                          <p className="mt-1 text-sm leading-relaxed text-[var(--app-muted)]">{item.message}</p>
+                          <p className="mt-1 text-sm leading-relaxed text-[var(--app-muted)]">{cleanOldText(item.message)}</p>
                         ) : null}
                         <div className="mt-2 flex flex-wrap items-center gap-2">
                           <span className="text-xs text-[var(--app-muted)]">

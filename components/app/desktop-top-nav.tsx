@@ -6,7 +6,7 @@ import { PrefetchLink } from "@/components/navigation/prefetch-link";
 import { useEffect, useState } from "react";
 import { APP_NAV_ITEMS, type AppNavTab } from "@/lib/app-navigation";
 import { tr } from "@/lib/i18n/translate";
-import { switchUiLocale, useUiLocale } from "@/lib/i18n/ui-locale";
+import { useUiLocale } from "@/lib/i18n/ui-locale";
 import { getSelectedLanguage } from "@/lib/learner-onboarding";
 
 type Props = {
@@ -71,26 +71,16 @@ export function DesktopTopNav({ active }: Props) {
         </form>
       ) : null}
 
-      <div className="bs-desknav-seg" role="group" aria-label="UI хэл">
+      {/* Хэлний сонголт Тохиргоо дотор. Энд хаанаас ч нээгддэг толь бичгийн товч. */}
+      {showChinese ? (
         <button
           type="button"
-          className={locale === "mn" ? "bs-on" : ""}
-          onClick={() => {
-            if (locale !== "mn") switchUiLocale("mn");
-          }}
+          className="bs-desknav-dict"
+          onClick={() => window.dispatchEvent(new CustomEvent("bs:open-dictionary"))}
         >
-          MN
+          <span aria-hidden>📖</span> {tr(locale, "Толь")}
         </button>
-        <button
-          type="button"
-          className={locale === "zh" ? "bs-on" : ""}
-          onClick={() => {
-            if (locale !== "zh") switchUiLocale("zh");
-          }}
-        >
-          中文
-        </button>
-      </div>
+      ) : null}
 
       <Link href="/settings" className="bs-desknav-icon" aria-label={tr(locale, "Тохиргоо")}>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>

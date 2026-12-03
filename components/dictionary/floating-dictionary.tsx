@@ -20,6 +20,16 @@ export function FloatingDictionary() {
   // Нэг нээсний дараа хайлт хадгалагдахын тулд цонхыг устгахгүй, нууна.
   const [loaded, setLoaded] = useState(false);
 
+  // Компьютерийн дээд цэсний «Толь» товч энэ үйл явдлаар цонхыг нээнэ.
+  useEffect(() => {
+    const onOpen = () => {
+      setLoaded(true);
+      setOpen(true);
+    };
+    window.addEventListener("bs:open-dictionary", onOpen);
+    return () => window.removeEventListener("bs:open-dictionary", onOpen);
+  }, []);
+
   useEffect(() => {
     if (!open) return;
     const onKey = (event: KeyboardEvent) => {
