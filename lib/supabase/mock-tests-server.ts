@@ -416,7 +416,7 @@ function hskFromAttempt(
   }
 
   const grades = parseWritingGrades(metadata);
-  return computeHskScoreBreakdown(test, questions, result, grades);
+  return computeHskScoreBreakdown(test, questions, result, grades, Object.keys(grades ?? {}).length > 0);
 }
 
 export async function fetchMockTestAttemptReview(

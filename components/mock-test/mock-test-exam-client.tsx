@@ -189,12 +189,21 @@ export function MockTestExamClient({
       grades: Record<number, WritingSelfGrade>,
       skippedWriting = false
     ) => {
-      const effectiveGrades = skippedWriting ? {} : grades;
+      // «Үнэлгээг хадгалах» дарсан бол сонгоогүй, «0» өгсөн асуулт бүгд 0 оноо (хэсэг «үнэлээгүй» болохгүй).
+      const effectiveGrades: Record<number, WritingSelfGrade> = {};
+      if (!skippedWriting) {
+        for (const question of questions) {
+          if (question.skill === "writing" && question.autograde === "manual") {
+            effectiveGrades[question.q_no] = grades[question.q_no] ?? "none";
+          }
+        }
+      }
       const hsk = computeHskScoreBreakdown(
         test,
         questions,
         scored,
-        effectiveGrades
+        effectiveGrades,
+        !skippedWriting
       );
       setResult(scored);
       setHskBreakdown(hsk);

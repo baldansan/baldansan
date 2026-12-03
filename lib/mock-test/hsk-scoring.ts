@@ -74,7 +74,9 @@ export function computeHskScoreBreakdown(
   test: MockTestRow,
   questions: MockTestQuestionRow[],
   result: MockTestScoreResult,
-  writingGrades: Record<number, WritingSelfGrade> = {}
+  writingGrades: Record<number, WritingSelfGrade> = {},
+  /** Суралцагч «Үнэлгээг хадгалах» дарсан: «0» ба сонгоогүй асуулт 0 оноо болно («үнэлээгүй» биш). */
+  writingSubmitted = false
 ): HskScoreBreakdown {
   const skills = orderedSkillsForTest(test);
   const raw = sectionRawTotals(questions, result.details);
@@ -98,7 +100,7 @@ export function computeHskScoreBreakdown(
         manualMax += pts;
         const grade = writingGrades[question.q_no] ?? "none";
         if (grade === "none") {
-          anyUngraded = true;
+          if (!writingSubmitted) anyUngraded = true;
           continue;
         }
         if (grade === "full") manualEarned += pts;
