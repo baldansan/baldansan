@@ -173,12 +173,6 @@ export function AdminDashboard({
       href: "/admin/lessons",
     },
     {
-      count: media.mediaMissingCount,
-      label: "Медиа дутуу",
-      description: "Аудио эсвэл бичлэг нь дутуу.",
-      href: "/admin/lessons",
-    },
-    {
       count: needsAttention.length,
       label: "Нийт анхааруулга",
       description: "Дэлгэрэнгүйг доорх жагсаалтаас үз.",

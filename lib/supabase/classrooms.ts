@@ -1400,16 +1400,17 @@ export async function joinClassroomByCode(
   if (!supabase) return notConfigured();
   const clean = code.replace(/\D/g, "");
   if (clean.length !== 6) return { data: null, error: "Код 6 оронтой байх ёстой." };
+  const joinName = displayName?.trim() || (await ownProfileName());
   let { data, error } = await supabase.rpc("join_classroom_by_code", {
     p_code: clean,
-    p_display_name: displayName?.trim() || null,
+    p_display_name: joinName,
     p_switch: Boolean(options?.switchGroup),
   });
   if (error && isMissingRpc(error)) {
     // Migration 120-оос өмнөх хувилбар (p_switch байхгүй).
     ({ data, error } = await supabase.rpc("join_classroom_by_code", {
       p_code: clean,
-      p_display_name: displayName?.trim() || null,
+      p_display_name: joinName,
     }));
   }
   if (error) {
@@ -1643,6 +1644,28 @@ function groupErrorMessage(error: { code?: string; message?: string }): string {
   return msg || "Алдаа гарлаа. Дахин оролдоорой.";
 }
 
+/**
+ * Сурагчийн профайлдаа өөрөө тавьсан нэр. Анги, бүлэгт элсэхэд нэр өгөөгүй бол үүнийг дамжуулна;
+ * үгүй бол сервер и-мэйлийн эхний хэсгийг нэр болгож, бусад гишүүдэд харагддаг байсан.
+ */
+async function ownProfileName(): Promise<string | null> {
+  if (!supabase) return null;
+  try {
+    const { data: auth } = await supabase.auth.getUser();
+    const uid = auth?.user?.id;
+    if (!uid) return null;
+    const { data } = await supabase
+      .from("user_public_profile")
+      .select("display_name")
+      .eq("user_id", uid)
+      .maybeSingle();
+    const name = typeof data?.display_name === "string" ? data.display_name.trim() : "";
+    return name || null;
+  } catch {
+    return null;
+  }
+}
+
 /** Шинэ бүлэг үүсгэнэ; үүсгэсэн хүн шууд гишүүн болно (өмнөх бүлгээсээ гарна). */
 export async function createStudyGroup(
   name: string,
@@ -1655,7 +1678,7 @@ export async function createStudyGroup(
     p_lessons_per_week: goals.lessonsPerWeek,
     p_tests_per_week: goals.testsPerWeek,
     p_days: goals.days,
-    p_display_name: null,
+    p_display_name: await ownProfileName(),
   });
   if (error) return { data: null, error: groupErrorMessage(error) };
   const row = (Array.isArray(data) ? data[0] : data) as Record<string, unknown> | undefined;

@@ -84,6 +84,57 @@ async function loadAudioTimes(testId: string): Promise<AudioTimes | null> {
   return times;
 }
 
+const PART_ANNOUNCEMENT = /第[一二三四]部分第\d+到\d+题，请选出正确答案。现在开始第\d+题：\s*/g;
+
+function replaceInNote<T>(note: T, from: string | RegExp, to: string): T {
+  if (!note) return note;
+  return JSON.parse(JSON.stringify(note).replace(from, to)) as T;
+}
+
+/**
+ * Эх өгөгдлийн мэдэгдэж буй алдааны засвар (supabase/migrations/121-тэй ижил агуулга).
+ * SQL ажиллаагүй байсан ч сурагчид зөв хувилбар харагдахын тулд уншихдаа засна;
+ * SQL ажилласан бол эдгээр нь юу ч өөрчлөхгүй.
+ */
+function applyKnownDataFixes(q: MockTestQuestionRow): MockTestQuestionRow {
+  const qNo = Number(q.q_no);
+  let next = q;
+  if (q.test_id === "H41335" && qNo === 86 && q.correct_answer === "他是一位很有名的儿童作家。") {
+    next = { ...next, correct_answer: "她是一位很有名的儿童作家。" };
+  }
+  if (q.test_id === "H41331" && qNo === 76 && q.stem?.includes("我猜她肯定会原谅你的")) {
+    next = {
+      ...next,
+      stem: q.stem.replace("我猜她肯定会原谅你的", "我猜她肯定会原谅我的"),
+      tutor_note: replaceInNote(q.tutor_note, " Бичвэрт нэг үсгийн алдаа (原谅你) байгаа ч утгад нөлөөлөхгүй.", ""),
+    };
+  }
+  if (q.test_id === "H61002" && qNo === 59) {
+    next = {
+      ...next,
+      options: q.options?.map((option) =>
+        option.text === "关爱能增近两个人的感情" ? { ...option, text: "关爱能增进两个人的感情" } : option
+      ) ?? q.options,
+      tutor_note: replaceInNote(
+        q.tutor_note,
+        " A: 增近 нь PDF-ийн эх хэвээр бөгөөд хэвлэлийн алдаа байж болох ч (зөв нь 增进) асуултын гол алдаа D дээр.",
+        ""
+      ),
+    };
+  }
+  const hasAnnouncement = (text: string | null | undefined) =>
+    Boolean(text && text.includes("请选出正确答案。现在开始第"));
+  if (hasAnnouncement(next.stem) || hasAnnouncement(next.audio_transcript)) {
+    next = {
+      ...next,
+      stem: next.stem ? next.stem.replace(PART_ANNOUNCEMENT, "") : next.stem,
+      audio_transcript: next.audio_transcript ? next.audio_transcript.replace(PART_ANNOUNCEMENT, "") : next.audio_transcript,
+      tutor_note: replaceInNote(next.tutor_note, PART_ANNOUNCEMENT, ""),
+    };
+  }
+  return next;
+}
+
 export async function withTemeeNotes(questions: MockTestQuestionRow[]): Promise<MockTestQuestionRow[]> {
   const ids = [...new Set(questions.map((q) => q.test_id))];
   const byTest = new Map<string, TemeeNotes | null>();
@@ -96,7 +147,8 @@ export async function withTemeeNotes(questions: MockTestQuestionRow[]): Promise<
       indexByFamily.set(family, await loadTrapIndex(family))
     ),
   ]);
-  return questions.map((q) => {
+  return questions.map((raw) => {
+    const q = applyKnownDataFixes(raw);
     const extra = byTest.get(q.test_id)?.[String(q.q_no)];
     if (!extra || !q.tutor_note) return q;
     const trapType = extra.trapType ?? q.tutor_note.trapType;
