@@ -1,6 +1,6 @@
 /**
- * Урхины төрлүүд — Тэмээ багшийн тайлбарын `trapType`.
- * Шошго ба «дараагийн удаа яах вэ» зөвлөгөө; дүнгийн «урхины дүгнэлт»-д хэрэглэнэ.
+ * Зангын төрлүүд — Тэмээ багшийн тайлбарын `trapType`.
+ * Шошго ба «дараагийн удаа яах вэ» зөвлөгөө; дүнгийн «зангын дүгнэлт»-д хэрэглэнэ.
  */
 import type { MockTestQuestionRow } from "@/lib/mock-test/types";
 
@@ -55,7 +55,7 @@ export function trapLabel(type: string | undefined | null): string | null {
 
 export type TrapSummaryRow = { type: string; label: string; advice: string; count: number };
 
-/** Буруу хариулсан асуултуудын урхины төрлөөр тоолно — олонх нь эхэндээ. */
+/** Буруу хариулсан асуултуудын зангын төрлөөр тоолно — олонх нь эхэндээ. */
 export function summarizeTraps(
   questions: MockTestQuestionRow[],
   wrongQuestionIds: Iterable<string>

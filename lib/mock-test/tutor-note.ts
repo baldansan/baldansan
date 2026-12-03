@@ -22,7 +22,7 @@ export type TutorWord = {
   mn: string;
 };
 
-/** «Одоо чи өөрөө» — ижил төрөл, ижил урхитай шинэ жижиг асуулт (Тэмээ багш). */
+/** «Одоо чи өөрөө» — ижил төрөл, ижил зангатай шинэ жижиг асуулт (Тэмээ багш). */
 export type TutorAgain = {
   stem?: string;
   /** Сонсгол: хөтчийн дуугаар уншина. */
@@ -33,10 +33,10 @@ export type TutorAgain = {
 };
 
 export type TutorNote = {
-  /** Урхины төрөл (lib/mock-test/trap-types.ts) — дүнгийн «урхины дүгнэлт»-д. */
+  /** Зангын төрөл (lib/mock-test/trap-types.ts) — дүнгийн «зангын дүгнэлт»-д. */
   trapType?: string;
   again?: TutorAgain;
-  /** Ижил урхитай өөр жинхэнэ HSK асуулт (content/temee-trap-index). */
+  /** Ижил зангатай өөр жинхэнэ HSK асуулт (content/temee-trap-index). */
   similar?: { testId: string; qNo: number };
   /** Тэмээ багшийн эхний үг — асуултад яаж хандахыг заана (mn). Байвал карт Тэмээ багшийн дүрээр гарна. */
   say?: string;
@@ -50,7 +50,7 @@ export type TutorNote = {
   why: string;
   /** Сонголт бүр яагаад буруу вэ — түлхүүр нь A/B/C… (mn). */
   wrong?: Record<string, string>;
-  /** Асуултын урхи (mn). */
+  /** Асуултын занга (mn). */
   trap?: string;
   /** Арга зүйн зөвлөгөө (mn). */
   tip?: string;
@@ -72,7 +72,7 @@ function isEmptyCollection(value: unknown): boolean {
 function optionalText(value: unknown): string | undefined {
   if (typeof value !== "string") return undefined;
   const trimmed = value.trim();
-  return trimmed ? trimmed : undefined;
+  return trimmed ? renameTrapWord(trimmed) : undefined;
 }
 
 function parseTranscript(value: unknown): TutorTranscriptLine[] | undefined {
@@ -135,6 +135,39 @@ function cleanSpeakerLabel(mn: string): string {
   return mn
     .replace(/^(Эр|Эм|Асуулт)\s*[:：]\s*(?:\1|Мөн)\s*[:：]\s*/, "$1: ")
     .trim();
+}
+
+/**
+ * Өгөгдлийн санд хадгалагдсан хуучин тайлбарт «урхи» гэж бичсэн хэвээр байгаа.
+ * Аппад «занга» гэж нэрлэхээр болсон тул харуулах үед үгийг солино (SQL шаардлагагүй).
+ */
+export function renameTrapWord(text: string): string {
+  return text
+    .replace(/(?<![А-Яа-яӨөҮүЁё])([Уу])рхи(наас|нд|ны|йг|тай|ар|а)?(?![А-Яа-яӨөҮүЁё])/g, (_m, first: string, suffix?: string) => {
+      const stem = first === "У" ? "Занг" : "занг";
+      switch (suffix) {
+        case "ны":
+          return `${stem}ын`;
+        case "наас":
+          return `${stem}аас`;
+        case "йг":
+          return `${stem}ыг`;
+        case "ар":
+          return `${stem}аар`;
+        case "а":
+          return `${stem}аа`;
+        case "нд":
+          return `${stem}анд`;
+        case "тай":
+          return `${stem}атай`;
+        default:
+          return `${stem}а`;
+      }
+    })
+    .replace(/(занганд(?:\s+[А-Яа-яӨөҮүЁё]+)?\s+)уна(хгүй|сан|лаа|даг|на|ж|х|в)/gi, (_m, head: string, tail: string) => {
+      const forms: Record<string, string> = { ж: "орж", сан: "орсон", х: "орох", в: "оров", на: "орно", лаа: "орлоо", даг: "ордог", хгүй: "орохгүй" };
+      return head + (forms[tail.toLowerCase()] ?? `уна${tail}`);
+    });
 }
 
 export function parseTutorNote(input: unknown): TutorNote | null {

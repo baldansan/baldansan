@@ -1,6 +1,6 @@
 /**
  * «Тэмээ багшийн тайлбар» — загвар шалгалтын асуулт бүрт Тэмээ багшийн нэмэлт:
- * `say` (сэжүүр), `trap` + `trapType` (урхи), `tip`, `again` (ижил урхитай шинэ асуулт), `lesson`.
+ * `say` (сэжүүр), `trap` + `trapType` (занга), `tip`, `again` (ижил зангатай шинэ асуулт), `lesson`.
  * Агуулга: content/temee-test-notes/<TEST_ID>.json, түлхүүр нь q_no.
  * DB-ийн `tutor_note` дээр давхарлана (DB-д байгаа trap/tip-ийг дарахгүй).
  * ЗӨВХӨН сервер талд, тест бүрийн файлыг хэрэгтэй үед нь л (dynamic import) ачаална —
@@ -41,7 +41,7 @@ async function loadNotes(testId: string): Promise<TemeeNotes | null> {
 type TrapIndex = Record<string, [string, number][]>;
 const trapIndexCache = new Map<string, TrapIndex | null>();
 
-/** Түвшний (H4, M5 …) урхины индекс — scripts/temee-test-notes/build_trap_index.py. */
+/** Түвшний (H4, M5 …) зангын индекс — scripts/temee-test-notes/build_trap_index.py. */
 async function loadTrapIndex(family: string): Promise<TrapIndex | null> {
   if (!/^[A-Z][0-9]$/.test(family)) return null;
   if (trapIndexCache.has(family)) return trapIndexCache.get(family) ?? null;
@@ -55,7 +55,7 @@ async function loadTrapIndex(family: string): Promise<TrapIndex | null> {
   return index;
 }
 
-/** Ижил урхитай, шалгалтын ижил хэсгийн (дугаар ойролцоо) ӨӨР тестийн жинхэнэ асуулт. */
+/** Ижил зангатай, шалгалтын ижил хэсгийн (дугаар ойролцоо) ӨӨР тестийн жинхэнэ асуулт. */
 function pickSimilar(index: TrapIndex | null, testId: string, qNo: number, trapType: string | undefined) {
   const list = trapType ? index?.[trapType] : undefined;
   if (!list) return undefined;
@@ -122,7 +122,7 @@ export async function withTemeeNotes(questions: MockTestQuestionRow[]): Promise<
   });
 }
 
-/** Нэг тестийн асуултын дугаар → урхины төрөл (урхины зурагт). */
+/** Нэг тестийн асуултын дугаар → зангын төрөл (зангын зурагт). */
 export async function loadTrapTypes(testId: string): Promise<Record<string, string>> {
   const notes = await loadNotes(testId);
   const out: Record<string, string> = {};
@@ -133,7 +133,7 @@ export async function loadTrapTypes(testId: string): Promise<Record<string, stri
 }
 
 /**
- * «Өдрийн 5 асуулт»: тухайн түвшний урхины индексээс өдөр бүр өөр нэг тест, 5 жинхэнэ асуулт сонгоно.
+ * «Өдрийн 5 асуулт»: тухайн түвшний зангын индексээс өдөр бүр өөр нэг тест, 5 жинхэнэ асуулт сонгоно.
  * Шалгалтын эхнээс төгсгөл хүртэл тараана (сонсгол, уншлага холилдоно). Ижил өдөр ижил үр дүн.
  */
 export async function pickDailyQuestions(

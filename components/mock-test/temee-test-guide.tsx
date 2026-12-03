@@ -1,7 +1,7 @@
 "use client";
 // components/mock-test/temee-test-guide.tsx
 // «Тэмээ багшийн шалгалтын заавар»: HSK 3.0 юу өөрчлөгдсөн (intro карт), төрөл бүрийн заавар
-// (жишээ → алхам, урхи → дасгал). Шалгалтын нүүр ба сурах горимын хэсэг бүрийн өмнө гарна.
+// (жишээ → алхам, занга → дасгал). Шалгалтын нүүр ба сурах горимын хэсэг бүрийн өмнө гарна.
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { temeePoseSrc } from "@/lib/temee/poses";
@@ -124,7 +124,7 @@ export function GuideQuestion({
   );
 }
 
-/** Нэг төрлийн заавар: 1 жишээ → 2 алхам, урхи → 3 дасгал → дуусах. */
+/** Нэг төрлийн заавар: 1 жишээ → 2 алхам, занга → 3 дасгал → дуусах. */
 export function TemeePartGuide({
   guide,
   part,
@@ -191,7 +191,7 @@ export function TemeePartGuide({
             ))}
           </ol>
           <div className="ttg-trap">
-            <span className="ttg-trap-label">Урхи</span>
+            <span className="ttg-trap-label">Занга</span>
             <span>{part.trap}</span>
           </div>
           <div className="tm-nav">

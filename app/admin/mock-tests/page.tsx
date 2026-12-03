@@ -23,7 +23,7 @@ export default async function AdminMockTestsPage() {
         href="/admin/mock-tests/missed"
         className="self-start rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-900 hover:bg-slate-50"
       >
-        📊 Хамгийн их алддаг асуулт, урхи →
+        📊 Хамгийн их алддаг асуулт, занга →
       </Link>
       <MockTestsActiveClient
         tests={tests.map((t) => ({

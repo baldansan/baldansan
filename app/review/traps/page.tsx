@@ -6,10 +6,10 @@ import { temeePoseSrc } from "@/lib/temee/poses";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "Миний урхины зураг — Бөөндөө Сурцгаая",
+  title: "Миний зангын зураг — Бөөндөө Сурцгаая",
 };
 
-/** «Миний урхины зураг» — бүх HSK тестийн турш аль урхинд хамгийн их унаж байгааг харуулна. */
+/** «Миний зангын зураг» — бүх HSK тестийн турш аль занганд хамгийн их орж байгааг харуулна. */
 export default async function TrapMapPage() {
   const map = await fetchTrapMap();
   const top = map.rows[0];
@@ -18,9 +18,9 @@ export default async function TrapMapPage() {
   return (
     <ReviewSubScreen>
       <div className="bs-trapmap">
-        <h1 className="bs-trapmap-title">Миний урхины зураг</h1>
+        <h1 className="bs-trapmap-title">Миний зангын зураг</h1>
         <p className="bs-trapmap-lead">
-          HSK тестэд буруу хариулсан асуултуудаа урхины төрлөөр нь харна. Асуултыг дахин зөв бодвол эндээс хасагдана.
+          HSK тестэд буруу хариулсан асуултуудаа зангын төрлөөр нь харна. Асуултыг дахин зөв бодвол эндээс хасагдана.
         </p>
 
         <div className="bs-tn-say">
@@ -28,9 +28,9 @@ export default async function TrapMapPage() {
           <img src={temeePoseSrc(top ? "teach" : "thumbsup", "sm")} alt="" className="bs-tn-say-img" />
           <p className="bs-tn-say-bubble">
             {!map.signedIn
-              ? "Урхины зургаа харахын тулд эхлээд нэвтрээрэй."
+              ? "Зангын зургаа харахын тулд эхлээд нэвтрээрэй."
               : top
-                ? `Чи «${top.label}» урхинд хамгийн их унаж байна (${top.count} асуулт). ${top.advice}`
+                ? `Чи «${top.label}» занганд хамгийн их орж байна (${top.count} асуулт). ${top.advice}`
                 : map.fixedCount > 0
                   ? `Одоо буруу үлдсэн асуулт алга. Өмнө алдсан ${map.fixedCount} асуултаа бүгдийг зөв бодсон байна!`
                   : "Одоохондоо буруу хариулсан асуулт алга. HSK тестээс нэг хэсэг бодоод эргээд ирээрэй."}
@@ -68,7 +68,7 @@ export default async function TrapMapPage() {
         {map.rows.length > 0 ? (
           <p className="bs-trapmap-stat">
             Одоо буруу байгаа: <b>{map.wrongCount}</b> асуулт
-            {map.untypedCount > 0 ? <> (үүнээс {map.untypedCount} нь урхины төрөлгүй)</> : null}
+            {map.untypedCount > 0 ? <> (үүнээс {map.untypedCount} нь зангын төрөлгүй)</> : null}
             {map.fixedCount > 0 ? (
               <>
                 {" "}

@@ -20,7 +20,7 @@ export default async function AdminMissedQuestionsPage() {
     <div className="flex flex-col gap-6">
       <AdminPageHeader
         title="Хамгийн их алддаг асуултууд"
-        description="Сурагчид HSK тестийн аль асуулт, аль урхинд хамгийн их унаж байгааг харуулна. Алдаа өндөр асуултыг нээж, Тэмээ багшийн тайлбар нь ойлгомжтой эсэхийг шалгаарай."
+        description="Сурагчид HSK тестийн аль асуулт, аль занганд хамгийн их орж байгааг харуулна. Алдаа өндөр асуултыг нээж, Тэмээ багшийн тайлбар нь ойлгомжтой эсэхийг шалгаарай."
       />
 
       {!report.ok ? (
@@ -39,7 +39,7 @@ export default async function AdminMissedQuestionsPage() {
           </p>
 
           <section className="rounded-2xl border border-slate-200 bg-white p-4">
-            <h2 className="mb-3 text-base font-bold text-slate-900">Урхины төрлөөр</h2>
+            <h2 className="mb-3 text-base font-bold text-slate-900">Зангын төрлөөр</h2>
             <div className="flex flex-col gap-2">
               {report.traps.map((trap) => (
                 <div key={trap.label} className="flex items-center gap-3 text-sm">

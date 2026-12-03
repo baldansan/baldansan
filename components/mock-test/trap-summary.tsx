@@ -4,7 +4,7 @@ import Link from "next/link";
 import { temeePoseSrc } from "@/lib/temee/poses";
 import type { TrapSummaryRow } from "@/lib/mock-test/trap-types";
 
-/** «Урхины дүгнэлт» — буруу хариулсан асуултууд ямар төрлийн урхинд орсныг Тэмээ багш хэлнэ. */
+/** «Зангын дүгнэлт» — буруу хариулсан асуултууд ямар төрлийн занганд орсныг Тэмээ багш хэлнэ. */
 export function TrapSummary({ rows }: { rows: TrapSummaryRow[] }) {
   if (rows.length === 0) return null;
   const top = rows[0];
@@ -14,10 +14,10 @@ export function TrapSummary({ rows }: { rows: TrapSummaryRow[] }) {
         {/* eslint-disable-next-line @next/next/no-img-element -- жижиг статик зураг */}
         <img src={temeePoseSrc("teach", "sm")} alt="" className="bs-tn-say-img" />
         <p className="bs-tn-say-bubble">
-          Чи «{top.label}» урхинд хамгийн их орлоо ({top.count} удаа). {top.advice}
+          Чи «{top.label}» занганд хамгийн их орлоо ({top.count} удаа). {top.advice}
         </p>
       </div>
-      <p className="bs-tn-trapsum-title">Аль урхинд хэдэн удаа орсон бэ</p>
+      <p className="bs-tn-trapsum-title">Аль занганд хэдэн удаа орсон бэ</p>
       {rows.map((row, index) => (
         <div key={row.type}>
           <p className="bs-tn-trapsum-row">
@@ -28,7 +28,7 @@ export function TrapSummary({ rows }: { rows: TrapSummaryRow[] }) {
         </div>
       ))}
       <Link href="/review/traps" className="bs-tn-trapsum-more">
-        Бүх тестийн урхины зургаа харах →
+        Бүх тестийн зангын зургаа харах →
       </Link>
     </section>
   );

@@ -335,8 +335,8 @@ export function ReviewMenuHubClient({
         <PrefetchLink href="/review/traps" className="bs-tm-card">
           <span className="bs-tm-card-ic bs-tm-card-ic--3d" aria-hidden><img src="/icons3d/puzzle.webp" alt="" width={44} height={44} /></span>
           <span className="bs-tm-card-body">
-            <span className="bs-tm-card-title">{tr(locale, "Миний урхины зураг")}</span>
-            <span className="bs-tm-card-sub">{tr(locale, "HSK тестэд аль урхинд хамгийн их унаж байгаагаа хар")}</span>
+            <span className="bs-tm-card-title">{tr(locale, "Миний зангын зураг")}</span>
+            <span className="bs-tm-card-sub">{tr(locale, "HSK тестэд аль занганд хамгийн их орж байгаагаа хар")}</span>
           </span>
           <span className="bs-tm-card-chev" aria-hidden>›</span>
         </PrefetchLink>

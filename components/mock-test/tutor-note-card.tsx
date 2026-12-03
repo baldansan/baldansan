@@ -313,7 +313,7 @@ function WhySection({
 
 function TrapTip({ note, locale }: { note: TutorNote; locale: Locale }) {
   if (!note.trap && !note.tip) return null;
-  const title = [note.trap ? tr(locale, "Урхи") : null, note.tip ? tr(locale, "Зөвлөгөө") : null]
+  const title = [note.trap ? tr(locale, "Занга") : null, note.tip ? tr(locale, "Зөвлөгөө") : null]
     .filter(Boolean)
     .join(" · ");
   return (
@@ -322,7 +322,7 @@ function TrapTip({ note, locale }: { note: TutorNote; locale: Locale }) {
       {note.trap ? (
         <p className="bs-tn-chip bs-tn-chip--trap" translate="no">
           <b>
-            🪤 {tr(locale, "Урхи")}
+            🪤 {tr(locale, "Занга")}
             {trapLabel(note.trapType) ? ` · ${trapLabel(note.trapType)}` : ""}:
           </b>{" "}
           {note.trap}
@@ -404,7 +404,7 @@ export function TutorNoteCard({
     showTranscript &&
     (note.transcript ?? []).some((line) => isTutorKeyLine(line, note.key));
 
-  // Тэмээ багшийн товч карт: үг → дүн → урхи нээлттэй; бусад хэсэг дарахад нээгдэнэ.
+  // Тэмээ багшийн товч карт: үг → дүн → занга нээлттэй; бусад хэсэг дарахад нээгдэнэ.
   // Буруу хариулсан бол «яагаад» хэсэг шууд нээлттэй.
   const compact = stepwise && Boolean(note.say);
   const sections: { id: string; open: boolean; node: ReactNode }[] = [];
@@ -498,7 +498,7 @@ export function TutorNoteCard({
       {compact && similar ? (
         <Link href={`/review/practice/${similar.testId}?q=${similar.qNo}`} className="bs-tn-similar">
           <span className="bs-tn-similar-main">
-            🎯 {tr(locale, "Ижил урхитай өөр жинхэнэ асуулт бодох")}
+            🎯 {tr(locale, "Ижил зангатай өөр жинхэнэ асуулт бодох")}
           </span>
           <span className="bs-tn-similar-sub" translate="no">
             {similar.testId} · №{similar.qNo} →

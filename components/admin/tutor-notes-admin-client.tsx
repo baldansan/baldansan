@@ -330,7 +330,7 @@ export function TutorNotesAdminClient({ tests }: { tests: TestOption[] }) {
                   <th className="px-3 py-2">Бичвэр</th>
                   <th className="px-3 py-2">why (тэмдэгт)</th>
                   <th className="px-3 py-2">wrong түлхүүр</th>
-                  <th className="px-3 py-2">Урхи / Зөвлөгөө / Үгс</th>
+                  <th className="px-3 py-2">Занга / Зөвлөгөө / Үгс</th>
                   <th className="px-3 py-2">Төлөв</th>
                 </tr>
               </thead>
