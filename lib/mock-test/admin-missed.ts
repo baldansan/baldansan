@@ -100,8 +100,13 @@ export async function fetchMissedReport(): Promise<MissedReport> {
       questions.push({ ...info, attempts: cell.attempts, wrong: cell.wrong, users: cell.users.size, trapLabel: label });
     }
   }
-  // Олон сурагч алдсан асуулт эхэнд; дараа нь алдааны хувиар.
-  questions.sort((a, b) => b.users - a.users || b.wrong / b.attempts - a.wrong / a.attempts || b.wrong - a.wrong);
+  // Алдааны хувиар эрэмбэлнэ. Ганц хүний давтсан оролдлого дээш гарахгүйн тулд дор хаяж 3 өөр сурагч
+  // хариулсан асуултыг (хангалттай байвал) л авна.
+  const broad = questions.filter((q) => q.users >= 3);
+  const ranked = broad.length >= 10 ? broad : questions;
+  ranked.sort((a, b) => b.wrong / b.attempts - a.wrong / a.attempts || b.users - a.users);
+  questions.length = 0;
+  questions.push(...ranked);
 
   const rows = attempts;
   return {
