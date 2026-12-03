@@ -109,7 +109,7 @@ export function TemeeVisualView({ visual, onPlay }: { visual: TemeeVisual; onPla
         <div className="tm-v tm-cols">
           {visual.cols.map((c) => (
             <div key={c.head} className="tm-col">
-              <b translate="no" className={/[\u4e00-\u9fff]/.test(c.head) ? undefined : "tm-col-head--text"}>
+              <b translate="no" className={/[\u4e00-\u9fff]/.test(c.head) ? (c.head.length > 5 ? "tm-col-head--long" : undefined) : "tm-col-head--text"}>
                 {c.head}
               </b>
               {c.sub ? <em translate="no">{c.sub}</em> : null}

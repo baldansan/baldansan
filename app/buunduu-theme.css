@@ -2141,6 +2141,10 @@ html[data-theme="dark"] .bs-mtp-draw{color:#cdb8ff}
 
 /* «Алдаа мэдээлэх» товч: утсан дээр доод буланд агуулга, товч дардаг байсан тул дээд мөрөнд «Толь»-ийн хажууд. */
 @media (max-width:1023px){
-  .bs-fb-report-fab{top:max(.5rem,env(safe-area-inset-top));bottom:auto;right:104px;width:32px;height:32px;font-size:14px;z-index:60;box-shadow:0 2px 8px rgba(60,30,120,.12)}
+  .bs-fb-report-fab{top:max(.5rem,env(safe-area-inset-top));bottom:auto;right:12px;width:32px;height:32px;font-size:14px;z-index:60;box-shadow:0 2px 8px rgba(60,30,120,.12)}
+  body:has(.bs-fdict-btn) .bs-fb-report-fab{right:104px}
   body:has(.bs-fdict.is-open) .bs-fb-report-fab{display:none}
+  /* Дээд мөрийн гарчиг, явцын зураас хөвөгч товчны доор орохгүй */
+  body:has(.bs-fdict-btn) .bs-mt-exam-topbar{padding-right:150px}
+  body:has(.bs-fdict-btn) .bs-topbar{padding-right:136px}
 }
