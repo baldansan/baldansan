@@ -104,7 +104,7 @@ function SchemaLessonWatchPlayer({
   const router = useRouter();
 
   return (
-    <AppShell activeTab="study" showBottomNav={false} immersive>
+    <AppShell activeTab="books" showBottomNav={false} immersive>
       <div className="bs-app-shell-inner">
         {adminPreview ? <AdminPreviewBanner /> : null}
         <LessonPathPlayer

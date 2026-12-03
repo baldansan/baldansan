@@ -39,7 +39,7 @@ export default async function HelzuiModulePage({ params }: Props) {
       : null;
 
   return (
-    <MobileAppShell activeTab="study" mainClassName={SHELL_MAIN_NARROW}>
+    <MobileAppShell activeTab="books" mainClassName={SHELL_MAIN_NARROW}>
       <Link
         href="/courses/helzui-suuri"
         className="mb-3 inline-flex text-xs font-bold text-[#7C4DDB]"

@@ -38,7 +38,7 @@ export function CoursesListAppView({ courses }: Props) {
   }, [courses]);
 
   return (
-    <MobileAppShell activeTab="study" mainClassName={SHELL_MAIN_NARROW}>
+    <MobileAppShell activeTab="books" mainClassName={SHELL_MAIN_NARROW}>
       <MobilePageHeader
         title="Хичээлүүд"
         subtitle={

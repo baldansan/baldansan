@@ -175,7 +175,7 @@ export function HskGuidedLessonPlayer({
 
   if (!hydrated) {
     return (
-      <MobileAppShell activeTab="study" showBottomNav={false}>
+      <MobileAppShell activeTab="books" showBottomNav={false}>
         <p className="py-16 text-center text-sm text-[var(--app-muted)]">
           {tr(locale, "Хичээл ачаалж байна...")}
         </p>
@@ -185,7 +185,7 @@ export function HskGuidedLessonPlayer({
 
   return (
     <MobileAppShell
-      activeTab="study"
+      activeTab="books"
       showBottomNav={false}
       mainClassName=" font-sans"
     >

@@ -204,7 +204,7 @@ export function LessonVocabularyClient({
   }
 
   return (
-    <LearnerPageShell activeTab="study">
+    <LearnerPageShell activeTab="books">
       {adminPreview ? <AdminPreviewBanner /> : null}
       {isLesson0 ? (
         <>

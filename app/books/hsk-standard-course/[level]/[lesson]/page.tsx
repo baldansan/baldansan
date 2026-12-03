@@ -40,7 +40,7 @@ export default async function HskSourceLessonPage({ params }: Props) {
   const base = `/books/hsk-standard-course/${level}`;
 
   return (
-    <MobileAppShell activeTab="study" mainClassName={SHELL_MAIN_NARROW}>
+    <MobileAppShell activeTab="books" mainClassName={SHELL_MAIN_NARROW}>
       <BookCrumbs
         items={[
           { href: "/books", label: L(locale, "教材", "Ном") },

@@ -38,7 +38,7 @@ export function ExamLessonWatchClient({ lesson, adminPreview = false }: Props) {
   });
 
   return (
-    <LearnerPageShell activeTab="home">
+    <LearnerPageShell activeTab="books">
       {adminPreview ? <AdminPreviewBanner /> : null}
 
       <section>

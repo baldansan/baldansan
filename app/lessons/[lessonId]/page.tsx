@@ -85,7 +85,7 @@ export default async function LessonDetailPage({
 
   if (isLesson0) {
     return (
-      <MobileAppShell activeTab="study" >
+      <MobileAppShell activeTab="books" >
         <div className="flex flex-col gap-4 pb-2">
           {adminPreview ? <AdminPreviewBanner /> : null}
 
@@ -104,7 +104,7 @@ export default async function LessonDetailPage({
 
   if (isHskLesson) {
     return (
-      <MobileAppShell activeTab="study" >
+      <MobileAppShell activeTab="books" >
         <div className="flex flex-col gap-4 pb-2">
           {adminPreview ? <AdminPreviewBanner /> : null}
           <Link
@@ -154,7 +154,7 @@ export default async function LessonDetailPage({
     : "Үгийн сан судлах";
 
   return (
-    <MobileAppShell activeTab="study" >
+    <MobileAppShell activeTab="books" >
       <div className="flex flex-col gap-4 pb-2">
         {adminPreview ? <AdminPreviewBanner /> : null}
 

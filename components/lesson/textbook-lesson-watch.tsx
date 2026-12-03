@@ -62,7 +62,7 @@ export function TextbookLessonWatchClient({
 
   return (
     <LearnerPageShell
-      activeTab="home"
+      activeTab="books"
       mainClassName={showHskStudy ? "pb-44 md:pb-24" : undefined}
     >
       {adminPreview ? <AdminPreviewBanner /> : null}

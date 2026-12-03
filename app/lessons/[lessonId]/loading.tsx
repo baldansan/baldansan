@@ -3,7 +3,7 @@ import { MobileAppShell } from "@/components/mobile/mobile-app-shell";
 
 export default function LessonLoading() {
   return (
-    <MobileAppShell activeTab="study" >
+    <MobileAppShell activeTab="books" >
       <PageLoadingSkeleton rows={4} />
     </MobileAppShell>
   );

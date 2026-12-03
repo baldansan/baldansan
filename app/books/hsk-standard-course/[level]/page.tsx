@@ -41,7 +41,7 @@ export default async function HskLevelPage({ params }: Props) {
   const books = Array.from(new Set(rows.map((r) => r.book)));
 
   return (
-    <MobileAppShell activeTab="study" mainClassName={SHELL_MAIN_NARROW}>
+    <MobileAppShell activeTab="books" mainClassName={SHELL_MAIN_NARROW}>
       <BookCrumbs
         items={[
           { href: "/books", label: L(locale, "教材", "Ном") },

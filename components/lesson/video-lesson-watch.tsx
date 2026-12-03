@@ -75,7 +75,7 @@ export function VideoLessonWatchClient({
   }, [lesson.id]);
 
   return (
-    <LearnerPageShell activeTab="home">
+    <LearnerPageShell activeTab="books">
       {adminPreview ? <AdminPreviewBanner /> : null}
       <Link
         href={lessonPreviewPath(lesson.id, { adminPreview })}

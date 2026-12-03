@@ -13,7 +13,7 @@ export const metadata = { title: "HSK标准教程 — Бөөндөө Сурцг�
 export default async function HskBookPage() {
   const [locale, counts] = await Promise.all([getServerUiLocale(), fetchPublicSourceLessonCounts()]);
   return (
-    <MobileAppShell activeTab="study" mainClassName={SHELL_MAIN_NARROW}>
+    <MobileAppShell activeTab="books" mainClassName={SHELL_MAIN_NARROW}>
       <BookCrumbs items={[{ href: "/books", label: L(locale, "教材", "Ном") }, { label: "HSK标准教程" }]} />
       <MobilePageHeader
         title="HSK标准教程"
