@@ -2136,3 +2136,5 @@ html[data-theme="dark"] .bs-tn-hint-btn{background:#241F33;color:#cdb8ff;border-
 .bs-mtp-draw{display:block;width:100%;margin-top:10px;padding:12px;border-radius:14px;border:1.5px dashed var(--bs-line);background:transparent;color:var(--bs-purple-700,#5b2bd6);font-size:14.5px;font-weight:900}
 html[data-theme="dark"] .bs-mtp-draw{color:#cdb8ff}
 .bs-mtp-draw-note{margin:6px 0 0;font-size:12.5px;color:var(--bs-muted)}
+/* Утсан дээр баруун дээд «Толь» товч оноог дардаг байсан тул оноог доош нь зайтай болгоно */
+@media (max-width:1023px){.bs-mtp-tally{margin-right:92px}}
