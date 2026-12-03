@@ -296,7 +296,7 @@ export function TalkClient({ scenario }: { scenario: TalkScenario }) {
           </small>
         </div>
         <span className={`bs-talk-mode bs-talk-mode--${mode}`}>
-          {mode === "ai" ? "AI" : mode === "script" ? tr(locale, "Скрипт") : "…"}
+          {mode === "ai" ? "AI" : mode === "script" ? tr(locale, "Бэлэн яриа") : "…"}
         </span>
       </div>
 

@@ -114,7 +114,7 @@ export default function HelpPage() {
           <li>
             Сонгодог бичвэр (三字经, 弟子规, 千字文, 唐诗三百首, 宋词三百首 …): нийтийн өмч; өгөгдөл
             chinese-poetry (github.com/chinese-poetry/chinese-poetry, MIT). Пиньинь — pypinyin
-            (MIT), олон дуудлагатай ханзыг багш шалгана.
+            (MIT), олон дуудлагатай ханзад алдаа байж болно.
           </li>
           <li>
             成语 · 谚语 · 歇后语: Wiktionary (en.wiktionary.org, CC BY-SA 4.0) — хэллэг бүр дээр

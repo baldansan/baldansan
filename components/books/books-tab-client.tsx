@@ -28,8 +28,14 @@ type Props = {
   yct: BooksTabEntry[];
 };
 
-const SECTIONS: { key: keyof Props; title: string; sub: string }[] = [
-  { key: "standard", title: "HSK", sub: "HSK шалгалтын стандарт сурах бичиг — 1-ээс 6-р түвшин" },
+type SectionKey = "xinhsk" | "standard" | "fazhan" | "yct";
+
+/** Шинэ HSK 3.0-ийн ном (新HSK教程) нь каталогт 发展汉语-тай нэг цуваанд ирдэг тул энд салгана. */
+const isXinHsk = (entry: BooksTabEntry) => entry.href.includes("/xinhsk") || entry.chipId.startsWith("xinhsk");
+
+const SECTIONS: { key: SectionKey; title: string; sub: string }[] = [
+  { key: "xinhsk", title: "HSK 3.0 · шинэ ном", sub: "2026 оны 12-р сараас авах шинэ HSK шалгалтын сурах бичиг (新HSK教程)" },
+  { key: "standard", title: "HSK 标准教程", sub: "Өмнөх HSK 2.0 шалгалтын стандарт сурах бичиг, 1–6-р түвшин" },
   { key: "fazhan", title: "发展汉语", sub: "Хятадын их сургуулийн бэлтгэл ангид үздэг ном" },
   { key: "yct", title: "YCT · хүүхдэд", sub: "Бага насны хүүхдэд зориулсан хятад хэл" },
 ];
@@ -111,7 +117,13 @@ export function BooksTabClient(props: Props) {
         </Link>
       ) : null}
       {SECTIONS.map((section) => {
-        const entries = [...props[section.key]].sort(
+        const source =
+          section.key === "xinhsk"
+            ? props.fazhan.filter(isXinHsk)
+            : section.key === "fazhan"
+              ? props.fazhan.filter((entry) => !isXinHsk(entry))
+              : props[section.key];
+        const entries = [...source].sort(
           (a, b) => Number(b.available) - Number(a.available)
         );
         if (entries.length === 0) return null;

@@ -144,7 +144,7 @@ function PoemList({
       <Pager locale={locale} page={page} pages={pages} total={total} hrefFor={(p) => hrefFor(base, q, p)} />
       <SourceNote>
         chinese-poetry dataset (MIT; texts public domain) · pinyin by pypinyin (
-        {L(locale, "多音字待老师校对", "多音字 багш шалгана")}){note ? ` · ${note}` : ""}
+        {L(locale, "多音字可能有误", "олон дуудлагатай ханзад алдаа байж болно")}){note ? ` · ${note}` : ""}
       </SourceNote>
     </MobileAppShell>
   );
@@ -251,7 +251,7 @@ export default async function ClassicWorkPage({ params, searchParams }: Props) {
 
       <SourceNote>
         chinese-poetry dataset (MIT; texts public domain) · pinyin by pypinyin (
-        {L(locale, "多音字待老师校对", "多音字 багш шалгана")})
+        {L(locale, "多音字可能有误", "олон дуудлагатай ханзад алдаа байж болно")})
         {work.edition ? ` · ${work.edition}` : ""}
       </SourceNote>
     </MobileAppShell>
