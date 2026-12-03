@@ -25,7 +25,7 @@ export function DailyToneCard() {
       <span className="min-w-0 flex-1">
         <span className="block text-base font-extrabold leading-5">{tr(locale, "Өдрийн аялгуу")}</span>
         <span className="block text-xs font-semibold text-orange-50">
-          3 {tr(locale, "минут")} · {tr(locale, "Streak")} {store.streak}
+          3 {tr(locale, "минут")} · {store.streak} {tr(locale, "өдөр дараалан")}
           {today != null ? ` · ✅ ${today}/${DAILY_TOTAL}` : ""}
         </span>
       </span>

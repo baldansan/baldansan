@@ -107,3 +107,15 @@ export function getPrimaryPosLabelMn(
   if (!tags.length) return null;
   return formatPosTagMn(tags[0]);
 }
+
+/**
+ * Толь бичгийн картын шошго: түүхий код («vg», «vvn», «cd») биш монгол нэр.
+ * Яг таарахгүй бол эхний үсгээр нь ангилна; танигдахгүй бол шошго гаргахгүй.
+ */
+export function posChipLabelMn(pos: string[] | string | null | undefined): string | null {
+  const tag = normalizePosTags(pos)[0];
+  if (!tag) return null;
+  let id = resolvePosCategoryId(tag);
+  if (id === "other" && tag.length > 1) id = resolvePosCategoryId(tag[0]!);
+  return id === "other" ? null : getCategoryLabelMn(id);
+}

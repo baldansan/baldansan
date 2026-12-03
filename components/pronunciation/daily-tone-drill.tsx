@@ -227,7 +227,7 @@ export function DailyToneDrill({ items, pairs, whole }: Props) {
       <div className="app-card p-4">
         <div className="flex items-center justify-between">
           <span className="rounded-full bg-orange-50 px-3 py-1 text-sm font-extrabold text-orange-700 ring-1 ring-orange-200">
-            🔥 {tr(locale, "Streak")} {store.streak} {tr(locale, "өдөр")}
+            🔥 {store.streak} {tr(locale, "өдөр дараалан")}
           </span>
           {store.best > 0 ? (
             <span className="text-xs font-semibold text-[var(--app-muted)]">
@@ -277,7 +277,7 @@ export function DailyToneDrill({ items, pairs, whole }: Props) {
           {finalScore}/{DAILY_TOTAL}
         </p>
         <p className="mt-2 inline-block rounded-full bg-orange-50 px-4 py-1.5 text-base font-extrabold text-orange-700 ring-1 ring-orange-200">
-          🔥 {tr(locale, "Streak")} {store.streak} {tr(locale, "өдөр")}
+          🔥 {store.streak} {tr(locale, "өдөр дараалан")}
         </p>
         <div className="mt-3 grid grid-cols-4 gap-1.5">
           {parts.map((p) => (

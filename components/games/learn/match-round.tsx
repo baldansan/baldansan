@@ -63,7 +63,7 @@ export function MatchRound({ words, onDone }: Props) {
         : wrong
           ? "bg-red-500 text-white ring-red-500"
           : picked
-            ? "bg-emerald-600 text-white ring-emerald-600"
+            ? "bg-green-600 text-white ring-green-600"
             : "bg-white text-slate-900 ring-slate-200 hover:bg-emerald-50"
     }`;
   };

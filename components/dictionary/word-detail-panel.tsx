@@ -1,5 +1,6 @@
 "use client";
 
+import { posChipLabelMn } from "@/lib/hsk/pos-catalog";
 import { ToneHanzi } from "@/components/hanzi/ToneHanzi";
 import { WordWriterPanel } from "@/components/hanzi/WordWriterPanel";
 import Link from "next/link";
@@ -97,9 +98,9 @@ export function WordDetailPanel({
             HSK {word.hsk_level}
           </span>
         ) : null}
-        {word.pos ? (
+        {posChipLabelMn(word.pos) ? (
           <span className="rounded-full bg-slate-50 px-2 py-0.5 text-[11px] font-semibold text-slate-500 ring-1 ring-slate-200">
-            {word.pos}
+            {posChipLabelMn(word.pos)}
           </span>
         ) : null}
         {word.radical ? (

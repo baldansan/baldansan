@@ -12,6 +12,8 @@ function isHomePath(pathname: string): boolean {
 }
 
 function isActiveGamePath(pathname: string): boolean {
+  // «Тоглож сурах» өөрийн «← Тоглоом», «✕» товчтой тул давхар «Буцах» гаргахгүй.
+  if (pathname === "/games/learn") return false;
   return pathname.startsWith("/games/") && pathname !== "/games";
 }
 

@@ -104,6 +104,21 @@ export type MnGrammarTermSegment =
   | { kind: "text"; value: string }
   | { kind: "term"; value: string; termId: string };
 
+const MN_LETTER = /[А-Яа-яЁёӨөҮү]/;
+const TERM_SUFFIX =
+  /^(ын|ийн|ынх|ийнх|ыг|ийг|г|аар|ээр|оор|өөр|д|ад|эд|од|өд|тай|тэй|той|аас|ээс|оос|өөс|ууд|үүд|нууд|нүүд|аа|ээ|оо|өө)?$/;
+
+/**
+ * Нэр томьёо бүтэн үг мөн эсэх: өмнө нь үсэг байхгүй, ард нь зөвхөн тийн ялгалын нөхцөл байна.
+ * «байц» нь «байцгаана» дотор, «эзэн» нь «эзэнгүй» дотор холбоос болохгүй.
+ */
+function isWholeTerm(text: string, pos: number, length: number): boolean {
+  if (pos > 0 && MN_LETTER.test(text[pos - 1]!)) return false;
+  let end = pos + length;
+  while (end < text.length && MN_LETTER.test(text[end]!)) end += 1;
+  return TERM_SUFFIX.test(text.slice(pos + length, end).toLowerCase());
+}
+
 /** Split Mongolian copy into plain text and linkable grammar-term spans. */
 export function splitMnGrammarTerms(text: string): MnGrammarTermSegment[] {
   if (!text) return [];
@@ -115,7 +130,7 @@ export function splitMnGrammarTerms(text: string): MnGrammarTermSegment[] {
   while (pos < text.length) {
     let matched: MatchPattern | null = null;
     for (const pattern of patterns) {
-      if (text.startsWith(pattern.phrase, pos)) {
+      if (text.startsWith(pattern.phrase, pos) && isWholeTerm(text, pos, pattern.phrase.length)) {
         matched = pattern;
         break;
       }
@@ -141,5 +156,12 @@ export function splitMnGrammarTerms(text: string): MnGrammarTermSegment[] {
     pos = next;
   }
 
-  return segments.filter((seg) => seg.value.length > 0);
+  const merged: MnGrammarTermSegment[] = [];
+  for (const seg of segments) {
+    if (!seg.value) continue;
+    const last = merged[merged.length - 1];
+    if (seg.kind === "text" && last?.kind === "text") last.value += seg.value;
+    else merged.push({ ...seg });
+  }
+  return merged;
 }

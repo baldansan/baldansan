@@ -50,7 +50,7 @@ export function WeeklyReportView() {
             value: report.averageQuizScore != null ? `${report.averageQuizScore}%` : "—",
           },
           { label: "Active days", value: report.activeDays },
-          { label: "Streak", value: report.currentStreak },
+          { label: "Дараалсан өдөр", value: report.currentStreak },
         ].map((item) => (
           <article
             key={item.label}

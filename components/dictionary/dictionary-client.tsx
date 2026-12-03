@@ -1,5 +1,6 @@
 "use client";
 
+import { posChipLabelMn } from "@/lib/hsk/pos-catalog";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -161,9 +162,9 @@ function ResultRow({
                 {badge}
               </span>
             ) : null}
-            {word.pos ? (
+            {posChipLabelMn(word.pos) ? (
               <span className="rounded-full bg-slate-50 px-2 py-0.5 text-[10px] font-semibold text-slate-500 ring-1 ring-slate-200">
-                {word.pos}
+                {posChipLabelMn(word.pos)}
               </span>
             ) : null}
             {!onSelect ? (

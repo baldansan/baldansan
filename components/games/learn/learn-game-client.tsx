@@ -799,7 +799,7 @@ export function LearnGameClient() {
                 const tone = !reveal
                   ? "bg-white ring-slate-200 hover:bg-emerald-50 hover:ring-emerald-300"
                   : isCorrect
-                    ? "bg-emerald-500 text-white ring-emerald-500"
+                    ? "bg-green-600 text-white ring-green-600"
                     : isPicked
                       ? "bg-red-500 text-white ring-red-500"
                       : "bg-white text-slate-400 ring-slate-200";
@@ -879,7 +879,7 @@ export function LearnGameClient() {
                 !reveal
                   ? "bg-slate-50"
                   : picked === question.answer
-                    ? "bg-emerald-100"
+                    ? "bg-green-100"
                     : "bg-red-100"
               }`}
             >
