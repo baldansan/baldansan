@@ -351,7 +351,7 @@ export function LearnGameClient() {
   if (phase === "setup" || phase === "loading") {
     const modeLabels = LEARN_MODES.filter((m) => settings.modes.includes(m.id));
     return (
-      <GameShell>
+      <GameShell mainClassName="max-lg:pt-10">
         <div className="mx-auto flex w-full max-w-2xl flex-col gap-4 pb-8">
           <header className="flex items-start justify-between gap-3">
             <div>
@@ -594,7 +594,7 @@ export function LearnGameClient() {
     const accuracy = answers.total > 0 ? Math.round((answers.correct / answers.total) * 100) : 0;
     const missed = learn.missed.map((id) => byId.get(id)).filter((w): w is LearnWord => Boolean(w));
     return (
-      <GameShell>
+      <GameShell mainClassName="max-lg:pt-10">
         <div className="mx-auto flex w-full max-w-xl flex-col gap-4 pb-8 text-center">
           <section className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
             <p className="text-5xl" aria-hidden>
@@ -690,7 +690,7 @@ export function LearnGameClient() {
   const reveal = locked && picked !== null;
 
   return (
-    <GameShell>
+    <GameShell mainClassName="max-lg:pt-10">
       <div className={`mx-auto flex w-full max-w-xl flex-col gap-3 pb-8 ${juice.shake ? "bs-gj-shake" : ""}`}>
         {/* Дээд мөр */}
         <div className="flex items-center gap-2">
