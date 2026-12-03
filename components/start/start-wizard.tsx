@@ -54,6 +54,12 @@ const LEVEL_HINTS: Record<number, string> = {
   9: "Ахисан",
 };
 
+/** Номын нэр: шинэ HSK 3.0 ном өөрийн нэрээр, бусад нь цувралын нэртэй. */
+function bookTitle(choice: BookChoice): string {
+  if (choice.entry.courseId.startsWith("xinhsk")) return choice.entry.chipLabel;
+  return choice.series === "fazhan" ? `发展汉语 · ${choice.entry.chipLabel}` : `HSK 标准教程 · ${choice.entry.chipLabel}`;
+}
+
 export function StartWizard({ catalog, fazhanCatalog, onDone, onClose }: Props) {
   const locale = useUiLocale();
   const [phase, setPhase] = useState<Phase>("know");
@@ -246,7 +252,7 @@ export function StartWizard({ catalog, fazhanCatalog, onDone, onClose }: Props) 
                   )}
                   <span className="min-w-0 flex-1">
                     <span className="block text-base font-extrabold text-[var(--app-text)]" translate="no">
-                      {choice.series === "fazhan" ? `发展汉语 · ${choice.entry.chipLabel}` : `HSK 标准教程 · ${choice.entry.chipLabel}`}
+                      {bookTitle(choice)}
                     </span>
                     <span className="block text-sm text-[var(--app-muted)]">
                       {choice.entry.lessons.length} {tr(locale, "хичээл")}
@@ -275,7 +281,7 @@ export function StartWizard({ catalog, fazhanCatalog, onDone, onClose }: Props) 
               {tr(locale, "Энэ номыг үзэж байсан уу?")}
             </h1>
             <p className="mb-4 mt-1 text-sm text-[var(--app-muted)]" translate="no">
-              {book.series === "fazhan" ? `发展汉语 · ${book.entry.chipLabel}` : `HSK 标准教程 · ${book.entry.chipLabel}`}
+              {bookTitle(book)}
             </p>
             <div className="flex flex-col gap-3">
               <button
@@ -355,7 +361,7 @@ export function StartWizard({ catalog, fazhanCatalog, onDone, onClose }: Props) 
             </h1>
             <p className="mb-4 mt-1 text-sm text-[var(--app-muted)]">
               <span translate="no">
-                {book.series === "fazhan" ? `发展汉语 · ${book.entry.chipLabel}` : `HSK 标准教程 · ${book.entry.chipLabel}`}
+                {bookTitle(book)}
               </span>{" "}
               · {startNumber}-{tr(locale, "р хичээлээс")}
             </p>
