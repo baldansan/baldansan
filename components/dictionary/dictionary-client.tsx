@@ -233,7 +233,8 @@ function ResultRow({
   );
 }
 
-export function DictionaryClient() {
+/** `embedded`: хаанаас ч нээгддэг толь бичгийн цонхонд (доод цэс, гарчиггүй, хаягийн ?q-г уншихгүй). */
+export function DictionaryClient({ embedded = false }: { embedded?: boolean } = {}) {
   const locale = useUiLocale();
   const searchParams = useSearchParams();
   const [query, setQuery] = useState("");
@@ -361,7 +362,7 @@ export function DictionaryClient() {
 
   // /dictionary?q=清 маягийн шууд линк (андуурагдах ханзны чипээс)
   useEffect(() => {
-    const initial = searchParams.get("q");
+    const initial = embedded ? null : searchParams.get("q");
     if (initial) setQuery(initial);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -435,14 +436,16 @@ export function DictionaryClient() {
     </div>
   );
 
-  return (
-    <MobileAppShell activeTab="kanji" mainClassName={SHELL_MAIN_NARROW} desktopWidth="wide">
+  const content = (
+    <>
       <div className="bs-dict-two">
       <div className="bs-dict-list">
-      <MobilePageHeader
-        title={`${tr(locale, "Толь бичиг")} 📖`}
-        subtitle={tr(locale, "Ханз · пиньинь · монгол · англиар хайх")}
-      />
+      {embedded ? null : (
+        <MobilePageHeader
+          title={`${tr(locale, "Толь бичиг")} 📖`}
+          subtitle={tr(locale, "Ханз · пиньинь · монгол · англиар хайх")}
+        />
+      )}
 
       <div className="bs-dict-searchbar">
         <div className="bs-dict-inputwrap">
@@ -670,6 +673,12 @@ export function DictionaryClient() {
           )}
         </div>
       ) : null}
+    </>
+  );
+  if (embedded) return <div className="bs-dict-embedded">{content}</div>;
+  return (
+    <MobileAppShell activeTab="kanji" mainClassName={SHELL_MAIN_NARROW} desktopWidth="wide">
+      {content}
     </MobileAppShell>
   );
 }

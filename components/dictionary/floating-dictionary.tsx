@@ -1,0 +1,88 @@
+"use client";
+
+import dynamic from "next/dynamic";
+import { usePathname } from "next/navigation";
+import { Suspense, useEffect, useState } from "react";
+
+const DictionaryClient = dynamic(
+  () => import("@/components/dictionary/dictionary-client").then((mod) => mod.DictionaryClient),
+  { ssr: false, loading: () => <p className="bs-fdict-loading">Толь бичиг нээж байна…</p> }
+);
+
+/**
+ * Хаанаас ч нээгддэг толь бичиг: баруун дээд буланд тогтмол «📖 Толь» товч.
+ * Хичээл, тест дундуур дарахад цонх нээгдэж, ✕ дарахад хаагдана — үзэж байсан хуудас хэвээрээ.
+ * (Өмнө энд хэл солигч байсан; хэлний сонголт одоо Тохиргоо дотор.)
+ */
+export function FloatingDictionary() {
+  const pathname = usePathname() ?? "";
+  const [open, setOpen] = useState(false);
+  // Нэг нээсний дараа хайлт хадгалагдахын тулд цонхыг устгахгүй, нууна.
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prev;
+    };
+  }, [open]);
+
+  // Админ, багшийн самбар, бүтэн дэлгэцийн тоглуулагч, хүүхдийн хичээл, толь бичгийн өөрийн хуудсанд харуулахгүй.
+  if (
+    pathname.startsWith("/admin") ||
+    pathname === "/teacher" ||
+    pathname.startsWith("/teacher/") ||
+    pathname.startsWith("/organization") ||
+    pathname.startsWith("/dictionary") ||
+    pathname.startsWith("/login") ||
+    pathname.startsWith("/signup") ||
+    /^\/bichleg\/[^/]+/.test(pathname) ||
+    /^\/(kids\/(lesson|review)|courses\/yct-\d)(\/|$)/.test(pathname)
+  ) {
+    return null;
+  }
+
+  return (
+    <>
+      <div className="bs-desk-hide pointer-events-none fixed inset-x-0 top-0 z-[60] flex justify-end px-3 pt-[max(0.5rem,env(safe-area-inset-top))] print:hidden">
+        <button
+          type="button"
+          className="bs-fdict-btn pointer-events-auto"
+          onClick={() => {
+            setLoaded(true);
+            setOpen(true);
+          }}
+          aria-label="Толь бичиг нээх"
+        >
+          <span aria-hidden>📖</span> Толь
+        </button>
+      </div>
+
+      {loaded ? (
+        <div className={`bs-fdict${open ? " is-open" : ""}`} aria-hidden={!open}>
+          <button type="button" className="bs-fdict-backdrop" aria-label="Хаах" onClick={() => setOpen(false)} />
+          <div className="bs-fdict-sheet" role="dialog" aria-modal="true" aria-label="Толь бичиг">
+            <div className="bs-fdict-head">
+              <p className="bs-fdict-title">📖 Толь бичиг</p>
+              <button type="button" className="bs-fdict-close" aria-label="Хаах" onClick={() => setOpen(false)}>
+                ✕
+              </button>
+            </div>
+            <div className="bs-fdict-body">
+              <Suspense fallback={null}>
+                <DictionaryClient embedded />
+              </Suspense>
+            </div>
+          </div>
+        </div>
+      ) : null}
+    </>
+  );
+}

@@ -2110,3 +2110,16 @@ html[data-theme="dark"] .bs-hz-role--pho{background:#232a52;color:#a9b6ff;border
 .bs-pace-note{font-size:12.5px;font-weight:700;color:#b42318}
 .bs-pace-note--ok{color:#1f7a44}
 .bs-hskdaily-streak{margin:0;padding:10px 14px;border-radius:12px;background:#fff4e0;color:#8a4b00;font-size:14.5px;font-weight:900}
+
+/* Хаанаас ч нээгддэг толь бичиг */
+.bs-fdict-btn{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 12px;border-radius:999px;border:1px solid #E6DDFA;background:rgba(255,255,255,.94);color:var(--bs-purple-700,#5b2bd6);font-size:13px;font-weight:900;box-shadow:0 2px 8px rgba(60,30,120,.12);backdrop-filter:blur(6px)}
+.bs-fdict-btn:active{transform:scale(.96)}
+.bs-fdict{position:fixed;inset:0;z-index:90;display:none}
+.bs-fdict.is-open{display:block}
+.bs-fdict-backdrop{position:absolute;inset:0;border:0;background:rgba(20,10,50,.45)}
+.bs-fdict-sheet{position:absolute;inset:max(28px,env(safe-area-inset-top)) 0 0 0;display:flex;flex-direction:column;border-radius:22px 22px 0 0;background:var(--bs-bg,#f6f2ff);box-shadow:0 -8px 30px rgba(20,10,50,.25);overflow:hidden}
+.bs-fdict-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px 8px 18px}
+.bs-fdict-title{margin:0;font-size:18px;font-weight:900;color:var(--bs-ink)}
+.bs-fdict-close{width:40px;height:40px;border-radius:999px;border:0;background:#fff;color:var(--bs-ink);font-size:18px;font-weight:900;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.bs-fdict-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 14px calc(24px + env(safe-area-inset-bottom))}
+.bs-fdict-loading{padding:24px 4px;font-size:14px;color:var(--bs-muted)}
