@@ -2,6 +2,7 @@ import componentMeanings from "@/data/component_meanings.json";
 import { shuffleArray } from "@/lib/games/game-data-core";
 import { toPinyinSortKey } from "@/lib/hsk/pinyin-sort";
 import type { HskWord } from "@/lib/hsk";
+import { gameMeaning } from "@/lib/games/short-meaning";
 
 export type HskQuizKind =
   | "meaning"
@@ -84,7 +85,7 @@ export function buildWordRecallDeck(
   words: HskWord[],
   size = 15
 ): HskQuizQuestion[] {
-  const pool = words.filter((w) => w.simplified && w.meaning_mn?.trim());
+  const pool = words.filter((w) => w.simplified && gameMeaning(w.meaning_mn));
   if (pool.length < OPTION_COUNT) return [];
 
   return shuffleArray(pool)
@@ -104,7 +105,7 @@ export function buildWordRecallDeck(
         correct,
         options: mcqOptions(correct, wrong),
         promptLabel: "Зөв ханзыг сонго",
-        display: word.meaning_mn!.trim(),
+        display: gameMeaning(word.meaning_mn),
         subDisplay: word.pinyin?.trim() ?? undefined,
         hanzi: correct,
         pinyin: word.pinyin ?? undefined,
@@ -137,7 +138,7 @@ export function buildPinyinDeck(
         options: mcqOptions(correct, wrong),
         promptLabel: "Зөв пиньинь сонго",
         display: word.simplified,
-        subDisplay: word.meaning_mn?.trim() ?? undefined,
+        subDisplay: gameMeaning(word.meaning_mn) ?? undefined,
         hanzi: word.simplified,
         pinyin: correct,
       };
@@ -152,7 +153,7 @@ export function buildExampleClozeDeck(
     (w) =>
       w.simplified &&
       w.example_zh?.includes(w.simplified) &&
-      w.meaning_mn?.trim()
+      gameMeaning(w.meaning_mn)
   );
   if (pool.length < OPTION_COUNT) return [];
 
@@ -175,7 +176,7 @@ export function buildExampleClozeDeck(
         options: mcqOptions(correct, wrong),
         promptLabel: "Дутуу үгийг бөглө",
         display: sentence,
-        subDisplay: word.example_mn?.trim() ?? word.meaning_mn?.trim(),
+        subDisplay: word.example_mn?.trim() ?? gameMeaning(word.meaning_mn),
         hint: word.example_pinyin?.trim(),
         hanzi: correct,
         pinyin: word.pinyin ?? undefined,
@@ -256,7 +257,7 @@ export function buildListeningDeck(
   size = 15
 ): HskQuizQuestion[] {
   const pool = words.filter(
-    (w) => w.simplified && w.pinyin?.trim() && w.meaning_mn?.trim()
+    (w) => w.simplified && w.pinyin?.trim() && gameMeaning(w.meaning_mn)
   );
   if (pool.length < OPTION_COUNT) return [];
 
@@ -300,7 +301,7 @@ export function buildListeningDeck(
       correct,
       options: mcqOptions(correct, wrong),
       promptLabel: "Сонссон үгээ сонго",
-      subDisplay: word.meaning_mn!.trim(),
+      subDisplay: gameMeaning(word.meaning_mn),
       hanzi: correct,
       pinyin: word.pinyin ?? undefined,
     });
@@ -318,12 +319,12 @@ const MARATHON_KINDS: HskQuizKind[] = [
 ];
 
 function buildMeaningOne(words: HskWord[], word: HskWord): HskQuizQuestion | null {
-  if (!word.meaning_mn?.trim()) return null;
-  const correct = word.meaning_mn.trim();
+  if (!gameMeaning(word.meaning_mn)) return null;
+  const correct = gameMeaning(word.meaning_mn);
   const wrong = pickDistractors(
     words.filter((w) => w.id !== word.id),
     OPTION_COUNT - 1,
-    (w) => w.meaning_mn,
+    (w) => gameMeaning(w.meaning_mn),
     new Set([correct])
   );
   return {
@@ -357,7 +358,7 @@ function singleKindDeck(
     case "listening":
       return buildListeningDeck(words, size);
     case "meaning": {
-      const pool = words.filter((w) => w.meaning_mn?.trim() && w.simplified);
+      const pool = words.filter((w) => gameMeaning(w.meaning_mn) && w.simplified);
       if (pool.length < OPTION_COUNT) return [];
       return shuffleArray(pool)
         .slice(0, size)

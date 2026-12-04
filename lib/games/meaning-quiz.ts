@@ -1,5 +1,6 @@
 import { shuffleArray } from "@/lib/games/game-data-core";
 import type { HskWord } from "@/lib/hsk";
+import { gameMeaning } from "@/lib/games/short-meaning";
 
 export type MeaningQuizQuestion = {
   id: number;
@@ -21,7 +22,7 @@ function uniqueMeanings(words: HskWord[], exclude: string): string[] {
   const seen = new Set<string>();
   const out: string[] = [];
   for (const w of words) {
-    const m = w.meaning_mn?.trim();
+    const m = gameMeaning(w.meaning_mn);
     if (!m || m === exclude || seen.has(m)) continue;
     seen.add(m);
     out.push(m);
@@ -34,27 +35,27 @@ export function buildMeaningQuizDeck(
   words: HskWord[],
   size = QUESTION_COUNT
 ): MeaningQuizQuestion[] {
-  const pool = words.filter((w) => w.meaning_mn?.trim() && w.simplified);
+  const pool = words.filter((w) => gameMeaning(w.meaning_mn) && w.simplified);
   if (pool.length < OPTION_COUNT) return [];
 
   const questions = shuffleArray(pool).slice(0, size);
 
   return questions.map((word) => {
-    const correct = word.meaning_mn!.trim();
+    const correct = gameMeaning(word.meaning_mn);
     const others = shuffleArray(
-      pool.filter((w) => w.id !== word.id && w.meaning_mn?.trim() !== correct)
+      pool.filter((w) => w.id !== word.id && gameMeaning(w.meaning_mn) !== correct)
     );
     const wrong = uniqueMeanings(others, correct).slice(0, OPTION_COUNT - 1);
 
     while (wrong.length < OPTION_COUNT - 1) {
       const extra = pool.find(
         (w) =>
-          w.meaning_mn?.trim() &&
-          w.meaning_mn!.trim() !== correct &&
-          !wrong.includes(w.meaning_mn!.trim())
+          gameMeaning(w.meaning_mn) &&
+          gameMeaning(w.meaning_mn) !== correct &&
+          !wrong.includes(gameMeaning(w.meaning_mn))
       );
       if (!extra?.meaning_mn) break;
-      wrong.push(extra.meaning_mn.trim());
+      wrong.push(gameMeaning(extra.meaning_mn));
     }
 
     const options = shuffleArray([

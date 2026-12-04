@@ -49,6 +49,7 @@ import type { ActiveHskLevel } from "@/lib/hsk/active-hsk-level";
 import { tr } from "@/lib/i18n/translate";
 import { useUiLocale } from "@/lib/i18n/ui-locale";
 import { playChineseWordAudio } from "@/lib/tts/play-chinese-word-audio";
+import { gameMeaning } from "@/lib/games/short-meaning";
 
 type Phase = "setup" | "loading" | "play" | "result";
 type Source = "mine" | "hsk";
@@ -57,7 +58,7 @@ const LEVELS: ActiveHskLevel[] = [1, 2, 3, 4, 5, 6];
 const ORIGINS: WordOrigin[] = ["lesson", "video", "hsk"];
 
 function meaning(w: LearnWord): string {
-  return (w.meaning_mn ?? w.meaning_en ?? "").trim();
+  return gameMeaning(w.meaning_mn ?? w.meaning_en);
 }
 
 export function LearnGameClient() {

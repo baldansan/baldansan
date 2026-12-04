@@ -14,6 +14,7 @@ import {
   type LevelHskBand,
 } from "@/lib/games/level-core";
 import type { GameVocabItem } from "@/lib/games/game-types";
+import { gameMeaning } from "@/lib/games/short-meaning";
 
 type HskWordRow = {
   simplified: string;
@@ -32,7 +33,7 @@ function toItem(row: HskWordRow): GameVocabItem {
     id: row.simplified,
     chinese: row.simplified,
     pinyin: (row.pinyin ?? "").trim(),
-    mongolian: (row.meaning_mn ?? "").trim(),
+    mongolian: gameMeaning(row.meaning_mn),
     hskLevel: `HSK${row.hsk_level ?? ""}`,
     exampleChinese: (row.example_zh ?? "").trim(),
     exampleMongolian: (row.example_mn ?? "").trim(),

@@ -5,6 +5,7 @@ import { playSfx } from "@/lib/games/game-fx";
 import { shuffle, type LearnWord } from "@/lib/games/learn-session";
 import { tr } from "@/lib/i18n/translate";
 import { useUiLocale } from "@/lib/i18n/ui-locale";
+import { gameMeaning } from "@/lib/games/short-meaning";
 
 type Props = {
   words: LearnWord[];
@@ -13,7 +14,7 @@ type Props = {
 };
 
 function meaning(w: LearnWord): string {
-  return (w.meaning_mn ?? w.meaning_en ?? "").trim();
+  return gameMeaning(w.meaning_mn ?? w.meaning_en);
 }
 
 /** Холбох үе: 5 ханзыг монгол утгатай нь хослуулна. Буруу хослуулсан үг дахин ирнэ. */

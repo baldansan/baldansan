@@ -8,6 +8,7 @@
 import { splitPinyinSyllables, toneOfSyllable } from "@/lib/pinyin/tone";
 import { stripToneMark, toneMark } from "@/lib/pronunciation/pinyin-mark";
 import type { HskWordRow } from "@/lib/supabase/hsk-words";
+import { gameMeaning } from "@/lib/games/short-meaning";
 
 export type LearnMode =
   | "meaning" // ханз → монгол утга сонгох
@@ -165,7 +166,7 @@ export function shuffle<T>(items: T[], rand: () => number = Math.random): T[] {
 }
 
 function meaningOf(w: HskWordRow): string {
-  return (w.meaning_mn ?? w.meaning_en ?? "").trim();
+  return gameMeaning(w.meaning_mn ?? w.meaning_en);
 }
 
 /** Зөв хариулт + 3 өөр буруу сонголт (давхардалгүй). Хангалтгүй бол null. */
