@@ -158,7 +158,7 @@
  {
   "chinese": "居然",
   "pinyin": "jūrán",
-  "mongolian": "гэнэт ч гэж, бодсоноос өөрөөр (竟然-тэй ижил, гайхах утга)",
+  "mongolian": "харин ч, бодсоноос өөрөөр (竟然-тэй ижил, гайхах утга)",
   "notes": "дайвар үг · гол үг",
   "exampleChinese": "好不容易考个好高中，居然不想去上。",
   "examplePinyin": "Hǎobùróngyì kǎo gè hǎo gāozhōng, jūrán bùxiǎng qù shàng.",
@@ -462,7 +462,7 @@
   "notes": "нэр үг",
   "exampleChinese": "他的脸上竟然挂着笑容。",
   "examplePinyin": "Tā de liǎnshàng jìngrán guà zhe xiàoróng.",
-  "exampleMongolian": "Нүүрэн дээр нь гэнэт ч гэж инээмсэглэл тодорчээ.",
+  "exampleMongolian": "Нүүрэн дээр нь харин инээмсэглэл тодорчихжээ.",
   "hskLevel": "发展汉语 中级I",
   "keyWord": false,
   "orderIndex": 39

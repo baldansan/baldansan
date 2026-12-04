@@ -318,7 +318,7 @@
   "notes": "үйл үг · гол үг",
   "exampleChinese": "摘下一颗放到嘴里：哇，比市场上的草莓好吃多了！",
   "examplePinyin": "Zhāixià yìkē fàngdào zuǐlǐ : wa, bǐ shìchǎng shàng de cǎoméi hǎochī duō le!",
-  "exampleMongolian": "Нэг ширхэгийг түүж амандаа хийвэл: вааа, зах зээлийнхээс хавьгүй амттай!",
+  "exampleMongolian": "Нэг ширхэгийг түүж амандаа хийвэл: хөөх, зах зээлийнхээс хавьгүй амттай!",
   "hskLevel": "发展汉语 中级I",
   "keyWord": true,
   "orderIndex": 27
@@ -338,11 +338,11 @@
  {
   "chinese": "哇",
   "pinyin": "wā",
-  "mongolian": "вааа! (гайхах, баярлах)",
+  "mongolian": "хөөх! (гайхах, баярлах)",
   "notes": "холбох үг",
   "exampleChinese": "摘下一颗放到嘴里：哇，比市场上的草莓好吃多了！",
   "examplePinyin": "Zhāixià yìkē fàngdào zuǐlǐ : wa, bǐ shìchǎng shàng de cǎoméi hǎochī duō le!",
-  "exampleMongolian": "Нэг ширхэгийг амандаа хийвэл: вааа, зах зээлийнхээс хавьгүй амттай!",
+  "exampleMongolian": "Нэг ширхэгийг амандаа хийвэл: хөөх, зах зээлийнхээс хавьгүй амттай!",
   "hskLevel": "发展汉语 中级I",
   "keyWord": false,
   "orderIndex": 29

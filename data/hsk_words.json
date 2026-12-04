@@ -36,7 +36,7 @@
    1
   ],
   "meaning_en": "(completed action marker); (modal particle indicating change of state, situation now); (modal particle intensifying preceding clause)",
-  "meaning_mn": "(үйл дууссаныг заах нөхцөл)",
+  "meaning_mn": "-лаа, -в (үйл дууссан); боллоо (байдал өөрчлөгдсөн)",
   "example_zh": "他走了。",
   "example_pinyin": "tā zǒu le 。",
   "example_mn": "Тэр явчихлаа."
@@ -376,7 +376,7 @@
    1
   ],
   "meaning_en": "can; to have the skill; to know how to; to be likely to; to be sure to; to meet; to get together",
-  "meaning_mn": "чадах; ...болно",
+  "meaning_mn": "чадах, мэддэг (сурсан чадвар); -на, -х болно (ирээдүй, магадлал)",
   "example_zh": "我会说汉语。",
   "example_pinyin": "wǒ huì shuō hàn yǔ 。",
   "example_mn": "Би хятадаар ярьж чадна."
@@ -665,7 +665,7 @@
    1
   ],
   "meaning_en": "surname Neng",
-  "meaning_mn": "чадах",
+  "meaning_mn": "чадах, болох (боломж, зөвшөөрөл)",
   "example_zh": "你能来吗？",
   "example_pinyin": "nǐ néng lái ma ？",
   "example_mn": "Чи ирж чадах уу?"
@@ -3097,7 +3097,7 @@
   "hsk_level": "1",
   "hsk_old": [],
   "meaning_en": "where?; somewhere; anywhere",
-  "meaning_mn": "хаана",
+  "meaning_mn": "хаана; юу гэж дээ (магтаалд даруу хариулах)",
   "example_zh": "你住在哪里？",
   "example_pinyin": "nǐ zhù zài nǎ lǐ ？",
   "example_mn": "Чи хаана амьдардаг вэ?"
@@ -3847,10 +3847,10 @@
    1
   ],
   "meaning_en": "hello (when answering the phone)",
-  "meaning_mn": "алло (утсаар); хоол өгөх",
+  "meaning_mn": "байна уу (утсаар); хоол өгөх",
   "example_zh": "喂，你好！",
   "example_pinyin": "wèi ， nǐ hǎo ！",
-  "example_mn": "Алло, сайн уу!"
+  "example_mn": "Байна уу? Сайн уу!"
  },
  {
   "simplified": "房间",
@@ -5814,7 +5814,7 @@
    2
   ],
   "meaning_en": "(chess) move; trick; all right!",
-  "meaning_mn": "(үргэлжлэх байдлын нөхцөл)",
+  "meaning_mn": "-ж байна (үргэлжлэх); -аастай (төлөв)",
   "example_zh": "他笑着说。",
   "example_pinyin": "tā xiào zhe shuō 。",
   "example_mn": "Тэр инээгээд хэллээ.",
@@ -6075,7 +6075,7 @@
    2
   ],
   "meaning_en": "because; owing to; on account of",
-  "meaning_mn": "учир нь",
+  "meaning_mn": "учир нь; -сан болохоор, тул",
   "example_zh": "因为下雨，我没去。",
   "example_pinyin": "yīn wèi xià yǔ ， wǒ méi qù 。",
   "example_mn": "Бороо орсон тул би явсангүй."
@@ -6134,7 +6134,7 @@
    2
   ],
   "meaning_en": "but; however",
-  "meaning_mn": "гэхдээ",
+  "meaning_mn": "гэхдээ, гэвч; боловч",
   "example_zh": "我累了，但是很高兴。",
   "example_pinyin": "wǒ lèi le ， dàn shì hěn gāo xīng 。",
   "example_mn": "Би ядарсан ч их баяртай."
@@ -6313,7 +6313,7 @@
    2
   ],
   "meaning_en": "therefore; as a result; so",
-  "meaning_mn": "тиймээс",
+  "meaning_mn": "тиймээс; учраас, болохоор",
   "example_zh": "下雨了，所以我没去。",
   "example_pinyin": "xià yǔ le ， suǒ yǐ wǒ méi qù 。",
   "example_mn": "Бороо орсон, тиймээс би явсангүй."
@@ -7018,7 +7018,7 @@
    3
   ],
   "meaning_en": "although; even though (often used correlatively with 是 or 是 etc)",
-  "meaning_mn": "хэдийгээр",
+  "meaning_mn": "хэдийгээр; -вч, боловч",
   "example_zh": "虽然累，但很开心。",
   "example_pinyin": "suī rán lèi ， dàn hěn kāi xīn 。",
   "example_mn": "Ядарсан ч их баяртай байна.",
@@ -9662,7 +9662,7 @@
    3
   ],
   "meaning_en": "if; in case; in the event that",
-  "meaning_mn": "хэрэв",
+  "meaning_mn": "хэрэв; -вал, бол",
   "example_zh": "如果下雨，我就不去。",
   "example_pinyin": "rú guǒ xià yǔ ， wǒ jiù bù qù 。",
   "example_mn": "Бороо орвол би явахгүй.",
@@ -10132,7 +10132,7 @@
    3
   ],
   "meaning_en": "(not only ...) but also; moreover; in addition",
-  "meaning_mn": "түүнчлэн, бас",
+  "meaning_mn": "төдийгүй, бас",
   "example_zh": "他聪明而且努力。",
   "example_pinyin": "tā cōng míng ér qiě nǔ lì 。",
   "example_mn": "Тэр ухаантай, бас хичээнгүй.",
@@ -10377,7 +10377,7 @@
   "meaning_mn": "эхлээд, түрүүлж",
   "example_zh": "你先走吧。",
   "example_pinyin": "nǐ xiān zǒu ba 。",
-  "example_mn": "Чи түрүүлж яв."
+  "example_mn": "Чи түрүүлээд яв даа."
  },
  {
   "simplified": "或",
@@ -12605,7 +12605,7 @@
   "meaning_mn": "туршиж үзэх",
   "example_zh": "你试一下吧。",
   "example_pinyin": "nǐ shì yī xià ba 。",
-  "example_mn": "Чи нэг туршаад үз.",
+  "example_mn": "Чи нэг туршаад үзээч.",
   "mn_status": "natural-v1"
  },
  {
@@ -15386,7 +15386,7 @@
   "meaning_mn": "санаа амрах, санаа зоволтгүй байх",
   "example_zh": "你放心吧。",
   "example_pinyin": "nǐ fàng xīn ba 。",
-  "example_mn": "Чи санаа зоволтгүй.",
+  "example_mn": "Чи санаа бүү зов доо.",
   "mn_status": "natural-v1"
  },
  {
@@ -17325,7 +17325,7 @@
   "meaning_mn": "пальто",
   "example_zh": "天冷了，穿上大衣吧。",
   "example_pinyin": "tiān lěng le ， chuān shàng dà yī ba 。",
-  "example_mn": "Хүйтэрлээ, пальтогоо өмс."
+  "example_mn": "Хүйтэрлээ, пальтогоо өмсөөрэй."
  },
  {
   "simplified": "发烧",
@@ -21273,7 +21273,7 @@
    4
   ],
   "meaning_en": "finally; in the end; when all is said and done",
-  "meaning_mn": "эцэст нь; яг",
+  "meaning_mn": "чухам (асуултад); эцэст нь",
   "example_zh": "你到底想要什么？",
   "example_pinyin": "nǐ dào dǐ xiǎng yào shén me ？",
   "example_mn": "Чи яг юу хүсэж байна вэ?"
@@ -24645,7 +24645,7 @@
    4
   ],
   "meaning_en": "unexpectedly; to one's surprise; in spite of everything",
-  "meaning_mn": "гэнэтхэн, гэтэл",
+  "meaning_mn": "харин ч, санаснаас өөрөөр (гайхах)",
   "example_zh": "他竟然忘了。",
   "example_pinyin": "tā jìng rán wàng le 。",
   "example_mn": "Тэр гэнэтхэн мартчихжээ."
@@ -24841,7 +24841,7 @@
    4
   ],
   "meaning_en": "otherwise; if not; or (else)",
-  "meaning_mn": "эс бөгөөс",
+  "meaning_mn": "үгүй бол, эс тэгвээс",
   "example_zh": "快点，否则迟到了。",
   "example_pinyin": "kuài diǎn ， fǒu zé chí dào le 。",
   "example_mn": "Түргэл, эс бөгөөс хоцорно."
@@ -25222,7 +25222,7 @@
    4
   ],
   "meaning_en": "trouble; inconvenience; inconvenient; troublesome; annoying; to bother sb; to put sb to trouble",
-  "meaning_mn": "төвөг; төвөг учруулах",
+  "meaning_mn": "төвөг, төвөгтэй; (麻烦你… — … -аад өгнө үү)",
   "example_zh": "不好意思，麻烦你了。",
   "example_pinyin": "bù hǎo yì sī ， má fán nǐ le 。",
   "example_mn": "Уучлаарай, төвөг удлаа."
@@ -25655,7 +25655,7 @@
    4
   ],
   "meaning_en": "since; as; this being the case",
-  "meaning_mn": "раз ийм болсон бол",
+  "meaning_mn": "нэгэнт, … юм бол",
   "example_zh": "既然你来了，就留下吧。",
   "example_pinyin": "jì rán nǐ lái le ， jiù liú xià ba 。",
   "example_mn": "Ирсэн юм чинь үлдээрэй."
@@ -26298,7 +26298,7 @@
    4
   ],
   "meaning_en": "to go to the bottom of a matter; after all; when all is said and done",
-  "meaning_mn": "эцэст нь, яг",
+  "meaning_mn": "чухам, ер нь (асуултад); эцэстээ",
   "example_zh": "你究竟想说什么？",
   "example_pinyin": "nǐ jiū jìng xiǎng shuō shén me ？",
   "example_mn": "Чи яг юу хэлэх гэж байна вэ?"
@@ -26881,7 +26881,7 @@
   "meaning_mn": "яаралтай, тэр даруй",
   "example_zh": "你赶紧走吧。",
   "example_pinyin": "nǐ gǎn jǐn zǒu ba 。",
-  "example_mn": "Чи тэр даруй яв."
+  "example_mn": "Чи хурдхан яваарай."
  },
  {
   "simplified": "费",
@@ -28429,7 +28429,7 @@
    4
   ],
   "meaning_en": "exhausting; hard; tough",
-  "meaning_mn": "зүдгүүртэй, хүнд",
+  "meaning_mn": "зүдгүүртэй, хүнд; ядрах (辛苦了 — ядарсан байх даа)",
   "example_zh": "你辛苦了。",
   "example_pinyin": "nǐ xīn kǔ le 。",
   "example_mn": "Чи их зүдэрлээ."
@@ -29065,7 +29065,7 @@
   "meaning_mn": "түргэн, яаралтай",
   "example_zh": "赶快走吧！",
   "example_pinyin": "gǎn kuài zǒu ba ！",
-  "example_mn": "Түргэн яв!"
+  "example_mn": "Түргэн яв даа!"
  },
  {
   "simplified": "整理",
@@ -39354,7 +39354,7 @@
    5
   ],
   "meaning_en": "unexpectedly; to one's surprise; go so far as to",
-  "meaning_mn": "гэнэтхэн, гэтэл",
+  "meaning_mn": "харин ч, санаснаас өөрөөр (гайхах)",
   "example_zh": "他居然成功了。",
   "example_pinyin": "tā jū rán chéng gōng le 。",
   "example_mn": "Тэр гэнэтхэн амжилтад хүрчихэв."
@@ -42624,7 +42624,7 @@
    5
   ],
   "meaning_en": "simply; really",
-  "meaning_mn": "шал, бүр",
+  "meaning_mn": "ёстой, эгээ л",
   "example_zh": "这简直太好了！",
   "example_pinyin": "zhè jiǎn zhí tài hǎo le ！",
   "example_mn": "Энэ бол шал гайхалтай!"
@@ -67573,10 +67573,10 @@
    6
   ],
   "meaning_en": "Wow!; sound of a child's crying; sound of vomiting",
-  "meaning_mn": "вааа (гайхах)",
+  "meaning_mn": "хөөх (гайхах)",
   "example_zh": "哇，太美了！",
   "example_pinyin": "wa ， tài měi le ！",
-  "example_mn": "Вааа, ямар сайхан юм бэ!"
+  "example_mn": "Хөөх, ямар сайхан юм бэ!"
  },
  {
   "simplified": "神",
@@ -70708,10 +70708,10 @@
    6
   ],
   "meaning_en": "hey",
-  "meaning_mn": "хөөе, хэй",
+  "meaning_mn": "хөөе",
   "example_zh": "嘿，等等我！",
   "example_pinyin": "hēi ， děng děng wǒ ！",
-  "example_mn": "Хэй, намайг хүлээ!"
+  "example_mn": "Хөөе, намайг хүлээ!"
  },
  {
   "simplified": "股票",
@@ -95181,7 +95181,7 @@
    5
   ],
   "meaning_en": "rather than...; 与其 A 如 B (rather than A, better to B)",
-  "meaning_mn": "-наас илүү, -наас",
+  "meaning_mn": "-аас (… нь дээр)",
   "example_zh": "与其抱怨，不如行动。",
   "example_pinyin": "yǔ qí bào yuàn ， bù rú xíng dòng 。",
   "example_mn": "Гомдоллохоос үйлдсэн нь дээр."
@@ -115591,7 +115591,7 @@
    5
   ],
   "meaning_en": "let alone; to say nothing of; besides",
-  "meaning_mn": "түүн дээр, бүр ч",
+  "meaning_mn": "… бүү хэл; … юу байх вэ",
   "example_zh": "我都做不到，何况他。",
   "example_pinyin": "wǒ dōu zuò bù dào ， hé kuàng tā 。",
   "example_mn": "Би ч хийж чадахгүй байхад тэр яаж дээ."
@@ -119910,7 +119910,7 @@
    6
   ],
   "meaning_en": "(indicates that sth turns out just the opposite of what one would wish) unfortunately; as it happened; (indicates that sth is the opposite of what would be normal or reasonable) stubbornly",
-  "meaning_mn": "зүгээр л, гэтэл (санаандгүй)",
+  "meaning_mn": "яг, заавал; тэгэхээс тэг гэсэн шиг",
   "example_zh": "偏偏这时候下雨了。",
   "example_pinyin": "piān piān zhè shí hòu xià yǔ le 。",
   "example_mn": "Гэтэл яг энэ үед бороо орлоо."
@@ -121237,7 +121237,7 @@
    5
   ],
   "meaning_en": "preferably; one would prefer to...(or not to...); would rather",
-  "meaning_mn": "харин ... -ийг илүүд үзэх",
+  "meaning_mn": "-сан ч гэсэн; … байсан нь дээр",
   "example_zh": "我宁可走路也不坐车。",
   "example_pinyin": "wǒ níng kě zǒu lù yě bù zuò chē 。",
   "example_mn": "Би машинд суухаар алхсан нь дээр."
@@ -125525,7 +125525,7 @@
    6
   ],
   "meaning_en": "to take care of oneself",
-  "meaning_mn": "биеэ хайрлах, тордох",
+  "meaning_mn": "биеэ бодох (Биеэ бодоорой!)",
   "example_zh": "请多保重。",
   "example_pinyin": "qǐng duō bǎo zhòng 。",
   "example_mn": "Биеэ сайн хайрлаарай."
@@ -131734,7 +131734,7 @@
   "meaning_mn": "уриа, лоозон",
   "example_zh": "墙上挂着标语。",
   "example_pinyin": "qiáng shàng guà zhe biāo yǔ 。",
-  "example_mn": "Хана дээр уриа өлгөгдсөн."
+  "example_mn": "Хананд уриа өлгөөтэй байна."
  },
  {
   "simplified": "批判",
@@ -149729,7 +149729,7 @@
   "meaning_mn": "өлгөх, дүүжлэх",
   "example_zh": "墙上悬挂着画。",
   "example_pinyin": "qiáng shàng xuán guà zhe huà 。",
-  "example_mn": "Хана дээр зураг өлгөгдсөн."
+  "example_mn": "Хананд зураг өлгөөтэй байна."
  },
  {
   "simplified": "拖欠",
@@ -183320,7 +183320,7 @@
    6
   ],
   "meaning_en": "lit. I dare not (accept the honor); fig. I don't deserve your praise; you flatter me",
-  "meaning_mn": "зүрхлэхгүй, хэтэрхий хүндэтгэл (даруу)",
+  "meaning_mn": "ахадсан үг, юу гэж дээ (магтаалд даруу хариулах)",
   "example_zh": "您过奖了，不敢当。",
   "example_pinyin": "nín guò jiǎng le ， bù gǎn dāng 。",
   "example_mn": "Хэтэрхий магтлаа, ийм хүндэтгэлийг хүлээж зүрхлэхгүй."
@@ -184594,7 +184594,7 @@
    5
   ],
   "meaning_en": "excuse me",
-  "meaning_mn": "өршөөгөөрэй, зөвшөөрөөрэй (хүндэтгэл)",
+  "meaning_mn": "уучлаарай, … -аад өгөөч (эелдэг гуйлт)",
   "example_zh": "劳驾，让一下。",
   "example_pinyin": "láo jià ， ràng yī xià 。",
   "example_mn": "Өршөөгөөрэй, замаа тавьж өгөөч."

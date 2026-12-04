@@ -122,10 +122,10 @@
  {
   "chinese": "喂",
   "pinyin": "wèi",
-  "mongolian": "алло, хөөе (утсаар, дуудахад)",
+  "mongolian": "байна уу, хөөе (утсаар, дуудахад)",
   "hskLevel": "HSK1",
   "exampleChinese": "喂！你叫什么名字？",
-  "exampleMongolian": "Алло! Чамайг хэн гэдэг вэ?",
+  "exampleMongolian": "Байна уу! Чамайг хэн гэдэг вэ?",
   "pos": "сул үг",
   "collocations_zh": "喂，你好"
  },
