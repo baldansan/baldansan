@@ -24,6 +24,7 @@ import {
   removeWordFromStudy,
   saveWordFromLesson,
 } from "@/lib/supabase/saved-words";
+import { splitSenses } from "@/lib/dictionary/split-senses";
 
 type DictionaryWord = {
   id: number;
@@ -46,6 +47,7 @@ type DictionaryWord = {
 };
 
 const SEARCH_DEBOUNCE_MS = 220;
+
 const RECENT_KEY = "bs-dict-recent";
 const RECENT_MAX = 8;
 
@@ -119,6 +121,7 @@ function ResultRow({
   const [richSenses, setRichSenses] = useState(false);
   const badge = levelBadge(word);
   const meaning = word.meaning_mn || word.meaning_en || "";
+  const senses = splitSenses(meaning);
   const hasExample = Boolean(word.example_zh);
   const showTraditional =
     word.traditional && word.traditional !== word.simplified;
@@ -165,12 +168,25 @@ function ResultRow({
               </span>
             ) : null}
           </span>
-          <span
-            className={`mt-0.5 block text-sm leading-5 text-[var(--app-text)]${open ? "" : " bs-dict-clamp1"}`}
-            translate="no"
-          >
-            {meaning}
-          </span>
+          {open && senses.length > 1 ? (
+            <span className="mt-1 block space-y-0.5" translate="no">
+              {senses.map((sense, i) => (
+                <span key={i} className="flex gap-2 text-sm leading-5 text-[var(--app-text)]">
+                  <span className="w-4 shrink-0 text-right text-xs font-bold leading-5 text-emerald-700">{i + 1}</span>
+                  <span className="min-w-0">{sense}</span>
+                </span>
+              ))}
+            </span>
+          ) : (
+            <span className="mt-0.5 block text-sm leading-5 text-[var(--app-text)] bs-dict-clamp1" translate="no">
+              {senses[0] ?? meaning}
+              {senses.length > 1 ? (
+                <span className="ml-1.5 whitespace-nowrap text-[11px] font-semibold text-[var(--app-muted)]">
+                  +{senses.length - 1} {tr(locale, "утга")}
+                </span>
+              ) : null}
+            </span>
+          )}
           {word.meaning_mn && word.meaning_en ? (
             <span
               className={`block text-[12.5px] leading-[18px] text-[var(--app-muted)]${open ? "" : " bs-dict-clamp1"}`}

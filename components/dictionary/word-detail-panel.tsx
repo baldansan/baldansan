@@ -1,5 +1,7 @@
 "use client";
 
+import { splitSenses } from "@/lib/dictionary/split-senses";
+
 import { posChipLabelMn } from "@/lib/hsk/pos-catalog";
 import { ToneHanzi } from "@/components/hanzi/ToneHanzi";
 import { WordWriterPanel } from "@/components/hanzi/WordWriterPanel";
@@ -73,6 +75,7 @@ export function WordDetailPanel({
   }
 
   const meaning = word.meaning_mn || word.meaning_en || "";
+  const senses = splitSenses(meaning);
   const showTraditional = word.traditional && word.traditional !== word.simplified;
   const activeChar = chars[charIdx] ?? null;
 
@@ -110,7 +113,18 @@ export function WordDetailPanel({
         ) : null}
       </div>
       {!richSenses ? (
-        <p className="mt-3 text-base font-semibold text-[var(--app-text)]">{meaning}</p>
+        senses.length > 1 ? (
+          <ol className="mt-3 space-y-1">
+            {senses.map((sense, i) => (
+              <li key={i} className="flex gap-2 text-base font-semibold leading-6 text-[var(--app-text)]">
+                <span className="w-5 shrink-0 text-right text-sm font-bold leading-6 text-emerald-700">{i + 1}</span>
+                <span className="min-w-0">{sense}</span>
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <p className="mt-3 text-base font-semibold text-[var(--app-text)]">{meaning}</p>
+        )
       ) : null}
       {word.meaning_mn && word.meaning_en ? (
         <p className={`${richSenses ? "mt-3" : "mt-1"} text-sm text-[var(--app-muted)]`} lang="en">
