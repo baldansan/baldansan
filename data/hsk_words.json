@@ -1578,7 +1578,7 @@
    1
   ],
   "meaning_en": "small table",
-  "meaning_mn": "хэд, хэдэн; хэдэн арван; бараг, шахам; ширээ (жижиг)",
+  "meaning_mn": "хэд, хэдэн",
   "example_zh": "你有几本书？",
   "example_pinyin": "nǐ yǒu jǐ běn shū ？",
   "example_mn": "Чамд хэдэн ном байгаа вэ?"
@@ -1632,7 +1632,7 @@
   "hsk_level": "1",
   "hsk_old": [],
   "meaning_en": "some; a few; a little",
-  "meaning_mn": "зарим; тодорхой хэмжээний; бага зэрэг; хэдэн",
+  "meaning_mn": "хэдэн, зарим",
   "example_zh": "我买了一些水果。",
   "example_pinyin": "wǒ mǎi le yī xiē shuǐ guǒ 。",
   "example_mn": "Би хэдэн жимс авлаа."
@@ -1846,7 +1846,7 @@
   "hsk_level": "1",
   "hsk_old": [],
   "meaning_en": "don't!; must not",
-  "meaning_mn": "битгий; -хгүй байх; хэрэггүй",
+  "meaning_mn": "битгий, хэрэггүй",
   "example_zh": "不要走。",
   "example_pinyin": "bù yào zǒu 。",
   "example_mn": "Битгий яв."
@@ -8391,7 +8391,7 @@
   "hsk_level": "2",
   "hsk_old": [],
   "meaning_en": "to go up",
-  "meaning_mn": "дээш гарч очих",
+  "meaning_mn": "дээш гарах",
   "example_zh": "请上去。",
   "example_pinyin": "qǐng shàng qù 。",
   "example_mn": "Дээш гараарай."
@@ -24645,7 +24645,7 @@
    4
   ],
   "meaning_en": "unexpectedly; to one's surprise; in spite of everything",
-  "meaning_mn": "харин …-чихжээ (санаандгүй, гайхсан утгатай)",
+  "meaning_mn": "харин ч, санаснаас өөрөөр (гайхах)",
   "example_zh": "他竟然忘了。",
   "example_pinyin": "tā jìng rán wàng le 。",
   "example_mn": "Тэр гэнэтхэн мартчихжээ."
@@ -26375,7 +26375,7 @@
   "hsk_level": "4",
   "hsk_old": [],
   "meaning_en": "to win; to gain",
-  "meaning_mn": "олж авах, хүртэх (хүндлэл, дэмжлэг)",
+  "meaning_mn": "ялах, олж авах",
   "example_zh": "他赢得了大家的尊重。",
   "example_pinyin": "tā yíng dé le dà jiā de zūn zhòng 。",
   "example_mn": "Тэр бүгдийн хүндэтгэлийг олж авсан."
@@ -26530,7 +26530,7 @@
    5
   ],
   "meaning_en": "to blow; to play a wind instrument; to blast",
-  "meaning_mn": "үлээх; (хөгжим) үлээх; (салхи) салхилах",
+  "meaning_mn": "үлээх",
   "example_zh": "风吹得很大。",
   "example_pinyin": "fēng chuī dé hěn dà 。",
   "example_mn": "Салхи их үлээж байна."
@@ -27131,7 +27131,7 @@
   "hsk_level": "4",
   "hsk_old": [],
   "meaning_en": "to feel vexed; to bother; to trouble",
-  "meaning_mn": "бухимдах, залхах; яршигтай; түвэг удах",
+  "meaning_mn": "залхах, цухалдах",
   "example_zh": "别烦我。",
   "example_pinyin": "bié fán wǒ 。",
   "example_mn": "Намайг битгий залхаа."
@@ -28180,7 +28180,7 @@
   "hsk_level": "4",
   "hsk_old": [],
   "meaning_en": "Tu (ethnic group); surname Tu",
-  "meaning_mn": "шороо; хөрс; газар; тугийн (угсаатан); нутгийн; хуучинсаг",
+  "meaning_mn": "шороо, газар",
   "example_zh": "这是一块土地。",
   "example_pinyin": "zhè shì yī kuài tǔ dì 。",
   "example_mn": "Энэ бол нэг хэсэг газар."
@@ -28275,7 +28275,7 @@
    4
   ],
   "meaning_en": "doctor; court academician (in feudal China); Ph.D.",
-  "meaning_mn": "доктор (эрдмийн зэрэг); докторант",
+  "meaning_mn": "доктор (эрдмийн зэрэг)",
   "example_zh": "他是博士。",
   "example_pinyin": "tā shì bó shì 。",
   "example_mn": "Тэр доктор."
@@ -28314,7 +28314,7 @@
    5
   ],
   "meaning_en": "surname Wen",
-  "meaning_mn": "үнэрлэх; үнэр",
+  "meaning_mn": "үнэрлэх; сонсох",
   "example_zh": "我闻到了花香。",
   "example_pinyin": "wǒ wén dào le huā xiāng 。",
   "example_mn": "Би цэцгийн үнэр мэдэрлээ."
@@ -28331,7 +28331,7 @@
   "hsk_level": "4",
   "hsk_old": [],
   "meaning_en": "village",
-  "meaning_mn": "тосгон; сум багийн суурин; хөдөөгийн тосгон",
+  "meaning_mn": "тосгон",
   "example_zh": "他住在一个小村子里。",
   "example_pinyin": "tā zhù zài yī gè xiǎo cūn zi lǐ 。",
   "example_mn": "Тэр нэг жижиг тосгонд амьдардаг."
@@ -30102,7 +30102,7 @@
   "hsk_level": "4",
   "hsk_old": [],
   "meaning_en": "coat; jacket",
-  "meaning_mn": "palто; дээл; өөдөс",
+  "meaning_mn": "гадуур хувцас; хүрэм, пальто",
   "example_zh": "天冷了，穿上外套。",
   "example_pinyin": "tiān lěng le ， chuān shàng wài tào 。",
   "example_mn": "Хүйтэрлээ, гадуур хувцсаа өмс."
@@ -34875,7 +34875,7 @@
    4
   ],
   "meaning_en": "gas station",
-  "meaning_mn": "шатахуун түгээх газар; шатахуулах станц",
+  "meaning_mn": "шатахуун түгээх станц",
   "example_zh": "前面有一个加油站。",
   "example_pinyin": "qián miàn yǒu yī gè jiā yóu zhàn 。",
   "example_mn": "Урд талд нэг шатахуун станц бий."
@@ -35295,7 +35295,7 @@
   "hsk_level": "4",
   "hsk_old": [],
   "meaning_en": "high temperature",
-  "meaning_mn": "өндөр халуун; их халуун",
+  "meaning_mn": "өндөр температур",
   "example_zh": "夏天高温很常见。",
   "example_pinyin": "xià tiān gāo wēn hěn cháng jiàn 。",
   "example_mn": "Зун өндөр температур элбэг."
@@ -35408,7 +35408,7 @@
    5
   ],
   "meaning_en": "between-meal nibbles; snacks",
-  "meaning_mn": "завсар зуурын хоол; хөнгөн хоол",
+  "meaning_mn": "зууш, амттан",
   "example_zh": "我喜欢吃零食。",
   "example_pinyin": "wǒ xǐ huān chī líng shí 。",
   "example_mn": "Би зууш идэх дуртай."
@@ -35701,7 +35701,7 @@
    5
   ],
   "meaning_en": "snack; refreshments",
-  "meaning_mn": "жижиг хоол; орон нутгийн хөнгөн хоол",
+  "meaning_mn": "зууш, түргэн хоол",
   "example_zh": "这条街有很多小吃。",
   "example_pinyin": "zhè tiáo jiē yǒu hěn duō xiǎo chī 。",
   "example_mn": "Энэ гудамжинд олон зууш бий."
@@ -37246,7 +37246,7 @@
    4
   ],
   "meaning_en": "to prepare a lesson",
-  "meaning_mn": "хичээлээ урьдчилан үзэх; царайлах",
+  "meaning_mn": "урьдчилан бэлдэх (хичээл)",
   "example_zh": "上课前要预习。",
   "example_pinyin": "shàng kè qián yào yù xí 。",
   "example_mn": "Хичээлийн өмнө урьдчилан бэлдэх хэрэгтэй."
@@ -37489,7 +37489,7 @@
   "hsk_level": "4",
   "hsk_old": [],
   "meaning_en": "ticket seller",
-  "meaning_mn": "тасалбар борлуулагч; тасалбарын кассир, нярав (автобус, галт тэрэгний)",
+  "meaning_mn": "тасалбар худалдагч",
   "example_zh": "售票员给了我一张票。",
   "example_pinyin": "shòu piào yuán gěi le wǒ yī zhāng piào 。",
   "example_mn": "Тасалбар худалдагч надад нэг тасалбар өгсөн.",
@@ -37508,7 +37508,7 @@
   "hsk_level": "4",
   "hsk_old": [],
   "meaning_en": "to have a headache",
-  "meaning_mn": "толгой өвдөх; толгой эргэх, хэцүү байх (зүйр)",
+  "meaning_mn": "толгой өвдөх",
   "example_zh": "我今天有点头痛。",
   "example_pinyin": "wǒ jīn tiān yǒu diǎn tóu tòng 。",
   "example_mn": "Би өнөөдөр жаахан толгой өвдөж байна.",
@@ -37603,7 +37603,7 @@
   "hsk_level": "4",
   "hsk_old": [],
   "meaning_en": "paper towel; napkin; facial tissue; CL:張|张[zhang1],包[bao1]",
-  "meaning_mn": "цаасан алчуур; амны цаас",
+  "meaning_mn": "цаасан алчуур, салфетка",
   "example_zh": "请给我一张纸巾。",
   "example_pinyin": "qǐng gěi wǒ yī zhāng zhǐ jīn 。",
   "example_mn": "Надад нэг цаасан алчуур өгөөч.",
@@ -44375,7 +44375,7 @@
    6
   ],
   "meaning_en": "experiment; test; to experiment",
-  "meaning_mn": "туршиx; туршилт",
+  "meaning_mn": "турших; туршилт",
   "example_zh": "他们在做试验。",
   "example_pinyin": "tā men zài zuò shì yàn 。",
   "example_mn": "Тэд туршилт хийж байна."
@@ -47494,7 +47494,7 @@
   "hsk_level": "5",
   "hsk_old": [],
   "meaning_en": "(name of states and dynasties at several different periods); surname Qi",
-  "meaning_mn": "тэгш, бүрэн; нэгэн зэрэг; Ци (эртний улс",
+  "meaning_mn": "тэгш, бүрэн; нэгэн зэрэг",
   "example_zh": "人都到齐了。",
   "example_pinyin": "rén dōu dào qí le 。",
   "example_mn": "Хүн бүгд цуглажээ."
@@ -53411,7 +53411,7 @@
    5
   ],
   "meaning_en": "to pick up; to collect; to gather",
-  "meaning_mn": "түүх; шүүрэн авах (газраас)",
+  "meaning_mn": "түүх, авах (унасан)",
   "example_zh": "他捡到了一个钱包。",
   "example_pinyin": "tā jiǎn dào le yī gè qián bāo 。",
   "example_mn": "Тэр нэг түрийвч олж авав."
@@ -53449,7 +53449,7 @@
    5
   ],
   "meaning_en": "even; even if; even though",
-  "meaning_mn": "харин … ч гэсэн; … -вч",
+  "meaning_mn": "хэдийгээр ... ч",
   "example_zh": "哪怕再难，我也要做。",
   "example_pinyin": "nǎ pà zài nán ， wǒ yě yào zuò 。",
   "example_mn": "Хичнээн хэцүү ч би хийнэ."
@@ -53747,7 +53747,7 @@
    5
   ],
   "meaning_en": "to love ardently; to adore",
-  "meaning_mn": "сэтгэл дүрсэн хайрлах; хүндэтгэн дурлах",
+  "meaning_mn": "халуун хайрлах",
   "example_zh": "他热爱自己的工作。",
   "example_pinyin": "tā rè ài zì jǐ de gōng zuò 。",
   "example_mn": "Тэр ажилдаа халуун хайртай."
@@ -55716,7 +55716,7 @@
   "hsk_level": "5",
   "hsk_old": [],
   "meaning_en": "interjection of wonder, shock or admiration",
-  "meaning_mn": "ээ чааваас; иш; ээ дээ (гайхах, харамсах аялга)",
+  "meaning_mn": "өө, яалаа (гайхах)",
   "example_zh": "哎呀，我忘了！",
   "example_pinyin": "āi ya ， wǒ wàng le ！",
   "example_mn": "Өө, би мартчихаж!"
@@ -57216,7 +57216,7 @@
    5
   ],
   "meaning_en": "vague; indistinct; fuzzy",
-  "meaning_mn": "бүдэг; бүрэлзсэн, тодорхойгүй",
+  "meaning_mn": "бүдэг, тодорхойгүй",
   "example_zh": "照片很模糊。",
   "example_pinyin": "zhào piàn hěn mó hú 。",
   "example_mn": "Зураг бүдэг."
@@ -68357,7 +68357,7 @@
    3
   ],
   "meaning_en": "surname Huang or Hwang",
-  "meaning_mn": "шар; шалиг садар (ярианы); бүтэлгүйдэх",
+  "meaning_mn": "шар",
   "example_zh": "树叶变黄了。",
   "example_pinyin": "shù yè biàn huáng le 。",
   "example_mn": "Навч шарлав."
@@ -70043,7 +70043,7 @@
   "hsk_level": "6",
   "hsk_old": [],
   "meaning_en": "tune; song; melody",
-  "meaning_mn": "тахир, муруй; ая, аялгуу; (эртний) дууллага",
+  "meaning_mn": "ая, дуу; аялгуу",
   "example_zh": "这首曲很好听。",
   "example_pinyin": "zhè shǒu qū hěn hǎo tīng 。",
   "example_mn": "Энэ ая сайхан."
@@ -72016,7 +72016,7 @@
   "hsk_level": "6",
   "hsk_old": [],
   "meaning_en": "Tongdao Dong autonomous county in Huaihua 怀化, Hunan",
-  "meaning_mn": "гарц, дайран өнгөрөх зам; Түндао (Хөнань мужийн Дун үндэстний автономит шиян)",
+  "meaning_mn": "гарц, зам",
   "example_zh": "请保持通道畅通。",
   "example_pinyin": "qǐng bǎo chí tōng dào chàng tōng 。",
   "example_mn": "Гарцыг чөлөөтэй байлгаарай."
@@ -72524,7 +72524,7 @@
   "hsk_level": "6",
   "hsk_old": [],
   "meaning_en": "to puff; to spout; to spray",
-  "meaning_mn": "цацах, шүршээх; оргин гарах",
+  "meaning_mn": "цацрах, оргилох",
   "example_zh": "水从管子里喷出来。",
   "example_pinyin": "shuǐ cóng guǎn zi lǐ pēn chū lái 。",
   "example_mn": "Ус хоолойноос оргив."
@@ -72962,7 +72962,7 @@
    6
   ],
   "meaning_en": "to prick; to run or stick (a needle etc) into; mug or jug used for serving beer (loanword from \"jar\")",
-  "meaning_mn": "хатгах, шаах; шумбах; буудаллах; (шар айрагны) ширхэгтэй том аяга",
+  "meaning_mn": "хатгах, шаах",
   "example_zh": "针扎到了手。",
   "example_pinyin": "zhēn zhā dào le shǒu 。",
   "example_mn": "Зүү гарт хатгав."
@@ -74558,7 +74558,7 @@
   "hsk_level": "6",
   "hsk_old": [],
   "meaning_en": "to excuse sb; to exempt; to remove or dismiss from office",
-  "meaning_mn": "чөлөөлөх; хална; халах; тайлах",
+  "meaning_mn": "чөлөөлөх, татгалзах",
   "example_zh": "免费入场",
   "example_pinyin": "miǎn fèi rù chǎng",
   "example_mn": "үнэгүй нэвтрэх"
@@ -74576,7 +74576,7 @@
   "hsk_level": "6",
   "hsk_old": [],
   "meaning_en": "(of a person) to turn round; to face about; (of a widow) to remarry (archaic)",
-  "meaning_mn": "биеэ эргүүлэх; хойш эргэх",
+  "meaning_mn": "эргэх, эргэн харах",
   "example_zh": "他转身离开了。",
   "example_pinyin": "tā zhuǎn shēn lí kāi le 。",
   "example_mn": "Тэр эргэж явав."
@@ -81535,7 +81535,7 @@
    6
   ],
   "meaning_en": "to clasp; to cup the hands; to hold up with both hands",
-  "meaning_mn": "хоёр гараараа өргөх; алгадаж барих",
+  "meaning_mn": "тэвэрч барих, өргөх",
   "example_zh": "他捧着一束花。",
   "example_pinyin": "tā pěng zhe yī shù huā 。",
   "example_mn": "Тэр нэг баглаа цэцэг барьж байв."
@@ -85761,7 +85761,7 @@
    5
   ],
   "meaning_en": "not necessarily; maybe not",
-  "meaning_mn": "албагүй; ... гэхэд хэцүү",
+  "meaning_mn": "заавал ... биш",
   "example_zh": "他未必会来。",
   "example_pinyin": "tā wèi bì huì lái 。",
   "example_mn": "Тэр заавал ирэхгүй байж магадгүй."
@@ -87445,7 +87445,7 @@
   "hsk_level": "6",
   "hsk_old": [],
   "meaning_en": "to fish (with line and hook); to dupe",
-  "meaning_mn": "загас барих; мэхлэн залилах (зүүнд өдөх)",
+  "meaning_mn": "загас барих",
   "example_zh": "他喜欢钓鱼。",
   "example_pinyin": "tā xǐ huān diào yú 。",
   "example_mn": "Тэр загас барих дуртай."
@@ -87672,7 +87672,7 @@
    6
   ],
   "meaning_en": "to splash; to spill; rough and coarse",
-  "meaning_mn": "цацах; шүүрдэх; асгах (шингэн)",
+  "meaning_mn": "цацах, асгах",
   "example_zh": "他不小心泼了水。",
   "example_pinyin": "tā bù xiǎo xīn pō le shuǐ 。",
   "example_mn": "Тэр болгоомжгүй ус асгав."
@@ -87806,7 +87806,7 @@
   "hsk_level": "6",
   "hsk_old": [],
   "meaning_en": "to emit light; to shine; to glow; to glisten; to be luminous",
-  "meaning_mn": "гэрэлтэх; гэрэл цацрах; гэрэлтүүлэх",
+  "meaning_mn": "гэрэлтэх",
   "example_zh": "星星在发光。",
   "example_pinyin": "xīng xīng zài fā guāng 。",
   "example_mn": "Од гэрэлтэж байна."
@@ -87864,7 +87864,7 @@
    6
   ],
   "meaning_en": "main stream (of a river); fig. the essential point; main viewpoint of a matter",
-  "meaning_mn": "гол урсгал; үндсэн чиг хандлага; голын гол цутгал",
+  "meaning_mn": "гол урсгал, тэргүүлэх",
   "example_zh": "这是主流观点。",
   "example_pinyin": "zhè shì zhǔ liú guān diǎn 。",
   "example_mn": "Энэ бол гол урсгалын үзэл."
@@ -87882,7 +87882,7 @@
   "hsk_level": "6",
   "hsk_old": [],
   "meaning_en": "to accompany",
-  "meaning_mn": "дагалдан яваx; хамт явах (албан ёсны)",
+  "meaning_mn": "дагалдан явах; хамт явах (албан ёсны)",
   "example_zh": "他陪同客人参观。",
   "example_pinyin": "tā péi tóng kè rén cān guān 。",
   "example_mn": "Тэр зочдыг дагалдан үзүүлэв."
@@ -88302,7 +88302,7 @@
   "hsk_level": "6",
   "hsk_old": [],
   "meaning_en": "disaster; calamity",
-  "meaning_mn": "гамшиг; гай барцад; осол",
+  "meaning_mn": "гамшиг, гай",
   "example_zh": "旱灾",
   "example_pinyin": "hàn zāi",
   "example_mn": "ган гамшиг"
@@ -92587,7 +92587,7 @@
   "hsk_level": "6",
   "hsk_old": [],
   "meaning_en": "bill",
-  "meaning_mn": "тооцооны хуудас, нэхэмжлэх; данс (ресторан, зочид буудлын)",
+  "meaning_mn": "нэхэмжлэх, тооцоо",
   "example_zh": "请结账单。",
   "example_pinyin": "qǐng jié zhàng dān 。",
   "example_mn": "Тооцоогоо хийгээрэй."
@@ -92622,7 +92622,7 @@
   "hsk_level": "6",
   "hsk_old": [],
   "meaning_en": "chrysanthemum; (slang) anus",
-  "meaning_mn": "удвал цэцэг; (хараалын үгээр) шулмын нүх",
+  "meaning_mn": "хризантема цэцэг",
   "example_zh": "秋天菊花开了。",
   "example_pinyin": "qiū tiān jú huā kāi le 。",
   "example_mn": "Намар хризантема цэцэглэв."
@@ -93621,7 +93621,7 @@
   "hsk_level": "6",
   "hsk_old": [],
   "meaning_en": "to dive (into water); (sports) diving; to commit suicide by jumping into water",
-  "meaning_mn": "усанд харайх; усанд шумбах спорт",
+  "meaning_mn": "усанд харайх",
   "example_zh": "他参加了跳水比赛。",
   "example_pinyin": "tā cān jiā le tiào shuǐ bǐ sài 。",
   "example_mn": "Тэр усанд харайх тэмцээнд оролцов."
@@ -93658,7 +93658,7 @@
    6
   ],
   "meaning_en": "microphone; (telephone) receiver; handset",
-  "meaning_mn": "микрофон; утасны чихэвч, яриа авагч (утасны утас)",
+  "meaning_mn": "микрофон, утасны яриа авагч",
   "example_zh": "请拿起话筒。",
   "example_pinyin": "qǐng ná qǐ huà tǒng 。",
   "example_mn": "Микрофоноо аваарай."
@@ -96078,7 +96078,7 @@
   "hsk_level": "6",
   "hsk_old": [],
   "meaning_en": "chess piece; (fig.) a pawn (used by others for their own purposes)",
-  "meaning_mn": "шатар, гоо-гийн хүү; (зүйрлэн) бусдын гарт орсон хэрэгсэл",
+  "meaning_mn": "шатрын хүү",
   "example_zh": "他移动了一个棋子。",
   "example_pinyin": "tā yí dòng le yī gè qí zi 。",
   "example_mn": "Тэр нэг шатрын хүү хөдөлгөв."
@@ -96589,7 +96589,7 @@
   "hsk_level": "6",
   "hsk_old": [],
   "meaning_en": "domestically produced",
-  "meaning_mn": "дотооддоо үйлдвэрлэсэн; монгол/хятад улсад үйлдвэрлэсэн",
+  "meaning_mn": "дотоодын үйлдвэрлэлийн",
   "example_zh": "这是国产汽车。",
   "example_pinyin": "zhè shì guó chǎn qì chē 。",
   "example_mn": "Энэ бол дотоодын машин."
@@ -99364,7 +99364,7 @@
   "hsk_level": "6",
   "hsk_old": [],
   "meaning_en": "accurate; exact; precise; precision",
-  "meaning_mn": "нарийвчилсан; яг оновчтой; нарийн мэргэшсэн (зорилтот)",
+  "meaning_mn": "нарийн, яг зөв, оновчтой",
   "example_zh": "他的判断非常精准。",
   "example_pinyin": "tā de pàn duàn fēi cháng jīng zhǔn 。",
   "example_mn": "Түүний дүгнэлт маш оновчтой байсан.",
@@ -99422,7 +99422,7 @@
   "hsk_level": "6",
   "hsk_old": [],
   "meaning_en": "willing (to do sth); to take pleasure in",
-  "meaning_mn": "таатай хийх; дуртайяа хийх",
+  "meaning_mn": "дуртайяа хийх, баяртайгаар",
   "example_zh": "他乐于帮助别人。",
   "example_pinyin": "tā lè yú bāng zhù bié rén 。",
   "example_mn": "Тэр бусдад дуртайяа тусалдаг.",
@@ -99804,7 +99804,7 @@
   "hsk_level": "6",
   "hsk_old": [],
   "meaning_en": "verse",
-  "meaning_mn": "шүлэг ба ай, шүлэг найраг (эртний хятад)",
+  "meaning_mn": "шүлэг, яруу найраг",
   "example_zh": "我喜欢读古代诗词。",
   "example_pinyin": "wǒ xǐ huān dú gǔ dài shī cí 。",
   "example_mn": "Би эртний шүлэг унших дуртай.",
@@ -99823,7 +99823,7 @@
   "hsk_level": "6",
   "hsk_old": [],
   "meaning_en": "(in) real time; instantaneous",
-  "meaning_mn": "бодит цагийн; шууд цагийн",
+  "meaning_mn": "бодит цагийн, шууд",
   "example_zh": "这个软件可以实时翻译。",
   "example_pinyin": "zhè ge ruǎn jiàn kě yǐ shí shí fān yì 。",
   "example_mn": "Энэ програм бодит цагт орчуулж чадна.",
@@ -101618,7 +101618,7 @@
    6
   ],
   "meaning_en": "to groan; to snort; to hum",
-  "meaning_mn": "ёолох, гинших; аяархан аялах; хамраараа фэрхийх (дургүйцэх)",
+  "meaning_mn": "хүнгэнэх, аашлах",
   "example_zh": "他哼了一声。",
   "example_pinyin": "tā hēng le yī shēng 。",
   "example_mn": "Тэр хүнгэнэв."
@@ -102415,7 +102415,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "unexpectedly; actually; to go so far as to",
-  "meaning_mn": "харин …-чихжээ (санаандгүй байдал илтгэнэ)",
+  "meaning_mn": "гэтэл, гэнэтхэн",
   "example_zh": "他竟然成功了。",
   "example_pinyin": "tā jìng rán chéng gōng le 。",
   "example_mn": "Тэр гэнэтхэн амжилтад хүрчихэв."
@@ -105590,7 +105590,7 @@
    6
   ],
   "meaning_en": "slag (in mining or smelting); dregs",
-  "meaning_mn": "шаар; тунадас, шавхруу; хэмхэрхий, үйрмэг",
+  "meaning_mn": "үлдэгдэл, шаар",
   "example_zh": "杯底有一些渣。",
   "example_pinyin": "bēi dǐ yǒu yī xiē zhā 。",
   "example_mn": "Аяганы ёроолд бага зэрэг шаар бий."
@@ -106855,7 +106855,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "to jab; to poke; to stab",
-  "meaning_mn": "хатгах; чичих",
+  "meaning_mn": "хатгах, түлхэх",
   "example_zh": "他用手指戳了一下。",
   "example_pinyin": "tā yòng shǒu zhǐ chuō le yī xià 。",
   "example_mn": "Тэр хуруугаараа хатгав."
@@ -107759,7 +107759,7 @@
    6
   ],
   "meaning_en": "to separate; to isolate",
-  "meaning_mn": "тусгаарлах; тусгаарлан тусгаарлах",
+  "meaning_mn": "тусгаарлах",
   "example_zh": "病人需要隔离。",
   "example_pinyin": "bìng rén xū yào gé lí 。",
   "example_mn": "Өвчтөнг тусгаарлах хэрэгтэй."
@@ -107778,7 +107778,7 @@
    6
   ],
   "meaning_en": "human nature; humanity; human",
-  "meaning_mn": "хүний мөн чанар; хүнлэг чанар; хүний",
+  "meaning_mn": "хүн чанар",
   "example_zh": "这违背了人性。",
   "example_pinyin": "zhè wéi bèi le rén xìng 。",
   "example_mn": "Энэ хүн чанарт харшилж байна."
@@ -107891,7 +107891,7 @@
    6
   ],
   "meaning_en": "pure; unadulterated; purely",
-  "meaning_mn": "цэвэр; цэвэр цайлган; зөвхөн, цэвэр ёрөөсөө",
+  "meaning_mn": "цэвэр, тал хувь",
   "example_zh": "这纯粹是误会。",
   "example_pinyin": "zhè chún cuì shì wù huì 。",
   "example_mn": "Энэ цэвэр үл ойлголцол."
@@ -107908,7 +107908,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "to wind around; to wrap round; to coil",
-  "meaning_mn": "ороох, ороолгох; зууралдах, наалдах; түүртэх",
+  "meaning_mn": "ороох, түвэгдэх",
   "example_zh": "绳子缠在一起了。",
   "example_pinyin": "shéng zi chán zài yī qǐ le 。",
   "example_mn": "Олс ороолдчихов."
@@ -112393,7 +112393,7 @@
    6
   ],
   "meaning_en": "to hit; to beat (sb); (coll.) to smash (sth)",
-  "meaning_mn": "зодох; нүүр рүү нь цохих (ярианы хэлэнд); бут цохих",
+  "meaning_mn": "зодох, цохих",
   "example_zh": "他揍了那个人。",
   "example_pinyin": "tā zòu le nà gè rén 。",
   "example_mn": "Тэр тэр хүнийг зодов."
@@ -112526,7 +112526,7 @@
    6
   ],
   "meaning_en": "anesthesia; to anesthetize; (fig.) to corrupt (sb's mind); to enervate; to numb the mind (to escape from harsh reality)",
-  "meaning_mn": "мэдээгүйжүүлэх; мэдээ алдуулах; (зүйрлэн) сэтгэлийг уяруулан хөдөлгөх",
+  "meaning_mn": "мэдээгүйжүүлэх",
   "example_zh": "手术前要麻醉。",
   "example_pinyin": "shǒu shù qián yào má zuì 。",
   "example_mn": "Мэс заслын өмнө мэдээгүйжүүлдэг."
@@ -112599,7 +112599,7 @@
    6
   ],
   "meaning_en": "inner; internal; intrinsic",
-  "meaning_mn": "дотоод; дотоод шинжтэй; угийн",
+  "meaning_mn": "дотоод, дотор талын",
   "example_zh": "内在的美",
   "example_pinyin": "nèi zài de měi",
   "example_mn": "дотоод гоо сайхан"
@@ -112670,7 +112670,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "to gasp; to pant; asthma",
-  "meaning_mn": "амьсгаадах; ханиах; багтраа",
+  "meaning_mn": "амьсгаадах, тамирдах",
   "example_zh": "他跑得直喘气。",
   "example_pinyin": "tā pǎo dé zhí chuǎn qì 。",
   "example_mn": "Тэр гүйгээд амьсгаадав."
@@ -112706,7 +112706,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "exclusive",
-  "meaning_mn": "онцгой; цорын ганц эрхтэй; ганцаарчилсан",
+  "meaning_mn": "ганцхан, онцгой эрхтэй",
   "example_zh": "这是独家新闻。",
   "example_pinyin": "zhè shì dú jiā xīn wén 。",
   "example_mn": "Энэ бол онцгой мэдээ."
@@ -112765,7 +112765,7 @@
    6
   ],
   "meaning_en": "to pull; to drag; to tug at",
-  "meaning_mn": "чирэх; зулгаах; хүчтэй татах",
+  "meaning_mn": "чирэх, татах",
   "example_zh": "他拽住了我的胳膊。",
   "example_pinyin": "tā zhuāi zhù le wǒ de gē bó 。",
   "example_mn": "Тэр миний гарнаас зууран барив."
@@ -116887,7 +116887,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "to smoke; to fumigate; to assail the nostrils",
-  "meaning_mn": "утах, утаах; утаанд хордох",
+  "meaning_mn": "утах, утаах",
   "example_zh": "他们熏肉。",
   "example_pinyin": "tā men xūn ròu 。",
   "example_mn": "Тэд мах утдаг."
@@ -116980,7 +116980,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "to reach out with one's hand; to hold out a hand; (fig.) to beg",
-  "meaning_mn": "гараа сунгах; гар дэлгэх (гуйх, нөхөргүй шаардах)",
+  "meaning_mn": "гар сунгах",
   "example_zh": "他向我伸手求助。",
   "example_pinyin": "tā xiàng wǒ shēn shǒu qiú zhù 。",
   "example_mn": "Тэр надаас тусламж гуйн гараа сунгав."
@@ -117816,7 +117816,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "to peel; to skin; to shell",
-  "meaning_mn": "хуулах; хальслах; мөлөх",
+  "meaning_mn": "арилгах, хальслах",
   "example_zh": "他剥了一个橘子。",
   "example_pinyin": "tā bō le yī gè jú zi 。",
   "example_mn": "Тэр нэг жүрж хальслав."
@@ -117942,7 +117942,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "prosperous; flourishing; (of flowers) blooming",
-  "meaning_mn": "цэцэглэн хөгжсөн; ид цэцэглэсэн (цэцэг); дөлөрсөн (гал)",
+  "meaning_mn": "цэцэглэх, ид хийморьтой",
   "example_zh": "他的生意很旺。",
   "example_pinyin": "tā de shēng yì hěn wàng 。",
   "example_mn": "Түүний бизнес цэцэглэж байна."
@@ -123811,7 +123811,7 @@
    5
   ],
   "meaning_en": "coin",
-  "meaning_mn": "төмөр мөнгө; металл мөнгөн тэмдэгт",
+  "meaning_mn": "зоос",
   "example_zh": "他投了一枚硬币。",
   "example_pinyin": "tā tóu le yī méi yìng bì 。",
   "example_mn": "Тэр нэг зоос хийв."
@@ -123847,7 +123847,7 @@
    6
   ],
   "meaning_en": "to flee; to scuttle; to exile or banish",
-  "meaning_mn": "зугтах, дайвалзан орох; цөлөх, хөөх",
+  "meaning_mn": "оргон зугтах, шурган орох",
   "example_zh": "老鼠窜进了洞里。",
   "example_pinyin": "lǎo shǔ cuàn jìn le dòng lǐ 。",
   "example_mn": "Хулгана нүх рүү шурган оров."
@@ -125671,7 +125671,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "frame (e.g. door frame); casing; fig. framework",
-  "meaning_mn": "хүрээ; хаалганы тавиур",
+  "meaning_mn": "хүрээ, тавцан",
   "example_zh": "这是一个相框。",
   "example_pinyin": "zhè shì yī gè xiāng kuāng 。",
   "example_mn": "Энэ бол зургийн хүрээ."
@@ -126122,7 +126122,7 @@
    6
   ],
   "meaning_en": "to bother about; to haggle; to bicker",
-  "meaning_mn": "тооцоолох; хэрэг хөөцөлдөх; хэрэлдэх",
+  "meaning_mn": "тооцох, маргах",
   "example_zh": "他从不计较小事。",
   "example_pinyin": "tā cóng bù jì jiào xiǎo shì 。",
   "example_mn": "Тэр жижиг хэрэгт хэзээ ч маргадаггүй."
@@ -126228,7 +126228,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "product; result (of)",
-  "meaning_mn": "үр дүн; үр шим; (түүхэн) үүсмэл зүйл",
+  "meaning_mn": "бүтээгдэхүүн, үр дүн",
   "example_zh": "这是时代的产物。",
   "example_pinyin": "zhè shì shí dài de chǎn wù 。",
   "example_mn": "Энэ бол цаг үеийн бүтээгдэхүүн."
@@ -126317,7 +126317,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "flowing (of speech, writing); fluent; smooth and easy",
-  "meaning_mn": "урсгал; цэвэрхэн, жигдхэн; эв дэгтэй",
+  "meaning_mn": "уран, чөлөөтэй",
   "example_zh": "他汉语说得很流畅。",
   "example_pinyin": "tā hàn yǔ shuō dé hěn liú chàng 。",
   "example_mn": "Тэр хятад хэлээр чөлөөтэй ярьдаг."
@@ -128293,7 +128293,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "to lift; to pry open; to lever open",
-  "meaning_mn": "хөших; гөнжих (хөшүүрдэж онгойлгох)",
+  "meaning_mn": "хөшүүрэгдэн онгойлгох",
   "example_zh": "他撬开了门。",
   "example_pinyin": "tā qiào kāi le mén 。",
   "example_mn": "Тэр хаалгыг хөшүүрэгдэн онгойлгов."
@@ -129893,7 +129893,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "selfless; unselfish; disinterested",
-  "meaning_mn": "өлзий тоодоггүй; хувийн ашиг хөөдөггүй; өгөөмөр",
+  "meaning_mn": "хувиа хичээдэггүй, ариун",
   "example_zh": "他无私地奉献。",
   "example_pinyin": "tā wú sī dì fèng xiàn 。",
   "example_mn": "Тэр хувиа хичээлгүй зориулдаг."
@@ -129930,7 +129930,7 @@
    6
   ],
   "meaning_en": "parallel; of equal rank; simultaneous",
-  "meaning_mn": "зэрэгцээ; параллел; дэргэдээ",
+  "meaning_mn": "зэрэгцээ, параллель",
   "example_zh": "这两条线平行。",
   "example_pinyin": "zhè liǎng tiáo xiàn píng xíng 。",
   "example_mn": "Энэ хоёр шугам зэрэгцээ."
@@ -130072,7 +130072,7 @@
    5
   ],
   "meaning_en": "to talk nonsense; drivel",
-  "meaning_mn": "дэмий юм ярих; балай ярих; хуурамч хэлэх",
+  "meaning_mn": "дэмий ярих, балай хэлэх",
   "example_zh": "别胡说。",
   "example_pinyin": "bié hú shuō 。",
   "example_mn": "Балай бүү ярь."
@@ -130573,7 +130573,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "confident and at ease; free and easy",
-  "meaning_mn": "чөлөөтэй дэгжин; хээвнэг, ганган",
+  "meaning_mn": "чөлөөтэй, дэгжин",
   "example_zh": "他活得很潇洒。",
   "example_pinyin": "tā huó dé hěn xiāo sǎ 。",
   "example_mn": "Тэр чөлөөтэй амьдардаг."
@@ -130733,7 +130733,7 @@
    6
   ],
   "meaning_en": "picky; fussy",
-  "meaning_mn": "харамлан шүүмжлэх; сонирхуулгагүй, хэтэрхий нягт",
+  "meaning_mn": "шаардлага ихтэй, сонгомол",
   "example_zh": "他对食物很挑剔。",
   "example_pinyin": "tā duì shí wù hěn tiāo tī 。",
   "example_mn": "Тэр хоолондоо их шаардлагатай."
@@ -130838,7 +130838,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "important; urgent",
-  "meaning_mn": "чухал; яаравчтай",
+  "meaning_mn": "чухал, яаралтай",
   "example_zh": "这件事很要紧。",
   "example_pinyin": "zhè jiàn shì hěn yào jǐn 。",
   "example_mn": "Энэ хэрэг чухал."
@@ -130872,7 +130872,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "temple; ancestral shrine; temple fair",
-  "meaning_mn": "сүм хийд; хааны өргөө; сүмийн хурал (зах зээл)",
+  "meaning_mn": "сүм, дуган",
   "example_zh": "他去庙里上香。",
   "example_pinyin": "tā qù miào lǐ shàng xiāng 。",
   "example_mn": "Тэр сүмд хүж барихаар явав."
@@ -130928,7 +130928,7 @@
    6
   ],
   "meaning_en": "captive",
-  "meaning_mn": "олзлогдогч, олзны хүн; олзлох",
+  "meaning_mn": "олзлогдогч; олзлох",
   "example_zh": "他们俘虏了敌人。",
   "example_pinyin": "tā men fú lǔ le dí rén 。",
   "example_mn": "Тэд дайсныг олзлов."
@@ -133429,7 +133429,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "variant of 泄",
-  "meaning_mn": "алдах, гоождох; гоожих; ил болгох",
+  "meaning_mn": "алдах, задрах; гаргах",
   "example_zh": "水从管子里泄了出来。",
   "example_pinyin": "shuǐ cóng guǎn zi lǐ xiè le chū lái 。",
   "example_mn": "Ус хоолойноос алдагдав."
@@ -133446,7 +133446,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "to have a voracious desire for; to covet; greedy",
-  "meaning_mn": "шунах; ховдлох",
+  "meaning_mn": "шунах, ховдоглох",
   "example_zh": "他贪图便宜。",
   "example_pinyin": "tā tān tú biàn yí 。",
   "example_mn": "Тэр хямдыг шунав."
@@ -133540,7 +133540,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "variant of 雕, to engrave",
-  "meaning_mn": "сийлэх; барималчлах; бүргэд (дээд тал)",
+  "meaning_mn": "сийлэх, баримлах",
   "example_zh": "他雕了一个木像。",
   "example_pinyin": "tā diāo le yī gè mù xiàng 。",
   "example_mn": "Тэр нэг модон баримал сийлэв."
@@ -133576,7 +133576,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "a slap on the face",
-  "meaning_mn": "алгадалт; шийрэх",
+  "meaning_mn": "алгадалт, нүүр алгадах",
   "example_zh": "他打了对方一耳光。",
   "example_pinyin": "tā dǎ le duì fāng yī ěr guāng 。",
   "example_mn": "Тэр нөгөөгөө алгадав."
@@ -133706,7 +133706,7 @@
    6
   ],
   "meaning_en": "to anticipate; to expect; expectations",
-  "meaning_mn": "урьдчилан тооцох, санаснаас; хүлээлт",
+  "meaning_mn": "урьдчилан таамаглах",
   "example_zh": "这在意料之中。",
   "example_pinyin": "zhè zài yì liào zhī zhōng 。",
   "example_mn": "Энэ таамагласан зүйл."
@@ -134232,7 +134232,7 @@
    6
   ],
   "meaning_en": "to be corrupt; corruption; to embezzle",
-  "meaning_mn": "авлига авах; завших, үрэгдүүлэх",
+  "meaning_mn": "авлига авах, завших",
   "example_zh": "他因贪污被判刑。",
   "example_pinyin": "tā yīn tān wū bèi pàn xíng 。",
   "example_mn": "Тэр авлига авсан тул ял авсан."
@@ -134249,7 +134249,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "unobstructed; unconstrained; smoothly",
-  "meaning_mn": "саадгүй, чөлөөтэй, эрхэм; цэвэрхэн хялбар",
+  "meaning_mn": "саадгүй, чөлөөтэй",
   "example_zh": "他运用自如。",
   "example_pinyin": "tā yùn yòng zì rú 。",
   "example_mn": "Тэр чөлөөтэй ашигладаг."
@@ -134376,7 +134376,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "microwave oven",
-  "meaning_mn": "бичил долгионы зуух",
+  "meaning_mn": "богино долгионы зуух",
   "example_zh": "他用微波炉加热食物。",
   "example_pinyin": "tā yòng wēi bō lú jiā rè shí wù 。",
   "example_mn": "Тэр зуухаар хоолоо халаав."
@@ -134606,7 +134606,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "direction in which sb or sth has gone; whereabouts",
-  "meaning_mn": "хаашаа явсан нь, мөр хөөх; очих газар",
+  "meaning_mn": "хаашаа явсан, чиглэл",
   "example_zh": "他的去向不明。",
   "example_pinyin": "tā de qù xiàng bù míng 。",
   "example_mn": "Түүний хаашаа явсан нь тодорхойгүй."
@@ -135123,7 +135123,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "to point out; to indicate; to give directions",
-  "meaning_mn": "зааж чиглүүлэх, зөвлөх; өөлөх",
+  "meaning_mn": "заан зөвлөх",
   "example_zh": "请给我指点一下。",
   "example_pinyin": "qǐng gěi wǒ zhǐ diǎn yī xià 。",
   "example_mn": "Надад жаахан зөвлөж өгөөч."
@@ -135612,7 +135612,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "to have the heart to do sth; to steel oneself to a task",
-  "meaning_mn": "сэтгэл гарах; хатуурхан зориглох",
+  "meaning_mn": "зориглох, сэтгэл зөвшөөрөх",
   "example_zh": "他不忍心拒绝。",
   "example_pinyin": "tā bù rěn xīn jù jué 。",
   "example_mn": "Тэр татгалзах сэтгэл зөвшөөрсөнгүй."
@@ -135721,7 +135721,7 @@
    6
   ],
   "meaning_en": "to monopolize",
-  "meaning_mn": "дангаар эзэмших; монопольдох",
+  "meaning_mn": "монополь болгох",
   "example_zh": "他们垄断了市场。",
   "example_pinyin": "tā men lǒng duàn le shì chǎng 。",
   "example_mn": "Тэд зах зээлийг монополь болгов."
@@ -137994,7 +137994,7 @@
    5
   ],
   "meaning_en": "ashamed",
-  "meaning_mn": "ичингүйрэх",
+  "meaning_mn": "ичих, эвгүйрхэх",
   "example_zh": "我感到很惭愧。",
   "example_pinyin": "wǒ gǎn dào hěn cán kuì 。",
   "example_mn": "Би их ичиж байна."
@@ -139154,7 +139154,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "light bulb; see also 电灯泡; third-wheel or unwanted third party spoiling a couple's date (slang)",
-  "meaning_mn": "чийдэн (цахилгаан); дунд нь орсон илүү хүн (хольцоо, ярианы хэллэг)",
+  "meaning_mn": "гэрлийн чийдэн (шар)",
   "example_zh": "灯泡坏了。",
   "example_pinyin": "dēng pào huài le 。",
   "example_mn": "Чийдэн шатчихаж."
@@ -140231,7 +140231,7 @@
    6
   ],
   "meaning_en": "serious; solemn; earnest",
-  "meaning_mn": "нухацтай; тун ноцтой",
+  "meaning_mn": "нухацтай, ёслол төгөлдөр",
   "example_zh": "他郑重地承诺。",
   "example_pinyin": "tā zhèng zhòng dì chéng nuò 。",
   "example_mn": "Тэр нухацтай амлав."
@@ -140268,7 +140268,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "martyr",
-  "meaning_mn": "эрхэм баатар, амь талсан хүн",
+  "meaning_mn": "баатар, золиослогч",
   "example_zh": "他是革命烈士。",
   "example_pinyin": "tā shì gé mìng liè shì 。",
   "example_mn": "Тэр бол хувьсгалын баатар."
@@ -140302,7 +140302,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "to flee for one's life",
-  "meaning_mn": "амь тэмцэн зугтах; амь гарах",
+  "meaning_mn": "амиа аврах, зугтах",
   "example_zh": "他成功逃生。",
   "example_pinyin": "tā chéng gōng táo shēng 。",
   "example_mn": "Тэр амиа амжилттай аварсан."
@@ -140431,7 +140431,7 @@
    6
   ],
   "meaning_en": "appropriate; proper",
-  "meaning_mn": "зохистой, үнэн зөв",
+  "meaning_mn": "зохистой, нягт",
   "example_zh": "请妥善保管。",
   "example_pinyin": "qǐng tuǒ shàn bǎo guǎn 。",
   "example_mn": "Зохистой хадгалаарай."
@@ -143619,7 +143619,7 @@
    6
   ],
   "meaning_en": "see 主",
-  "meaning_mn": "шийдвэр гаргах; өмөөрөх, ар цаазлах",
+  "meaning_mn": "шийдвэр гаргах, эзэн нь болох",
   "example_zh": "这件事你自己做主。",
   "example_pinyin": "zhè jiàn shì nǐ zì jǐ zuò zhǔ 。",
   "example_mn": "Энэ хэргийг чи өөрөө шийд."
@@ -147324,7 +147324,7 @@
    6
   ],
   "meaning_en": "to be in flood; to overflow (the banks); to inundate",
-  "meaning_mn": "үерлэх; хөөрөх; (муу зүйл) дэгдэх, газар авах",
+  "meaning_mn": "үерлэх, хэт дэлгэрэх",
   "example_zh": "河水泛滥了。",
   "example_pinyin": "hé shuǐ fàn làn le 。",
   "example_mn": "Гол үерлэв."
@@ -147343,7 +147343,7 @@
    5
   ],
   "meaning_en": "magnetic tape",
-  "meaning_mn": "соронзон соронзон хальс; соронзон өлгий",
+  "meaning_mn": "соронзон хальс",
   "example_zh": "他收藏了很多磁带。",
   "example_pinyin": "tā shōu cáng le hěn duō cí dài 。",
   "example_mn": "Тэр олон хальс цуглуулсан."
@@ -147470,7 +147470,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "to let nature take its course (idiom)",
-  "meaning_mn": "байгалийн жамаар нь орхих; болох зан нь болог",
+  "meaning_mn": "байгалийн жамаар нь явуулах",
   "example_zh": "让事情顺其自然吧。",
   "example_pinyin": "ràng shì qíng shùn qí zì rán ba 。",
   "example_mn": "Хэргийг байгалийн жамаар нь явуулъя."
@@ -147491,7 +147491,7 @@
    6
   ],
   "meaning_en": "dignity; prestige; face; honorable; creditable; (of sb's appearance) presentable; respectable",
-  "meaning_mn": "нэр төртэй; сайхан төрхтэй, цэвэр цэмцгэр; нүүр тулам",
+  "meaning_mn": "нэр төртэй, эвтэйхэн",
   "example_zh": "他穿得很体面。",
   "example_pinyin": "tā chuān dé hěn tǐ miàn 。",
   "example_mn": "Тэр эвтэйхэн хувцасласан."
@@ -147510,7 +147510,7 @@
    6
   ],
   "meaning_en": "careless; reckless; casually",
-  "meaning_mn": "санаандаа тохиолдсоноор; дур мэдэн; завхруулан, тоомсоргүй",
+  "meaning_mn": "замбараагүй, дур мэдэн",
   "example_zh": "他胡乱写了几句。",
   "example_pinyin": "tā hú luàn xiě le jǐ jù 。",
   "example_mn": "Тэр дур мэдэн хэдэн үг бичив."
@@ -147578,7 +147578,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "pasture; grazing land; ranch",
-  "meaning_mn": "бэлчээр; мал аж ахуйн талбай, фермер",
+  "meaning_mn": "бэлчээр, мал ахуй",
   "example_zh": "他在牧场放牛。",
   "example_pinyin": "tā zài mù chǎng fàng niú 。",
   "example_mn": "Тэр бэлчээрт үхэр маллав."
@@ -147597,7 +147597,7 @@
    5
   ],
   "meaning_en": "to shout; to bellow; to make a big deal of sth",
-  "meaning_mn": "хашгирах; шуугилдах, дуу тарих",
+  "meaning_mn": "хашгирах, чанга ярих",
   "example_zh": "他大声嚷。",
   "example_pinyin": "tā dà shēng rǎng 。",
   "example_mn": "Тэр чанга хашгирав."
@@ -147781,7 +147781,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "conspicuous; eye-catching; glamorous",
-  "meaning_mn": "тод харагдах; нүд хужирлах",
+  "meaning_mn": "тод харагдах, ил",
   "example_zh": "标志放在显眼的地方。",
   "example_pinyin": "biāo zhì fàng zài xiǎn yǎn de dì fāng 。",
   "example_mn": "Тэмдгийг тод газар тавьсан."
@@ -147957,7 +147957,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "railing; banister",
-  "meaning_mn": "хашлага; тохойн хашлага",
+  "meaning_mn": "хашлага, хаалт",
   "example_zh": "他扶着栏杆。",
   "example_pinyin": "tā fú zhe lán gān 。",
   "example_mn": "Тэр хашлагаас түшив."
@@ -148010,7 +148010,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "still; immobile; static",
-  "meaning_mn": "хөдөлгөөнгүй; тайван; тогтонги",
+  "meaning_mn": "хөдөлгөөнгүй, тогтонги",
   "example_zh": "物体处于静止状态。",
   "example_pinyin": "wù tǐ chù yú jìng zhǐ zhuàng tài 。",
   "example_mn": "Биет хөдөлгөөнгүй байна."
@@ -148062,7 +148062,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "fluorescence; fluorescent",
-  "meaning_mn": "гялбаа; флюресцент гэрэл",
+  "meaning_mn": "флюресцент гэрэл",
   "example_zh": "这是荧光笔。",
   "example_pinyin": "zhè shì yíng guāng bǐ 。",
   "example_mn": "Энэ бол гялбаа маркер."
@@ -148114,7 +148114,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "strand; thread; detailed",
-  "meaning_mn": "суман; боодол (утас, утаа зэрэг нарийн урт зүйлийг тоолох үг)",
+  "meaning_mn": "ширхэг, утас (нэг үрэл утас)",
   "example_zh": "一缕阳光",
   "example_pinyin": "yī lǚ yáng guāng",
   "example_mn": "нэг ширхэг нарны туяа"
@@ -148133,7 +148133,7 @@
    6
   ],
   "meaning_en": "to stare blankly; to be stunned; to be lost in thought",
-  "meaning_mn": "бүтнээ болох; тэнэгтэх; бүгчим; болчимгүй ширтэх; ухаангүй ширтэх",
+  "meaning_mn": "тэнэгэр харах, ширтэн суух",
   "example_zh": "他坐着发呆。",
   "example_pinyin": "tā zuò zhe fā dāi 。",
   "example_mn": "Тэр тэнэгэр ширтэн суув."
@@ -148838,7 +148838,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "ashamed",
-  "meaning_mn": "ичих, ичингүйрэх",
+  "meaning_mn": "ичих, эвгүйрхэх",
   "example_zh": "他感到羞愧。",
   "example_pinyin": "tā gǎn dào xiū kuì 。",
   "example_mn": "Тэр их ичиж байна."
@@ -148890,7 +148890,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "to look down on; to underestimate",
-  "meaning_mn": "дорд үзэх, барагсах; дутуу үнэлэх",
+  "meaning_mn": "дорд үзэх, голох",
   "example_zh": "别小看他。",
   "example_pinyin": "bié xiǎo kàn tā 。",
   "example_mn": "Түүнийг бүү дорд үз."
@@ -154597,7 +154597,7 @@
    6
   ],
   "meaning_en": "fishy (smell)",
-  "meaning_mn": "шинхэг (загас, цусны үнэр); махан хоол",
+  "meaning_mn": "загасны үнэр, цусан үнэр",
   "example_zh": "这鱼有腥味。",
   "example_pinyin": "zhè yú yǒu xīng wèi 。",
   "example_mn": "Энэ загас загасны үнэртэй."
@@ -157698,7 +157698,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "to continue in (a political) office; to serve for another term of office",
-  "meaning_mn": "дахин сонгогдох; албан тушаалыг дараалан хашиx",
+  "meaning_mn": "дахин сонгогдох; албан тушаалыг дараалан хаших",
   "example_zh": "他连任了三届。",
   "example_pinyin": "tā lián rèn le sān jiè 。",
   "example_mn": "Тэр гурван удаа дараалан сонгогдов."
@@ -160134,7 +160134,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "platform; rostrum; altar",
-  "meaning_mn": "тахилын тавцан; индэр; ваар, лонх (дарс, ханасан сав)",
+  "meaning_mn": "тахилын тавцан; савтай",
   "example_zh": "他在坛上演讲。",
   "example_pinyin": "tā zài tán shàng yǎn jiǎng 。",
   "example_mn": "Тэр тавцан дээр илтгэв."
@@ -161158,7 +161158,7 @@
    6
   ],
   "meaning_en": "faucet; tap",
-  "meaning_mn": "усны цорго; гоожуур",
+  "meaning_mn": "ус татуурга, кран",
   "example_zh": "他关上了水龙头。",
   "example_pinyin": "tā guān shàng le shuǐ lóng tóu 。",
   "example_mn": "Тэр усны кран хаав."
@@ -162629,7 +162629,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "ear-piercing",
-  "meaning_mn": "чихэнд хатгам; чихэнд хүрэхгүй эвгүй (дуу, үг)",
+  "meaning_mn": "чих зүсэм, эвгүй (дуу)",
   "example_zh": "这种声音很刺耳。",
   "example_pinyin": "zhè zhǒng shēng yīn hěn cì ěr 。",
   "example_mn": "Энэ дуу чих зүсэм."
@@ -163941,7 +163941,7 @@
    6
   ],
   "meaning_en": "you might as well (do it); simply; just",
-  "meaning_mn": "шууд л; бүр …-чихсэн нь дээр",
+  "meaning_mn": "шууд л, болохоор нь",
   "example_zh": "索性放弃吧。",
   "example_pinyin": "suǒ xìng fàng qì ba 。",
   "example_mn": "Шууд л болиё доо."
@@ -164405,7 +164405,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "complaint",
-  "meaning_mn": "гомдол, ёрдом үг; гомдсон үг",
+  "meaning_mn": "гомдол, гомдоллох үг",
   "example_zh": "他没有一句怨言。",
   "example_pinyin": "tā méi yǒu yī jù yuàn yán 。",
   "example_mn": "Түүнд нэг ч гомдол алга."
@@ -164425,7 +164425,7 @@
    6
   ],
   "meaning_en": "to display; to exhibit",
-  "meaning_mn": "үзмэрлэн тавих; үзүүлэх",
+  "meaning_mn": "дэлгэн тавих, үзүүлэх",
   "example_zh": "商品陈列在橱窗里。",
   "example_pinyin": "shāng pǐn chén liè zài chú chuāng lǐ 。",
   "example_mn": "Бараа шилэн тавиур дээр дэлгэгдсэн."
@@ -164511,7 +164511,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "administrator; executive secretary",
-  "meaning_mn": "мэргэжилтэн (байгууллагын тодорхой ажил хариуцсан); нарийн бичгийн дарга",
+  "meaning_mn": "ажилтан, гүйцэтгэгч",
   "example_zh": "他是工会干事。",
   "example_pinyin": "tā shì gōng huì gàn shì 。",
   "example_mn": "Тэр үйлдвэрчний эвлэлийн ажилтан."
@@ -164668,7 +164668,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "high-sounding speech; bombast; high-profile",
-  "meaning_mn": "хөөрөгдсөн яриа; хоосон уриа; олны өмнө гайхуулсан (хандлага)",
+  "meaning_mn": "өндөр дуугаар, гайхуулсан",
   "example_zh": "他做事很高调。",
   "example_pinyin": "tā zuò shì hěn gāo diào 。",
   "example_mn": "Тэр гайхуулан ажилладаг."
@@ -166654,7 +166654,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "Mudan District of Heze City 菏泽市, Shandong; Mutan township in Pingtung County 屏东县, Taiwan",
-  "meaning_mn": "мандарваа цэцэг; цээнэ цэцэг",
+  "meaning_mn": "цээнэ цэцэг",
   "example_zh": "牡丹花很美。",
   "example_pinyin": "mǔ dān huā hěn měi 。",
   "example_mn": "Цээнэ цэцэг сайхан."
@@ -166854,7 +166854,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "empty; deserted",
-  "meaning_mn": "элий хоосон",
+  "meaning_mn": "хоосон цайлсан",
   "example_zh": "房间空荡荡的。",
   "example_pinyin": "fáng jiān kōng dàng dàng de 。",
   "example_mn": "Өрөө хоосон цайв."
@@ -167176,7 +167176,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "maiden; unmarried woman; (coll.) daughter",
-  "meaning_mn": "охин (хүү охин гэхэд); бүсгүй",
+  "meaning_mn": "охин, бүсгүй",
   "example_zh": "他有一个闺女。",
   "example_pinyin": "tā yǒu yī gè guī nǚ 。",
   "example_mn": "Түүнд нэг охин бий."
@@ -167211,7 +167211,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "to hawk; to peddle",
-  "meaning_mn": "дүүрэн хэрэглүүлж зарах; хэрэглэгчдэд тулгаж зарах",
+  "meaning_mn": "наймаалах, тулган зарах",
   "example_zh": "他在街上兜售商品。",
   "example_pinyin": "tā zài jiē shàng dōu shòu shāng pǐn 。",
   "example_mn": "Тэр гудамжинд бараа зарж байв."
@@ -167262,7 +167262,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "to reject; to discard; to get rid of",
-  "meaning_mn": "шүүж хаях; хасч хаях; цэвэрлэх",
+  "meaning_mn": "хасах, гаргах",
   "example_zh": "他们剔除了次品。",
   "example_pinyin": "tā men tī chú le cì pǐn 。",
   "example_mn": "Тэд гологдлыг хасав."
@@ -167296,7 +167296,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "bitter; painful; deeply distressed",
-  "meaning_mn": "гашуун; зөрүүд; зовлонтой",
+  "meaning_mn": "эмгэнэлтэй, гашуун",
   "example_zh": "这是一个惨痛的教训。",
   "example_pinyin": "zhè shì yī gè cǎn tòng de jiào xùn 。",
   "example_mn": "Энэ бол гашуун сургамж."
@@ -167334,7 +167334,7 @@
    6
   ],
   "meaning_en": "discontent; complaint; to complain",
-  "meaning_mn": "гомдол; шүүмжлэл; гомдоллох",
+  "meaning_mn": "гомдол, дургүйцэл",
   "example_zh": "他满腹牢骚。",
   "example_pinyin": "tā mǎn fù láo sāo 。",
   "example_mn": "Тэр гомдол дүүрэн."
@@ -168831,7 +168831,7 @@
    6
   ],
   "meaning_en": "twists and turns; vicissitude; complication",
-  "meaning_mn": "бэрхшээл, гачигдал; олон эргэлт, хүндрэл",
+  "meaning_mn": "саад бэрхшээл, эргэлзээ",
   "example_zh": "费了一番周折",
   "example_pinyin": "fèi le yī fān zhōu zhé",
   "example_mn": "нэлээд төвөг учирсан"
@@ -169416,7 +169416,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "(saying) to be very scared and on edge",
-  "meaning_mn": "айж тээгэлзэх, зүрх дэнтэх",
+  "meaning_mn": "зүрх дэлсэн айх",
   "example_zh": "他整天提心吊胆。",
   "example_pinyin": "tā zhěng tiān tí xīn diào dǎn 。",
   "example_mn": "Тэр өдөржин зүрх дэлсэн айв."
@@ -169634,7 +169634,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "unavoidable; can't be avoided",
-  "meaning_mn": "зайлшгүй, гарцаагүй; дутахгүй",
+  "meaning_mn": "зайлшгүй, гарцаагүй",
   "example_zh": "出错是免不了的。",
   "example_pinyin": "chū cuò shì miǎn bù le de 。",
   "example_mn": "Алдаа гарах нь зайлшгүй."
@@ -169651,7 +169651,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "enduring while the world lasts (idiom); eternal",
-  "meaning_mn": "тэнгэр газар мандтал, мөнхөд",
+  "meaning_mn": "тэнгэр газар оршсоор, мөнхөд",
   "example_zh": "愿你们天长地久。",
   "example_pinyin": "yuàn nǐ men tiān zhǎng dì jiǔ 。",
   "example_mn": "Та хоёрыг мөнхөд жаргахыг ерөөе."
@@ -169685,7 +169685,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "to throw (a projectile); to cast (light)",
-  "meaning_mn": "шидэх, чулуудах; тусгах (гэрэл)",
+  "meaning_mn": "тусгах, чиглүүлэх (туяа)",
   "example_zh": "灯光投射在墙上。",
   "example_pinyin": "dēng guāng tóu shè zài qiáng shàng 。",
   "example_mn": "Гэрэл хана дээр тусав."
@@ -173228,7 +173228,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "bamboo flute",
-  "meaning_mn": "лимбэ (хятад бамбай лимбэ)",
+  "meaning_mn": "лимбэ, бишгүүр",
   "example_zh": "他会吹笛子。",
   "example_pinyin": "tā huì chuī dí zi 。",
   "example_mn": "Тэр лимбэ тоглож чаддаг."
@@ -174719,7 +174719,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "steaming hot; (fig.) bustling; hectic",
-  "meaning_mn": "халуун уураа суунасан; (зүйрлэн) ид дүрэлзсэн, ид хөөрсөн",
+  "meaning_mn": "халуун шар нэрсэн",
   "example_zh": "桌上摆着热腾腾的饭菜。",
   "example_pinyin": "zhuō shàng bǎi zhe rè téng téng de fàn cài 。",
   "example_mn": "Ширээн дээр халуун хоол байв."
@@ -174997,7 +174997,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "edge and corner; protrusion; sharpness (of a protrusion)",
-  "meaning_mn": "ирмэг, өнцөг; (зүйрлэн) хурц зан, ширүүн занг",
+  "meaning_mn": "ирмэг булан; зан төлөв",
   "example_zh": "这块石头棱角分明。",
   "example_pinyin": "zhè kuài shí tóu léng jiǎo fēn míng 。",
   "example_mn": "Энэ чулууны ирмэг тод."
@@ -177026,7 +177026,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "to couple; to link; to hook together; (fig.) (preceded by 与 + {entity}) to establish contact (with {entity}); (Tw) to collude (with {entity}); (fig.) to link (marketing efforts with production etc); to peg (welfare payments to inflation etc); to tie (remuneration to performance etc)",
-  "meaning_mn": "чөрхлөх, дэгээдэх; холбогдох, уялдах; уяж тооцох (цалинг үр дүнтэй г.м)",
+  "meaning_mn": "холбогдох, уялдах",
   "example_zh": "收入与业绩挂钩。",
   "example_pinyin": "shōu rù yǔ yè jì guà gōu 。",
   "example_mn": "Орлого гүйцэтгэлтэй уялдана."
@@ -182852,7 +182852,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "lonely; secluded",
-  "meaning_mn": "хүн цөөтэй нам гүм; нүцгэн, зайдуу",
+  "meaning_mn": "нам гүм, эзгүй",
   "example_zh": "这是一个僻静的角落。",
   "example_pinyin": "zhè shì yī gè pì jìng de jiǎo luò 。",
   "example_mn": "Энэ бол нам гүм булан."
@@ -192003,7 +192003,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "to tamp; to ram (earth etc)",
-  "meaning_mn": "нягтруулан базах, тömөрдөх (хөрс, суурь)",
+  "meaning_mn": "нягтруулах, дагтаршуулах, бататгах (суурь)",
   "example_zh": "工人正在夯实地基。",
   "example_pinyin": "gōng rén zhèng zài hāng shí dì jī 。",
   "example_mn": "Ажилчид суурийг нягтруулж байна.",
@@ -195442,7 +195442,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "the bride's side (of a wedding); of the bride's party",
-  "meaning_mn": "охин тал; бэр авч буй талын эсрэг тал (хуримд)",
+  "meaning_mn": "бэрийн тал, эмэгтэйн тал",
   "example_zh": "女方的父母也同意了这门婚事。",
   "example_pinyin": "nǚ fāng de fù mǔ yě tóng yì le zhè mén hūn shì 。",
   "example_mn": "Бэрийн талын эцэг эх ч энэ хуримыг зөвшөөрсөн.",
@@ -195613,7 +195613,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "(of the sea etc) surging; tempestuous; (fig.) highly emotional; fervent",
-  "meaning_mn": "давалгаалан бувтрах; догдлон хөөрөх (сэтгэл)",
+  "meaning_mn": "давалгаалан цалгих, хүчтэй хөөрсөн",
   "example_zh": "听到这个消息，他心情澎湃。",
   "example_pinyin": "tīng dào zhè ge xiāo xī ， tā xīn qíng pēng pài 。",
   "example_mn": "Энэ мэдээг сонсоод тэр сэтгэл хөөрлөө.",
@@ -198195,7 +198195,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "inflation",
-  "meaning_mn": "инфляц; мөнгөний хөөрөгдөл (үнэ ерөнхийдөө өсөх)",
+  "meaning_mn": "инфляц, мөнгөний ханш унах",
   "example_zh": "通货膨胀让物价越来越高。",
   "example_pinyin": "tōng huò péng zhàng ràng wù jià yuè lái yuè gāo 。",
   "example_mn": "Инфляцаас болж үнэ улам өсөж байна.",
@@ -199665,7 +199665,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "see 拔苗助長|拔苗助长[ba2 miao2 zhu4 zhang3]",
-  "meaning_mn": "соёог татаж өсгөх гэж гэмтээх — хэт яарч хэрэг бутруулах",
+  "meaning_mn": "яарч бүтээхээр гэмтээх, хэт яарах",
   "example_zh": "教育孩子不能揠苗助长。",
   "example_pinyin": "jiào yù hái zi bù néng yà miáo zhù zhǎng 。",
   "example_mn": "Хүүхэд хүмүүжүүлэхдээ хэт яараад болохгүй.",
