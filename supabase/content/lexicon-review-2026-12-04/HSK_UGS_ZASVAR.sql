@@ -3322,3 +3322,6 @@ from (values
 ('走向','zǒu xiàng','чиглэл, хандлага; рүү чиглэх, рүү алхах')
 ) as v(zh, py, mn) where h.simplified = v.zh and h.pinyin = v.py;
 commit;
+
+update public.hsk_words set meaning_mn='хойтон жил; нөгөө жил (ирэх жилийн дараах жил)' where simplified='后年';
+update public.dictionary_lexicon set meaning_mn='хойтон жил; нөгөө жил (ирэх жилийн дараах жил)' where simplified='后年';
