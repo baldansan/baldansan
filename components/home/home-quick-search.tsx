@@ -184,6 +184,11 @@ export function HomeQuickSearch() {
                     ? (word.meaning_en ?? word.meaning_mn ?? "")
                     : (word.meaning_mn ?? word.meaning_en ?? "")}
                 </span>
+                {locale !== "zh" && word.meaning_mn && word.meaning_en ? (
+                  <span className="block truncate text-[11px] text-[var(--app-muted)]" lang="en" translate="no">
+                    {word.meaning_en}
+                  </span>
+                ) : null}
               </span>
               {word.hsk_level != null ? (
                 <span className="shrink-0 rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-600">

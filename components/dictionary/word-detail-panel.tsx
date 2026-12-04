@@ -110,12 +110,15 @@ export function WordDetailPanel({
         ) : null}
       </div>
       {!richSenses ? (
-        <>
-          <p className="mt-3 text-base font-semibold text-[var(--app-text)]">{meaning}</p>
-          {word.meaning_mn && word.meaning_en ? (
-            <p className="mt-0.5 text-xs text-[var(--app-muted)]">{word.meaning_en}</p>
-          ) : null}
-        </>
+        <p className="mt-3 text-base font-semibold text-[var(--app-text)]">{meaning}</p>
+      ) : null}
+      {word.meaning_mn && word.meaning_en ? (
+        <p className={`${richSenses ? "mt-3" : "mt-1"} text-sm text-[var(--app-muted)]`} lang="en">
+          <span className="mr-1.5 rounded bg-slate-100 px-1 py-px align-[1px] text-[10px] font-bold tracking-wide text-slate-500">
+            EN
+          </span>
+          {word.meaning_en}
+        </p>
       ) : null}
       {word.id > 0 ? <WordSenses wordId={word.id} onLoaded={setRichSenses} /> : null}
 

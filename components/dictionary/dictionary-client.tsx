@@ -151,11 +151,23 @@ function ResultRow({
             </span>
           </span>
           <span
-            className={`mt-0.5 block text-sm text-[var(--app-muted)]${open ? "" : " bs-dict-clamp"}`}
+            className={`mt-0.5 block text-sm text-[var(--app-text)]${open ? "" : " bs-dict-clamp"}`}
             translate="no"
           >
             {meaning}
           </span>
+          {word.meaning_mn && word.meaning_en ? (
+            <span
+              className={`mt-0.5 block text-[13px] text-[var(--app-muted)]${open ? "" : " bs-dict-clamp"}`}
+              translate="no"
+              lang="en"
+            >
+              <span className="mr-1.5 rounded bg-slate-100 px-1 py-px align-[1px] text-[9px] font-bold tracking-wide text-slate-500">
+                EN
+              </span>
+              {word.meaning_en}
+            </span>
+          ) : null}
           <span className="mt-1 flex flex-wrap items-center gap-1.5">
             {badge ? (
               <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700 ring-1 ring-emerald-200">
@@ -189,11 +201,6 @@ function ResultRow({
 
       {open && !onSelect ? (
         <div className="border-t border-[var(--app-border)] px-4 py-3">
-          {word.meaning_mn && word.meaning_en && !richSenses ? (
-            <p className="mb-2 text-xs text-[var(--app-muted)]" translate="no">
-              {word.meaning_en}
-            </p>
-          ) : null}
           {word.id > 0 ? <WordSenses wordId={word.id} onLoaded={setRichSenses} /> : null}
           {hasExample && !richSenses ? (
           <div className="flex items-start gap-2">
