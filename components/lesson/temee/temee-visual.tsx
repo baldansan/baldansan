@@ -135,6 +135,30 @@ export function TemeeVisualView({ visual, onPlay }: { visual: TemeeVisual; onPla
           ))}
         </div>
       );
+    case "formula":
+      return (
+        <div className="tm-v tm-v-formula" translate="no">
+          <p className="tm-formula">{visual.zh}</p>
+          {visual.read ? <p className="tm-formula-read">{visual.read}</p> : null}
+          {visual.mn ? <p className="tm-v-mn">{visual.mn}</p> : null}
+          {visual.note ? <p className="tm-v-note">{visual.note}</p> : null}
+        </div>
+      );
+    case "term":
+      return (
+        <div className="tm-v tm-v-term" translate="no">
+          <p className="tm-v-py">{visual.py}</p>
+          <p className={`tm-term-zh${visual.zh.length > 5 ? " tm-term-zh--long" : ""}`}>{visual.zh}</p>
+          <p className="tm-v-mn">{visual.mn}</p>
+          {visual.en ? <p className="tm-term-en">{visual.en}</p> : null}
+          {visual.ex_zh ? (
+            <div className="tm-term-ex">
+              <p className="tm-term-ex-zh">{visual.ex_zh}</p>
+              {visual.ex_mn ? <p className="tm-term-ex-mn">{visual.ex_mn}</p> : null}
+            </div>
+          ) : null}
+        </div>
+      );
     case "image":
       return (
         <div className="tm-v tm-v-img">

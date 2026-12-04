@@ -48,6 +48,18 @@ export type TemeeVisual =
       lines: { who: string; zh: string; py: string; mn: string }[];
     }
   | { kind: "image"; src: string; alt: string }
+  /** Томьёо, тэгшитгэл (CSCA математик, физик, хими) — дунд зэргийн хэмжээтэй. */
+  | { kind: "formula"; zh: string; read?: string; mn?: string; note?: string }
+  /** Нэр томьёоны карт: хятад + пиньинь + монгол + англи, бодлогод гардаг жишээтэй. */
+  | {
+      kind: "term";
+      zh: string;
+      py: string;
+      mn: string;
+      en?: string;
+      ex_zh?: string;
+      ex_mn?: string;
+    }
   | { kind: "pose"; pose: TemeePose }
   | { kind: "grid"; items: { label: string; sub?: string; src?: TemeeAudioRef[] }[] }
   | {

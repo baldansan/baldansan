@@ -145,3 +145,13 @@
   font-family:var(--bs-ui);font-size:17px;font-weight:900}
 .tm-nav-next:disabled{opacity:.4;cursor:default}
 .tm-nav-hint{margin:8px 2px 0;text-align:center;font-size:12.5px;font-weight:700;color:var(--bs-muted)}
+
+/* CSCA: томьёо ба нэр томьёоны карт */
+.tm-formula{margin:2px 0 0;font-family:"Times New Roman",Georgia,serif;font-size:30px;font-weight:700;line-height:1.3;color:var(--bs-ink);word-break:break-word}
+.tm-formula-read{margin:8px 0 0;font-family:var(--bs-zh),var(--bs-ui);font-size:17px;font-weight:700;color:var(--bs-muted)}
+.tm-term-zh{margin:0;font-family:var(--bs-zh);font-size:44px;font-weight:900;line-height:1.15;color:var(--bs-ink)}
+.tm-term-en{margin:2px 0 0;font-size:14px;font-weight:700;color:var(--bs-muted)}
+.tm-term-ex{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--bs-card);text-align:left}
+.tm-term-ex-zh{margin:0;font-family:var(--bs-zh),var(--bs-ui);font-size:17px;font-weight:700;color:var(--bs-ink)}
+.tm-term-ex-mn{margin:4px 0 0;font-size:14px;font-weight:700;color:var(--bs-muted)}
+.tm-term-zh--long{font-size:28px}

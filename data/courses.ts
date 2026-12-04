@@ -14,6 +14,17 @@ export const courses: Course[] = [
     href: "/courses/helzui-suuri",
   },
   {
+    id: "csca",
+    title: "CSCA бэлтгэл",
+    level: "Хятадад элсэх шалгалт",
+    description:
+      "Математик, физик, химийн асуултыг хятадаар уншиж сурах — Тэмээ багшийн хичээл, асуулт уншигч.",
+    lessons: 5,
+    vocabulary: 0,
+    status: "available",
+    href: "/csca",
+  },
+  {
     id: "taobao",
     title: "Taobao Chinese",
     level: "Practical",
