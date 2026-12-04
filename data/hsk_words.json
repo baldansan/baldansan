@@ -15600,7 +15600,7 @@
    3
   ],
   "meaning_en": "to feel sad; to feel unwell; (of life) to be difficult",
-  "meaning_mn": "гунигтай, сэтгэл зовох",
+  "meaning_mn": "сэтгэл зовох, гуних; (амьдрал) хүнд",
   "example_zh": "听到这个消息我很难过。",
   "example_pinyin": "tīng dào zhè gè xiāo xī wǒ hěn nán guò 。",
   "example_mn": "Энэ мэдээг сонсоод дотор минь их муухай байна.",
@@ -16202,7 +16202,7 @@
    3
   ],
   "meaning_en": "father's younger brother; uncle; Taiwan pr. [shú shu]",
-  "meaning_mn": "авга ах (аавын дүү)",
+  "meaning_mn": "авга ах (аавын дүү); ах аа (хүүхэд танихгүй эрэгтэйг дуудах)",
   "example_zh": "这是我叔叔。",
   "example_pinyin": "zhè shì wǒ shū shū 。",
   "example_mn": "Энэ манай авга ах.",
@@ -25413,10 +25413,10 @@
    4
   ],
   "meaning_en": "have no choice or option but to; cannot but; have to",
-  "meaning_mn": "заавал, аргагүй",
+  "meaning_mn": "… -хаас өөр аргагүй, арга буюу",
   "example_zh": "我不得不离开。",
   "example_pinyin": "wǒ bù dé bù lí kāi 。",
-  "example_mn": "Би аргагүй явахаас өөр аргагүй."
+  "example_mn": "Би явахаас өөр аргагүй."
  },
  {
   "simplified": "取得",
@@ -28907,10 +28907,10 @@
    4
   ],
   "meaning_en": "to regret; to feel remorse",
-  "meaning_mn": "харамсах",
+  "meaning_mn": "гэмших, харамсах",
   "example_zh": "我后悔没听他的话。",
   "example_pinyin": "wǒ hòu huǐ méi tīng tā de huà 。",
-  "example_mn": "Би түүний үгийг сонсоогүйдээ харамсаж байна."
+  "example_mn": "Би түүний үгийг сонсоогүйдээ гэмшиж байна."
  },
  {
   "simplified": "举办",
@@ -28949,10 +28949,10 @@
    4
   ],
   "meaning_en": "to move (sb); to touch (sb emotionally); moving",
-  "meaning_mn": "сэтгэл хөдлөх, сэтгэл хөдөлгөх",
+  "meaning_mn": "сэтгэл хөдлөх, уярах",
   "example_zh": "他的话让我很感动。",
   "example_pinyin": "tā de huà ràng wǒ hěn gǎn dòng 。",
-  "example_mn": "Түүний үг намайг их сэтгэл хөдөлгөв."
+  "example_mn": "Түүний үгэнд миний сэтгэл их хөдөлсөн."
  },
  {
   "simplified": "提到",
@@ -30924,10 +30924,10 @@
    4
   ],
   "meaning_en": "to feel unwell; to suffer pain; to be difficult to bear",
-  "meaning_mn": "эвгүй, тав тухгүй",
+  "meaning_mn": "бие эвгүй, тэсэж ядах; сэтгэл зовох",
   "example_zh": "我今天很难受。",
   "example_pinyin": "wǒ jīn tiān hěn nán shòu 。",
-  "example_mn": "Өнөөдөр би тав тухгүй байна."
+  "example_mn": "Өнөөдөр бие минь эвгүй байна."
  },
  {
   "simplified": "基本上",
@@ -32398,7 +32398,7 @@
    4
   ],
   "meaning_en": "to envy; to admire",
-  "meaning_mn": "атаархах, бахдах",
+  "meaning_mn": "бахдах, атаархах (сайнаар)",
   "example_zh": "我很羡慕你。",
   "example_pinyin": "wǒ hěn xiàn mù nǐ 。",
   "example_mn": "Би чамд их атаархаж байна."
@@ -33530,7 +33530,7 @@
   "meaning_mn": "амжихгүй",
   "example_zh": "已经来不及了。",
   "example_pinyin": "yǐ jīng lái bù jí le 。",
-  "example_mn": "Аль хэдийн амжихгүй болсон."
+  "example_mn": "Одоо амжихгүй боллоо."
  },
  {
   "simplified": "普遍",
@@ -55419,7 +55419,7 @@
    5
   ],
   "meaning_en": "can't say for sure; maybe",
-  "meaning_mn": "магадгүй, мэдэгдэхгүй",
+  "meaning_mn": "магадгүй, … ч байж мэднэ",
   "example_zh": "说不定他会来。",
   "example_pinyin": "shuō bù dìng tā huì lái 。",
   "example_mn": "Магадгүй тэр ирж ч мэднэ."
@@ -58359,10 +58359,10 @@
    5
   ],
   "meaning_en": "amazing; terrific; extraordinary",
-  "meaning_mn": "гайхалтай, гарамгай",
+  "meaning_mn": "мундаг, гарамгай, ер бус",
   "example_zh": "他真了不起！",
   "example_pinyin": "tā zhēn le bù qǐ ！",
-  "example_mn": "Тэр үнэхээр гайхалтай!"
+  "example_mn": "Тэр үнэхээр мундаг!"
  },
  {
   "simplified": "停留",
@@ -58468,7 +58468,7 @@
   "hsk_level": "5",
   "hsk_old": [],
   "meaning_en": "(coll.) mother's mother; maternal grandmother",
-  "meaning_mn": "эмээ (ээжийн ээж)",
+  "meaning_mn": "нагац эмээ (ээжийн ээж)",
   "example_zh": "我去看外婆。",
   "example_pinyin": "wǒ qù kàn wài pó 。",
   "example_mn": "Би эмээгээ үзэхээр явна."
@@ -62059,10 +62059,10 @@
    5
   ],
   "meaning_en": "desperately serious; disastrous; extremely",
-  "meaning_mn": "аймар (хэтэрхий)",
+  "meaning_mn": "сүрхий, жигтэйхэн (…得不得了); болохоо байх, аюултай",
   "example_zh": "他高兴得不得了。",
   "example_pinyin": "tā gāo xīng dé bù dé le 。",
-  "example_mn": "Тэр аймаар их баярлав."
+  "example_mn": "Тэр баярласан гэж жигтэйхэн."
  },
  {
   "simplified": "标题",
@@ -62625,10 +62625,10 @@
    5
   ],
   "meaning_en": "to hate to do sth; to hate to part with; to begrudge",
-  "meaning_mn": "харамсах, орхиж эс чадах",
+  "meaning_mn": "харамлах; салж ядах, хайрлах",
   "example_zh": "我舍不得离开。",
   "example_pinyin": "wǒ shě bù dé lí kāi 。",
-  "example_mn": "Би явахдаа харамсаж байна."
+  "example_mn": "Би эндээс салж ядаж байна."
  },
  {
   "simplified": "大爷",
@@ -63727,7 +63727,7 @@
   "hsk_level": "5",
   "hsk_old": [],
   "meaning_en": "(coll.) mother's father; maternal grandfather",
-  "meaning_mn": "өвөө (ээжийн аав)",
+  "meaning_mn": "нагац өвөө (ээжийн аав)",
   "example_zh": "我外公八十岁了。",
   "example_pinyin": "wǒ wài gōng bā shí suì le 。",
   "example_mn": "Манай өвөө наян настай."
@@ -64605,7 +64605,7 @@
    5
   ],
   "meaning_en": "(coll.) mother's mother; maternal grandmother",
-  "meaning_mn": "эмээ (ээжийн ээж)",
+  "meaning_mn": "нагац эмээ (ээжийн ээж)",
   "example_zh": "我去看姥姥。",
   "example_pinyin": "wǒ qù kàn lǎo lǎo 。",
   "example_mn": "Би эмээгээ үзэхээр явна."
@@ -83237,7 +83237,7 @@
    5
   ],
   "meaning_en": "to admire",
-  "meaning_mn": "биширэх, хүндлэх",
+  "meaning_mn": "бишрэх",
   "example_zh": "我很佩服他。",
   "example_pinyin": "wǒ hěn pèi fú tā 。",
   "example_mn": "Би түүнийг их биширдэг."
@@ -86612,10 +86612,10 @@
   "hsk_level": "6",
   "hsk_old": [],
   "meaning_en": "unlikely to go so far as to; not as bad as",
-  "meaning_mn": "-тал хүрэхгүй, тийм ч ... биш",
+  "meaning_mn": "тэгтлээ … -хгүй, -мааргүй",
   "example_zh": "他不至于这么做。",
   "example_pinyin": "tā bù zhì yú zhè me zuò 。",
-  "example_mn": "Тэр тийм ч хол явахгүй."
+  "example_mn": "Тэр тэгтлээ ингэхгүй байлгүй."
  },
  {
   "simplified": "同类",
@@ -91388,7 +91388,7 @@
    5
   ],
   "meaning_en": "to feel wronged; to cause sb to feel wronged; grievance",
-  "meaning_mn": "гомдох, гомдол",
+  "meaning_mn": "гомдох, гомдол; хилсдэх, хилсдүүлэх",
   "example_zh": "他受了委屈。",
   "example_pinyin": "tā shòu le wěi qū 。",
   "example_mn": "Тэр гомдсон."
@@ -92250,7 +92250,7 @@
   "hsk_level": "6",
   "hsk_old": [],
   "meaning_en": "mother's sister; aunt",
-  "meaning_mn": "нагац эгч, авга эгч (ээжийн дүү)",
+  "meaning_mn": "нагац эгч (ээжийн эгч, дүү)",
   "example_zh": "我姨住在北京。",
   "example_pinyin": "wǒ yí zhù zài běi jīng 。",
   "example_mn": "Манай нагац эгч Бээжинд амьдардаг."
@@ -93938,10 +93938,10 @@
    6
   ],
   "meaning_en": "daughter-in-law; wife (of a younger man); young married woman",
-  "meaning_mn": "бэр, гэргий",
+  "meaning_mn": "эхнэр; бэр (хүүгийн эхнэр)",
   "example_zh": "他的媳妇很贤惠。",
   "example_pinyin": "tā de xí fù hěn xián huì 。",
-  "example_mn": "Түүний бэр буянтай."
+  "example_mn": "Түүний эхнэр ажилсаг, сайхан сэтгэлтэй."
  },
  {
   "simplified": "北极",
@@ -95074,7 +95074,7 @@
   "meaning_mn": "нягт, тогтуун; санаа амар",
   "example_zh": "他工作很踏实。",
   "example_pinyin": "tā gōng zuò hěn tà shí 。",
-  "example_mn": "Тэр найдвартай ажилладаг."
+  "example_mn": "Тэр нягт нямбай ажилладаг."
  },
  {
   "simplified": "学问",
@@ -95454,7 +95454,7 @@
    5
   ],
   "meaning_en": "to look down upon; to despise",
-  "meaning_mn": "үл тоомсорлох, дорд үзэх",
+  "meaning_mn": "басах, дорд үзэх",
   "example_zh": "别看不起别人。",
   "example_pinyin": "bié kàn bù qǐ bié rén 。",
   "example_mn": "Бусдыг бүү дорд үз."
@@ -118248,7 +118248,7 @@
    5
   ],
   "meaning_en": "no wonder!; so that's why!",
-  "meaning_mn": "гайхах юмгүй, тийм учраас",
+  "meaning_mn": "тэгээд л тэр, гайхах юмгүй; буруутгах аргагүй",
   "example_zh": "怪不得他不来，他病了。",
   "example_pinyin": "guài bù dé tā bù lái ， tā bìng le 。",
   "example_mn": "Тийм учраас тэр ирээгүй юм, өвчтэй байжээ."
@@ -120648,10 +120648,10 @@
    6
   ],
   "meaning_en": "at worst; if worst comes to worst; (usu. in the negative) serious; alarming",
-  "meaning_mn": "хамгийн ихдээ, тэгээд ч",
+  "meaning_mn": "ахадвал, дээд тал нь; (没什么大不了 — ноцтой юм биш)",
   "example_zh": "大不了重新开始。",
   "example_pinyin": "dà bù le zhòng xīn kāi shǐ 。",
-  "example_mn": "Хамгийн ихдээ дахин эхэлнэ."
+  "example_mn": "Ахадвал дахиад эхэлнэ биз."
  },
  {
   "simplified": "裂缝",
@@ -137035,10 +137035,10 @@
    6
   ],
   "meaning_en": "wishing one could do sth; to hate to be unable; itching to do sth",
-  "meaning_mn": "-маар санах, тэсэн ядах",
+  "meaning_mn": "-чихмаар санагдах, … юм сан гэж бодох",
   "example_zh": "他恨不得马上回家。",
   "example_pinyin": "tā hèn bù dé mǎ shàng huí jiā 。",
-  "example_mn": "Тэр одоо л гэртээ харимаар санав."
+  "example_mn": "Тэр одоохон гэртээ харьчихмаар санагдав."
  },
  {
   "simplified": "亲热",
@@ -151728,10 +151728,10 @@
    6
   ],
   "meaning_en": "(coll.) older brother's wife; sister-in-law",
-  "meaning_mn": "бэр, эгч (ахын эхнэр)",
+  "meaning_mn": "бэргэн (ахын эхнэр)",
   "example_zh": "他嫂子很贤惠。",
   "example_pinyin": "tā sǎo zi hěn xián huì 。",
-  "example_mn": "Түүний бэр буянтай."
+  "example_mn": "Түүний бэргэн ажилсаг, сайхан сэтгэлтэй."
  },
  {
   "simplified": "胸膛",
@@ -160931,10 +160931,10 @@
    5
   ],
   "meaning_en": "not necessarily; not likely",
-  "meaning_mn": "заавал ... биш",
+  "meaning_mn": "… гэхэд хэцүү, юу л бол; заавал … биш",
   "example_zh": "他不见得会来。",
   "example_pinyin": "tā bù jiàn dé huì lái 。",
-  "example_mn": "Тэр заавал ирэхгүй байж магадгүй."
+  "example_mn": "Тэр ирэх нь юу л бол."
  },
  {
   "simplified": "不解",
@@ -160999,7 +160999,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "not to let sb down; to treat sb fairly; be worthy of",
-  "meaning_mn": "нэрэндээ хүрэх, ичихгүй",
+  "meaning_mn": "гомдоохгүй, хөсөрдүүлэхгүй; (мөс чанартаа) ичихгүй",
   "example_zh": "我对得起自己的良心。",
   "example_pinyin": "wǒ duì dé qǐ zì jǐ de liáng xīn 。",
   "example_mn": "Би мөс чанартаа ичихгүй."
@@ -169850,7 +169850,7 @@
    6
   ],
   "meaning_en": "can't help; cannot but",
-  "meaning_mn": "эрхгүй, аргагүй",
+  "meaning_mn": "өөрийн эрхгүй, тэсэлгүй",
   "example_zh": "看到这一幕，我不由得笑了。",
   "example_pinyin": "kàn dào zhè yī mù ， wǒ bù yóu dé xiào le 。",
   "example_mn": "Энэ үзэгдлийг хараад би эрхгүй инээв."
@@ -172271,10 +172271,10 @@
    6
   ],
   "meaning_en": "(coll.) to be eager for; to long for; to look forward to",
-  "meaning_mn": "тэсэн ядан хүсэх",
+  "meaning_mn": "… -аасай гэж тэсэн ядах",
   "example_zh": "他巴不得马上回家。",
   "example_pinyin": "tā bā bù dé mǎ shàng huí jiā 。",
-  "example_mn": "Тэр гэртээ шууд харимаар тэсэн ядав."
+  "example_mn": "Тэр даруйхан гэртээ харихсан гэж тэсэн ядаж байна."
  },
  {
   "simplified": "宝库",
@@ -175660,7 +175660,7 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "father's elder brother; uncle",
-  "meaning_mn": "авга ах",
+  "meaning_mn": "авга ах (аавын ах); настай эрэгтэйг хүндэтгэн дуудах",
   "example_zh": "他叫我伯伯。",
   "example_pinyin": "tā jiào wǒ bó bó 。",
   "example_mn": "Тэр намайг авга ах гэж дууддаг."
@@ -195480,10 +195480,10 @@
   "hsk_level": "7-9",
   "hsk_old": [],
   "meaning_en": "chubby",
-  "meaning_mn": "махлаг, бүдүүлэг тарган",
+  "meaning_mn": "махлаг, булцгар, булбарай",
   "example_zh": "这个孩子胖乎乎的，很可爱。",
   "example_pinyin": "zhè ge hái zi pàng hū hū de ， hěn kě ài 。",
-  "example_mn": "Энэ хүүхэд махлаг, их өхөөрдөм.",
+  "example_mn": "Энэ хүүхэд булцгар, их өхөөрдөм.",
   "added": "hsk30-2025",
   "mn_status": "draft"
  },
