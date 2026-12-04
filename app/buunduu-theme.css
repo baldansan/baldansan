@@ -2148,3 +2148,7 @@ html[data-theme="dark"] .bs-mtp-draw{color:#cdb8ff}
   body:has(.bs-fdict-btn) .bs-mt-exam-topbar{padding-right:150px}
   body:has(.bs-fdict-btn) .bs-topbar{padding-right:136px}
 }
+
+/* Жинхэнэ горимын шалгалтын үеэр толь бичиг нуугдана (жинхэнэ шалгалтад толь хэрэглэхгүй). */
+body[data-bs-exam-real] .bs-fdict-btn,body[data-bs-exam-real] .bs-fdict,body[data-bs-exam-real] .bs-desknav-search,body[data-bs-exam-real] .bs-desknav-dict{display:none!important}
+@media (max-width:1023px){body[data-bs-exam-real] .bs-fb-report-fab{right:12px}body[data-bs-exam-real] .bs-mt-exam-topbar{padding-right:56px}}

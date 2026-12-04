@@ -156,6 +156,16 @@ export function MockTestExamClient({
 
   const sectionIndex = skills.indexOf(skill);
   const isRealMode = examMode === "real";
+
+  // Жинхэнэ горимд шалгалт явж байх үед толь бичиг (хөвөгч товч, дээд цэсний хайлт) нуугдана.
+  useEffect(() => {
+    const active = isRealMode && (phase === "section_ready" || phase === "exam");
+    if (!active) return;
+    document.body.dataset.bsExamReal = "1";
+    return () => {
+      delete document.body.dataset.bsExamReal;
+    };
+  }, [isRealMode, phase]);
   const isLastSection = sectionIndex >= skills.length - 1;
   const unansweredCount = useMemo(
     () => countUnanswered(skillQuestions, answers),
