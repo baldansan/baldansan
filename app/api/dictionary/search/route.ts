@@ -80,45 +80,271 @@ export async function GET(request: Request) {
       if (error) {
         return Response.json({ error: error.message }, { status: 500 });
       }
-      return Response.json({ query: "", radical, results: data ?? [] });
+      return ok({ query: "", radical, results: data ?? [] });
     }
 
-    const { data, error } = await supabase
-      .from("hsk_words")
-      .select(WORD_SELECT)
-      .or(buildOrFilter(q))
-      .order("frequency", { ascending: true, nullsFirst: false })
-      .limit(MAX_RESULTS);
+    const cjk = HAS_CJK.test(q);
+    const latin = !cjk && !HAS_CYRILLIC.test(q);
+    const cjkCount = cjk ? Array.from(q).filter((c) => HAS_CJK.test(c)).length : 0;
 
-    if (error) {
-      return Response.json({ error: error.message }, { status: 500 });
+    // Өгүүлбэр буулгасан бол (5+ ханз, тэр чигээрээ толинд байхгүй) үгээр задална.
+    if (cjkCount >= 5) {
+      const seg = await segmentSentence(supabase, q);
+      if (seg && seg.length > 0) return ok({ query: q, results: seg.slice(0, MAX_RESULTS), segmented: true });
     }
 
-    const results = data ?? [];
-
-    // Exact matches first (simplified / toneless pinyin / meaning word)
-    const lower = q.toLowerCase();
-    results.sort((a, b) => {
-      const exactA =
-        a.simplified === q || (a.pinyin ?? "").toLowerCase() === lower ? 0 : 1;
-      const exactB =
-        b.simplified === q || (b.pinyin ?? "").toLowerCase() === lower ? 0 : 1;
-      if (exactA !== exactB) return exactA - exactB;
-      return (a.frequency ?? 999999) - (b.frequency ?? 999999);
-    });
-
-    const top = results.slice(0, limit);
-
-    // HSK-д байхгүй үгийг CC-CEDICT лексиконоос нөхнө (id < 0 = лексикон).
-    if (top.length < limit) {
-      const lex = await searchLexicon(supabase, q, limit - top.length, new Set(top.map((w) => w.simplified)));
-      top.push(...lex);
+    // HSK, лексикон, латинаар бичсэн монгол үгийн хайлтыг зэрэг явуулна (хурд).
+    const [hsk, lexAll, mnHsk] = await Promise.all([
+      searchHsk(supabase, q, cjk),
+      searchLexicon(supabase, q, MAX_RESULTS, new Set()),
+      latin ? searchLatinMongolian(supabase, q) : Promise.resolve(null),
+    ]);
+    if (hsk.error) {
+      return Response.json({ error: hsk.error }, { status: 500 });
     }
 
-    return Response.json({ query: q, results: top });
+    const top: Word[] = hsk.rows.slice(0, limit);
+    const have = new Set(top.map((w) => w.simplified));
+    let lex: Word[] = lexAll.filter((w) => !have.has(w.simplified));
+
+    // Лексиконоос (жишээ нь зайгүй пиньинь «nihao»-гоор) олдсон үг HSK-д байвал HSK бичлэгээр солино.
+    if (lex.length > 0) {
+      const names = Array.from(new Set(lex.map((w) => w.simplified))).slice(0, 40);
+      const { data: up } = await supabase.from("hsk_words").select(WORD_SELECT).in("simplified", names);
+      if (up && up.length > 0) {
+        const byName = new Map<string, Word>();
+        for (const r of up as Word[]) if (!byName.has(r.simplified)) byName.set(r.simplified, r);
+        const seen = new Set<string>();
+        lex = lex
+          .map((w) => byName.get(w.simplified) ?? w)
+          .filter((w) => (seen.has(w.simplified + w.id) ? false : (seen.add(w.simplified + w.id), true)));
+        lex = [...lex.filter((w) => w.id > 0), ...lex.filter((w) => w.id < 0)];
+      }
+    }
+
+    let combined: Word[] = [...top, ...lex];
+
+    // Латинаар бичсэн монгол үг («surah» → «сурах»): яг таарсан пиньинь/англи утгын дараа оруулна.
+    // Латинаар бичсэн монгол үг («surah» → «сурах»): яг таарсан пиньинь байхгүй бол эхэнд гаргана.
+    let translit: string | undefined;
+    if (latin) {
+      const lq = q.toLowerCase();
+      const plain = lq.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zü]/g, "");
+      const pinyinExact = combined.filter((w) => {
+        const pp = (w.pinyin ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zü]/g, "");
+        return pp === plain;
+      });
+      const enExact = combined.filter((w) => !pinyinExact.includes(w) && matchRank(w.meaning_en, lq, true) === 0);
+      const rest = combined.filter((w) => !pinyinExact.includes(w) && !enExact.includes(w));
+      let mnWords: Word[] = [];
+      if (mnHsk && mnHsk.words.length > 0) {
+        translit = mnHsk.cyr;
+        mnWords = mnHsk.words;
+        if (mnWords.length < 6) {
+          const more = await lexiconExactMongolian(supabase, mnHsk.cyr, new Set(mnWords.map((w) => w.simplified)));
+          mnWords = [...mnWords, ...more];
+        }
+      }
+      const seen = new Set<number>();
+      combined = [...pinyinExact, ...mnWords, ...enExact, ...rest].filter((w) =>
+        seen.has(w.id) ? false : (seen.add(w.id), true)
+      );
+    }
+
+    // Юу ч олдоогүй ханзан хайлтыг (3–4 ханз) үгээр задалж үзнэ.
+    if (combined.length === 0 && cjkCount >= 2) {
+      const seg = await segmentSentence(supabase, q);
+      if (seg && seg.length > 0) return ok({ query: q, results: seg.slice(0, MAX_RESULTS), segmented: true });
+    }
+
+    return ok({ query: q, results: combined.slice(0, limit), ...(translit ? { translit } : {}) });
   } catch (err) {
     const message = err instanceof Error ? err.message : "Хайлтад алдаа гарлаа";
     return Response.json({ error: message }, { status: 500 });
+  }
+}
+
+type Word = {
+  id: number; simplified: string; traditional: string | null; pinyin: string | null;
+  pos: unknown; radical: string | null; frequency: number | null; hsk_level: unknown; hsk_old: unknown;
+  meaning_en: string | null; meaning_mn: string | null;
+  example_zh: string | null; example_pinyin: string | null; example_mn: string | null;
+  lexicon?: boolean;
+};
+
+type Db = NonNullable<ReturnType<typeof searchClient>>;
+
+/** Толины өгөгдөл ховор өөрчлөгддөг тул ижил хайлтыг CDN дээр 1 цаг хадгална. */
+function ok(body: unknown) {
+  return Response.json(body, {
+    headers: { "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400" },
+  });
+}
+
+/** HSK үгс: ханзан хайлтад үгэнд нь орсон нь жишээ өгүүлбэрт орсноос дээр гарна. */
+async function searchHsk(supabase: Db, q: string, cjk: boolean): Promise<{ rows: Word[]; error: string | null }> {
+  const base = () =>
+    supabase.from("hsk_words").select(WORD_SELECT).order("frequency", { ascending: true, nullsFirst: false });
+  if (!cjk) {
+    const { data, error } = await base().or(buildOrFilter(q)).limit(MAX_RESULTS);
+    if (error) return { rows: [], error: error.message };
+    const rows = (data ?? []) as Word[];
+    const lower = q.toLowerCase();
+    rows.sort((a, b) => {
+      const ea = a.simplified === q || (a.pinyin ?? "").toLowerCase() === lower ? 0 : 1;
+      const eb = b.simplified === q || (b.pinyin ?? "").toLowerCase() === lower ? 0 : 1;
+      if (ea !== eb) return ea - eb;
+      return (a.frequency ?? 999999) - (b.frequency ?? 999999);
+    });
+    return { rows, error: null };
+  }
+  const like = `%${q}%`;
+  const [inWord, inExample] = await Promise.all([
+    base().or(`simplified.ilike.${like},traditional.ilike.${like}`).limit(MAX_RESULTS),
+    base().ilike("example_zh", like).limit(10),
+  ]);
+  if (inWord.error) return { rows: [], error: inWord.error.message };
+  const seen = new Set<number>();
+  const rows: Word[] = [];
+  for (const r of [...((inWord.data ?? []) as Word[]), ...((inExample.data ?? []) as Word[])]) {
+    if (!seen.has(r.id)) { seen.add(r.id); rows.push(r); }
+  }
+  const rank = (w: Word) =>
+    w.simplified === q ? 0 : w.simplified.startsWith(q) ? 1 : w.simplified.includes(q) || (w.traditional ?? "").includes(q) ? 2 : 3;
+  rows.sort((a, b) => rank(a) - rank(b) || (a.frequency ?? 999999) - (b.frequency ?? 999999));
+  return { rows, error: null };
+}
+
+/** Латин үсгээр бичсэн монгол үгийг кирилл рүү буулгана: «surah» → сурах, «uzeh» → үзэх. */
+function latinToCyrillic(raw: string): string[] {
+  const s = raw.toLowerCase().trim();
+  if (s.length < 2 || /[^a-zöü' -]/.test(s)) return [];
+  const build = (front: boolean) => {
+    let t = s.replace(/ö/g, "ө").replace(/ü/g, "ү").replace(/'/g, "ь");
+    const pairs: [RegExp, string][] = [
+      [/sh/g, "ш"], [/ch/g, "ч"], [/ts/g, "ц"], [/kh/g, "х"], [/ya/g, "я"], [/yo/g, "ё"], [/yu/g, front ? "ю" : "ю"],
+      [/ye/g, "е"], [/ii/g, "ий"], [/([aeou])i/g, "$1й"], [/a/g, "а"], [/b/g, "б"], [/v/g, "в"], [/w/g, "в"],
+      [/g/g, "г"], [/d/g, "д"], [/e/g, "э"], [/j/g, "ж"], [/z/g, "з"], [/i/g, "и"], [/y/g, "ы"], [/k/g, "к"],
+      [/l/g, "л"], [/m/g, "м"], [/n/g, "н"], [/o/g, front ? "ө" : "о"], [/p/g, "п"], [/r/g, "р"], [/s/g, "с"],
+      [/t/g, "т"], [/u/g, front ? "ү" : "у"], [/f/g, "ф"], [/h/g, "х"], [/x/g, "х"], [/c/g, "ц"], [/q/g, "к"],
+    ];
+    for (const [re, to] of pairs) t = t.replace(re, to);
+    return t.replace(/([аоуэөүи])э/g, "$1э");
+  };
+  // Эгшиг зохицох ёс: «a» орсон бол эр үг (у, о), «e» орсон бол эм үг (ү, ө); эс бөгөөс хоёуланг нь үзнэ.
+  const forms = /a/.test(s) ? [build(false)] : /e/.test(s) ? [build(true)] : [build(false), build(true)];
+  return Array.from(new Set(forms)).filter((v) => !/[a-z]/.test(v));
+}
+
+function mnSegRank(text: string | null, v: string): number {
+  if (!text) return 9;
+  const t = text.toLowerCase();
+  const segs = t.split(/\s*[;,/]\s*/).map((x) => x.trim()).filter(Boolean);
+  if (segs[0] === v) return 0;
+  if (segs.includes(v)) return 1;
+  const fine = t.split(/\s*[;,/()]\s*/).map((x) => x.trim()).filter(Boolean);
+  if (fine.includes(v)) return 2;
+  if (segs.some((x) => x.startsWith(v + " "))) return 3;
+  return 9;
+}
+
+async function searchLatinMongolian(supabase: Db, q: string): Promise<{ words: Word[]; cyr: string } | null> {
+  const variants = latinToCyrillic(q);
+  if (variants.length === 0) return null;
+  const runs = await Promise.all(
+    variants.map(async (v) => {
+      const { data } = await supabase.from("hsk_words").select(WORD_SELECT).ilike("meaning_mn", `%${v}%`)
+        .order("frequency", { ascending: true, nullsFirst: false }).limit(60);
+      const words = ((data ?? []) as Word[])
+        .filter((w) => mnSegRank(w.meaning_mn, v) <= 3)
+        .sort((a, b) => mnSegRank(a.meaning_mn, v) - mnSegRank(b.meaning_mn, v));
+      return { words: words.slice(0, 12), cyr: v };
+    })
+  );
+  runs.sort((a, b) => b.words.length - a.words.length);
+  return runs[0] && runs[0].words.length > 0 ? runs[0] : null;
+}
+
+/** Лексиконоос утга нь яг энэ монгол үгээр эхэлсэн/тэнцсэн бичлэгүүд (цөөн загвар — хурдан). */
+async function lexiconExactMongolian(supabase: Db, v: string, skip: Set<string>): Promise<Word[]> {
+  try {
+    const filter = [`${v}`, `${v}; %`].map((pat) => `meaning_mn.ilike."${pat}"`).join(",");
+    const { data } = await supabase.from("dictionary_lexicon").select(LEX_SELECT).or(filter).limit(20);
+    return ((data ?? []) as unknown as LexRow[])
+      .sort((a, b) => (a.kind === "word" ? 0 : 1) - (b.kind === "word" ? 0 : 1) || a.simplified.length - b.simplified.length)
+      .map(lexToWord)
+      .filter((w) => !skip.has(w.simplified))
+      .slice(0, 8);
+  } catch {
+    return [];
+  }
+}
+
+function lexToWord(r: LexRow): Word {
+  return {
+    id: -r.id, simplified: r.simplified, traditional: r.traditional, pinyin: r.pinyin,
+    pos: null, radical: null, frequency: null, hsk_level: null, hsk_old: null,
+    meaning_en: r.english, meaning_mn: r.meaning_mn,
+    example_zh: null, example_pinyin: null, example_mn: null, lexicon: true,
+  };
+}
+
+/** Өгүүлбэрийг толинд байгаа хамгийн урт үгээр нь зүүнээс баруун тийш задална. */
+async function segmentSentence(supabase: Db, q: string): Promise<Word[] | null> {
+  const chars = Array.from(q).slice(0, 40);
+  const MAXW = 4;
+  const subs = new Set<string>();
+  for (let i = 0; i < chars.length; i++) {
+    for (let n = 1; n <= MAXW && i + n <= chars.length; n++) {
+      const sub = chars.slice(i, i + n).join("");
+      if (Array.from(sub).every((c) => HAS_CJK.test(c))) subs.add(sub);
+    }
+  }
+  const whole = chars.join("");
+  if (chars.length <= 8) subs.add(whole);
+  const list = Array.from(subs);
+  if (list.length === 0) return null;
+  const chunks: string[][] = [];
+  for (let i = 0; i < list.length; i += 80) chunks.push(list.slice(i, i + 80));
+  try {
+    const parts = await Promise.all(
+      chunks.flatMap((c) => [
+        supabase.from("hsk_words").select(WORD_SELECT).in("simplified", c).limit(400),
+        supabase.from("dictionary_lexicon").select(LEX_SELECT).in("simplified", c).limit(800),
+      ])
+    );
+    const dict = new Map<string, Word>();
+    parts.forEach((part, idx) => {
+      if (idx % 2 === 0) {
+        for (const r of (part.data ?? []) as unknown as Word[]) if (!dict.has(r.simplified) || (dict.get(r.simplified)!.id < 0)) dict.set(r.simplified, r);
+      }
+    });
+    parts.forEach((part, idx) => {
+      if (idx % 2 === 1) {
+        const rows = ((part.data ?? []) as unknown as LexRow[]).slice().sort(
+          (a, b) => (a.kind === "word" ? 0 : 1) - (b.kind === "word" ? 0 : 1) || (a.meaning_mn ? 0 : 1) - (b.meaning_mn ? 0 : 1)
+        );
+        for (const r of rows) if (!dict.has(r.simplified)) dict.set(r.simplified, lexToWord(r));
+      }
+    });
+    // Тэр чигээрээ үг бол задлахгүй — энгийн хайлт руу буцна.
+    if (dict.has(whole) && Array.from(whole).every((c) => HAS_CJK.test(c))) return null;
+    const out: Word[] = [];
+    const seen = new Set<string>();
+    let i = 0;
+    while (i < chars.length) {
+      let hit: Word | null = null;
+      let len = 1;
+      for (let n = Math.min(MAXW, chars.length - i); n >= 1; n--) {
+        const w = dict.get(chars.slice(i, i + n).join(""));
+        if (w) { hit = w; len = n; break; }
+      }
+      if (hit && !seen.has(hit.simplified)) { seen.add(hit.simplified); out.push(hit); }
+      i += len;
+    }
+    return out.length >= 2 ? out : null;
+  } catch {
+    return null;
   }
 }
 
@@ -143,12 +369,7 @@ function matchRank(text: string | null, q: string, plainEn: boolean): number {
   return 3;
 }
 
-async function searchLexicon(
-  supabase: NonNullable<ReturnType<typeof searchClient>>,
-  q: string,
-  room: number,
-  skip: Set<string>
-) {
+async function searchLexicon(supabase: Db, q: string, room: number, skip: Set<string>): Promise<Word[]> {
   try {
     const lq = q.toLowerCase();
     const col = () => supabase.from("dictionary_lexicon").select(LEX_SELECT);
@@ -213,23 +434,7 @@ async function searchLexicon(
     return rows
       .filter((r) => !skip.has(r.simplified))
       .slice(0, room)
-      .map((r) => ({
-        id: -r.id,
-        simplified: r.simplified,
-        traditional: r.traditional,
-        pinyin: r.pinyin,
-        pos: null,
-        radical: null,
-        frequency: null,
-        hsk_level: null,
-        hsk_old: null,
-        meaning_en: r.english,
-        meaning_mn: r.meaning_mn,
-        example_zh: null,
-        example_pinyin: null,
-        example_mn: null,
-        lexicon: true,
-      }));
+      .map(lexToWord);
   } catch {
     return [];
   }

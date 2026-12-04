@@ -135,30 +135,45 @@ function ResultRow({
               setOpen((v) => !v);
             }
           }}
-          className="min-w-0 flex-1 px-4 py-3 text-left"
+          className="min-w-0 flex-1 px-3.5 py-2.5 text-left"
           aria-current={selected ? "true" : undefined}
           aria-expanded={onSelect ? undefined : open}
         >
-          <span className="flex flex-wrap items-baseline gap-x-2">
-            <span className="hanzi text-2xl font-bold text-[var(--app-text)]">
+          <span className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+            <span className="hanzi text-xl font-bold leading-7 text-[var(--app-text)]">
               {word.simplified}
             </span>
             {showTraditional ? (
-              <span className="hanzi text-sm text-slate-400">{word.traditional}</span>
+              <span className="hanzi text-xs text-slate-400">{word.traditional}</span>
             ) : null}
             <span className="text-sm font-semibold text-emerald-700">
               {word.pinyin}
             </span>
+            {badge ? (
+              <span className="rounded-full bg-emerald-50 px-1.5 py-px text-[10px] font-bold text-emerald-700 ring-1 ring-emerald-200">
+                {badge}
+              </span>
+            ) : null}
+            {posChipLabelMn(word.pos) ? (
+              <span className="rounded-full bg-slate-50 px-1.5 py-px text-[10px] font-semibold text-slate-500 ring-1 ring-slate-200">
+                {posChipLabelMn(word.pos)}
+              </span>
+            ) : null}
+            {!onSelect ? (
+              <span className="text-[10px] text-slate-400" aria-label={tr(locale, open ? "хаах" : "дэлгэрэнгүй")}>
+                {open ? "▴" : "▾"}
+              </span>
+            ) : null}
           </span>
           <span
-            className={`mt-0.5 block text-sm text-[var(--app-text)]${open ? "" : " bs-dict-clamp"}`}
+            className={`mt-0.5 block text-sm leading-5 text-[var(--app-text)]${open ? "" : " bs-dict-clamp1"}`}
             translate="no"
           >
             {meaning}
           </span>
           {word.meaning_mn && word.meaning_en ? (
             <span
-              className={`mt-0.5 block text-[13px] text-[var(--app-muted)]${open ? "" : " bs-dict-clamp"}`}
+              className={`block text-[12.5px] leading-[18px] text-[var(--app-muted)]${open ? "" : " bs-dict-clamp1"}`}
               translate="no"
               lang="en"
             >
@@ -168,25 +183,8 @@ function ResultRow({
               {word.meaning_en}
             </span>
           ) : null}
-          <span className="mt-1 flex flex-wrap items-center gap-1.5">
-            {badge ? (
-              <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700 ring-1 ring-emerald-200">
-                {badge}
-              </span>
-            ) : null}
-            {posChipLabelMn(word.pos) ? (
-              <span className="rounded-full bg-slate-50 px-2 py-0.5 text-[10px] font-semibold text-slate-500 ring-1 ring-slate-200">
-                {posChipLabelMn(word.pos)}
-              </span>
-            ) : null}
-            {!onSelect ? (
-              <span className="text-[10px] text-slate-400">
-                {tr(locale, open ? "хаах ▴" : "дэлгэрэнгүй ▾")}
-              </span>
-            ) : null}
-          </span>
         </button>
-        <div className="flex shrink-0 items-center gap-1.5 pt-3">
+        <div className="flex shrink-0 items-center gap-1.5 pt-2.5">
           <SpeakerButton
             text={word.simplified}
             lang="zh-CN"
@@ -251,6 +249,7 @@ export function DictionaryClient({ embedded = false }: { embedded?: boolean } = 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [searched, setSearched] = useState(false);
+  const [note, setNote] = useState<{ segmented?: boolean; translit?: string }>({});
   const [drawOpen, setDrawOpen] = useState(false);
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const desktop = useIsDesktop();
@@ -387,16 +386,20 @@ export function DictionaryClient({ embedded = false }: { embedded?: boolean } = 
 
     setLoading(true);
     const requestId = ++requestIdRef.current;
+    // Шинэ үсэг дарахад өмнөх хүсэлтийг цуцална — хуучин хариу хожуу ирж харагдахгүй.
+    const controller = new AbortController();
     const timer = window.setTimeout(async () => {
       try {
         const url =
           q.length >= 1
             ? `/api/dictionary/search?q=${encodeURIComponent(q)}`
             : `/api/dictionary/search?radical=${encodeURIComponent(radical ?? "")}`;
-        const res = await fetch(url);
+        const res = await fetch(url, { signal: controller.signal });
         const payload = (await res.json()) as {
           results?: DictionaryWord[];
           error?: string;
+          segmented?: boolean;
+          translit?: string;
         };
         if (requestId !== requestIdRef.current) return;
         if (!res.ok || payload.error) {
@@ -405,10 +408,11 @@ export function DictionaryClient({ embedded = false }: { embedded?: boolean } = 
         } else {
           setError(null);
           setResults(payload.results ?? []);
+          setNote({ segmented: payload.segmented, translit: payload.translit });
         }
         setSearched(true);
       } catch {
-        if (requestId !== requestIdRef.current) return;
+        if (requestId !== requestIdRef.current || controller.signal.aborted) return;
         setError("Сүлжээний алдаа — дахин оролдоно уу");
         setResults([]);
         setSearched(true);
@@ -417,7 +421,10 @@ export function DictionaryClient({ embedded = false }: { embedded?: boolean } = 
       }
     }, SEARCH_DEBOUNCE_MS);
 
-    return () => window.clearTimeout(timer);
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
   }, [query, radical]);
 
   const trimmed = query.trim();
@@ -639,7 +646,7 @@ export function DictionaryClient({ embedded = false }: { embedded?: boolean } = 
           </p>
           <ul className="mt-2 space-y-1 text-sm text-[var(--app-muted)]">
             <li>• {tr(locale, "Үгээ богиносгоод үз — жишээ нь зөвхөн үндсийг нь бич.")}</li>
-            <li>• {tr(locale, "Монгол үгийг кирилл үсгээр бич (surah биш — сурах).")}</li>
+            <li>• {tr(locale, "Монгол үгийг кириллээр ч, латинаар ч бичиж болно (сурах, surah).")}</li>
             <li>• {tr(locale, "Ханзыг нь мэдэхгүй бол гараараа зурж хай.")}</li>
           </ul>
           <button type="button" className="bs-dict-save-full mt-3" onClick={() => setDrawOpen(true)}>
@@ -649,15 +656,29 @@ export function DictionaryClient({ embedded = false }: { embedded?: boolean } = 
       ) : null}
 
       {results.length > 0 ? (
-        <div className={`space-y-2 pb-6${loading ? " opacity-60" : ""}`}>
-          {trimmed && hskResults.length > 0 ? (
-            <p className="bs-dict-group">{tr(locale, "HSK үгс")} · {hskResults.length}</p>
+        <div className={`space-y-1.5 pb-6${loading ? " opacity-60" : ""}`}>
+          {trimmed && note.translit ? (
+            <p className="px-0.5 text-xs text-[var(--app-muted)]" translate="no">
+              «{trimmed}» → <b className="text-[var(--app-text)]">{note.translit}</b> {tr(locale, "гэж хайлаа")}
+            </p>
           ) : null}
-          {hskResults.map(renderRow)}
-          {lexResults.length > 0 ? (
-            <p className="bs-dict-group">{tr(locale, "Нэмэлт үгс")} · {lexResults.length}</p>
-          ) : null}
-          {lexResults.map(renderRow)}
+          {trimmed && note.segmented ? (
+            <>
+              <p className="bs-dict-group">{tr(locale, "Өгүүлбэрийг үгээр задлав")} · {results.length} {tr(locale, "үг")}</p>
+              {results.map(renderRow)}
+            </>
+          ) : (
+            <>
+              {trimmed && hskResults.length > 0 ? (
+                <p className="bs-dict-group">{tr(locale, "HSK үгс")} · {hskResults.length}</p>
+              ) : null}
+              {hskResults.map(renderRow)}
+              {lexResults.length > 0 ? (
+                <p className="bs-dict-group">{tr(locale, "Нэмэлт үгс")} · {lexResults.length}</p>
+              ) : null}
+              {lexResults.map(renderRow)}
+            </>
+          )}
         </div>
       ) : null}
       <p className="pb-6 pt-2 text-center text-[11px] leading-4 text-[var(--app-muted)]" translate="no">
