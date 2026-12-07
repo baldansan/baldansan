@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { IntroContent } from "./intro-content";
 
 const KEY = "buunduu-intro-seen-v1";
-const SKIP = /^\/(tanilts|admin|teacher|organization|dashboard|login|signup|auth|forgot-password|reset-password|kids|privacy|terms|account|invite|join|debug|deployment-check|offline)(\/|$)/;
+const SKIP = /^\/(tanilts|admin|teacher|organization|dashboard|login|signup|auth|forgot-password|reset-password|kids|privacy|terms|account|invite|join|debug|deployment-check|offline|tv)(\/|$)/;
 
 /** Анх удаа орж ирсэн хүнд аппын танилцуулгыг нэг удаа харуулна. */
 export function FirstVisitIntro() {

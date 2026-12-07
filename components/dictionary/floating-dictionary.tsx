@@ -47,6 +47,8 @@ export function FloatingDictionary() {
   // Админ, багшийн самбар, бүтэн дэлгэцийн тоглуулагч, хүүхдийн хичээл, толь бичгийн өөрийн хуудсанд харуулахгүй.
   if (
     pathname.startsWith("/admin") ||
+    pathname === "/tv" ||
+    pathname.startsWith("/tv/") ||
     pathname === "/teacher" ||
     pathname.startsWith("/teacher/") ||
     pathname.startsWith("/organization") ||

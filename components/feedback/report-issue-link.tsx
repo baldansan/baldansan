@@ -64,6 +64,7 @@ export function ReportIssueLink({ lessonId = null, variant = "fab" }: Props) {
   const [shot, setShot] = useState<ShotState>({ kind: "idle" });
 
   if (pathname.startsWith("/admin")) return null;
+  if (pathname === "/tv" || pathname.startsWith("/tv/")) return null;
 
   async function openDialog() {
     if (open) return;

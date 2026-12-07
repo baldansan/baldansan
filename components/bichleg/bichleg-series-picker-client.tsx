@@ -66,6 +66,14 @@ export function BichlegSeriesPickerClient({
     <MobileAppShell activeTab="review" mainClassName={SHELL_MAIN_NARROW} desktopWidth="wide">
       <h1 className="bs-tm-page-title bs-page-in">{tr(locale, "Дуу ба бичлэг")}</h1>
       <MediaTabs active="videos" />
+      <Link href="/tv" className="bs-tv-entry">
+        <span aria-hidden>📺</span>
+        <span>
+          <b>{tr(locale, "Зурагтаар үзэх")}</b>
+          <small>{tr(locale, "Том дэлгэц, том хадмал. Алсын удирдлагаар удирдана")}</small>
+        </span>
+        <span aria-hidden>›</span>
+      </Link>
 
       <div className="bs-tm-bichleg-greet">
         <TemeeEmojiIcon
