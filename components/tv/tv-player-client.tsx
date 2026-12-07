@@ -99,6 +99,8 @@ export function TvPlayerClient({ videos, seriesId, feedTitle, progressByVideoId,
   const hideTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const resumedRef = useRef(false);
+  /** «started»-ийн шууд хувилбар: YouTube-ийн төлөвийн үйл явдал render-ээс өмнө ирж болно. */
+  const startedRef = useRef(false);
 
   const offset = totalSubtitleOffsetSec(video, 0);
   const listHref = `/tv/${encodeURIComponent(seriesId)}`;
@@ -212,10 +214,11 @@ export function TvPlayerClient({ videos, seriesId, feedTitle, progressByVideoId,
         seen.add(word.zh);
         return true;
       })
-      .slice(0, 8);
+      .slice(0, 6);
   }, [playing, started, shownSub]);
 
   const start = useCallback(() => {
+    startedRef.current = true;
     withPlayer((player) => {
       if (!resumedRef.current) {
         resumedRef.current = true;
@@ -298,6 +301,7 @@ export function TvPlayerClient({ videos, seriesId, feedTitle, progressByVideoId,
       router.push(listHref);
       return;
     }
+    startedRef.current = true;
     setIndex((i) => i + 1);
     setStarted(true);
     window.history.replaceState(null, "", `${listHref}/${encodeURIComponent(nextVideo.id)}`);
@@ -379,6 +383,15 @@ export function TvPlayerClient({ videos, seriesId, feedTitle, progressByVideoId,
 
   const onStateChange = useCallback(
     (state: number) => {
+      if (state === YT_PLAYING && !startedRef.current) {
+        // Автоматаар (дуугүй) эхэлсэн бол зогсооно: хэрэглэгч OK дарж дуутай эхлүүлнэ.
+        try {
+          playerRef.current?.pauseVideo();
+        } catch {
+          /* тоглуулагч устсан */
+        }
+        return;
+      }
       if (state === YT_PLAYING) {
         setPlaying(true);
         setEnded(false);
@@ -395,25 +408,31 @@ export function TvPlayerClient({ videos, seriesId, feedTitle, progressByVideoId,
     [video.id]
   );
 
-  const onReady = useCallback(() => {
+  // Тоглуулагч бэлэн болоход (player объект ирэхэд) дуу, тоглолтыг тохируулна.
+  const onPlayerChange = useCallback((player: YtPlayer | null) => {
+    playerRef.current = player;
+    if (!player) return;
     setReady(true);
-    // Анги автоматаар солигдсон бол хэрэглэгч аль хэдийн «эхлүүлсэн» тул дуутай үргэлжилнэ.
-    if (started) {
-      withPlayer((player) => {
+    try {
+      if (startedRef.current) {
+        // Анги автоматаар солигдсон: хэрэглэгч аль хэдийн эхлүүлсэн тул дуутай үргэлжилнэ.
+        resumedRef.current = true;
         player.unMute();
         player.playVideo();
-      });
-      resumedRef.current = true;
-    } else {
-      // Эхлүүлэх хүртэл дуугүй урьдчилж тоглохгүй.
-      withPlayer((player) => player.pauseVideo());
+      } else {
+        // «OK дарж эхлүүл» хүртэл дуугүй урьдчилж тоглохгүй.
+        player.pauseVideo();
+      }
+    } catch {
+      /* тоглуулагч устсан */
     }
-  }, [started, withPlayer]);
+  }, []);
 
   const pct = duration > 0 ? Math.min(100, (time / duration) * 100) : 0;
   const paused = started && !playing && !ended;
   const zhParts = shownSub?.zh ? splitByWords(shownSub.zh, shownSub.words) : [];
-  const longLine = (shownSub?.zh?.length ?? 0) > 16;
+  const zhLength = shownSub?.zh?.length ?? 0;
+  const sizeClass = zhLength > 28 ? " is-long is-xlong" : zhLength > 16 ? " is-long" : "";
   const chromeOn = uiVisible || paused || !started || ended;
 
   return (
@@ -422,10 +441,7 @@ export function TvPlayerClient({ videos, seriesId, feedTitle, progressByVideoId,
         <BichlegYouTubePlayer
           key={video.id}
           youtubeId={video.youtube_id}
-          onPlayerChange={(player) => {
-            playerRef.current = player;
-          }}
-          onReady={onReady}
+          onPlayerChange={onPlayerChange}
           onStateChange={onStateChange}
         />
       </div>
@@ -462,7 +478,7 @@ export function TvPlayerClient({ videos, seriesId, feedTitle, progressByVideoId,
       ) : null}
 
       {started && shownSub && subMode !== "off" ? (
-        <div className={`tv-subs${longLine ? " is-long" : ""}`}>
+        <div className={`tv-subs${sizeClass}`}>
           {subMode === "all" && shownSub.pinyin ? (
             <p className="tv-subs-py" translate="no">{shownSub.pinyin}</p>
           ) : null}
