@@ -214,7 +214,7 @@ export function TvPlayerClient({ videos, seriesId, feedTitle, progressByVideoId,
         seen.add(word.zh);
         return true;
       })
-      .slice(0, 6);
+      .slice(0, 5);
   }, [playing, started, shownSub]);
 
   const start = useCallback(() => {
