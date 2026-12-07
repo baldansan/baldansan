@@ -43,6 +43,7 @@ import {
   type MyRank,
 } from "@/lib/points/rank";
 import { HomeFocus } from "@/components/home/home-focus";
+import { HomeTopRank } from "@/components/home/home-top-rank";
 import { HomeTodayPath } from "@/components/home/home-today-path";
 import { StartWizard, type StartWizardResult } from "@/components/start/start-wizard";
 import { readBookStart, writeBookStart } from "@/lib/today/today-path";
@@ -705,6 +706,9 @@ export function HomeAppView({
           onClose={startMode === "redo" ? () => setStartMode(null) : undefined}
         />
       ) : null}
+
+      {/* Долоо хоногийн шилдгүүд: эхний 3 + миний байр (нууж болно) */}
+      <HomeTopRank loggedIn={loggedIn} />
 
       {/* Хүүхдийн горим эсвэл зам эхэлсэн бол — хамгийн эхний карт */}
       <KidPathHomeCard />
