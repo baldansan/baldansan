@@ -18,11 +18,12 @@ export const courses: Course[] = [
     title: "CSCA бэлтгэл",
     level: "Хятадад элсэх шалгалт",
     description:
-      "Математик, физик, химийн асуултыг хятадаар уншиж сурах — Тэмээ багшийн хичээл, асуулт уншигч.",
-    lessons: 5,
+      "Математик, физик, хими, 理科/文科中文 — Тэмээ багшийн хичээл, 26 удаагийн жинхэнэ шалгалтын сан, цагтай шалгалт.",
+    lessons: 26,
     vocabulary: 0,
     status: "available",
     href: "/csca",
+    coverUrl: "/covers/csca.jpg",
   },
   {
     id: "taobao",

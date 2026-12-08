@@ -40,6 +40,34 @@ const SECTIONS: { key: SectionKey; title: string; sub: string }[] = [
   { key: "yct", title: "YCT · хүүхдэд", sub: "Бага насны хүүхдэд зориулсан хятад хэл" },
 ];
 
+/** CSCA бэлтгэл — ном биш, шалгалтын сан; бусад номтой адил хавтсаар харагдана. */
+function CscaBookSection() {
+  return (
+    <div className="mb-6">
+      <h2 className="text-base font-extrabold text-[var(--app-text)]" translate="no">
+        CSCA · Хятадад элсэх шалгалт
+      </h2>
+      <p className="mb-3 mt-0.5 text-xs text-[var(--app-muted)]">
+        Математик, физик, хими, 理科/文科中文 — Тэмээ багшийн хичээл, жинхэнэ шалгалтын сан, цагтай шалгалт
+      </p>
+      <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-6">
+        <Link href="/csca" className="flex flex-col items-stretch text-left transition-transform active:scale-[0.97]">
+          <span
+            className="relative block w-full overflow-hidden rounded-[14px] shadow-[0_6px_16px_rgba(15,27,20,0.14)]"
+            style={{ aspectRatio: "300 / 420" }}
+          >
+            <CourseCover src="/covers/csca.jpg" alt="CSCA бэлтгэл" label="CSCA" className="h-full w-full object-cover" />
+          </span>
+          <span className="truncate px-0.5 pt-2 text-[12px] font-extrabold leading-tight text-[var(--app-text)]" translate="no">
+            CSCA
+          </span>
+          <span className="px-0.5 pt-0.5 text-[11px] font-semibold text-[var(--app-muted)]">26 хичээл · 26 шалгалт</span>
+        </Link>
+      </div>
+    </div>
+  );
+}
+
 /** «Ном» таб: бүх ном хавтастайгаа нэг дор. Дарахад тэр номын хичээлийн жагсаалт нээгдэнэ. */
 export function BooksTabClient(props: Props) {
   const router = useRouter();
@@ -187,6 +215,7 @@ export function BooksTabClient(props: Props) {
           </section>
         );
       })}
+      <CscaBookSection />
     </MobileAppShell>
   );
 }
