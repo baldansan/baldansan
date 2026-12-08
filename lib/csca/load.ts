@@ -49,7 +49,7 @@ export async function cscaLessonSummaries(
   const out: CscaLessonSummary[] = [];
   for (const id of meta.lessons) {
     const lesson = await loadCscaLesson(subject, id, options);
-    if (!lesson) continue;
+    if (!lesson || lesson.bank) continue;
     out.push({
       id: lesson.id,
       subject: lesson.subject,
@@ -90,7 +90,7 @@ export async function pickCscaDaily(
   const pool: CscaDailyPick["items"] = [];
   const termMap = new Map<string, CscaLesson["terms"][number]>();
   for (const subj of cscaSubjects()) {
-    for (const id of subj.lessons) {
+    for (const id of [...subj.lessons, ...(subj.bank ?? [])]) {
       const lesson = await loadCscaLesson(subj.id, id, options);
       if (!lesson) continue;
       for (const t of lesson.terms) if (!termMap.has(t.zh)) termMap.set(t.zh, t);
@@ -108,7 +108,7 @@ export async function cscaExamPool(subject: CscaSubject, options: { includeDraft
   const meta = cscaSubject(subject);
   const pool: CscaDailyPick["items"] = [];
   if (!meta) return pool;
-  for (const id of meta.lessons) {
+  for (const id of [...meta.lessons, ...(meta.bank ?? [])]) {
     const lesson = await loadCscaLesson(subject, id, options);
     if (!lesson) continue;
     for (const r of lesson.reader) {

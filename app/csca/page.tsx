@@ -64,6 +64,16 @@ export default async function CscaHomePage({
           <p className="csca-card-s">Бүх хичээлээс өдөр бүр өөр 5 асуулт · тасралтгүй өдрөө хадгал</p>
         </Link>
 
+        {upcoming.length ? (
+          <Link href="/csca/plan" className="csca-card">
+            <p className="csca-card-t">
+              {upcoming[0].days} хоногийн төлөвлөгөө
+              <small>备考计划</small>
+            </p>
+            <p className="csca-card-s">Өдөр бүр аль хичээлийг үзэх, хэзээ цагтай шалгалт өгөх — шалгалтын өдрийн заавар</p>
+          </Link>
+        ) : null}
+
         <Link href={`/csca/terms${q}`} className="csca-card">
           <p className="csca-card-t">
             Нэр томьёоны толь

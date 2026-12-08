@@ -8,7 +8,7 @@ let errors = 0;
 const err = (m) => { console.error("✗", m); errors++; };
 
 for (const subj of manifest.subjects) {
-  for (const id of subj.lessons) {
+  for (const id of [...subj.lessons, ...(subj.bank ?? [])]) {
     const file = path.join(root, subj.id, `${id}.json`);
     if (!fs.existsSync(file)) { err(`${subj.id}/${id}: файл алга`); continue; }
     const L = JSON.parse(fs.readFileSync(file, "utf8"));
@@ -29,11 +29,11 @@ for (const subj of manifest.subjects) {
       if (r.answer < 0 || r.answer >= r.options.length) err(`${id}/${r.id}: answer муж`);
       if (r.ask.answer < 0 || r.ask.answer >= r.ask.options.length) err(`${id}/${r.id}: ask.answer муж`);
       if (new Set(r.options).size !== r.options.length) err(`${id}/${r.id}: сонголт давхардсан`);
-      if (!r.taught?.length) err(`${id}/${r.id}: taught хоосон`);
+      if (!L.bank && !r.taught?.length) err(`${id}/${r.id}: taught хоосон`);
       for (const t of r.taught ?? []) if (!screens.has(t)) err(`${id}/${r.id}: taught «${t}» дэлгэц алга`);
       if (r.trap && (r.trap.option === r.answer || r.trap.option >= r.options.length)) err(`${id}/${r.id}: trap.option буруу`);
       const used = L.terms.filter((t) => r.q_zh.includes(t.zh)).length;
-      if (used === 0) err(`${id}/${r.id}: асуултад нэг ч нэр томьёо олдсонгүй`);
+      if (!L.bank && used === 0) err(`${id}/${r.id}: асуултад нэг ч нэр томьёо олдсонгүй`);
     }
     console.log(`✓ ${subj.id}/${id}: ${screens.size} дэлгэц, ${L.terms.length} үг, ${L.reader.length} асуулт`);
   }

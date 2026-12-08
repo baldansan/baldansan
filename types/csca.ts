@@ -49,6 +49,8 @@ export type CscaLesson = {
   subject: CscaSubject;
   version: number;
   status: "draft" | "live";
+  /** true бол хичээлийн жагсаалтад харагдахгүй; зөвхөн шалгалт/өдрийн асуултын сан. */
+  bank?: boolean;
   title_mn: string;
   title_zh: string;
   /** Хөтөлбөрийн аль хэсэг (монголоор). */
@@ -80,4 +82,6 @@ export type CscaSubjectMeta = {
   /** Шалгалтын хэлбэр: хугацаа, асуултын тоо, хэл. */
   exam_mn: string;
   lessons: string[];
+  /** Жагсаалтад харагдахгүй нэмэлт асуултын сан (шалгалт, өдрийн 5). */
+  bank?: string[];
 };

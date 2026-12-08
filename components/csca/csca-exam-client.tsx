@@ -196,7 +196,7 @@ export function CscaExamClient({
 
         <p className="csca-eyebrow">Хичээл бүрээр</p>
         {summary.byLesson.map(([id, r]) => (
-          <Link key={id} href={`/csca/${subject}/${id}`} className="csca-card">
+          <Link key={id} href={id.includes("-bank-") ? backHref : `/csca/${subject}/${id}`} className="csca-card">
             <p className="csca-card-t">
               {r.title}
               <span className="csca-badge">
