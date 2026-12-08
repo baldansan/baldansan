@@ -30,7 +30,8 @@
         "phy-05-rexue-guangxue-jindai"
       ],
       "bank": [
-        "phy-bank-01"
+        "phy-bank-01",
+        "phy-bank-02"
       ]
     },
     {
@@ -46,7 +47,8 @@
         "chem-05-tuili-zonghe"
       ],
       "bank": [
-        "chem-bank-01"
+        "chem-bank-01",
+        "chem-bank-02"
       ]
     },
     {
