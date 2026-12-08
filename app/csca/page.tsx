@@ -64,6 +64,16 @@ export default async function CscaHomePage({
           <p className="csca-card-s">Бүх хичээлээс өдөр бүр өөр 5 асуулт · тасралтгүй өдрөө хадгал</p>
         </Link>
 
+        <Link href={`/csca/terms${q}`} className="csca-card">
+          <p className="csca-card-t">
+            Нэр томьёоны толь
+            <small>术语表</small>
+          </p>
+          <p className="csca-card-s">
+            Номноос танихгүй үг гарвал энд хай — ханз, пиньинь, монгол, англиар · 500+ үг
+          </p>
+        </Link>
+
         {subjects.map(({ meta, lessons }) => {
           const on = lessons.length > 0;
           return (

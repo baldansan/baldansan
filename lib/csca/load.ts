@@ -117,3 +117,25 @@ export async function cscaExamPool(subject: CscaSubject, options: { includeDraft
   }
   return pool;
 }
+
+export type CscaTermEntry = CscaLesson["terms"][number] & {
+  subject: CscaSubject;
+  lessonId: string;
+  lessonTitle: string;
+};
+
+/** Бүх хичээлийн нэр томьёо нэг жагсаалтад (ижил ханзыг нэгтгэнэ, эхний хичээл үлдэнэ). */
+export async function cscaAllTerms(options: { includeDraft?: boolean } = {}): Promise<CscaTermEntry[]> {
+  const seen = new Map<string, CscaTermEntry>();
+  for (const s of cscaSubjects()) {
+    for (const id of s.lessons) {
+      const lesson = await loadCscaLesson(s.id, id, options);
+      if (!lesson) continue;
+      for (const t of lesson.terms) {
+        if (seen.has(t.zh)) continue;
+        seen.set(t.zh, { ...t, subject: s.id, lessonId: id, lessonTitle: lesson.title_mn });
+      }
+    }
+  }
+  return [...seen.values()];
+}
