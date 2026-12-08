@@ -9,7 +9,7 @@
  *
  * Хориг: csca.cn-ийн жишээ тест, хөтөлбөрийг үгчлэн хуулахгүй.
  */
-import type { TemeeSection } from "@/types/temee-lesson";
+import type { TemeeSection, TemeeVisual } from "@/types/temee-lesson";
 
 export type CscaSubject = "math" | "physics" | "chemistry" | "likezhongwen" | "wenke";
 
@@ -44,6 +44,8 @@ export type CscaReaderItem = {
   taught: string[];
   /** Асуултын зураг — SVG markup (如图 асуулт). */
   figure?: string;
+  /** Холбогдох ойлголтууд (concept id) — буруу хариулахад энд буцаана. */
+  concepts?: string[];
 };
 
 export type CscaLesson = {
@@ -89,3 +91,44 @@ export type CscaSubjectMeta = {
   /** Жагсаалтад харагдахгүй нэмэлт асуултын сан (шалгалт, өдрийн 5). */
   bank?: string[];
 };
+
+/** Нэг жижиг ойлголт — «10 жилдээ сураагүй» зүйлийг тэгээс заах нэгж. */
+export type CscaConceptStep = {
+  /** Алхмын асуулт (монгол) — сурагч өөрөө хариулна. */
+  ask_mn: string;
+  options: string[];
+  answer: number;
+  /** Хариулсны дараа харагдах алхмын тайлбар. */
+  show_mn: string;
+};
+
+export type CscaConceptDrill = {
+  q_zh: string;
+  q_mn: string;
+  options: string[];
+  answer: number;
+  explain: string;
+  /** 1 амархан · 2 дунд · 3 шалгалтын түвшин */
+  level: 1 | 2 | 3;
+};
+
+export type CscaConcept = {
+  id: string;
+  subject: CscaSubject;
+  chapter: string;
+  chapter_mn: string;
+  title_mn: string;
+  title_zh: string;
+  /** Өмнө нь мэдэх ёстой ойлголтууд (id). */
+  prereq: string[];
+  /** Яагаад сурдаг вэ, хаана хэрэглэнэ. */
+  why: string[];
+  /** Санаа — зургаар ойлгуулах. */
+  idea: { say: string[]; visual?: TemeeVisual | { kind: "interactive"; name: string } };
+  /** Нэг жишээг алхам алхмаар. */
+  example: { q_zh: string; q_mn: string; steps: CscaConceptStep[] };
+  drills: CscaConceptDrill[];
+  terms: CscaTerm[];
+};
+
+export type CscaConceptSummary = Pick<CscaConcept, "id" | "subject" | "chapter" | "chapter_mn" | "title_mn" | "title_zh" | "prereq">;

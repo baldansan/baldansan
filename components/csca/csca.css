@@ -98,3 +98,46 @@
 .csca-cover{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin:0 0 10px}
 .csca-card--cover{padding-top:10px}
 .csca-cover--hero{border-radius:16px;margin:0 0 14px}
+
+/* ---- Ойлголтын давхарга (concept layer) ---- */
+.csca-progress{height:6px;border-radius:999px;background:rgba(124,77,219,.15);overflow:hidden;margin:0 2px 10px}
+.csca-progress i{display:block;height:100%;background:#7C4DDB;border-radius:999px;transition:width .3s}
+.csca-stage-t{margin:6px 2px 8px;font-size:12px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;color:#7C4DDB}
+.csca-step-done{margin:0 2px 6px;padding:8px 12px;border-radius:12px;background:rgba(47,158,68,.1);font-size:14px;font-weight:700;color:var(--bs-ink)}
+.csca-chip--mini{padding:3px 9px;font-size:12px;margin:2px 4px 2px 0;text-decoration:none;display:inline-block}
+.csca-chip.is-shaky{border-color:#e8590c;color:#e8590c}
+.csca-pct-card{display:flex;gap:14px;align-items:center;margin:0 0 12px;padding:16px;border-radius:20px;background:var(--bs-card)}
+.csca-pct-big{flex:none;font-size:44px;font-weight:900;line-height:1;color:#7C4DDB}
+.csca-pct-big small{font-size:18px;margin-left:2px}
+.csca-pct-meta{flex:1;min-width:0}
+.csca-pct-meta p{margin:0 0 6px;font-size:14px;font-weight:700;color:var(--bs-ink)}
+.csca-pct-meta .csca-note{margin:4px 0 0;font-size:11px}
+.csca-next{display:block;margin:0 0 14px;padding:14px 16px;border-radius:18px;background:#7C4DDB;color:#fff;text-decoration:none}
+.csca-next-k{display:block;font-size:11px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;opacity:.85}
+.csca-next-t{display:block;font-size:17px;font-weight:900;margin:2px 0}
+.csca-next-s{display:block;font-size:12px;font-weight:700;opacity:.85}
+.csca-ch-pct{float:right;font-size:13px;font-weight:900;color:#7C4DDB}
+.csca-section h2 small{font-weight:700;color:var(--bs-muted);font-size:13px;margin-left:6px}
+.csca-concepts{list-style:none;margin:6px 0 0;padding:0;position:relative}
+.csca-concepts::before{content:"";position:absolute;left:11px;top:10px;bottom:10px;width:2px;background:rgba(124,77,219,.18)}
+.csca-concept{position:relative;margin:0 0 6px}
+.csca-concept a{display:flex;gap:10px;align-items:flex-start;padding:10px 12px 10px 0;text-decoration:none;color:var(--bs-ink)}
+.csca-concept-dot{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid rgba(124,77,219,.35);background:var(--bs-bg,#fff);margin-top:1px;position:relative;z-index:1}
+.csca-concept.is-seen .csca-concept-dot{border-color:#7C4DDB}
+.csca-concept.is-shaky .csca-concept-dot{border-color:#e8590c;background:#e8590c}
+.csca-concept.is-learned .csca-concept-dot{border-color:#2f9e44;background:#2f9e44}
+.csca-concept.is-learned .csca-concept-dot::after{content:"✓";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:900}
+.csca-concept-body{flex:1;min-width:0;padding:8px 12px;border-radius:14px;background:var(--bs-card)}
+.csca-concept-t{display:block;font-size:15px;font-weight:800}
+.csca-concept-s{display:block;font-size:12px;font-weight:700;color:var(--bs-muted);margin-top:2px}
+.csca-concept-pre{display:block;margin-top:6px}
+.csca-inter{margin:0 0 12px;padding:10px;border-radius:16px;background:var(--bs-card)}
+.csca-inter .csca-figure{margin:0 0 6px;color:var(--bs-ink)}
+.csca-inter-f{margin:0 2px 8px;font-size:13px;font-weight:800;color:var(--bs-ink)}
+.csca-slider{display:block;margin:0 2px 6px;font-size:12px;font-weight:700;color:var(--bs-muted)}
+.csca-slider b{color:var(--bs-ink)}
+.csca-slider input{display:block;width:100%;accent-color:#7C4DDB;margin-top:2px}
+.csca-pct-inline{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:rgba(124,77,219,.12);color:#7C4DDB;font-size:12px;font-weight:900}
+.csca-concept-chips{margin:8px 0 0;font-size:12px;font-weight:700;color:var(--bs-muted)}
+.csca-concept-chips > span{margin-right:6px}
+.csca-concept-chips .csca-chip{background:var(--bs-bg,#fff)}

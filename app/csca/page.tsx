@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { MobileAppShell } from "@/components/mobile/mobile-app-shell";
 import { SHELL_MAIN_NARROW } from "@/lib/app-shell-classes";
-import { cscaExamDates, cscaLessonSummaries, cscaSubjects } from "@/lib/csca/load";
+import { CscaConceptPct } from "@/components/csca/csca-concept-map";
+import { cscaExamDates, cscaLessonSummaries, cscaSubjects, loadCscaConcepts } from "@/lib/csca/load";
 import "@/components/csca/csca.css";
 
 export const metadata = {
@@ -29,7 +30,11 @@ export default async function CscaHomePage({
     .filter((x) => x.days >= 0)
     .slice(0, 2);
   const subjects = await Promise.all(
-    cscaSubjects().map(async (s) => ({ meta: s, lessons: await cscaLessonSummaries(s.id, { includeDraft }) }))
+    cscaSubjects().map(async (s) => ({
+      meta: s,
+      lessons: await cscaLessonSummaries(s.id, { includeDraft }),
+      conceptIds: (await loadCscaConcepts(s.id))?.concepts.map((c) => c.id) ?? [],
+    }))
   );
 
   return (
@@ -84,7 +89,7 @@ export default async function CscaHomePage({
           </p>
         </Link>
 
-        {subjects.map(({ meta, lessons }) => {
+        {subjects.map(({ meta, lessons, conceptIds }) => {
           const on = lessons.length > 0;
           return (
             <Link
@@ -101,7 +106,21 @@ export default async function CscaHomePage({
                 {!on ? <span className="csca-badge">удахгүй</span> : null}
               </p>
               <p className="csca-card-s">{meta.exam_mn}</p>
-              {on ? <p className="csca-card-s">{lessons.length} хичээл</p> : null}
+              {on ? (
+                <p className="csca-card-s">
+                  {lessons.length} хичээл
+                  {conceptIds.length ? (
+                    <>
+                      {" · "}
+                      <span className="csca-pct-inline">
+                        <CscaConceptPct subject={meta.id} ids={conceptIds}>
+                          {(pct) => `ойлголт ${pct}%`}
+                        </CscaConceptPct>
+                      </span>
+                    </>
+                  ) : null}
+                </p>
+              ) : null}
             </Link>
           );
         })}

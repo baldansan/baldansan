@@ -1,7 +1,7 @@
 import "server-only";
 
 import manifest from "@/content/csca/manifest.json";
-import type { CscaLesson, CscaLessonSummary, CscaSubject, CscaSubjectMeta } from "@/types/csca";
+import type { CscaConcept, CscaLesson, CscaLessonSummary, CscaSubject, CscaSubjectMeta } from "@/types/csca";
 
 const LESSON_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const SUBJECTS = new Set<string>(["math", "physics", "chemistry", "likezhongwen", "wenke"]);
@@ -154,4 +154,37 @@ export async function cscaBankSummaries(subject: CscaSubject, options: { include
     out.push({ id, title_mn: lesson.title_mn, title_zh: lesson.title_zh, exam_date: lesson.exam_date, count: lesson.reader.length });
   }
   return out.sort((a, b) => (b.exam_date ?? "").localeCompare(a.exam_date ?? ""));
+}
+
+export type CscaConceptFile = {
+  subject: CscaSubject;
+  chapters: { id: string; title_mn: string; title_zh: string }[];
+  concepts: CscaConcept[];
+};
+
+/** Хичээлийн ойлголтын газрын зураг — content/csca/concepts/<subject>.json (байхгүй бол null). */
+export async function loadCscaConcepts(subject: string): Promise<CscaConceptFile | null> {
+  if (!SUBJECTS.has(subject)) return null;
+  try {
+    const mod = (await import(`@/content/csca/concepts/${subject}.json`)) as { default: unknown };
+    const file = mod.default as CscaConceptFile;
+    if (file?.subject !== subject) return null;
+    return file;
+  } catch {
+    return null;
+  }
+}
+
+export async function loadCscaConcept(subject: string, id: string): Promise<CscaConcept | null> {
+  const file = await loadCscaConcepts(subject);
+  return file?.concepts.find((c) => c.id === id) ?? null;
+}
+
+/** Ойлголтын id → монгол нэр (буруу хариултын доорх чипэнд). */
+export async function cscaConceptIndex(subject: string): Promise<{ subject: string; titles: Record<string, string> } | undefined> {
+  const file = await loadCscaConcepts(subject);
+  if (!file || file.concepts.length === 0) return undefined;
+  const titles: Record<string, string> = {};
+  for (const c of file.concepts) titles[c.id] = c.title_mn;
+  return { subject, titles };
 }

@@ -8,6 +8,7 @@ import type { CscaSubject } from "@/types/csca";
 import "@/components/lesson/temee/temee.css";
 import "./csca.css";
 import { shuffleCscaItem } from "./shuffle-item";
+import { ConceptChips, type ConceptIndex } from "./concept-chips";
 
 type Item = CscaDailyPick["items"][number];
 type Answer = { picked: number | null; sec: number };
@@ -25,12 +26,14 @@ export function CscaExamClient({
   items,
   secPerQ,
   backHref,
+  conceptIndex,
 }: {
   subject: CscaSubject;
   subjectTitle: string;
   items: Item[];
   secPerQ: number;
   backHref: string;
+  conceptIndex?: ConceptIndex;
 }) {
   const examSize = Math.min(items.length, subject === "likezhongwen" || subject === "wenke" ? 80 : 48);
   const total = Math.round(examSize * secPerQ);
@@ -134,7 +137,10 @@ export function CscaExamClient({
       row.sec += a.sec;
       byLesson.set(it.lessonId, row);
     });
-    return { correct, traps, wrong, byLesson: [...byLesson.entries()] };
+    const weakMap = new Map<string, number>();
+    for (const w of wrong) for (const c of w.item.concepts ?? []) weakMap.set(c, (weakMap.get(c) ?? 0) + 1);
+    const weak = [...weakMap.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8);
+    return { correct, traps, wrong, byLesson: [...byLesson.entries()], weak };
   }, [stage, answers, order]);
 
   if (stage === "run") {
@@ -197,6 +203,22 @@ export function CscaExamClient({
           </div>
         </div>
 
+        {conceptIndex && summary.weak.length ? (
+          <>
+            <p className="csca-eyebrow">Сул ойлголт</p>
+            <div className="csca-card is-static">
+              <p className="csca-card-s">Буруу хариулсан асуултууд чинь эдгээр ойлголт дээр тулгуурладаг. Нэгийг нь нээгээд сур.</p>
+              <div className="csca-row">
+                {summary.weak.map(([id, n]) => (
+                  <Link key={id} href={`/csca/${subject}/c/${id}`} className="csca-chip is-shaky">
+                    {conceptIndex.titles[id]} · {n}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </>
+        ) : null}
+
         <p className="csca-eyebrow">Хичээл бүрээр</p>
         {summary.byLesson.map(([id, r]) => (
           <Link key={id} href={`/csca/${subject}/${id}`} className="csca-card">
@@ -224,6 +246,7 @@ export function CscaExamClient({
               <p key={l} className="csca-card-s">{l}</p>
             ))}
             {item.trap && p === item.trap.option ? <p className="csca-trap">Занга: {item.trap.why}</p> : null}
+            <ConceptChips ids={item.concepts} index={conceptIndex} />
           </div>
         ))}
 

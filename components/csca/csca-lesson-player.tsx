@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { TemeeScreenPlayer } from "@/components/lesson/temee/temee-screen-player";
 import { temeePoseSrc } from "@/lib/temee/poses";
 import type { CscaLesson } from "@/types/csca";
+import type { ConceptIndex } from "./concept-chips";
 import { CscaReaderPlayer } from "./csca-reader-player";
 import { useCscaSavedTerms } from "./use-csca-saved-terms";
 import "@/components/lesson/temee/temee.css";
@@ -39,10 +40,12 @@ export function CscaLessonPlayer({
   lesson,
   backHref,
   nextHref,
+  conceptIndex,
 }: {
   lesson: CscaLesson;
   backHref: string;
   nextHref: string | null;
+  conceptIndex?: ConceptIndex;
 }) {
   const [stage, setStage] = useState<Stage>(lesson.bank ? "reader" : "hub");
   const [saved, setSaved] = useState<Saved>({});
@@ -77,6 +80,7 @@ export function CscaLessonPlayer({
   if (stage === "reader") {
     return (
       <CscaReaderPlayer
+        conceptIndex={conceptIndex}
         lessonId={`csca-${lesson.id}`}
         items={lesson.reader}
         terms={lesson.terms}

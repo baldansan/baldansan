@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { temeePoseSrc } from "@/lib/temee/poses";
+import { ConceptChips, type ConceptIndex } from "./concept-chips";
 import type { CscaReaderItem, CscaTerm } from "@/types/csca";
 import { shuffleCscaItem } from "./shuffle-item";
 import "@/components/lesson/temee/temee.css";
@@ -76,8 +77,10 @@ export function CscaReaderPlayer({
   labels,
   save,
   onDone,
+  conceptIndex,
 }: {
   lessonId: string;
+  conceptIndex?: ConceptIndex;
   items: CscaReaderItem[];
   terms: CscaTerm[];
   labels?: { step1: string; step2: string; kicker?: string };
@@ -237,6 +240,7 @@ export function CscaReaderPlayer({
                     Занга ({"ABCD"[item.trap.option]}): {item.trap.why}
                   </p>
                 ) : null}
+                {!isRight ? <ConceptChips ids={item.concepts} index={conceptIndex} /> : null}
               </div>
             </div>
           ) : null}

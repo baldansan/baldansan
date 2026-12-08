@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { CscaExamClient } from "@/components/csca/csca-exam-client";
 import { MobileAppShell } from "@/components/mobile/mobile-app-shell";
 import { SHELL_MAIN_NARROW } from "@/lib/app-shell-classes";
-import { cscaExamPool, cscaSubject, loadCscaLesson } from "@/lib/csca/load";
+import { cscaConceptIndex, cscaExamPool, cscaSubject, loadCscaLesson } from "@/lib/csca/load";
 import type { CscaSubject } from "@/types/csca";
 
 export const dynamic = "force-dynamic";
@@ -32,6 +32,7 @@ export default async function CscaExamPage({ params, searchParams }: Props) {
         items={pool}
         secPerQ={secPerQ}
         backHref={`/csca/${meta.id}${draft === "1" ? "?draft=1" : ""}`}
+        conceptIndex={await cscaConceptIndex(meta.id)}
       />
     </MobileAppShell>
   );
