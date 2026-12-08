@@ -512,6 +512,9 @@
       "taught": [
         "b1",
         "b2"
+      ],
+      "concepts": [
+        "m-derivative-extrema"
       ]
     },
     {
@@ -546,6 +549,9 @@
       },
       "taught": [
         "b3"
+      ],
+      "concepts": [
+        "m-derivative-basic"
       ]
     }
   ]

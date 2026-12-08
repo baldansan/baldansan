@@ -476,7 +476,10 @@
         "option": 1,
         "why": "x-ийг тогтмол гэж үзсэн."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-derivative-rules"
+      ]
     },
     {
       "id": "b15",
@@ -502,7 +505,10 @@
       "explain": [
         "Эх функц x² + x; (1 + 1) − (0 + 0) = 2."
       ],
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-integral-definite"
+      ]
     },
     {
       "id": "b16",
@@ -665,7 +671,10 @@
         "option": 1,
         "why": "A₅² = 20 сэлгэмэл; энд дараалал хамаагүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-combination"
+      ]
     },
     {
       "id": "b21",

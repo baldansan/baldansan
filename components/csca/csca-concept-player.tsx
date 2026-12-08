@@ -193,6 +193,8 @@ export function CscaConceptPlayer({
               onClick={() => {
                 setStepPick(null);
                 if (last) {
+                  // Санаа, жишээг үзээд дасгалд хүрсэн = «үзсэн» (дасгалын дүн байвал дарахгүй).
+                  if (!progress[concept.id]) update(concept.id, { status: "seen", score: 0, total: 0, at: Date.now() });
                   setStage("drills");
                 } else {
                   setStep(step + 1);

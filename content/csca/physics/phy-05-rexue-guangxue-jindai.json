@@ -536,6 +536,9 @@
       },
       "taught": [
         "a2"
+      ],
+      "concepts": [
+        "p-first-law-thermo"
       ]
     },
     {
@@ -607,6 +610,9 @@
       },
       "taught": [
         "c1"
+      ],
+      "concepts": [
+        "p-photoelectric"
       ]
     },
     {
@@ -641,6 +647,9 @@
       },
       "taught": [
         "c2"
+      ],
+      "concepts": [
+        "p-nucleus"
       ]
     },
     {
@@ -675,6 +684,9 @@
       },
       "taught": [
         "a1"
+      ],
+      "concepts": [
+        "p-kinetic-theory"
       ]
     }
   ]

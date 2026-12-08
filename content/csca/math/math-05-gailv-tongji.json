@@ -492,6 +492,9 @@
       },
       "taught": [
         "b1"
+      ],
+      "concepts": [
+        "m-mean-variance"
       ]
     },
     {
@@ -526,6 +529,9 @@
       },
       "taught": [
         "b1"
+      ],
+      "concepts": [
+        "m-mean-variance"
       ]
     },
     {
@@ -560,6 +566,9 @@
       },
       "taught": [
         "b2"
+      ],
+      "concepts": [
+        "m-normal-dist"
       ]
     }
   ]

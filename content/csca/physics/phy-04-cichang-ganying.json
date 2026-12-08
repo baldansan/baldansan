@@ -395,6 +395,9 @@
       },
       "taught": [
         "a1"
+      ],
+      "concepts": [
+        "p-lorentz"
       ]
     },
     {
@@ -579,6 +582,9 @@
       "taught": [
         "a1",
         "a2"
+      ],
+      "concepts": [
+        "p-lorentz"
       ]
     }
   ]
