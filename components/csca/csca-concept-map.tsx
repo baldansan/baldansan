@@ -131,8 +131,9 @@ export function CscaConceptMap({ subject, chapters, concepts }: { subject: CscaS
 }
 
 /** Жижиг хувь — сэдвийн хуудас, CSCA нүүрэнд. */
-export function CscaConceptPct({ subject, ids, children }: { subject: CscaSubject; ids: string[]; children?: (pct: number) => React.ReactNode }) {
+export function CscaConceptPct({ subject, ids, prefix = "" }: { subject: CscaSubject; ids: string[]; prefix?: string }) {
+  // Анхаар: server хуудаснаас дуудагддаг тул функц (render prop) хүлээж авч болохгүй — зөвхөн энгийн утга.
   const { progress } = useConceptProgress(subject);
   const pct = conceptPercent(progress, ids);
-  return <>{children ? children(pct) : `${pct}%`}</>;
+  return <>{`${prefix}${pct}%`}</>;
 }

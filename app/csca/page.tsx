@@ -113,9 +113,7 @@ export default async function CscaHomePage({
                     <>
                       {" · "}
                       <span className="csca-pct-inline">
-                        <CscaConceptPct subject={meta.id} ids={conceptIds}>
-                          {(pct) => `ойлголт ${pct}%`}
-                        </CscaConceptPct>
+                        <CscaConceptPct subject={meta.id} ids={conceptIds} prefix="ойлголт " />
                       </span>
                     </>
                   ) : null}
