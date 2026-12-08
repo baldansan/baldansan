@@ -111,7 +111,7 @@ export function CscaDailyClient({
           <b>{i + 1}</b>
           <p>
             {it.lessonTitle}
-            <small>{it.subject === "math" ? "Математик" : "理科中文"}</small>
+            <small>{it.subject === "math" ? "Математик" : it.subject === "physics" ? "Физик" : it.subject === "chemistry" ? "Хими" : "理科中文"}</small>
           </p>
         </div>
       ))}

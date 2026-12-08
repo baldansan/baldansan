@@ -18,7 +18,13 @@
       "title_mn": "Физик",
       "title_zh": "物理",
       "exam_mn": "60 минут · 48 сонгох асуулт · хятад эсвэл англиар · инженер, байгалийн ухаанд сонгон",
-      "lessons": []
+      "lessons": [
+        "phy-01-yundong-niudun",
+        "phy-02-dongliang-nengliang-bodong",
+        "phy-03-dianchang-dianlu",
+        "phy-04-cichang-ganying",
+        "phy-05-rexue-guangxue-jindai"
+      ]
     },
     {
       "id": "chemistry",
