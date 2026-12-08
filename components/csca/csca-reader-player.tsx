@@ -72,13 +72,18 @@ export function CscaReaderPlayer({
   lessonId,
   items,
   terms,
+  labels,
   onDone,
 }: {
   lessonId: string;
   items: CscaReaderItem[];
   terms: CscaTerm[];
+  labels?: { step1: string; step2: string; kicker?: string };
   onDone: (correct: number) => void;
 }) {
+  const step1 = labels?.step1 ?? "Энэ асуулт юу хүсэж байна вэ?";
+  const step2 = labels?.step2 ?? "Одоо бод.";
+  const kicker = labels?.kicker ?? "Асуулт уншигч";
   const [index, setIndex] = useState(0);
   const [askPicked, setAskPicked] = useState<number | null>(null);
   const [picked, setPicked] = useState<number | null>(null);
@@ -100,7 +105,7 @@ export function CscaReaderPlayer({
         <span style={{ width: `${((index + (answered ? 1 : 0)) / items.length) * 100}%` }} />
       </div>
       <p className="tm-kicker">
-        Асуулт уншигч
+        {kicker}
         <span>
           {index + 1} / {items.length} · ✓ {correct}
         </span>
@@ -127,7 +132,7 @@ export function CscaReaderPlayer({
 
       {/* 1-р алхам: асуулт юу хүсэж байна? */}
       <h2 className="csca-step">
-        <span>1</span> Энэ асуулт юу хүсэж байна вэ?
+        <span>1</span> {step1}
       </h2>
       <div className="tm-opts">
         {item.ask.options.map((opt, i) => {
@@ -166,7 +171,7 @@ export function CscaReaderPlayer({
       {askDone ? (
         <>
           <h2 className="csca-step">
-            <span>2</span> Одоо бод.
+            <span>2</span> {step2}
           </h2>
           <div className="tm-opts">
             {item.options.map((opt, i) => {

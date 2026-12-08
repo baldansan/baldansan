@@ -78,6 +78,7 @@ export function CscaLessonPlayer({
         lessonId={`csca-${lesson.id}`}
         items={lesson.reader}
         terms={lesson.terms}
+        labels={lesson.reader_labels}
         onDone={(correct) => {
           const next = { ...saved, reader: correct, total: lesson.reader.length };
           setSaved(next);

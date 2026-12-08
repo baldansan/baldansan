@@ -5,7 +5,13 @@
       "title_mn": "Математик",
       "title_zh": "数学",
       "exam_mn": "60 минут · 48 сонгох асуулт · хятад эсвэл англиар · бүх мэргэжилд заавал",
-      "lessons": ["math-01-jihe-budengshi", "math-02-hanshu", "math-03-shulie-daoshu", "math-04-jihe-daishu", "math-05-gailv-tongji"]
+      "lessons": [
+        "math-01-jihe-budengshi",
+        "math-02-hanshu",
+        "math-03-shulie-daoshu",
+        "math-04-jihe-daishu",
+        "math-05-gailv-tongji"
+      ]
     },
     {
       "id": "physics",
@@ -26,8 +32,21 @@
       "title_mn": "Мэргэжлийн хятад хэл (байгалийн ухаан)",
       "title_zh": "理科中文",
       "exam_mn": "90 минут · 80 сонгох асуулт · зөвхөн хятадаар · хятадаар сурах бүх мэргэжилд заавал",
-      "lessons": []
+      "lessons": [
+        "lkz-01-temdeg-uildel",
+        "lkz-02-olonlog-zavsar-logik",
+        "lkz-03-funkts-logarifm-trig",
+        "lkz-04-daraalal-vektor-kompleks",
+        "lkz-05-ulamjlal-magadlal"
+      ],
+      "intro_mn": "Томьёог хятадаар яаж уншдаг вэ — лекц сонсоход зайлшгүй."
     }
   ],
-  "examDates": ["2026-12-19", "2027-01-23", "2027-03-13", "2027-04-24", "2027-06-26"]
+  "examDates": [
+    "2026-12-19",
+    "2027-01-23",
+    "2027-03-13",
+    "2027-04-24",
+    "2027-06-26"
+  ]
 }

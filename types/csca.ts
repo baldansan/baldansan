@@ -58,6 +58,8 @@ export type CscaLesson = {
   terms: CscaTerm[];
   teach: TemeeSection;
   reader: CscaReaderItem[];
+  /** Уншигчийн алхмын гарчиг (理科中文-д өөр: «Энэ өгүүлбэр юу гэж байна?» / «Аль томьёо вэ?»). */
+  reader_labels?: { step1: string; step2: string; kicker?: string };
 };
 
 export type CscaLessonSummary = {
