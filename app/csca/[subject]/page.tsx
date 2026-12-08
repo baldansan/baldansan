@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MobileAppShell } from "@/components/mobile/mobile-app-shell";
 import { SHELL_MAIN_NARROW } from "@/lib/app-shell-classes";
-import { cscaLessonSummaries, cscaSubject } from "@/lib/csca/load";
+import { cscaBankSummaries, cscaLessonSummaries, cscaSubject } from "@/lib/csca/load";
 import type { CscaSubject } from "@/types/csca";
 import "@/components/csca/csca.css";
 
@@ -23,6 +23,8 @@ export default async function CscaSubjectPage({ params, searchParams }: Props) {
   const meta = cscaSubject(subject);
   if (!meta) notFound();
   const lessons = await cscaLessonSummaries(meta.id as CscaSubject, { includeDraft: draft === "1" });
+  const banks = await cscaBankSummaries(meta.id as CscaSubject, { includeDraft: draft === "1" });
+  const q = draft === "1" ? "?draft=1" : "";
 
   return (
     <MobileAppShell activeTab="books" mainClassName={SHELL_MAIN_NARROW}>
@@ -33,6 +35,8 @@ export default async function CscaSubjectPage({ params, searchParams }: Props) {
         <p className="csca-eyebrow">CSCA · {meta.title_zh}</p>
         <h1 className="csca-h1">{meta.title_mn}</h1>
         <p className="csca-lead">{meta.exam_mn}</p>
+        {/* eslint-disable-next-line @next/next/no-img-element -- статик зураг */}
+        <img src={`/csca/covers/${meta.id}.webp`} alt="" className="csca-cover csca-cover--hero" />
 
         {lessons.length > 0 ? (
           <Link href={`/csca/${meta.id}/exam${draft === "1" ? "?draft=1" : ""}`} className="csca-card">
@@ -43,9 +47,10 @@ export default async function CscaSubjectPage({ params, searchParams }: Props) {
             <p className="csca-card-s">Бүх хичээлийн асуулт, жинхэнэ шалгалтын цагаар · дуусахад хичээл бүрээр дүгнэлт</p>
           </Link>
         ) : null}
-        {lessons.length === 0 ? (
+        {lessons.length === 0 && banks.length === 0 ? (
           <p className="csca-note">Энэ хичээл удахгүй нэмэгдэнэ.</p>
         ) : null}
+        {lessons.length > 0 ? <p className="csca-eyebrow csca-section">Тэмээ багшийн хичээл</p> : null}
         {lessons.map((l, i) => (
           <Link
             key={l.id}
@@ -62,6 +67,32 @@ export default async function CscaSubjectPage({ params, searchParams }: Props) {
             </p>
           </Link>
         ))}
+
+        {banks.length > 0 ? (
+          <>
+            <p className="csca-eyebrow csca-section">Жинхэнэ шалгалтын сан · огноогоор</p>
+            <p className="csca-note" style={{ margin: "0 2px 10px" }}>
+              Удаа бүрийн шалгалтын асуултын төрлийг тоо, бодисыг нь өөрчилж дагасан дасгал. «Цагтай» бол яг тэр шалгалтын хэмжээ, цагаар.
+            </p>
+            {banks.map((b) => (
+              <div key={b.id} className="csca-card is-static">
+                <p className="csca-card-t">
+                  {b.exam_date ? b.exam_date : b.title_mn}
+                  <small>{b.exam_date ? b.title_mn : b.title_zh}</small>
+                </p>
+                <p className="csca-card-s">{b.count} асуулт</p>
+                <div className="csca-row">
+                  <Link href={`/csca/${meta.id}/${b.id}${q}`} className="csca-chip">
+                    Дасгалаар (тайлбартай)
+                  </Link>
+                  <Link href={`/csca/${meta.id}/exam?set=${b.id}${draft === "1" ? "&draft=1" : ""}`} className="csca-chip is-on">
+                    Цагтай шалгалт
+                  </Link>
+                </div>
+              </div>
+            ))}
+          </>
+        ) : null}
       </div>
     </MobileAppShell>
   );

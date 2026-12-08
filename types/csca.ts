@@ -11,7 +11,7 @@
  */
 import type { TemeeSection } from "@/types/temee-lesson";
 
-export type CscaSubject = "math" | "physics" | "chemistry" | "likezhongwen";
+export type CscaSubject = "math" | "physics" | "chemistry" | "likezhongwen" | "wenke";
 
 export type CscaTerm = {
   zh: string;
@@ -42,6 +42,8 @@ export type CscaReaderItem = {
   trap?: { option: number; why: string };
   /** Аль дэлгэцэд заасан. */
   taught: string[];
+  /** Асуултын зураг — SVG markup (如图 асуулт). */
+  figure?: string;
 };
 
 export type CscaLesson = {
@@ -51,6 +53,8 @@ export type CscaLesson = {
   status: "draft" | "live";
   /** true бол хичээлийн жагсаалтад харагдахгүй; зөвхөн шалгалт/өдрийн асуултын сан. */
   bank?: boolean;
+  /** Сангийн эх: жинхэнэ шалгалтын огноо (YYYY-MM-DD). */
+  exam_date?: string;
   title_mn: string;
   title_zh: string;
   /** Хөтөлбөрийн аль хэсэг (монголоор). */

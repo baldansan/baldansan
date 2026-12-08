@@ -44,7 +44,7 @@ export function CscaLessonPlayer({
   backHref: string;
   nextHref: string | null;
 }) {
-  const [stage, setStage] = useState<Stage>("hub");
+  const [stage, setStage] = useState<Stage>(lesson.bank ? "reader" : "hub");
   const [saved, setSaved] = useState<Saved>({});
   const [score, setScore] = useState<number | null>(null);
   const terms = useCscaSavedTerms(lesson.terms);

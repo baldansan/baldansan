@@ -86,3 +86,15 @@
 .csca-plan-item.is-text{background:transparent;padding:4px 2px;font-weight:600}
 .csca-tips{margin:8px 0 0;padding-left:18px;font-size:14px;line-height:1.5;color:var(--bs-ink)}
 .csca-tips li{margin:0 0 6px}
+
+/* Асуултын зураг (SVG) */
+.csca-figure{margin:0 0 10px;padding:8px;border-radius:12px;background:#fff;border:1px solid rgba(124,77,219,.15)}
+.csca-figure svg{display:block;width:100%;height:auto;max-height:220px}
+
+.csca-section{margin:16px 2px 8px}
+.csca-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.csca-row .csca-chip{text-decoration:none}
+
+.csca-cover{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin:0 0 10px}
+.csca-card--cover{padding-top:10px}
+.csca-cover--hero{border-radius:16px;margin:0 0 14px}

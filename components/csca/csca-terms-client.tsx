@@ -10,6 +10,7 @@ const SUBJ: Record<string, string> = {
   physics: "Физик",
   chemistry: "Хими",
   likezhongwen: "理科中文",
+  wenke: "文科中文",
 };
 
 function strip(s: string): string {
@@ -62,7 +63,7 @@ export function CscaTermsClient({ terms, initialQuery }: { terms: CscaTermEntry[
         spellCheck={false}
       />
       <div className="csca-chips">
-        {["all", "math", "physics", "chemistry", "likezhongwen"].map((s) => (
+        {["all", "math", "physics", "chemistry", "likezhongwen", "wenke"].map((s) => (
           <button
             key={s}
             type="button"

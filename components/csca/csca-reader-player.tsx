@@ -121,6 +121,7 @@ export function CscaReaderPlayer({
         </span>
       </p>
 
+      {item.figure ? <div className="csca-figure" dangerouslySetInnerHTML={{ __html: item.figure }} /> : null}
       <QuestionText text={item.q_zh} terms={terms} onTerm={(t) => setTerm(term?.zh === t.zh ? null : t)} active={term} />
       {term ? (
         <div className="csca-term-pop" translate="no">

@@ -32,7 +32,7 @@ export function CscaExamClient({
   secPerQ: number;
   backHref: string;
 }) {
-  const examSize = Math.min(items.length, subject === "likezhongwen" ? 80 : 48);
+  const examSize = Math.min(items.length, subject === "likezhongwen" || subject === "wenke" ? 80 : 48);
   const total = Math.round(examSize * secPerQ);
   const [stage, setStage] = useState<"hub" | "run" | "done">("hub");
   const [order, setOrder] = useState<Item[]>(items);
@@ -151,6 +151,7 @@ export function CscaExamClient({
             {index + 1} / {order.length}
           </span>
         </p>
+        {it.figure ? <div className="csca-figure" dangerouslySetInnerHTML={{ __html: it.figure }} /> : null}
         <p className="csca-q" translate="no">{it.q_zh}</p>
         <div className="tm-opts">
           {it.options.map((opt, i) => (
@@ -198,7 +199,7 @@ export function CscaExamClient({
 
         <p className="csca-eyebrow">Хичээл бүрээр</p>
         {summary.byLesson.map(([id, r]) => (
-          <Link key={id} href={id.includes("-bank-") ? backHref : `/csca/${subject}/${id}`} className="csca-card">
+          <Link key={id} href={`/csca/${subject}/${id}`} className="csca-card">
             <p className="csca-card-t">
               {r.title}
               <span className="csca-badge">

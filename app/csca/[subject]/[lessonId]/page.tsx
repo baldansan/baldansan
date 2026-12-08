@@ -22,7 +22,7 @@ export default async function CscaLessonPage({ params, searchParams }: Props) {
   const includeDraft = draft === "1";
   const meta = cscaSubject(subject);
   const lesson = await loadCscaLesson(subject, lessonId, { includeDraft });
-  if (!meta || !lesson || lesson.bank) notFound();
+  if (!meta || !lesson) notFound();
 
   const q = includeDraft ? "?draft=1" : "";
   const index = meta.lessons.indexOf(lessonId);

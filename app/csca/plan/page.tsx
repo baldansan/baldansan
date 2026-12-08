@@ -12,7 +12,8 @@ export const metadata = {
 };
 
 const PRESETS: { key: string; label: string; subjects: CscaSubject[] }[] = [
-  { key: "all", label: "Бүх 4", subjects: ["math", "physics", "chemistry", "likezhongwen"] },
+  { key: "all", label: "Бүгд", subjects: ["math", "physics", "chemistry", "likezhongwen", "wenke"] },
+  { key: "wk", label: "Математик + 文科中文", subjects: ["math", "wenke"] },
   { key: "li", label: "Математик + физик + хими", subjects: ["math", "physics", "chemistry"] },
   { key: "mz", label: "Математик + 理科中文", subjects: ["math", "likezhongwen"] },
   { key: "m", label: "Зөвхөн математик", subjects: ["math"] },
@@ -48,7 +49,7 @@ export default async function CscaPlanPage({ searchParams }: { searchParams: Pro
     if (!preset.subjects.includes(subj.id)) continue;
     lessons.push(...(await cscaLessonSummaries(subj.id)));
   }
-  const titleOf = (id: CscaSubject) => (id === "likezhongwen" ? "理科中文" : cscaSubjects().find((x) => x.id === id)?.title_mn ?? id);
+  const titleOf = (id: CscaSubject) => (id === "likezhongwen" ? "理科中文" : id === "wenke" ? "文科中文" : cscaSubjects().find((x) => x.id === id)?.title_mn ?? id);
 
   // Хуваарилалт: сүүлийн өдөр (шалгалтын өмнөх) зөвхөн давтлага; өмнөх өдрүүдэд хичээл.
   const studyDays = Math.max(1, Math.min(D - 1, lessons.length));

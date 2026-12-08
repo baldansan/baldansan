@@ -90,9 +90,11 @@ export default async function CscaHomePage({
             <Link
               key={meta.id}
               href={on ? `/csca/${meta.id}${q}` : "/csca"}
-              className={`csca-card${on ? "" : " is-off"}`}
+              className={`csca-card csca-card--cover${on ? "" : " is-off"}`}
               aria-disabled={!on}
             >
+              {/* eslint-disable-next-line @next/next/no-img-element -- статик зураг */}
+              <img src={`/csca/covers/${meta.id}.webp`} alt="" className="csca-cover" loading="lazy" />
               <p className="csca-card-t">
                 {meta.title_mn}
                 <small>{meta.title_zh}</small>

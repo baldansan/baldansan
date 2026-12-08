@@ -4,7 +4,7 @@ import manifest from "@/content/csca/manifest.json";
 import type { CscaLesson, CscaLessonSummary, CscaSubject, CscaSubjectMeta } from "@/types/csca";
 
 const LESSON_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const SUBJECTS = new Set<string>(["math", "physics", "chemistry", "likezhongwen"]);
+const SUBJECTS = new Set<string>(["math", "physics", "chemistry", "likezhongwen", "wenke"]);
 
 export function cscaSubjects(): CscaSubjectMeta[] {
   return manifest.subjects as CscaSubjectMeta[];
@@ -104,11 +104,12 @@ export async function pickCscaDaily(
 }
 
 /** Цагтай шалгалтын асуултын сан — нэг хичээлийн бүх уншигчийн асуулт. */
-export async function cscaExamPool(subject: CscaSubject, options: { includeDraft?: boolean } = {}) {
+export async function cscaExamPool(subject: CscaSubject, options: { includeDraft?: boolean; set?: string } = {}) {
   const meta = cscaSubject(subject);
   const pool: CscaDailyPick["items"] = [];
   if (!meta) return pool;
-  for (const id of [...meta.lessons, ...(meta.bank ?? [])]) {
+  const ids = options.set ? [options.set] : [...meta.lessons, ...(meta.bank ?? [])];
+  for (const id of ids) {
     const lesson = await loadCscaLesson(subject, id, options);
     if (!lesson) continue;
     for (const r of lesson.reader) {
@@ -138,4 +139,19 @@ export async function cscaAllTerms(options: { includeDraft?: boolean } = {}): Pr
     }
   }
   return [...seen.values()];
+}
+
+export type CscaBankSummary = { id: string; title_mn: string; title_zh: string; exam_date?: string; count: number };
+
+/** Жинхэнэ шалгалтын сангууд (огноогоор) — нэг хичээлийн. */
+export async function cscaBankSummaries(subject: CscaSubject, options: { includeDraft?: boolean } = {}): Promise<CscaBankSummary[]> {
+  const meta = cscaSubject(subject);
+  if (!meta) return [];
+  const out: CscaBankSummary[] = [];
+  for (const id of meta.bank ?? []) {
+    const lesson = await loadCscaLesson(subject, id, options);
+    if (!lesson) continue;
+    out.push({ id, title_mn: lesson.title_mn, title_zh: lesson.title_zh, exam_date: lesson.exam_date, count: lesson.reader.length });
+  }
+  return out.sort((a, b) => (b.exam_date ?? "").localeCompare(a.exam_date ?? ""));
 }
