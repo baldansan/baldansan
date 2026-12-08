@@ -36,6 +36,7 @@ export default async function CscaHomePage({
       conceptIds: (await loadCscaConcepts(s.id))?.concepts.map((c) => c.id) ?? [],
     }))
   );
+  const withMap = subjects.filter((x) => x.conceptIds.length > 0);
 
   return (
     <MobileAppShell activeTab="books" mainClassName={SHELL_MAIN_NARROW}>
@@ -58,6 +59,22 @@ export default async function CscaHomePage({
               {upcoming[0].d} · {upcoming[0].days} хоног
             </strong>
             {upcoming[1] ? <p>Дараа нь: {upcoming[1].d}</p> : null}
+          </div>
+        ) : null}
+
+        {withMap.length ? (
+          <div className="csca-card">
+            <p className="csca-card-t">Хаанаас эхлэх вэ?</p>
+            <p className="csca-card-s">
+              Хичээлээ сонгоод ойлголтын газрын зургаас эхэл. Суурь ойлголтоос дарааллаар явж, хэдэн хувийг сурснаа өөрөө харна.
+            </p>
+            <p className="csca-start">
+              {withMap.map(({ meta }) => (
+                <Link key={meta.id} href={`/csca/${meta.id}/map`} className="csca-chip">
+                  {meta.title_mn.replace(/^Мэргэжлийн хятад хэл \((.+)\)$/, "Хятад хэл · $1")} →
+                </Link>
+              ))}
+            </p>
           </div>
         ) : null}
 
@@ -90,7 +107,8 @@ export default async function CscaHomePage({
         </Link>
 
         {subjects.map(({ meta, lessons, conceptIds }) => {
-          const on = lessons.length > 0;
+          const bankCount = meta.bank?.length ?? 0;
+          const on = lessons.length > 0 || bankCount > 0 || conceptIds.length > 0;
           return (
             <Link
               key={meta.id}
@@ -108,7 +126,7 @@ export default async function CscaHomePage({
               <p className="csca-card-s">{meta.exam_mn}</p>
               {on ? (
                 <p className="csca-card-s">
-                  {lessons.length} хичээл
+                  {lessons.length > 0 ? `${lessons.length} хичээл` : `${bankCount} шалгалтын сан`}
                   {conceptIds.length ? (
                     <>
                       {" · "}

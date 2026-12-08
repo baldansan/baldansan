@@ -129,6 +129,8 @@ export type CscaConcept = {
   example: { q_zh: string; q_mn: string; steps: CscaConceptStep[] };
   drills: CscaConceptDrill[];
   terms: CscaTerm[];
+  /** «Хятадаар ингэж хэлдэг» — энэ ойлголтын тухай сурах бичиг, шалгалтад гардаг 2–3 жинхэнэ өгүүлбэр. */
+  zh_say?: { zh: string; py: string; mn: string }[];
 };
 
 export type CscaConceptSummary = Pick<CscaConcept, "id" | "subject" | "chapter" | "chapter_mn" | "title_mn" | "title_zh" | "prereq">;

@@ -202,6 +202,18 @@ export function CscaConceptPlayer({
             ))}
           </div>
         ) : null}
+        {concept.zh_say?.length ? (
+          <div className="csca-zhsay" translate="no">
+            <p className="csca-zhsay-t">Хятадаар ингэж хэлдэг</p>
+            {concept.zh_say.map((l) => (
+              <div key={l.zh} className="csca-zhsay-l">
+                <p className="csca-zhsay-zh">{l.zh}</p>
+                <p className="csca-zhsay-py">{l.py}</p>
+                <p className="csca-zhsay-mn">{l.mn}</p>
+              </div>
+            ))}
+          </div>
+        ) : null}
         <button type="button" className="csca-cta" onClick={() => setStage("example")}>
           Нэг жишээг хамт бодъё →
         </button>
