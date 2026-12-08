@@ -4,10 +4,11 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { TemeeVisualView } from "@/components/lesson/temee/temee-visual";
 import { temeePoseSrc } from "@/lib/temee/poses";
-import type { CscaConcept, CscaConceptSummary } from "@/types/csca";
+import type { CscaConcept, CscaConceptSummary, CscaTerm } from "@/types/csca";
 import { CscaInteractive } from "./csca-interactive";
 import { shuffleCscaItem } from "./shuffle-item";
 import { useConceptProgress } from "./concept-progress";
+import { QuestionText } from "./csca-reader-player";
 import "@/components/lesson/temee/temee.css";
 import "./csca.css";
 
@@ -54,13 +55,57 @@ function Say({ pose, lines }: { pose: "teach" | "think" | "point" | "celebrate" 
   );
 }
 
+/**
+ * Хятад асуулт: үг дээр дарвал утга гарна; монгол орчуулга нь товчны ард нуугдана
+ * (шалгалт дээр орчуулга байхгүй тул эхлээд хятадаар нь уншуулна). Хариулсны дараа орчуулга өөрөө гарна.
+ */
+function ZhQuestion({
+  zh,
+  mn,
+  terms,
+  reveal,
+}: {
+  zh: string;
+  mn: string;
+  terms: CscaTerm[];
+  reveal: boolean;
+}) {
+  const [term, setTerm] = useState<CscaTerm | null>(null);
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <QuestionText text={zh} terms={terms} onTerm={(t) => setTerm(term?.zh === t.zh ? null : t)} active={term} />
+      {term ? (
+        <div className="csca-term-pop" translate="no">
+          <p className="csca-term-pop-zh">
+            {term.zh} <span>{term.py}</span>
+          </p>
+          <p className="csca-term-pop-mn">{term.mn}</p>
+        </div>
+      ) : null}
+      {open || reveal ? (
+        <p className="csca-q-en">{mn}</p>
+      ) : (
+        <p className="csca-mn-row">
+          <button type="button" className="csca-mn-btn" onClick={() => setOpen(true)}>
+            Орчуулга харах
+          </button>
+          {terms.length > 0 ? <span>Эхлээд хятадаар нь унш · доогуур зураастай үг дээр дарвал утга нь гарна</span> : <span>Эхлээд хятадаар нь уншаад үз</span>}
+        </p>
+      )}
+    </>
+  );
+}
+
 export function CscaConceptPlayer({
   concept,
+  terms,
   prereqs,
   nextHref,
   mapHref,
 }: {
   concept: CscaConcept;
+  terms: CscaTerm[];
   prereqs: CscaConceptSummary[];
   nextHref: string | null;
   mapHref: string;
@@ -173,10 +218,7 @@ export function CscaConceptPlayer({
         <p className="csca-stage-t">
           3 · Жишээ · алхам {step + 1}/{concept.example.steps.length}
         </p>
-        <p className="csca-q" translate="no">
-          {concept.example.q_zh}
-        </p>
-        <p className="csca-q-en">{concept.example.q_mn}</p>
+        <ZhQuestion key="ex" zh={concept.example.q_zh} mn={concept.example.q_mn} terms={terms} reveal={false} />
         {concept.example.steps.slice(0, step).map((d, i) => (
           <p key={i} className="csca-step-done">
             ✓ {d.show_mn}
@@ -219,10 +261,7 @@ export function CscaConceptPlayer({
         <p className="csca-stage-t">
           4 · Дасгал {drill + 1}/{drills.length} · {["амархан", "дунд", "шалгалтын түвшин"][d.level - 1]}
         </p>
-        <p className="csca-q" translate="no">
-          {d.q_zh}
-        </p>
-        <p className="csca-q-en">{d.q_mn}</p>
+        <ZhQuestion key={`d${drill}`} zh={d.q_zh} mn={d.q_mn} terms={terms} reveal={drillPick != null} />
         <Opts
           options={d.options}
           answer={d.answer}

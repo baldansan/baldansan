@@ -34,7 +34,7 @@ function splitByTerms(text: string, terms: CscaTerm[]): { t: string; term?: Csca
   return out;
 }
 
-function QuestionText({
+export function QuestionText({
   text,
   terms,
   onTerm,

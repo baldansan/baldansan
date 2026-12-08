@@ -141,3 +141,7 @@
 .csca-concept-chips{margin:8px 0 0;font-size:12px;font-weight:700;color:var(--bs-muted)}
 .csca-concept-chips > span{margin-right:6px}
 .csca-concept-chips .csca-chip{background:var(--bs-bg,#fff)}
+
+.csca-mn-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 2px 12px}
+.csca-mn-row span{font-size:12px;font-weight:700;color:var(--bs-muted)}
+.csca-mn-btn{padding:5px 12px;border:1.5px solid rgba(124,77,219,.35);border-radius:999px;background:transparent;color:var(--bs-green);font:inherit;font-size:13px;font-weight:800;cursor:pointer}
