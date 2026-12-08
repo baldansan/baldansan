@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { temeePoseSrc } from "@/lib/temee/poses";
 import type { CscaReaderItem, CscaTerm } from "@/types/csca";
+import { shuffleCscaItem } from "./shuffle-item";
 import "@/components/lesson/temee/temee.css";
 import "./csca.css";
 
@@ -98,7 +99,8 @@ export function CscaReaderPlayer({
   const [showEn, setShowEn] = useState(false);
   const [term, setTerm] = useState<CscaTerm | null>(null);
   const [correct, setCorrect] = useState(0);
-  const item = items[index];
+  const raw = items[index];
+  const item = useMemo(() => (raw ? shuffleCscaItem(raw, lessonId) : raw), [raw, lessonId]);
   if (!item) return null;
 
   const askDone = askPicked != null;

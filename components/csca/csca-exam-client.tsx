@@ -7,6 +7,7 @@ import type { CscaDailyPick } from "@/lib/csca/load";
 import type { CscaSubject } from "@/types/csca";
 import "@/components/lesson/temee/temee.css";
 import "./csca.css";
+import { shuffleCscaItem } from "./shuffle-item";
 
 type Item = CscaDailyPick["items"][number];
 type Answer = { picked: number | null; sec: number };
@@ -53,7 +54,8 @@ export function CscaExamClient({
 
   // Холилт зөвхөн клиент дээр, эхлэхэд (hydration зөрөхгүй).
   function start() {
-    const arr = [...items];
+    const salt = String(Date.now());
+    const arr = items.map((it) => ({ ...it, ...shuffleCscaItem(it, salt) }));
     for (let i = arr.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [arr[i], arr[j]] = [arr[j], arr[i]];

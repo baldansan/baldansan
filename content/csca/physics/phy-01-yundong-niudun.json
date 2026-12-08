@@ -2,7 +2,7 @@
   "id": "phy-01-yundong-niudun",
   "subject": "physics",
   "version": 1,
-  "status": "draft",
+  "status": "live",
   "title_mn": "Хөдөлгөөн ба Ньютоны хуулиуд",
   "title_zh": "运动学与牛顿运动定律",
   "syllabus_mn": [
@@ -74,7 +74,7 @@
     {
       "zh": "弹力",
       "py": "tánlì",
-      "mn": "хатуулгийн (пүршний) хүч",
+      "mn": "уян хатан хүч (пүршний хүч)",
       "en": "elastic force"
     },
     {

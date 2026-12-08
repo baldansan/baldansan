@@ -2,7 +2,7 @@
   "id": "phy-04-cichang-ganying",
   "subject": "physics",
   "version": 1,
-  "status": "draft",
+  "status": "live",
   "title_mn": "Соронзон орон ба цахилгаан соронзон индукц",
   "title_zh": "磁场与电磁感应",
   "syllabus_mn": [
@@ -29,7 +29,7 @@
     { "zh": "电磁感应", "py": "diàncí gǎnyìng", "mn": "цахилгаан соронзон индукц", "en": "electromagnetic induction" },
     { "zh": "感应电动势", "py": "gǎnyìng diàndòngshì", "mn": "индукцийн ЦХХ ε", "en": "induced emf" },
     { "zh": "感应电流", "py": "gǎnyìng diànliú", "mn": "индукцийн гүйдэл", "en": "induced current" },
-    { "zh": "法拉第电磁感应定律", "py": "Fǎlādì dìnglǜ", "mn": "Фарадейн хууль ε = NΔΦ/Δt", "en": "Faraday's law" },
+    { "zh": "法拉第电磁感应定律", "py": "Fǎlādì diàncí gǎnyìng dìnglǜ", "mn": "Фарадейн хууль ε = NΔΦ/Δt", "en": "Faraday's law" },
     { "zh": "楞次定律", "py": "Léngcì dìnglǜ", "mn": "Ленцийн дүрэм", "en": "Lenz's law" },
     { "zh": "阻碍", "py": "zǔ'ài", "mn": "саад болох", "en": "oppose" },
     { "zh": "条形磁铁", "py": "tiáoxíng cítiě", "mn": "савх соронз", "en": "bar magnet" },

@@ -2,7 +2,7 @@
   "id": "lkz-05-ulamjlal-magadlal",
   "subject": "likezhongwen",
   "version": 1,
-  "status": "draft",
+  "status": "live",
   "title_mn": "Хязгаар, уламжлал, магадлалыг унших",
   "title_zh": "极限、导数与概率的读法",
   "syllabus_mn": [
@@ -85,7 +85,7 @@
     {
       "zh": "组合",
       "py": "zǔhé",
-      "mn": "хэсэглэл Cₙᵐ",
+      "mn": "хэсэглэл (хослол) Cₙᵐ",
       "en": "combination"
     },
     {
