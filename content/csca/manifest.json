@@ -53,13 +53,14 @@
       "id": "likezhongwen",
       "title_mn": "Мэргэжлийн хятад хэл (байгалийн ухаан)",
       "title_zh": "理科中文",
-      "exam_mn": "90 минут · 80 сонгох асуулт · зөвхөн хятадаар · хятадаар сурах бүх мэргэжилд заавал",
+      "exam_mn": "90 минут · 80 асуулт · зөвхөн хятадаар · 6 хэсэг: ханз, үг нөхөх, ойролцоо/эсрэг утга, бичвэр нөхөх, өгүүлбэр гүйцээх, уншлага",
       "lessons": [
         "lkz-01-temdeg-uildel",
         "lkz-02-olonlog-zavsar-logik",
         "lkz-03-funkts-logarifm-trig",
         "lkz-04-daraalal-vektor-kompleks",
-        "lkz-05-ulamjlal-magadlal"
+        "lkz-05-ulamjlal-magadlal",
+        "lkz-06-shalgaltiin-butets"
       ],
       "intro_mn": "Томьёог хятадаар яаж уншдаг вэ — лекц сонсоход зайлшгүй."
     }
