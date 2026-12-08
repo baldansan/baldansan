@@ -32,7 +32,8 @@ export function CscaExamClient({
   secPerQ: number;
   backHref: string;
 }) {
-  const total = Math.round(items.length * secPerQ);
+  const examSize = Math.min(items.length, subject === "likezhongwen" ? 80 : 48);
+  const total = Math.round(examSize * secPerQ);
   const [stage, setStage] = useState<"hub" | "run" | "done">("hub");
   const [order, setOrder] = useState<Item[]>(items);
   const [index, setIndex] = useState(0);
@@ -60,7 +61,8 @@ export function CscaExamClient({
       const j = Math.floor(Math.random() * (i + 1));
       [arr[i], arr[j]] = [arr[j], arr[i]];
     }
-    setOrder(arr);
+    // Жинхэнэ шалгалтын хэмжээнээс (48 / 80) илүү бол санамсаргүй сугална.
+    setOrder(arr.slice(0, examSize));
     setIndex(0);
     setPicked(null);
     setAnswers([]);
@@ -236,7 +238,7 @@ export function CscaExamClient({
       <p className="csca-eyebrow">CSCA хурдаар</p>
       <h1 className="csca-h1">Цагтай шалгалт</h1>
       <p className="csca-lead">
-        {items.length} асуулт, {fmt(total)} минут — жинхэнэ шалгалтынхтай ижил, нэг асуултад {secPerQ} секунд.
+        {examSize} асуулт, {fmt(total)} минут — жинхэнэ шалгалтынхтай ижил, нэг асуултад {secPerQ} секунд.
         Тайлбар дуусахад л гарна. Алгасаж болно, буцаж болохгүй.
       </p>
       <div className="csca-count">
