@@ -45,3 +45,14 @@
 .csca-cta.is-ghost{background:transparent;border:2px solid var(--bs-line);color:var(--bs-ink)}
 .csca-note{margin:14px 2px 0;font-size:12px;font-weight:700;line-height:1.45;color:var(--bs-muted)}
 .csca-note a{color:#7C4DDB}
+.csca-eyebrow-hint{text-transform:none;letter-spacing:0;font-weight:700}
+.csca-terms span{display:inline-flex;align-items:center;gap:4px}
+.csca-terms span.is-saved{outline:2px solid var(--bs-green)}
+.csca-term-add{margin-left:2px;width:22px;height:22px;border:0;border-radius:50%;background:rgba(124,77,219,.14);color:#7C4DDB;font-size:14px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.csca-terms span.is-saved .csca-term-add{background:var(--bs-green);color:#fff}
+.csca-term-pop-save{margin:8px 0 0;padding:6px 12px;border:1.5px solid var(--bs-green);border-radius:999px;background:transparent;color:var(--bs-green);font-size:13px;font-weight:800;cursor:pointer}
+.csca-term-pop-save.is-on{background:var(--bs-green);color:#fff}
+.csca-toast{margin:8px 2px 0;font-size:13px;font-weight:800;color:var(--bs-green)}
+.csca-timer{font-variant-numeric:tabular-nums;font-size:16px;font-weight:900;color:var(--bs-ink)}
+.csca-timer.is-low{color:#b91c1c}
+.csca-opt.is-picked{border-color:var(--bs-green);background:rgba(124,77,219,.10)}

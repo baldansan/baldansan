@@ -63,3 +63,57 @@ export async function cscaLessonSummaries(
   }
   return out;
 }
+
+/** Тогтмол seed-тэй холилт (өдөр бүр өөр, нэг өдөрт бүгдэд ижил). */
+function seededShuffle<T>(arr: T[], seed: number): T[] {
+  const out = [...arr];
+  let s = seed >>> 0 || 1;
+  for (let i = out.length - 1; i > 0; i--) {
+    s = (s * 1664525 + 1013904223) >>> 0;
+    const j = s % (i + 1);
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+
+export type CscaDailyPick = {
+  items: (CscaLesson["reader"][number] & { lessonId: string; lessonTitle: string; subject: CscaSubject })[];
+  terms: CscaLesson["terms"];
+};
+
+/** «Өдрийн 5 томьёо» — бүх CSCA хичээлийн асуултаас өдөр бүр 5-ыг сонгоно. */
+export async function pickCscaDaily(
+  dayIndex: number,
+  options: { includeDraft?: boolean; count?: number } = {}
+): Promise<CscaDailyPick> {
+  const count = options.count ?? 5;
+  const pool: CscaDailyPick["items"] = [];
+  const termMap = new Map<string, CscaLesson["terms"][number]>();
+  for (const subj of cscaSubjects()) {
+    for (const id of subj.lessons) {
+      const lesson = await loadCscaLesson(subj.id, id, options);
+      if (!lesson) continue;
+      for (const t of lesson.terms) if (!termMap.has(t.zh)) termMap.set(t.zh, t);
+      for (const r of lesson.reader) {
+        pool.push({ ...r, id: `${lesson.id}:${r.id}`, lessonId: lesson.id, lessonTitle: lesson.title_mn, subject: lesson.subject });
+      }
+    }
+  }
+  const items = seededShuffle(pool, dayIndex * 7919 + 17).slice(0, count);
+  return { items, terms: [...termMap.values()] };
+}
+
+/** Цагтай шалгалтын асуултын сан — нэг хичээлийн бүх уншигчийн асуулт. */
+export async function cscaExamPool(subject: CscaSubject, options: { includeDraft?: boolean } = {}) {
+  const meta = cscaSubject(subject);
+  const pool: CscaDailyPick["items"] = [];
+  if (!meta) return pool;
+  for (const id of meta.lessons) {
+    const lesson = await loadCscaLesson(subject, id, options);
+    if (!lesson) continue;
+    for (const r of lesson.reader) {
+      pool.push({ ...r, id: `${lesson.id}:${r.id}`, lessonId: lesson.id, lessonTitle: lesson.title_mn, subject });
+    }
+  }
+  return pool;
+}

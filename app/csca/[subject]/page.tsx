@@ -34,6 +34,15 @@ export default async function CscaSubjectPage({ params, searchParams }: Props) {
         <h1 className="csca-h1">{meta.title_mn}</h1>
         <p className="csca-lead">{meta.exam_mn}</p>
 
+        {lessons.length > 0 ? (
+          <Link href={`/csca/${meta.id}/exam${draft === "1" ? "?draft=1" : ""}`} className="csca-card">
+            <p className="csca-card-t">
+              Цагтай шалгалт
+              <span className="csca-badge">CSCA хурдаар</span>
+            </p>
+            <p className="csca-card-s">Бүх хичээлийн асуулт, жинхэнэ шалгалтын цагаар · дуусахад хичээл бүрээр дүгнэлт</p>
+          </Link>
+        ) : null}
         {lessons.length === 0 ? (
           <p className="csca-note">Энэ хичээл удахгүй нэмэгдэнэ.</p>
         ) : null}

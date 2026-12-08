@@ -6,6 +6,7 @@ import { TemeeScreenPlayer } from "@/components/lesson/temee/temee-screen-player
 import { temeePoseSrc } from "@/lib/temee/poses";
 import type { CscaLesson } from "@/types/csca";
 import { CscaReaderPlayer } from "./csca-reader-player";
+import { useCscaSavedTerms } from "./use-csca-saved-terms";
 import "@/components/lesson/temee/temee.css";
 import "./csca.css";
 
@@ -46,6 +47,7 @@ export function CscaLessonPlayer({
   const [stage, setStage] = useState<Stage>("hub");
   const [saved, setSaved] = useState<Saved>({});
   const [score, setScore] = useState<number | null>(null);
+  const terms = useCscaSavedTerms(lesson.terms);
 
   // localStorage зөвхөн клиент дээр — hydration зөрөхгүй.
   useEffect(() => {
@@ -79,6 +81,7 @@ export function CscaLessonPlayer({
         items={lesson.reader}
         terms={lesson.terms}
         labels={lesson.reader_labels}
+        save={terms}
         onDone={(correct) => {
           const next = { ...saved, reader: correct, total: lesson.reader.length };
           setSaved(next);
@@ -144,15 +147,34 @@ export function CscaLessonPlayer({
         ))}
       </ul>
 
-      <p className="csca-eyebrow">Энэ хичээлийн үгс · {lesson.terms.length}</p>
+      <p className="csca-eyebrow">
+        Энэ хичээлийн үгс · {lesson.terms.length}
+        {terms.loggedIn === true ? <span className="csca-eyebrow-hint"> · ＋ дарж цээжлэх үгсэд нэмнэ</span> : null}
+      </p>
       <div className="csca-terms" translate="no">
-        {lesson.terms.map((t) => (
-          <span key={t.zh}>
-            {t.zh}
-            <small>{t.mn}</small>
-          </span>
-        ))}
+        {lesson.terms.map((t) => {
+          const on = terms.saved.has(t.zh);
+          return (
+            <span key={t.zh} className={on ? "is-saved" : undefined}>
+              {t.zh}
+              <small>{t.mn}</small>
+              {terms.loggedIn === true ? (
+                <button
+                  type="button"
+                  className="csca-term-add"
+                  disabled={terms.busy === t.zh}
+                  aria-pressed={on}
+                  aria-label={on ? "Цээжлэх үгсээс хасах" : "Цээжлэх үгсэд нэмэх"}
+                  onClick={() => void terms.toggle(t)}
+                >
+                  {terms.busy === t.zh ? "…" : on ? "✓" : "＋"}
+                </button>
+              ) : null}
+            </span>
+          );
+        })}
       </div>
+      {terms.toast ? <p className="csca-toast">{terms.toast}</p> : null}
 
       <div className={`csca-stage${saved.teach ? " is-done" : ""}`}>
         <b>{saved.teach ? "✓" : "1"}</b>

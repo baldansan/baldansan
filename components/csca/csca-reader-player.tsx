@@ -73,12 +73,20 @@ export function CscaReaderPlayer({
   items,
   terms,
   labels,
+  save,
   onDone,
 }: {
   lessonId: string;
   items: CscaReaderItem[];
   terms: CscaTerm[];
   labels?: { step1: string; step2: string; kicker?: string };
+  save?: {
+    loggedIn: boolean | null;
+    saved: Set<string>;
+    busy: string | null;
+    toast: string | null;
+    toggle: (t: CscaTerm) => Promise<void>;
+  };
   onDone: (correct: number) => void;
 }) {
   const step1 = labels?.step1 ?? "Энэ асуулт юу хүсэж байна вэ?";
@@ -119,6 +127,17 @@ export function CscaReaderPlayer({
           </p>
           <p className="csca-term-pop-mn">{term.mn}</p>
           {term.en ? <p className="csca-term-pop-en">{term.en}</p> : null}
+          {save?.loggedIn === true ? (
+            <button
+              type="button"
+              className={`csca-term-pop-save${save.saved.has(term.zh) ? " is-on" : ""}`}
+              disabled={save.busy === term.zh}
+              onClick={() => void save.toggle(term)}
+            >
+              {save.saved.has(term.zh) ? "✓ Цээжлэх үгсэд байна" : "＋ Цээжлэх үгсэд"}
+            </button>
+          ) : null}
+          {save?.toast ? <p className="csca-toast">{save.toast}</p> : null}
         </div>
       ) : (
         <p className="csca-hint">Үг дээр дарвал утга нь гарна.</p>

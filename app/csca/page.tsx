@@ -56,6 +56,14 @@ export default async function CscaHomePage({
           </div>
         ) : null}
 
+        <Link href={`/csca/daily${q}`} className="csca-card">
+          <p className="csca-card-t">
+            Өдрийн 5 томьёо
+            <span className="csca-badge">2 мин</span>
+          </p>
+          <p className="csca-card-s">Бүх хичээлээс өдөр бүр өөр 5 асуулт · тасралтгүй өдрөө хадгал</p>
+        </Link>
+
         {subjects.map(({ meta, lessons }) => {
           const on = lessons.length > 0;
           return (
