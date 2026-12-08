@@ -31,7 +31,13 @@
       "title_mn": "Хими",
       "title_zh": "化学",
       "exam_mn": "60 минут · 48 сонгох асуулт · хятад эсвэл англиар · инженер, байгалийн ухаанд сонгон",
-      "lessons": []
+      "lessons": [
+        "chem-01-gainian-jisuan",
+        "chem-02-xingzhi-fanying",
+        "chem-03-lilun-guilu",
+        "chem-04-shiyan-yingyong",
+        "chem-05-tuili-zonghe"
+      ]
     },
     {
       "id": "likezhongwen",
