@@ -1,0 +1,1521 @@
+{
+  "id": "phy-zt-2026-03",
+  "subject": "physics",
+  "version": 1,
+  "status": "live",
+  "bank": true,
+  "exam_date": "2026-03-15",
+  "title_mn": "2026-03 шалгалтын төрлүүд",
+  "title_zh": "2026年3月真题题型",
+  "syllabus_mn": [
+    "Механик (хүч, хөдөлгөөн, импульс, энерги), цахилгаан орон ба хэлхээ, соронзон орон, электр соронзон индукц, хий, оптик, хэлбэлзэл."
+  ],
+  "intro_mn": "Эхний 25 орчим нь нэг томьёоны суурь бодлого. Дунд нь график, зураг унших бодлого. Сүүлийн 8 нь олон алхамт цахилгаан соронзон индукц, механик.",
+  "terms": [],
+  "teach": {
+    "label": "",
+    "hint": "",
+    "minutes": 0,
+    "parts": []
+  },
+  "reader": [
+    {
+      "id": "q01",
+      "q_zh": "在国际单位制（SI）中，压强的单位是（　）。",
+      "q_en": "In the International System of Units (SI), the unit of pressure is ( ).",
+      "ask": {
+        "options": [
+          "问压强的单位",
+          "问力的单位",
+          "问功的单位",
+          "问压强的符号"
+        ],
+        "answer": 0,
+        "mn": "Олон улсын нэгжийн системд (SI) даралтын нэгж аль нь вэ? «压强» = даралт, «单位» = нэгж."
+      },
+      "options": [
+        "帕斯卡（Pa）",
+        "牛顿（N）",
+        "焦耳（J）",
+        "瓦特（W）"
+      ],
+      "answer": 0,
+      "explain": [
+        "Даралт = хүч ÷ талбай. Нэгж нь N/m².",
+        "Үүнийг паскаль (Pa) гэж нэрлэнэ."
+      ],
+      "trap": {
+        "option": 1,
+        "why": "Ньютон бол хүчний нэгж. Даралтын томьёонд хүч орсон учраас андуурдаг."
+      },
+      "taught": []
+    },
+    {
+      "id": "q02",
+      "q_zh": "在“位移、时间、力、速率、动量”中，矢量的个数为（　）。",
+      "q_en": "Among the quantities “displacement, time, force, speed, momentum”, the number of vector quantities is ( ).",
+      "ask": {
+        "options": [
+          "问矢量有几个",
+          "问标量有几个",
+          "问有几个物理量",
+          "问哪个是矢量"
+        ],
+        "answer": 0,
+        "mn": "«Шилжилт, хугацаа, хүч, хурдны хэмжээ, импульс» гэсэн хэмжигдэхүүнээс векторын тоо хэд вэ? «矢量» = вектор, «速率» = хурдны хэмжээ (скаляр)."
+      },
+      "options": [
+        "3个",
+        "2个",
+        "4个",
+        "1个"
+      ],
+      "answer": 0,
+      "explain": [
+        "Вектор нь чиглэлтэй: шилжилт, хүч, импульс.",
+        "Хугацаа ба хурдны хэмжээ (速率) чиглэлгүй скаляр."
+      ],
+      "trap": {
+        "option": 1,
+        "why": "Импульсийг скаляр гэж андуурч, 2 гэж тоолдог."
+      },
+      "taught": []
+    },
+    {
+      "id": "q03",
+      "q_zh": "某物体所受重力 G=80 N，其质量为（　）。（g=10 m/s²）",
+      "q_en": "An object has weight G = 80 N. Its mass is ( ). (g = 10 m/s²)",
+      "ask": {
+        "options": [
+          "问物体的质量",
+          "问物体的密度",
+          "问物体的重力加速度",
+          "问物体的体积"
+        ],
+        "answer": 0,
+        "mn": "Объектын хүндийн хүч G=80 Н бол масс нь хэд вэ? «重力» = хүндийн хүч, «质量» = масс."
+      },
+      "options": [
+        "8 kg",
+        "80 kg",
+        "800 kg",
+        "0.8 kg"
+      ],
+      "answer": 0,
+      "explain": [
+        "m = G ÷ g = 80 ÷ 10 = 8 кг."
+      ],
+      "trap": {
+        "option": 1,
+        "why": "Ньютоны тоог шууд кг гэж авдаг. g-д хуваахаа мартдаг."
+      },
+      "taught": []
+    },
+    {
+      "id": "q04",
+      "q_zh": "两个大小分别为 6 N 和 9 N 的力，其合力的最小值为（　）。",
+      "q_en": "Two forces of 6 N and 9 N have a minimum resultant of ( ).",
+      "ask": {
+        "options": [
+          "问合力的最小值",
+          "问合力的最大值",
+          "问两力的差的方向",
+          "问合力的方向"
+        ],
+        "answer": 0,
+        "mn": "6 Н ба 9 Н хоёр хүчний нийлбэр хүчний хамгийн бага утга хэд вэ? «合力» = нийлбэр хүч, «最小值» = хамгийн бага утга."
+      },
+      "options": [
+        "3 N",
+        "15 N",
+        "0 N",
+        "9 N"
+      ],
+      "answer": 0,
+      "explain": [
+        "Хоёр хүч эсрэг чиглэлтэй үед нийлбэр хамгийн бага: 9 − 6 = 3 Н."
+      ],
+      "trap": {
+        "option": 1,
+        "why": "15 Н бол хамгийн их утга (нэг чиглэлтэй үед)."
+      },
+      "taught": []
+    },
+    {
+      "id": "q05",
+      "q_zh": "一物体由静止开始做匀加速直线运动，若第 1 秒内的位移为 3 m，则第 3 秒内的位移为（　）。",
+      "q_en": "An object starts from rest with uniform acceleration. If its displacement in the first second is 3 m, its displacement in the third second is ( ).",
+      "ask": {
+        "options": [
+          "问第3秒内的位移",
+          "问前3秒的位移",
+          "问第3秒末的速度",
+          "问第3秒内的平均加速度"
+        ],
+        "answer": 0,
+        "mn": "Тайван байдлаас жигд хурдасч эхэлсэн. 1-р секундэд 3 м шилжсэн бол 3-р секундэд хэдэн м шилжих вэ? «第3秒内» = зөвхөн 3-р секунд."
+      },
+      "options": [
+        "15 m",
+        "9 m",
+        "27 m",
+        "12 m"
+      ],
+      "answer": 0,
+      "explain": [
+        "Тайван байдлаас эхэлбэл дараалсан секундүүдийн шилжилт 1:3:5 харьцаатай.",
+        "3-р секунд: 3 × 5 = 15 м."
+      ],
+      "trap": {
+        "option": 1,
+        "why": "3 × 3 = 9 гэж «3-р секунд» гэдгийг 3 дахин авдаг."
+      },
+      "taught": []
+    },
+    {
+      "id": "q06",
+      "q_zh": "一物体从某一高度自由下落，第 1 秒内通过的位移是全程的 1/9，则物体到达地面还需要的时间为（　）。（g=10 m/s²）",
+      "q_en": "An object falls freely from a certain height. It covers 1/9 of the total distance in the first second. The additional time needed to reach the ground is ( ). (g = 10 m/s²)",
+      "ask": {
+        "options": [
+          "问还需要多长时间",
+          "问下落的总时间",
+          "问落地速度",
+          "问下落的总高度"
+        ],
+        "answer": 0,
+        "mn": "Чөлөөт уналтын 1-р секундэд нийт замын 1/9-ийг туулсан. Газарт хүрэхэд дахиад хэр хугацаа хэрэгтэй вэ? «自由下落» = чөлөөт уналт."
+      },
+      "options": [
+        "2 s",
+        "3 s",
+        "8 s",
+        "1 s"
+      ],
+      "answer": 0,
+      "explain": [
+        "1 с-д ½·10·1² = 5 м, нийт өндөр 9 × 5 = 45 м.",
+        "45 = ½·10·t² → t = 3 с. Үлдсэн хугацаа 3 − 1 = 2 с."
+      ],
+      "trap": {
+        "option": 1,
+        "why": "3 с бол нийт хугацаа. Өнгөрсөн 1 с-ийг хасахаа мартдаг."
+      },
+      "taught": []
+    },
+    {
+      "id": "q07",
+      "q_zh": "如图所示为皮带传动装置，皮带不打滑。A、B 两点分别在大轮、小轮的边缘上，则 A、B 两点的线速度关系为（　）。",
+      "q_en": "The figure shows a belt drive and the belt does not slip. Points A and B are on the rims of the large and small wheels. The relation between their linear speeds is ( ).",
+      "ask": {
+        "options": [
+          "问A、B线速度的关系",
+          "问A、B角速度的关系",
+          "问A、B周期的关系",
+          "问皮带的松紧"
+        ],
+        "answer": 0,
+        "mn": "Паалтан дамжуулгад бүс гулсахгүй. А, В цэг том, жижиг дугуйн ирмэг дээр байвал шугаман хурдны хамаарал юу вэ? «线速度» = шугаман хурд."
+      },
+      "options": [
+        "vA = vB",
+        "vA < vB",
+        "vA > vB",
+        "无法确定"
+      ],
+      "answer": 0,
+      "explain": [
+        "Бүс гулсахгүй тул бүсэнд хүрсэн ирмэгийн цэгүүдийн шугаман хурд тэнцүү.",
+        "Харин өнцөг хурд нь радиусаас хамаарч өөр."
+      ],
+      "trap": {
+        "option": 2,
+        "why": "Том дугуй тул хурдтай гэж бодож, өнцөг хурдтай андуурдаг."
+      },
+      "taught": [],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"><circle cx=\"100\" cy=\"80\" r=\"40\"/><circle cx=\"220\" cy=\"80\" r=\"25\"/><line x1=\"105\" y1=\"40.4\" x2=\"223.1\" y2=\"55.2\"/><line x1=\"105\" y1=\"119.6\" x2=\"223.1\" y2=\"104.8\"/><circle cx=\"60\" cy=\"80\" r=\"4\" fill=\"#333\"/><circle cx=\"245\" cy=\"80\" r=\"4\" fill=\"#333\"/><text x=\"48\" y=\"72\" font-size=\"12\" fill=\"#333\" stroke=\"none\">A</text><text x=\"240\" y=\"72\" font-size=\"12\" fill=\"#333\" stroke=\"none\">B</text></svg>"
+    },
+    {
+      "id": "q08",
+      "q_zh": "一个质量为 6 kg 的物体置于光滑水平面上，受到 18 N 的水平拉力作用，其加速度为（　）。",
+      "q_en": "A 6 kg object on a smooth horizontal surface is pulled by a horizontal force of 18 N. Its acceleration is ( ).",
+      "ask": {
+        "options": [
+          "问物体的加速度",
+          "问物体的速度",
+          "问物体受到的合力",
+          "问物体的位移"
+        ],
+        "answer": 0,
+        "mn": "6 кг масстай биеийг гөлгөр хэвтээ гадаргуу дээр 18 Н хүчээр татвал хурдатгал нь хэд вэ? «光滑» = гөлгөр (үрэлтгүй)."
+      },
+      "options": [
+        "3 m/s²",
+        "1/3 m/s²",
+        "12 m/s²",
+        "24 m/s²"
+      ],
+      "answer": 0,
+      "explain": [
+        "Үрэлтгүй тул нийт хүч F = 18 Н.",
+        "a = F ÷ m = 18 ÷ 6 = 3 м/с²."
+      ],
+      "trap": {
+        "option": 1,
+        "why": "m ÷ F гэж эргүүлж хуваадаг."
+      },
+      "taught": []
+    },
+    {
+      "id": "q09",
+      "q_zh": "一个质量为 0.6 kg 的物体静止在倾角为 30° 的斜面上，10 s 内斜面对物体的摩擦力的冲量大小为（　）。（g=10 m/s²）",
+      "q_en": "A 0.6 kg object rests on a 30° incline. The magnitude of the impulse of the friction force on the object over 10 s is ( ). (g = 10 m/s²)",
+      "ask": {
+        "options": [
+          "问摩擦力的冲量大小",
+          "问重力的冲量大小",
+          "问支持力的冲量大小",
+          "问合力的冲量大小"
+        ],
+        "answer": 0,
+        "mn": "0.6 кг биет 30°-ийн налуу дээр тайван байна. 10 с дэх үрэлтийн хүчний импульсийн хэмжээ хэд вэ? «冲量» = хүчний импульс (I = F·t)."
+      },
+      "options": [
+        "30 N·s",
+        "30√3 N·s",
+        "60 N·s",
+        "0"
+      ],
+      "answer": 0,
+      "explain": [
+        "Тайван үрэлт f = mg sin30° = 0.6×10×0.5 = 3 Н.",
+        "I = f·t = 3 × 10 = 30 Н·с."
+      ],
+      "trap": {
+        "option": 3,
+        "why": "Биет хөдөлдөггүй тул импульс 0 гэж боддог. Гэтэл хүч үйлчилж байгаа бол хугацаагаар үржинэ."
+      },
+      "taught": []
+    },
+    {
+      "id": "q10",
+      "q_zh": "在匀强磁场中，一根长 0.4 m 的直导线垂直于磁场方向放置，当导线中通有 5 A 的电流时，所受安培力为 1 N，该磁场的磁感应强度大小为（　）。",
+      "q_en": "In a uniform magnetic field, a straight wire of length 0.4 m is perpendicular to the field. When it carries a current of 5 A, the Ampere force is 1 N. The magnitude of the magnetic flux density is ( ).",
+      "ask": {
+        "options": [
+          "问磁感应强度的大小",
+          "问安培力的方向",
+          "问导线的电阻",
+          "问磁通量的大小"
+        ],
+        "answer": 0,
+        "mn": "Жигд соронзон оронд 0.4 м урттай шулуун дамжуулагч оронд перпендикуляр, 5 А гүйдэлтэй бол 1 Н Ампер хүч үйлчилнэ. Соронзон индукц хэд вэ? «磁感应强度» = соронзон индукц."
+      },
+      "options": [
+        "0.5 T",
+        "0.2 T",
+        "0.8 T",
+        "2.0 T"
+      ],
+      "answer": 0,
+      "explain": [
+        "F = BIL тул B = F ÷ (IL).",
+        "B = 1 ÷ (5 × 0.4) = 0.5 Т."
+      ],
+      "trap": {
+        "option": 1,
+        "why": "0.2 нь F ÷ I. Дамжуулагчийн урт L-ийг орхидог."
+      },
+      "taught": []
+    },
+    {
+      "id": "q11",
+      "q_zh": "如图所示为简谐振动的位移-时间图像，图中 A、B 两点的速度大小关系为（　）。",
+      "q_en": "The figure shows the displacement-time graph of a simple harmonic motion. The relation between the speeds at points A and B is ( ).",
+      "ask": {
+        "options": [
+          "问A、B速度大小的关系",
+          "问A、B加速度的关系",
+          "问A、B位移的关系",
+          "问A、B相位差"
+        ],
+        "answer": 0,
+        "mn": "Энгийн гармоник хэлбэлзлийн шилжилт-хугацааны графикт А, В цэгийн хурдны хэмжээний хамаарал юу вэ? «简谐振动» = энгийн гармоник хэлбэлзэл."
+      },
+      "options": [
+        "vA > vB",
+        "vA = vB",
+        "vA < vB",
+        "无法比较"
+      ],
+      "answer": 0,
+      "explain": [
+        "Тэнцвэрийн байрлалд (x=0) хурд хамгийн их, хамгийн хол цэгт хурд 0.",
+        "А тэнцвэрийн байрлалд, В хамгийн холын цэгт байна."
+      ],
+      "trap": {
+        "option": 2,
+        "why": "Шилжилт их цэгийг хурд их гэж боддог. Үнэндээ эсрэгээр."
+      },
+      "taught": [],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"><line x1=\"20\" y1=\"80\" x2=\"300\" y2=\"80\"/><line x1=\"40\" y1=\"12\" x2=\"40\" y2=\"150\"/><text x=\"30\" y=\"22\" font-size=\"12\" fill=\"#333\" stroke=\"none\">x</text><text x=\"290\" y=\"74\" font-size=\"12\" fill=\"#333\" stroke=\"none\">t</text><path d=\"M40 80 C 55 40, 85 30, 100 30 S 145 40 160 80 S 205 130 220 130 S 265 120 280 80\"/><circle cx=\"160\" cy=\"80\" r=\"4\" fill=\"#333\"/><circle cx=\"220\" cy=\"130\" r=\"4\" fill=\"#333\"/><text x=\"164\" y=\"70\" font-size=\"12\" fill=\"#333\" stroke=\"none\">A</text><text x=\"226\" y=\"124\" font-size=\"12\" fill=\"#333\" stroke=\"none\">B</text></svg>"
+    },
+    {
+      "id": "q12",
+      "q_zh": "如图所示为某玩具小车做直线运动的位移 x 随时间 t 变化的图像，下列说法正确的是（　）。",
+      "q_en": "The figure shows the displacement x of a toy car moving in a straight line versus time t. Which statement is correct?",
+      "ask": {
+        "options": [
+          "问哪个说法正确",
+          "问哪个说法错误",
+          "问小车的加速度",
+          "问小车的路程"
+        ],
+        "answer": 0,
+        "mn": "Тоглоомон машины шилжилт x-ийн хугацаа t-ээс хамаарах график байна. Аль мэдэгдэл зөв бэ? «位移» = шилжилт, «平均速度» = дундаж хурд."
+      },
+      "options": [
+        "0~6 秒内，小车的平均速度为 1 m/s",
+        "0~3 秒内，小车的速度为 1 m/s",
+        "3~6 秒内，小车的速度为 2 m/s",
+        "0~3 秒内，小车运动的位移为 3 m"
+      ],
+      "answer": 0,
+      "explain": [
+        "0~3 с: 6 м-д хүрсэн, хурд 6÷3 = 2 м/с. 3~6 с: зогссон, хурд 0.",
+        "0~6 с: шилжилт 6 м, дундаж хурд 6÷6 = 1 м/с."
+      ],
+      "trap": {
+        "option": 1,
+        "why": "3 с-д 6 м хүрсэн гэдгийг 6 с-тэй хувааж 1 м/с гэж авдаг."
+      },
+      "taught": [],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"><line x1=\"40\" y1=\"130\" x2=\"295\" y2=\"130\"/><polygon points=\"295.0,130.0 287.6,133.1 287.6,126.9\" fill=\"#333\"/><line x1=\"40\" y1=\"130\" x2=\"40\" y2=\"12\"/><polygon points=\"40.0,12.0 43.1,19.4 36.9,19.4\" fill=\"#333\"/><text x=\"285\" y=\"146\" font-size=\"12\" fill=\"#333\" stroke=\"none\">t</text><text x=\"24\" y=\"22\" font-size=\"12\" fill=\"#333\" stroke=\"none\">x</text><text x=\"28\" y=\"146\" font-size=\"12\" fill=\"#333\" stroke=\"none\">O</text><line x1=\"40\" y1=\"130\" x2=\"160\" y2=\"30\"/><line x1=\"160\" y1=\"30\" x2=\"280\" y2=\"30\"/><line x1=\"160\" y1=\"30\" x2=\"160\" y2=\"130\" stroke-dasharray=\"4 3\" stroke-width=\"1\"/><line x1=\"40\" y1=\"30\" x2=\"160\" y2=\"30\" stroke-dasharray=\"4 3\" stroke-width=\"1\"/><text x=\"156\" y=\"146\" font-size=\"12\" fill=\"#333\" stroke=\"none\">3</text><text x=\"276\" y=\"146\" font-size=\"12\" fill=\"#333\" stroke=\"none\">6</text><text x=\"22\" y=\"34\" font-size=\"12\" fill=\"#333\" stroke=\"none\">6</text></svg>"
+    },
+    {
+      "id": "q13",
+      "q_zh": "一辆质量为 5 kg、速度为 4 m/s 的小车，与一辆静止的质量为 3 kg 的小车碰撞后粘在一起，碰撞后的总动量为（　）。",
+      "q_en": "A 5 kg cart moving at 4 m/s collides with a stationary 3 kg cart and they stick together. The total momentum after the collision is ( ).",
+      "ask": {
+        "options": [
+          "问碰撞后的总动量",
+          "问碰撞后的速度",
+          "问损失的动能",
+          "问碰撞前的总动能"
+        ],
+        "answer": 0,
+        "mn": "5 кг, 4 м/с хурдтай тэрэг тайван 3 кг тэргийг мөргөөд наалдсан. Мөргөлдсөний дараах нийт импульс хэд вэ? «粘在一起» = наалдах."
+      },
+      "options": [
+        "20 kg·m/s",
+        "32 kg·m/s",
+        "12 kg·m/s",
+        "15 kg·m/s"
+      ],
+      "answer": 0,
+      "explain": [
+        "Импульс хадгалагдана. Өмнөх нийт импульс = 5 × 4 + 3 × 0 = 20 кг·м/с."
+      ],
+      "trap": {
+        "option": 1,
+        "why": "Нийт массыг анхны хурдаар үржүүлдэг (8 × 4)."
+      },
+      "taught": []
+    },
+    {
+      "id": "q14",
+      "q_zh": "如图为两个沿同一方向运动的物体 A、B 的位移-时间图像，在 0~20 s 内，它们的平均速率 vA、vB 满足（　）。",
+      "q_en": "The figure shows displacement-time graphs of two objects A and B moving in the same direction. During 0-20 s, their average speeds vA and vB satisfy ( ).",
+      "ask": {
+        "options": [
+          "问平均速率的关系",
+          "问瞬时速度的关系",
+          "问加速度的关系",
+          "问位移的关系"
+        ],
+        "answer": 0,
+        "mn": "А, В хоёр биет нэг чиглэлд хөдөлжээ. 0~20 с дэх дундаж хурдны хэмжээ хэрхэн харьцах вэ? «平均速率» = дундаж хурд (зам ÷ хугацаа)."
+      },
+      "options": [
+        "vA = vB",
+        "vA < vB",
+        "vA > vB",
+        "无法比较"
+      ],
+      "answer": 0,
+      "explain": [
+        "Хоёулаа нэг чиглэлд, буцахгүй тул зам = шилжилт = 24 м.",
+        "Хугацаа 20 с тэнцүү тул дундаж хурд тэнцүү."
+      ],
+      "trap": {
+        "option": 2,
+        "why": "Муруй зам урт харагдаж, B-г хурдан гэж боддог. Эцсийн цэг ижил."
+      },
+      "taught": [],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"><line x1=\"40\" y1=\"130\" x2=\"295\" y2=\"130\"/><polygon points=\"295.0,130.0 287.6,133.1 287.6,126.9\" fill=\"#333\"/><line x1=\"40\" y1=\"130\" x2=\"40\" y2=\"12\"/><polygon points=\"40.0,12.0 43.1,19.4 36.9,19.4\" fill=\"#333\"/><text x=\"285\" y=\"146\" font-size=\"12\" fill=\"#333\" stroke=\"none\">t</text><text x=\"24\" y=\"22\" font-size=\"12\" fill=\"#333\" stroke=\"none\">x</text><text x=\"28\" y=\"146\" font-size=\"12\" fill=\"#333\" stroke=\"none\">O</text><line x1=\"40\" y1=\"130\" x2=\"240\" y2=\"40\"/><path d=\"M40 130 Q 190 130 240 40\"/><line x1=\"240\" y1=\"40\" x2=\"240\" y2=\"130\" stroke-dasharray=\"4 3\" stroke-width=\"1\"/><line x1=\"40\" y1=\"40\" x2=\"240\" y2=\"40\" stroke-dasharray=\"4 3\" stroke-width=\"1\"/><text x=\"14\" y=\"44\" font-size=\"12\" fill=\"#333\" stroke=\"none\">24</text><text x=\"232\" y=\"146\" font-size=\"12\" fill=\"#333\" stroke=\"none\">20</text><text x=\"250\" y=\"50\" font-size=\"12\" fill=\"#333\" stroke=\"none\">A</text><text x=\"200\" y=\"100\" font-size=\"12\" fill=\"#333\" stroke=\"none\">B</text></svg>"
+    },
+    {
+      "id": "q15",
+      "q_zh": "一质量为 3 kg 的物块在竖直力作用下的速度-时间图像如图所示，t=0 到 t=6 s 内其动能变化量为（　）。",
+      "q_en": "The velocity-time graph of a 3 kg block under a vertical force is shown. Its change in kinetic energy from t = 0 to t = 6 s is ( ).",
+      "ask": {
+        "options": [
+          "问动能的变化量",
+          "问末动能",
+          "问合力做的功率",
+          "问位移"
+        ],
+        "answer": 0,
+        "mn": "3 кг биеийн хурд-хугацааны график өгөгдсөн. t=0-ээс 6 с хүртэл кинетик энергийн өөрчлөлт хэд вэ? «动能变化量» = кинетик энергийн өөрчлөлт."
+      },
+      "options": [
+        "18 J",
+        "24 J",
+        "6 J",
+        "12 J"
+      ],
+      "answer": 0,
+      "explain": [
+        "Графикаас эхэнд v=2 м/с, төгсгөлд v=4 м/с.",
+        "ΔEk = ½·3·(4² − 2²) = 18 Ж."
+      ],
+      "trap": {
+        "option": 2,
+        "why": "(4 − 2)² гэж квадратыг зөрүүнээс авдаг. Квадратын зөрүүг ав."
+      },
+      "taught": [],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"><line x1=\"40\" y1=\"130\" x2=\"295\" y2=\"130\"/><polygon points=\"295.0,130.0 287.6,133.1 287.6,126.9\" fill=\"#333\"/><line x1=\"40\" y1=\"130\" x2=\"40\" y2=\"12\"/><polygon points=\"40.0,12.0 43.1,19.4 36.9,19.4\" fill=\"#333\"/><text x=\"285\" y=\"146\" font-size=\"12\" fill=\"#333\" stroke=\"none\">t</text><text x=\"24\" y=\"22\" font-size=\"12\" fill=\"#333\" stroke=\"none\">v</text><text x=\"28\" y=\"146\" font-size=\"12\" fill=\"#333\" stroke=\"none\">O</text><line x1=\"40\" y1=\"80\" x2=\"120\" y2=\"30\"/><line x1=\"120\" y1=\"30\" x2=\"280\" y2=\"30\"/><line x1=\"40\" y1=\"30\" x2=\"120\" y2=\"30\" stroke-dasharray=\"4 3\" stroke-width=\"1\"/><line x1=\"120\" y1=\"30\" x2=\"120\" y2=\"130\" stroke-dasharray=\"4 3\" stroke-width=\"1\"/><text x=\"24\" y=\"84\" font-size=\"12\" fill=\"#333\" stroke=\"none\">2</text><text x=\"24\" y=\"34\" font-size=\"12\" fill=\"#333\" stroke=\"none\">4</text><text x=\"116\" y=\"146\" font-size=\"12\" fill=\"#333\" stroke=\"none\">2</text><text x=\"276\" y=\"146\" font-size=\"12\" fill=\"#333\" stroke=\"none\">6</text></svg>"
+    },
+    {
+      "id": "q16",
+      "q_zh": "光从空气射入某介质，入射角 i=45°，折射角 r=30°，若空气的折射率 n₀=1，则该介质的折射率为（　）。",
+      "q_en": "Light enters a medium from air with angle of incidence i = 45° and angle of refraction r = 30°. If the refractive index of air is n₀ = 1, the refractive index of the medium is ( ).",
+      "ask": {
+        "options": [
+          "问介质的折射率",
+          "问临界角",
+          "问光在介质中的速度",
+          "问反射角"
+        ],
+        "answer": 0,
+        "mn": "Гэрэл агаараас орчинд орохдоо тусах өнцөг 45°, хугарах өнцөг 30° бол орчны хугарлын илтгэгч хэд вэ? «折射率» = хугарлын илтгэгч."
+      },
+      "options": [
+        "√2",
+        "√3",
+        "1.5",
+        "2"
+      ],
+      "answer": 0,
+      "explain": [
+        "n = sin i ÷ sin r = sin45° ÷ sin30°.",
+        "= (√2/2) ÷ (1/2) = √2."
+      ],
+      "trap": {
+        "option": 2,
+        "why": "Өнцгийн хэмжээг шууд хуваадаг (45 ÷ 30). Синус авах ёстой."
+      },
+      "taught": []
+    },
+    {
+      "id": "q17",
+      "q_zh": "下列关于图像的描述中，不表示匀速直线运动的是（　）。",
+      "q_en": "Which of the following graph descriptions does not represent uniform linear motion?",
+      "ask": {
+        "options": [
+          "问哪个不是匀速运动",
+          "问哪个是匀速运动",
+          "问哪个是匀加速运动",
+          "问哪个表示静止"
+        ],
+        "answer": 0,
+        "mn": "Дараах графикийн тайлбараас аль нь жигд шулуун хөдөлгөөнийг ҮЗҮҮЛЭХГҮЙ вэ? «匀速直线运动» = жигд шулуун хөдөлгөөн."
+      },
+      "options": [
+        "v-t 图像是一条过原点的倾斜直线",
+        "v-t 图像是一条平行于 t 轴的直线",
+        "x-t 图像是一条过原点的倾斜直线",
+        "x-t 图像是一条不过原点的倾斜直线"
+      ],
+      "answer": 0,
+      "explain": [
+        "Жигд хөдөлгөөнд v тогтмол, x-t график налуу шулуун.",
+        "v-t график налуу шулуун бол хурд өөрчлөгдөж байна, жигд хурдсал."
+      ],
+      "trap": {
+        "option": 2,
+        "why": "x-t дээрх налуу шулууныг хурдсал гэж андуурдаг. Налуу нь хурд тогтмол гэсэн үг."
+      },
+      "taught": []
+    },
+    {
+      "id": "q18",
+      "q_zh": "一质点沿半径为 r 的圆周运动半周，其位移大小和路程分别为（　）。",
+      "q_en": "A particle moves along a circle of radius r for half a revolution. Its displacement magnitude and distance traveled are, respectively, ( ).",
+      "ask": {
+        "options": [
+          "问位移大小和路程",
+          "问平均速度和速率",
+          "问角位移和弧长",
+          "问位移和速度"
+        ],
+        "answer": 0,
+        "mn": "r радиустай тойргоор хагас тойрог хөдөлсөн бол шилжилтийн хэмжээ ба туулсан зам хэд вэ? «位移» = шилжилт, «路程» = туулсан зам."
+      },
+      "options": [
+        "2r，πr",
+        "πr，2r",
+        "0，πr",
+        "2r，2πr"
+      ],
+      "answer": 0,
+      "explain": [
+        "Шилжилт = эхлэл ба төгсгөлийг холбосон шулуун = диаметр 2r.",
+        "Зам = хагас тойргийн урт = πr."
+      ],
+      "trap": {
+        "option": 1,
+        "why": "Шилжилт, замыг сольж авдаг."
+      },
+      "taught": []
+    },
+    {
+      "id": "q19",
+      "q_zh": "一列机械波的频率为 60 Hz，传播速度为 300 m/s，其波长为（　）。",
+      "q_en": "A mechanical wave has frequency 60 Hz and propagation speed 300 m/s. Its wavelength is ( ).",
+      "ask": {
+        "options": [
+          "问波长",
+          "问周期",
+          "问波速",
+          "问振幅"
+        ],
+        "answer": 0,
+        "mn": "Механик долгионы давтамж 60 Гц, тархах хурд 300 м/с бол долгионы урт хэд вэ? «频率» = давтамж, «波长» = долгионы урт."
+      },
+      "options": [
+        "5 m",
+        "0.2 m",
+        "240 m",
+        "18000 m"
+      ],
+      "answer": 0,
+      "explain": [
+        "v = λf тул λ = v ÷ f.",
+        "λ = 300 ÷ 60 = 5 м."
+      ],
+      "trap": {
+        "option": 1,
+        "why": "f ÷ v гэж эргүүлж хуваадаг."
+      },
+      "taught": []
+    },
+    {
+      "id": "q20",
+      "q_zh": "一小水滴从 20 m 高的屋檐由静止开始下落（不计空气阻力），水滴落地时的速度为（　）。（g=10 m/s²）",
+      "q_en": "A water droplet falls from rest from an eave 20 m high (ignore air resistance). Its speed on reaching the ground is ( ). (g = 10 m/s²)",
+      "ask": {
+        "options": [
+          "问落地速度",
+          "问下落时间",
+          "问下落的平均速度",
+          "问落地时的动能"
+        ],
+        "answer": 0,
+        "mn": "Усны дусал 20 м өндрөөс тайван байдлаас унана (агаарын эсэргүүцэлгүй). Газарт хүрэх хурд хэд вэ? «屋檐» = дээврийн ирмэг."
+      },
+      "options": [
+        "20 m/s",
+        "400 m/s",
+        "10 m/s",
+        "40 m/s"
+      ],
+      "answer": 0,
+      "explain": [
+        "v² = 2gh = 2 × 10 × 20 = 400.",
+        "v = 20 м/с."
+      ],
+      "trap": {
+        "option": 1,
+        "why": "Язгуур авахаа мартаж v² = 400 гэж үлдээдэг."
+      },
+      "taught": []
+    },
+    {
+      "id": "q21",
+      "q_zh": "一物体在共点力作用下处于平衡状态，则该物体（　）。",
+      "q_en": "An object under concurrent forces is in equilibrium. Then the object ( ).",
+      "ask": {
+        "options": [
+          "问平衡时一定成立什么",
+          "问平衡时一定不成立什么",
+          "问物体受几个力",
+          "问力的方向"
+        ],
+        "answer": 0,
+        "mn": "Нэг цэгт үйлчлэх хүчний нөлөөнд бие тэнцвэрт байвал юу заавал биелэх вэ? «平衡状态» = тэнцвэрийн төлөв."
+      },
+      "options": [
+        "加速度一定为零",
+        "一定处于静止状态",
+        "速度一定为零",
+        "一定做匀速直线运动"
+      ],
+      "answer": 0,
+      "explain": [
+        "Тэнцвэр = нийлбэр хүч 0, тэгэхээр хурдатгал 0.",
+        "Тайван эсвэл жигд шулуун хөдөлгөөн хоёулаа боломжтой."
+      ],
+      "trap": {
+        "option": 3,
+        "why": "Жигд хөдөлгөөнийг заавал гэж авдаг. Тайван байх боломж бас бий."
+      },
+      "taught": []
+    },
+    {
+      "id": "q22",
+      "q_zh": "如图所示，一物块在与水平方向成 θ 角的拉力 F 作用下，沿水平面向右移动一段距离 L，拉力 F 所做的功为（　）。",
+      "q_en": "As shown, a block moves a distance L to the right along a horizontal surface under a pulling force F at angle θ to the horizontal. The work done by F is ( ).",
+      "ask": {
+        "options": [
+          "问拉力F做的功",
+          "问合力做的功",
+          "问摩擦力做的功",
+          "问拉力的功率"
+        ],
+        "answer": 0,
+        "mn": "Хэвтээтэй θ өнцөг үүсгэсэн F хүчээр биеийг хэвтээ L зайд татав. F-ийн хийсэн ажил хэд вэ? «做功» = ажил хийх."
+      },
+      "options": [
+        "FLcosθ",
+        "FLsinθ",
+        "FL",
+        "FL/cosθ"
+      ],
+      "answer": 0,
+      "explain": [
+        "Ажил = хүчний шилжилтийн дагуух бүрэлдэхүүн × шилжилт.",
+        "W = F·cosθ·L."
+      ],
+      "trap": {
+        "option": 1,
+        "why": "sinθ-г сонгодог. Шилжилттэй өнцөг θ тул cosθ."
+      },
+      "taught": [],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"><line x1=\"30\" y1=\"130\" x2=\"290\" y2=\"130\"/><rect x=\"100\" y=\"90\" width=\"70\" height=\"40\"/><line x1=\"170\" y1=\"100\" x2=\"260\" y2=\"100\" stroke-dasharray=\"4 3\" stroke-width=\"1\"/><line x1=\"170\" y1=\"100\" x2=\"250\" y2=\"50\"/><polygon points=\"250.0,50.0 245.4,56.5 242.1,51.3\" fill=\"#333\"/><text x=\"256\" y=\"48\" font-size=\"12\" fill=\"#333\" stroke=\"none\">F</text><text x=\"222\" y=\"94\" font-size=\"12\" fill=\"#333\" stroke=\"none\">θ</text></svg>"
+    },
+    {
+      "id": "q23",
+      "q_zh": "将物体斜向上抛出（不计空气阻力），在最高点时，物体的速度和加速度方向为（　）。",
+      "q_en": "A body is thrown obliquely upward (ignore air resistance). At the highest point, the directions of its velocity and acceleration are ( ).",
+      "ask": {
+        "options": [
+          "问最高点的速度和加速度方向",
+          "问最高点的速度大小",
+          "问上升的时间",
+          "问落地速度"
+        ],
+        "answer": 0,
+        "mn": "Налуу дээш шидсэн биеийн хамгийн дээд цэг дэх хурд, хурдатгалын чиглэл юу вэ? «抛体运动» = шидэгдсэн биеийн хөдөлгөөн."
+      },
+      "options": [
+        "速度水平，加速度竖直向下",
+        "速度为零，加速度竖直向下",
+        "速度水平，加速度水平",
+        "速度为零，加速度为零"
+      ],
+      "answer": 0,
+      "explain": [
+        "Хэвтээ хурд өөрчлөгдөхгүй, зөвхөн босоо хурд 0 болно. Тиймээс хурд хэвтээ.",
+        "Хүндийн хүч үргэлж байгаа тул хурдатгал g доошоо."
+      ],
+      "trap": {
+        "option": 1,
+        "why": "Дээд цэгт бүх хурд 0 гэж боддог. Хэвтээ бүрэлдэхүүн үлддэг."
+      },
+      "taught": []
+    },
+    {
+      "id": "q24",
+      "q_zh": "一轻质弹簧在弹性限度内，伸长 3.0 cm 时产生 6.0 N 的弹力；当压缩 2.0 cm 时，其弹力大小为（　）。",
+      "q_en": "Within its elastic limit, a light spring produces a force of 6.0 N when extended by 3.0 cm. When compressed by 2.0 cm, the magnitude of its force is ( ).",
+      "ask": {
+        "options": [
+          "问压缩时的弹力大小",
+          "问弹簧的劲度系数",
+          "问弹簧的伸长量",
+          "问弹性势能"
+        ],
+        "answer": 0,
+        "mn": "Пүрш 3.0 см сунахад 6.0 Н хүч гаргана. 2.0 см шахахад хүч хэд вэ? «弹性限度» = уян хатан хязгаар, «压缩» = шахах."
+      },
+      "options": [
+        "4.0 N",
+        "6.0 N",
+        "2.0 N",
+        "3.0 N"
+      ],
+      "answer": 0,
+      "explain": [
+        "Хук: F = kx. k = 6.0 ÷ 3.0 = 2.0 Н/см.",
+        "Шахахад F = 2.0 × 2.0 = 4.0 Н."
+      ],
+      "trap": {
+        "option": 1,
+        "why": "Өмнөх 6.0 Н-г хэвээр авдаг. Шахалтын хэмжээ өөр."
+      },
+      "taught": []
+    },
+    {
+      "id": "q25",
+      "q_zh": "一定质量的理想气体，温度保持不变，体积减小，则其压强将（　）。",
+      "q_en": "For a fixed mass of ideal gas at constant temperature, if the volume decreases, its pressure will ( ).",
+      "ask": {
+        "options": [
+          "问压强如何变化",
+          "问温度如何变化",
+          "问内能如何变化",
+          "问分子数如何变化"
+        ],
+        "answer": 0,
+        "mn": "Тогтмол массын идеал хийн температур хэвээр, эзэлхүүн багасвал даралт яах вэ? «理想气体» = идеал хий, «压强» = даралт."
+      },
+      "options": [
+        "增大",
+        "减小",
+        "保持不变",
+        "以上均有可能"
+      ],
+      "answer": 0,
+      "explain": [
+        "Температур тогтмол бол pV = тогтмол (Бойль-Мариотт).",
+        "V буурвал p өснө."
+      ],
+      "trap": {
+        "option": 1,
+        "why": "Хоёр хэмжигдэхүүн хамт буурна гэж андуурдаг. Эсрэг хамааралтай."
+      },
+      "taught": []
+    },
+    {
+      "id": "q26",
+      "q_zh": "力对物体做的功 W 随时间 t 变化的 W-t 图像中，图像的斜率表示（　）。",
+      "q_en": "In the W-t graph of the work W done by a force on an object versus time t, the slope of the graph represents ( ).",
+      "ask": {
+        "options": [
+          "问图像斜率的意义",
+          "问图像面积的意义",
+          "问图像截距的意义",
+          "问功的单位"
+        ],
+        "answer": 0,
+        "mn": "Хүчний хийсэн ажил W-ийн хугацаа t-ээс хамаарах графикийн налуу юуг заах вэ? «斜率» = налуу, «功率» = чадал."
+      },
+      "options": [
+        "功率",
+        "力",
+        "速度",
+        "动能"
+      ],
+      "answer": 0,
+      "explain": [
+        "Налуу = ΔW ÷ Δt.",
+        "Нэгж хугацаанд хийсэн ажил бол чадал P."
+      ],
+      "trap": {
+        "option": 1,
+        "why": "W = F·s тул хүч гэж боддог. Энд босоо тэнхлэг нь ажил, хэвтээ нь хугацаа."
+      },
+      "taught": []
+    },
+    {
+      "id": "q27",
+      "q_zh": "一单匝线圈的磁通量每秒均匀增加 3 Wb，下列说法正确的是（　）。",
+      "q_en": "The magnetic flux through a single-turn coil increases uniformly by 3 Wb each second. Which statement is correct?",
+      "ask": {
+        "options": [
+          "问哪个说法正确",
+          "问哪个说法错误",
+          "问感应电流方向",
+          "问线圈的匝数"
+        ],
+        "answer": 0,
+        "mn": "Нэг ороо ороомгийн соронзон урсгал секунд бүр жигд 3 Вб-ээр өсвөл аль нь зөв бэ? «磁通量» = соронзон урсгал, «感应电动势» = индукцийн цахилгаан хөдөлгөгч хүч."
+      },
+      "options": [
+        "感应电动势保持 3 V 不变",
+        "感应电动势每秒增大 3 V",
+        "感应电动势为零",
+        "感应电动势每秒减小 3 V"
+      ],
+      "answer": 0,
+      "explain": [
+        "Фарадей: E = ΔΦ ÷ Δt = 3 Вб/с = 3 В.",
+        "Урсгал жигд өөрчлөгдвөл ЦХХ тогтмол."
+      ],
+      "trap": {
+        "option": 1,
+        "why": "Урсгал өсөхөд ЦХХ ч өснө гэж боддог. Хувь өөрчлөлт нь тогтмол."
+      },
+      "taught": []
+    },
+    {
+      "id": "q28",
+      "q_zh": "一束光与平面镜成 40° 角入射到平面镜上，则反射角为（　）。",
+      "q_en": "A ray of light strikes a plane mirror at 40° to the mirror surface. The angle of reflection is ( ).",
+      "ask": {
+        "options": [
+          "问反射角",
+          "问入射角",
+          "问入射光与反射光夹角",
+          "问折射角"
+        ],
+        "answer": 0,
+        "mn": "Гэрэл толины гадаргуутай 40°-ын өнцөг үүсгэн тусав. Тусгалын өнцөг хэд вэ? «入射角» = тусах өнцөг (хэвийнтэй), «反射角» = тусгалын өнцөг."
+      },
+      "options": [
+        "50°",
+        "40°",
+        "80°",
+        "100°"
+      ],
+      "answer": 0,
+      "explain": [
+        "Өнцгийг хэвийн шугамаас хэмжинэ: тусах өнцөг = 90° − 40° = 50°.",
+        "Тусгалын өнцөг = тусах өнцөг = 50°."
+      ],
+      "trap": {
+        "option": 1,
+        "why": "Толиноос хэмжсэн 40°-ыг шууд өнцөг гэж авдаг."
+      },
+      "taught": []
+    },
+    {
+      "id": "q29",
+      "q_zh": "在真空中，A、B 两点到点电荷 Q 的距离分别为 2r 和 r，A、B 两点的电场强度之比 EA:EB 为（　）。",
+      "q_en": "In vacuum, points A and B are at distances 2r and r from a point charge Q. The ratio of their field strengths EA:EB is ( ).",
+      "ask": {
+        "options": [
+          "问电场强度之比",
+          "问电势之比",
+          "问电势能之比",
+          "问距离之比"
+        ],
+        "answer": 0,
+        "mn": "Вакуумд А, В цэг цэгэн цэнэг Q-аас 2r ба r зайтай. Цахилгаан орны хүчлэгийн харьцаа EA:EB хэд вэ? «电场强度» = цахилгаан орны хүчлэг."
+      },
+      "options": [
+        "1:4",
+        "4:1",
+        "1:2",
+        "2:1"
+      ],
+      "answer": 0,
+      "explain": [
+        "E = kQ ÷ r², зайны квадратын урвуу хамааралтай.",
+        "EA:EB = (1/4):(1) = 1:4."
+      ],
+      "trap": {
+        "option": 2,
+        "why": "Зайны харьцааг шууд ашигладаг (1:2). Квадрат авах ёстой."
+      },
+      "taught": []
+    },
+    {
+      "id": "q30",
+      "q_zh": "在场强 E=500 V/m 的匀强电场中，一长 L=0.2 m 的细杆 ab 与电场方向成 60° 角，a、b 两端的电势差大小为（　）。",
+      "q_en": "In a uniform electric field E = 500 V/m, a thin rod ab of length L = 0.2 m makes an angle of 60° with the field direction. The magnitude of the potential difference between a and b is ( ).",
+      "ask": {
+        "options": [
+          "问两端电势差的大小",
+          "问杆受到的电场力",
+          "问杆的电势能",
+          "问电场力做功"
+        ],
+        "answer": 0,
+        "mn": "E=500 В/м жигд орны дотор 0.2 м урттай саваа орны чиглэлтэй 60° өнцөг үүсгэнэ. Хоёр үзүүрийн потенциалын зөрүү хэд вэ? «电势差» = потенциалын зөрүү."
+      },
+      "options": [
+        "50 V",
+        "100 V",
+        "50√3 V",
+        "0"
+      ],
+      "answer": 0,
+      "explain": [
+        "U = E·d, d нь орны дагуух зай.",
+        "d = L cos60° = 0.1 м, U = 500 × 0.1 = 50 В."
+      ],
+      "trap": {
+        "option": 2,
+        "why": "sin60° авч 50√3 гаргадаг. Орны дагуух бүрэлдэхүүн нь cos."
+      },
+      "taught": []
+    },
+    {
+      "id": "q31",
+      "q_zh": "如图所示，一束光从空气射入折射率 n=2 的玻璃表面，当入射角 i 超过（　）时会发生全反射。",
+      "q_en": "As shown, a ray of light enters the surface of glass with refractive index n = 2 from air. Total internal reflection occurs when the angle of incidence i exceeds ( ).",
+      "ask": {
+        "options": [
+          "问全反射的条件",
+          "问折射角的大小",
+          "问光在玻璃中的速度",
+          "问反射角的大小"
+        ],
+        "answer": 0,
+        "mn": "Гэрэл агаараас n=2 шилэнд орно. Тусах өнцөг хэдээс давбал бүрэн тусгал болох вэ? «全反射» = бүрэн дотоод тусгал."
+      },
+      "options": [
+        "不会发生全反射",
+        "30°",
+        "60°",
+        "45°"
+      ],
+      "answer": 0,
+      "explain": [
+        "Бүрэн тусгал зөвхөн нягт орчноос сийрэг орчин руу гэрэл явахад болно.",
+        "Агаараас шилэнд орвол хэзээ ч болохгүй."
+      ],
+      "trap": {
+        "option": 1,
+        "why": "sinC = 1/n → 30° гэж тооцдог. Гэхдээ гэрлийн чиглэл нь эсрэг."
+      },
+      "taught": [],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"><line x1=\"10\" y1=\"90\" x2=\"310\" y2=\"90\"/><line x1=\"160\" y1=\"20\" x2=\"160\" y2=\"155\" stroke-dasharray=\"4 3\" stroke-width=\"1\"/><line x1=\"90\" y1=\"20\" x2=\"160\" y2=\"90\"/><polygon points=\"160.0,90.0 152.6,87.0 157.0,82.6\" fill=\"#333\"/><line x1=\"160\" y1=\"90\" x2=\"183\" y2=\"150\"/><polygon points=\"183.0,150.0 177.5,144.2 183.3,142.0\" fill=\"#333\"/><line x1=\"50\" y1=\"100\" x2=\"35\" y2=\"118\" stroke-width=\"1\" stroke=\"#999\"/><line x1=\"80\" y1=\"100\" x2=\"65\" y2=\"118\" stroke-width=\"1\" stroke=\"#999\"/><line x1=\"110\" y1=\"100\" x2=\"95\" y2=\"118\" stroke-width=\"1\" stroke=\"#999\"/><line x1=\"140\" y1=\"100\" x2=\"125\" y2=\"118\" stroke-width=\"1\" stroke=\"#999\"/><line x1=\"170\" y1=\"100\" x2=\"155\" y2=\"118\" stroke-width=\"1\" stroke=\"#999\"/><line x1=\"200\" y1=\"100\" x2=\"185\" y2=\"118\" stroke-width=\"1\" stroke=\"#999\"/><line x1=\"230\" y1=\"100\" x2=\"215\" y2=\"118\" stroke-width=\"1\" stroke=\"#999\"/><line x1=\"260\" y1=\"100\" x2=\"245\" y2=\"118\" stroke-width=\"1\" stroke=\"#999\"/><line x1=\"290\" y1=\"100\" x2=\"275\" y2=\"118\" stroke-width=\"1\" stroke=\"#999\"/><text x=\"120\" y=\"60\" font-size=\"12\" fill=\"#333\" stroke=\"none\">i</text></svg>"
+    },
+    {
+      "id": "q32",
+      "q_zh": "某气体的 p-T 图像如图所示，由图像可知该气体的体积（　）。",
+      "q_en": "The p-T graph of a certain gas is shown. From the graph, the volume of the gas ( ).",
+      "ask": {
+        "options": [
+          "问体积如何变化",
+          "问压强如何变化",
+          "问温度如何变化",
+          "问气体质量"
+        ],
+        "answer": 0,
+        "mn": "Хийн p-T графикаас эзэлхүүн хэрхэн өөрчлөгдөх вэ? «p-T 图像» = даралт-температурын график. Эхний хэсэг хэвтээ, дараагийнх нь эхийг дайрсан шулууны үргэлжлэл."
+      },
+      "options": [
+        "先增大后不变",
+        "先减小后不变",
+        "先不变后增大",
+        "先不变后减小"
+      ],
+      "answer": 0,
+      "explain": [
+        "Хэвтээ хэсэг: p тогтмол, T өсч байна, V ∝ T тул V өснө.",
+        "Эхийг дайрсан шулуун: p/T тогтмол, V тогтмол."
+      ],
+      "trap": {
+        "option": 2,
+        "why": "Хэвтээ хэсгийг «эзэлхүүн тогтмол» гэж андуурдаг. Тогтмол нь даралт."
+      },
+      "taught": [],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"><line x1=\"40\" y1=\"130\" x2=\"295\" y2=\"130\"/><polygon points=\"295.0,130.0 287.6,133.1 287.6,126.9\" fill=\"#333\"/><line x1=\"40\" y1=\"130\" x2=\"40\" y2=\"12\"/><polygon points=\"40.0,12.0 43.1,19.4 36.9,19.4\" fill=\"#333\"/><text x=\"285\" y=\"146\" font-size=\"12\" fill=\"#333\" stroke=\"none\">T</text><text x=\"24\" y=\"22\" font-size=\"12\" fill=\"#333\" stroke=\"none\">P</text><text x=\"28\" y=\"146\" font-size=\"12\" fill=\"#333\" stroke=\"none\">O</text><line x1=\"40\" y1=\"130\" x2=\"160\" y2=\"60\" stroke-dasharray=\"4 3\" stroke-width=\"1\"/><line x1=\"80\" y1=\"60\" x2=\"160\" y2=\"60\"/><line x1=\"160\" y1=\"60\" x2=\"240\" y2=\"13.3\"/></svg>"
+    },
+    {
+      "id": "q33",
+      "q_zh": "一根长 0.30 m 的直导线，通有 2.0 A 的电流，置于 0.50 T 的匀强磁场中，导线所受安培力不可能为（　）。",
+      "q_en": "A straight wire of length 0.30 m carries a current of 2.0 A in a uniform magnetic field of 0.50 T. The Ampere force on the wire cannot be ( ).",
+      "ask": {
+        "options": [
+          "问安培力不可能是多少",
+          "问安培力最大是多少",
+          "问安培力的方向",
+          "问导线的电阻"
+        ],
+        "answer": 0,
+        "mn": "0.30 м урттай, 2.0 А гүйдэлтэй дамжуулагч 0.50 Т соронзон оронд байна. Ампер хүч юутай тэнцэх боломжгүй вэ? «不可能» = боломжгүй."
+      },
+      "options": [
+        "0.50 N",
+        "0.30 N",
+        "0 N",
+        "0.15 N"
+      ],
+      "answer": 0,
+      "explain": [
+        "Хамгийн их хүч Fmax = BIL = 0.50 × 2.0 × 0.30 = 0.30 Н.",
+        "0 ≤ F ≤ 0.30 Н. 0.50 Н хэтэрсэн."
+      ],
+      "trap": {
+        "option": 2,
+        "why": "Дамжуулагч оронтой параллель бол F = 0 болдог. Тиймээс 0 боломжтой."
+      },
+      "taught": []
+    },
+    {
+      "id": "q34",
+      "q_zh": "如图所示为电场线的分布，a、b 为电场中的两点，下列说法正确的是（　）。",
+      "q_en": "The figure shows the distribution of electric field lines with two points a and b. Which statement is correct?",
+      "ask": {
+        "options": [
+          "问哪个说法正确",
+          "问哪个说法错误",
+          "问电场的方向",
+          "问电势的高低"
+        ],
+        "answer": 0,
+        "mn": "Цахилгаан орны шугамын зураг дээр а, b цэг байна. Аль мэдэгдэл зөв бэ? «电场线» = орны шугам, шугам нягт хэсэг хүчлэг их."
+      },
+      "options": [
+        "点的电场强度大于 b 点",
+        "点的电场强度大于 a 点",
+        "b 两点的电场强度相同",
+        "该电场为匀强电场"
+      ],
+      "answer": 0,
+      "explain": [
+        "Орны шугам нягт газар хүчлэг их.",
+        "а цэг нягт хэсэгт, b сийрэг хэсэгт байна."
+      ],
+      "trap": {
+        "option": 3,
+        "why": "Шулуун шугамууд тул жигд оронд тооцдог. Гэтэл шугам нь холдох тусам сарнидаг."
+      },
+      "taught": [],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"><line x1=\"30\" y1=\"80\" x2=\"300\" y2=\"10\"/><line x1=\"30\" y1=\"80\" x2=\"300\" y2=\"45\"/><line x1=\"30\" y1=\"80\" x2=\"300\" y2=\"80\"/><line x1=\"30\" y1=\"80\" x2=\"300\" y2=\"115\"/><line x1=\"30\" y1=\"80\" x2=\"300\" y2=\"150\"/><circle cx=\"30\" cy=\"80\" r=\"4\" fill=\"#333\"/><circle cx=\"80\" cy=\"62\" r=\"4\" fill=\"#333\"/><circle cx=\"240\" cy=\"46\" r=\"4\" fill=\"#333\"/><text x=\"70\" y=\"52\" font-size=\"12\" fill=\"#333\" stroke=\"none\">a</text><text x=\"240\" y=\"38\" font-size=\"12\" fill=\"#333\" stroke=\"none\">b</text></svg>"
+    },
+    {
+      "id": "q35",
+      "q_zh": "在电磁感应实验中，条形磁铁与线圈（接电流表）组成闭合回路，下列操作不能使电流表指针偏转的是（　）。",
+      "q_en": "In an electromagnetic induction experiment, a bar magnet and a coil connected to an ammeter form a closed circuit. Which operation does not make the ammeter pointer deflect?",
+      "ask": {
+        "options": [
+          "问哪个操作不会偏转",
+          "问哪个操作会偏转",
+          "问偏转方向",
+          "问偏转的大小"
+        ],
+        "answer": 0,
+        "mn": "Электр соронзон индукцийн туршилтад ороомог гальванометртэй холбогдсон. Аль үйлдэл зүүг хазайлгахгүй вэ? «偏转» = хазайх."
+      },
+      "options": [
+        "磁铁静止在线圈中",
+        "把磁铁插入线圈",
+        "把磁铁从线圈中拔出",
+        "线圈迎着静止的磁铁运动"
+      ],
+      "answer": 0,
+      "explain": [
+        "Гүйдэл гарахын тулд соронзон урсгал өөрчлөгдөх ёстой.",
+        "Соронз ороомог дотор зогсвол урсгал тогтмол, гүйдэл гарахгүй."
+      ],
+      "trap": {
+        "option": 3,
+        "why": "Ороомог хөдөлж буй ч харьцангуй хөдөлгөөн бий. Урсгал өөрчлөгддөг."
+      },
+      "taught": []
+    },
+    {
+      "id": "q36",
+      "q_zh": "自由下落过程中，设物体的动能为 Ek，下落高度为 h，下列关于 Ek 与 h 关系的图像描述正确的是（　）。",
+      "q_en": "During free fall, let Ek be the kinetic energy and h the falling distance. Which description of the Ek-h graph is correct?",
+      "ask": {
+        "options": [
+          "问Ek-h图像的形状",
+          "问Ek-t图像的形状",
+          "问重力势能的图像",
+          "问速度的变化"
+        ],
+        "answer": 0,
+        "mn": "Чөлөөт уналтад кинетик энергий Ek ба уналтын өндөр h-ийн графикийг аль нь зөв тайлбарлав? «动能» = кинетик энерги."
+      },
+      "options": [
+        "过原点的倾斜直线",
+        "过原点的抛物线",
+        "平行于 h 轴的直线",
+        "斜率为负的倾斜直线"
+      ],
+      "answer": 0,
+      "explain": [
+        "Ek = mgh, h-тай шугаман хамааралтай, h = 0 үед Ek = 0.",
+        "Тиймээс эхийг дайрсан налуу шулуун."
+      ],
+      "trap": {
+        "option": 1,
+        "why": "Ek = ½mv² тул парабол гэж боддог. Гэхдээ v² ∝ h тул h-тай шулуун."
+      },
+      "taught": []
+    },
+    {
+      "id": "q37",
+      "q_zh": "如图所示，质量 m=5 kg 的物体在水平力 F1=14 N 和 F2=8 N 作用下，静止在粗糙水平面上，动摩擦因数 μ=0.4，物体所受摩擦力为（　）。（g=10 m/s²）",
+      "q_en": "As shown, a 5 kg object stays at rest on a rough horizontal surface under horizontal forces F1 = 14 N and F2 = 8 N. The coefficient of kinetic friction is μ = 0.4. The friction force on the object is ( ). (g = 10 m/s²)",
+      "ask": {
+        "options": [
+          "问物体所受摩擦力",
+          "问最大静摩擦力",
+          "问物体的加速度",
+          "问合力的大小"
+        ],
+        "answer": 0,
+        "mn": "5 кг биет F1=14 Н (баруун), F2=8 Н (зүүн) хүчний нөлөөнд тайван байна. Үрэлтийн хүч хэд вэ? «静止» = тайван, «动摩擦因数» = гулсах үрэлтийн коэффициент."
+      },
+      "options": [
+        "6 N，方向向左",
+        "20 N，方向向左",
+        "6 N，方向向右",
+        "14 N，方向向左"
+      ],
+      "answer": 0,
+      "explain": [
+        "Тайван тул үрэлт нь F1 − F2 = 6 Н-тэй тэнцүү, эсрэг чиглэлтэй (зүүн).",
+        "μmg = 20 Н нь хамгийн их утга, одоо хэрэглэхгүй."
+      ],
+      "trap": {
+        "option": 1,
+        "why": "μmg = 20 Н-г шууд авдаг. Тайван үрэлт нь хөдөлгөх хүчээр тодорхойлогдоно."
+      },
+      "taught": [],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"><line x1=\"30\" y1=\"120\" x2=\"290\" y2=\"120\"/><rect x=\"130\" y=\"80\" width=\"60\" height=\"40\"/><line x1=\"190\" y1=\"100\" x2=\"274\" y2=\"100\"/><polygon points=\"274.0,100.0 266.6,103.1 266.6,96.9\" fill=\"#333\"/><line x1=\"130\" y1=\"100\" x2=\"82\" y2=\"100\"/><polygon points=\"82.0,100.0 89.4,96.9 89.4,103.1\" fill=\"#333\"/><text x=\"262\" y=\"90\" font-size=\"12\" fill=\"#333\" stroke=\"none\">F1</text><text x=\"80\" y=\"90\" font-size=\"12\" fill=\"#333\" stroke=\"none\">F2</text></svg>"
+    },
+    {
+      "id": "q38",
+      "q_zh": "一质量为 m 的物体由静止开始下落，受到恒定的空气阻力，加速度为 2g/3，下落高度 h 时，机械能的损失量为（　）。",
+      "q_en": "An object of mass m falls from rest under a constant air resistance with acceleration 2g/3. After falling a height h, its loss of mechanical energy is ( ).",
+      "ask": {
+        "options": [
+          "问机械能的损失量",
+          "问动能的增加量",
+          "问重力做的功",
+          "问重力势能的减少量"
+        ],
+        "answer": 0,
+        "mn": "m масстай биет тогтмол агаарын эсэргүүцэлтэй, 2g/3 хурдатгалтай унана. h өндөр унахад механик энергийн алдагдал хэд вэ? «机械能» = механик энерги."
+      },
+      "options": [
+        "mgh/3",
+        "2mgh/3",
+        "0",
+        "mgh"
+      ],
+      "answer": 0,
+      "explain": [
+        "mg − f = ma тул f = mg − 2mg/3 = mg/3.",
+        "Алдагдал = эсэргүүцлийн хийсэн ажил = f·h = mgh/3."
+      ],
+      "trap": {
+        "option": 1,
+        "why": "2mgh/3 бол кинетик энергийн өсөлт. Алдагдал биш."
+      },
+      "taught": []
+    },
+    {
+      "id": "q39",
+      "q_zh": "关于电场线，下列说法正确的是（　）。",
+      "q_en": "Regarding electric field lines, which statement is correct?",
+      "ask": {
+        "options": [
+          "问哪个说法正确",
+          "问哪个说法错误",
+          "问电场线的方向",
+          "问电场线的数量"
+        ],
+        "answer": 0,
+        "mn": "Цахилгаан орны шугамын тухай аль мэдэгдэл зөв вэ? «电场线» = цахилгаан орны шугам."
+      },
+      "options": [
+        "电场线越密的地方，电场强度越大",
+        "电场线是实际存在的曲线",
+        "任意两条电场线可以相交",
+        "沿电场线方向，电势升高"
+      ],
+      "answer": 0,
+      "explain": [
+        "Орны шугамын нягт нь хүчлэгийг илэрхийлнэ.",
+        "Шугам нь зохиомол, огтлолцдоггүй, чиглэлийн дагуу потенциал буурна."
+      ],
+      "trap": {
+        "option": 1,
+        "why": "Орны шугамыг бодит зураас гэж боддог. Энэ бол загвар."
+      },
+      "taught": []
+    },
+    {
+      "id": "q40",
+      "q_zh": "质量相等的两个物体 A、B 放在绕竖直轴匀速转动的水平圆盘上，A 到转轴的距离为 r，B 到转轴的距离为 2r，两物体相对圆盘静止，则（　）。",
+      "q_en": "Two objects A and B of equal mass lie on a horizontal disk rotating uniformly about a vertical axis. A is at distance r from the axis and B at 2r, and both are at rest relative to the disk. Then ( ).",
+      "ask": {
+        "options": [
+          "问A、B线速度的关系",
+          "问A、B角速度的关系",
+          "问A、B周期的关系",
+          "问A、B质量的关系"
+        ],
+        "answer": 0,
+        "mn": "Тэнхлэгээс A нь r, B нь 2r зайтай тэнцүү масстай хоёр биет дискэнд хөдөлгөөнгүй. Аль нь зөв бэ? «线速度» = шугаман хурд, «角速度» = өнцөг хурд."
+      },
+      "options": [
+        "的线速度是 A 的 2 倍",
+        "的线速度是 B 的 2 倍",
+        "B 的线速度相同",
+        "的角速度是 B 的 2 倍"
+      ],
+      "answer": 0,
+      "explain": [
+        "Нэг дискэнд бүгд ижил өнцөг хурдтай, ω тэнцүү.",
+        "v = ωr тул B-ийн шугаман хурд A-гийнхаас 2 дахин их."
+      ],
+      "trap": {
+        "option": 2,
+        "why": "Нэг диск тул хурд ижил гэж боддог. Ижил нь өнцөг хурд."
+      },
+      "taught": [],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"><circle cx=\"160\" cy=\"80\" r=\"70\"/><circle cx=\"160\" cy=\"80\" r=\"2\" fill=\"#333\"/><line x1=\"160\" y1=\"80\" x2=\"220\" y2=\"80\" stroke-dasharray=\"4 3\" stroke-width=\"1\"/><circle cx=\"190\" cy=\"80\" r=\"6\"/><circle cx=\"220\" cy=\"80\" r=\"6\"/><text x=\"185\" y=\"68\" font-size=\"12\" fill=\"#333\" stroke=\"none\">A</text><text x=\"215\" y=\"68\" font-size=\"12\" fill=\"#333\" stroke=\"none\">B</text><text x=\"150\" y=\"76\" font-size=\"12\" fill=\"#333\" stroke=\"none\">O</text></svg>"
+    },
+    {
+      "id": "q41",
+      "q_zh": "两个完全相同的金属小球，分别带有 +Q 和 -5Q 的电荷量，相距为 r 时，库仑力大小为 F；两球接触后分开，相距为 2r 时，库仑力大小为（　）。",
+      "q_en": "Two identical metal spheres carry charges +Q and -5Q. When separated by r, the Coulomb force is F. After touching and being separated to a distance 2r, the Coulomb force is ( ).",
+      "ask": {
+        "options": [
+          "问接触后的库仑力大小",
+          "问接触前的库仑力",
+          "问接触后每球的电荷量",
+          "问两球的距离"
+        ],
+        "answer": 0,
+        "mn": "Ижил хоёр металл бөмбөг +Q ба −5Q цэнэгтэй, r зайд F хүчтэй. Хүрэлцээд 2r зайд байрлуулбал хүч хэд вэ? «库仑力» = Кулоны хүч, «接触» = хүрэлцэх."
+      },
+      "options": [
+        "F/5",
+        "4F/5",
+        "16F/5",
+        "5F"
+      ],
+      "answer": 0,
+      "explain": [
+        "Хүрэлцсэний дараа нийт −4Q тэнцүү хуваагдаж тус бүр −2Q.",
+        "F = 5kQ²/r². Дараа нь k·4Q²/(2r)² = kQ²/r² = F/5."
+      ],
+      "trap": {
+        "option": 1,
+        "why": "Зайны өөрчлөлтийг тооцдоггүй. Тэгвэл 4F/5 гарна."
+      },
+      "taught": []
+    },
+    {
+      "id": "q42",
+      "q_zh": "在正点电荷 +Q 产生的电场中，A、B 两点间的电势差为 U（A 点电势较高），将电荷量为 -q 的点电荷从 B 点移到 A 点，则（　）。",
+      "q_en": "In the field of a positive point charge +Q, the potential difference between A and B is U (A is at the higher potential). A point charge -q is moved from B to A. Then ( ).",
+      "ask": {
+        "options": [
+          "问电场力做功与电势能变化",
+          "问外力做功的大小",
+          "问电势差的符号",
+          "问电荷受力方向"
+        ],
+        "answer": 0,
+        "mn": "+Q цэнэгийн оронд A, B цэгийн потенциалын зөрүү U (A өндөр). −q цэнэгийг B-ээс A руу зөөвөл юу болох вэ? «电势能» = потенциал энерги."
+      },
+      "options": [
+        "电场力做功 qU，电势能减少 qU",
+        "外力克服电场力做功 qU，电势能增加 qU",
+        "电场力做功 QU，电势能减少 QU",
+        "电场力做功 qU，电势能增加 qU"
+      ],
+      "answer": 0,
+      "explain": [
+        "Сөрөг цэнэг өндөр потенциал руу явбал орны хүч эерэг ажил хийнэ.",
+        "W = (−q)(φB − φA) = qU. Ажил эерэг тул потенциал энерги qU-аар буурна."
+      ],
+      "trap": {
+        "option": 1,
+        "why": "Эерэг цэнэгийн дүрмийг сөрөг цэнэгт хэрэглэдэг."
+      },
+      "taught": []
+    },
+    {
+      "id": "q43",
+      "q_zh": "三个相同的电阻，任意串联、并联组合（每个电阻都要用到），测得所有组合中总电阻的最小值为 4 Ω，则单个电阻的阻值为（　）。",
+      "q_en": "Three identical resistors are connected in any series/parallel combination (all three used). The minimum total resistance over all combinations is 4 Ω. The resistance of a single resistor is ( ).",
+      "ask": {
+        "options": [
+          "问单个电阻的阻值",
+          "问最大总电阻",
+          "问并联后的电流",
+          "问串联后的电压"
+        ],
+        "answer": 0,
+        "mn": "Ижил гурван резисторыг цуваа, зэрэгцээ холбож бүх хослолын хамгийн бага нийт эсэргүүцэл 4 Ом бол нэг резисторын эсэргүүцэл хэд вэ? «串联» = цуваа, «并联» = зэрэгцээ."
+      },
+      "options": [
+        "12 Ω",
+        "8 Ω",
+        "4 Ω",
+        "36 Ω"
+      ],
+      "answer": 0,
+      "explain": [
+        "Хамгийн бага нь гурвуулаа зэрэгцээ: R ÷ 3.",
+        "R ÷ 3 = 4 тул R = 12 Ом."
+      ],
+      "trap": {
+        "option": 1,
+        "why": "Хоёрыг зэрэгцээ (R/2) гэж үздэг. Гурвуулаа ашиглах ёстой."
+      },
+      "taught": []
+    },
+    {
+      "id": "q44",
+      "q_zh": "如图所示，上表面水平的光滑楔形体 M 沿光滑固定斜面下滑，楔形体上放一光滑小球 m，楔形体由静止释放后，小球碰到斜面之前的运动轨迹是（　）。",
+      "q_en": "As shown, a smooth wedge M with a horizontal top surface slides down a smooth fixed incline with a smooth ball m placed on it. After the wedge is released from rest, before the ball hits the incline, its trajectory is ( ).",
+      "ask": {
+        "options": [
+          "问小球的运动轨迹",
+          "问小球的加速度",
+          "问楔形体的速度",
+          "问斜面的倾角"
+        ],
+        "answer": 0,
+        "mn": "Дээд тал нь хэвтээ гөлгөр шаантаг налуугаар гулсана, дээр нь гөлгөр бөмбөг байна. Бөмбөгийн хөдөлгөөний мөр юу вэ? «轨迹» = мөр, «楔形体» = шаантаг."
+      },
+      "options": [
+        "竖直向下的直线",
+        "沿斜面向下的直线",
+        "抛物线",
+        "水平方向的直线"
+      ],
+      "answer": 0,
+      "explain": [
+        "Бөмбөг гөлгөр тул хэвтээ хүч үйлчилэхгүй.",
+        "Хэвтээ хурд 0 хэвээр, зөвхөн босоо доош унана."
+      ],
+      "trap": {
+        "option": 1,
+        "why": "Шаантагтай хамт налуугаар гулсана гэж боддог. Үрэлтгүй тул хамт явахгүй."
+      },
+      "taught": [],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"><polygon points=\"30,140 290,140 290,50\"/><polygon points=\"120,109 180,88 180,66 120,66\"/><circle cx=\"150\" cy=\"57\" r=\"9\"/><text x=\"144\" y=\"92\" font-size=\"12\" fill=\"#333\" stroke=\"none\">M</text><text x=\"160\" y=\"40\" font-size=\"12\" fill=\"#333\" stroke=\"none\">m</text></svg>"
+    },
+    {
+      "id": "q45",
+      "q_zh": "某实验小组用条形磁铁和固定线圈验证楞次定律，下列说法正确的是（　）。",
+      "q_en": "An experimental group verifies Lenz's law with a bar magnet and a fixed coil. Which statement is correct?",
+      "ask": {
+        "options": [
+          "问哪个说法正确",
+          "问哪个说法错误",
+          "问感应电流大小",
+          "问线圈匝数"
+        ],
+        "answer": 0,
+        "mn": "Соронз ба хөдөлгөөнгүй ороомгоор Ленцийн хуулийг шалгав. Аль мэдэгдэл зөв вэ? «楞次定律» = Ленцийн хууль («саад болно»)."
+      },
+      "options": [
+        "N 极在上方靠近线圈时，磁铁受到线圈的斥力",
+        "S 极在上方靠近线圈时，磁铁受到线圈的引力",
+        "N 极在下方远离线圈时，磁铁受到线圈的斥力",
+        "磁铁静止在线圈中时，线圈中有感应电流"
+      ],
+      "answer": 0,
+      "explain": [
+        "Ленц: индукцийн гүйдэл өөрчлөлтөд саад хийнэ.",
+        "Ойртоход түлхэнэ, холдоход татна."
+      ],
+      "trap": {
+        "option": 2,
+        "why": "Холдоход ч түлхэнэ гэж боддог. Холдоход татаж хойш нь барина."
+      },
+      "taught": []
+    },
+    {
+      "id": "q46",
+      "q_zh": "一物体在轻绳拉力作用下，沿倾角 30° 的固定斜面匀速向上运动，轻绳与斜面平行，物体与斜面间的动摩擦因数 μ=√3/3，重力加速度 g=10 m/s²，若轻绳能承受的最大拉力为 1200 N，则物体的最大质量为（　）。",
+      "q_en": "An object moves up a fixed 30° incline at constant speed under a light rope parallel to the incline. The coefficient of kinetic friction is μ = √3/3 and g = 10 m/s². If the rope can bear at most 1200 N, the maximum mass of the object is ( ).",
+      "ask": {
+        "options": [
+          "问物体的最大质量",
+          "问物体的最小质量",
+          "问绳的拉力",
+          "问摩擦力的大小"
+        ],
+        "answer": 0,
+        "mn": "30°-ийн налуу дагуу дээш жигд татагдана, үрэлтийн коэффициент √3/3, олсны дээд даац 1200 Н бол биеийн хамгийн их масс хэд вэ? «匀速» = жигд хурдтай, «轻绳» = жингүй олс."
+      },
+      "options": [
+        "120 kg",
+        "240 kg",
+        "160 kg",
+        "80 kg"
+      ],
+      "answer": 0,
+      "explain": [
+        "Жигд хөдөлгөөн: T = mg sin30° + μ mg cos30°.",
+        "= mg(1/2 + 1/2) = mg. 1200 = m·10 тул m = 120 кг."
+      ],
+      "trap": {
+        "option": 1,
+        "why": "Үрэлтийг тооцдоггүй. T = mg sin30° гэвэл 240 кг гарна."
+      },
+      "taught": []
+    },
+    {
+      "id": "q47",
+      "q_zh": "如图所示，水平放置的平行金属导轨两端接有电阻 R，导线 ab 可无摩擦地在框架上滑动，匀强磁场垂直穿过框架平面，当 ab 向右匀速运动时，下列说法正确的是（　）。",
+      "q_en": "As shown, horizontal parallel metal rails are connected by a resistor R, and wire ab slides on the frame without friction in a uniform magnetic field perpendicular to the frame. When ab moves to the right at constant speed, which statement is correct?",
+      "ask": {
+        "options": [
+          "问哪个说法正确",
+          "问哪个说法错误",
+          "问感应电流方向",
+          "问磁场的方向"
+        ],
+        "answer": 0,
+        "mn": "R резистортой хэвтээ төмөр замд ab саваа үрэлтгүй гулсана, соронзон орон хавтгайд перпендикуляр. Аль мэдэгдэл зөв вэ? «导轨» = замын төмөр, «拉力» = татах хүч."
+      },
+      "options": [
+        "速度不变，增大电阻 R，所需拉力减小",
+        "导线 ab 运动速度越大，所需拉力越小",
+        "撤去外力后，ab 仍能匀速运动",
+        "所需拉力与电阻 R 成正比"
+      ],
+      "answer": 0,
+      "explain": [
+        "Жигд хөдөлгөөнд татах хүч = Амперын хүч F = B²L²v ÷ R.",
+        "R өсөхөд F буурна, v өсөхөд F өснө."
+      ],
+      "trap": {
+        "option": 3,
+        "why": "Хүч нь R-тэй урвуу хамааралтай. Шууд пропорц гэж андуурдаг."
+      },
+      "taught": [],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"><line x1=\"60\" y1=\"50\" x2=\"290\" y2=\"50\"/><line x1=\"60\" y1=\"110\" x2=\"290\" y2=\"110\"/><line x1=\"60\" y1=\"50\" x2=\"60\" y2=\"68\"/><line x1=\"60\" y1=\"92\" x2=\"60\" y2=\"110\"/><rect x=\"52\" y=\"68\" width=\"16\" height=\"24\"/><line x1=\"180\" y1=\"38\" x2=\"180\" y2=\"122\"/><line x1=\"180\" y1=\"80\" x2=\"250\" y2=\"80\"/><polygon points=\"250.0,80.0 242.6,83.1 242.6,76.9\" fill=\"#333\"/><text x=\"30\" y=\"85\" font-size=\"12\" fill=\"#333\" stroke=\"none\">R</text><text x=\"172\" y=\"34\" font-size=\"12\" fill=\"#333\" stroke=\"none\">a</text><text x=\"172\" y=\"136\" font-size=\"12\" fill=\"#333\" stroke=\"none\">b</text><text x=\"254\" y=\"84\" font-size=\"12\" fill=\"#333\" stroke=\"none\">v</text></svg>"
+    },
+    {
+      "id": "q48",
+      "q_zh": "我国高铁电磁制动原理可简化为：列车车体下方固定矩形线框，线框进入磁场时所受安培力辅助制动。已知列车质量为 m，线框 ab 边长为 L，线框总电阻为 R，匀强磁场的磁感应强度为 B，ab 边刚进入磁场时列车的速度为 v₀，列车所受轨道与空气阻力的合力恒为 f，则 ab 边刚进入磁场瞬间列车的加速度大小为（　）。",
+      "q_en": "The electromagnetic braking of a high-speed train is simplified as follows: a rectangular wire frame is fixed under the train and the Ampere force on it when entering the magnetic field assists braking. The train has mass m, side ab has length L, total frame resistance is R, the uniform field is B, the train speed when ab just enters is v₀, and the constant resistance from track and air is f. The magnitude of the train's acceleration just as ab enters the field is ( ).",
+      "ask": {
+        "options": [
+          "问ab边进入瞬间的加速度",
+          "问通过线框的电荷量",
+          "问列车停下的时间",
+          "问线框产生的热量"
+        ],
+        "answer": 0,
+        "mn": "Галт тэрэгний хүрээний ab тал соронзон оронд орох мөчид тэрэгний хурдатгал хэд вэ? «安培力» = Амперын хүч, «制动» = тоормослох."
+      },
+      "options": [
+        "(B²L²v₀/R + f)/m",
+        "(B²L²v₀/R − f)/m",
+        "B²L²v₀/(mR)",
+        "f/m"
+      ],
+      "answer": 0,
+      "explain": [
+        "E = BLv₀, I = E ÷ R, Амперын хүч F = BIL = B²L²v₀/R.",
+        "Хоёр хүч хоёулаа тормозлох тул ma = F + f."
+      ],
+      "trap": {
+        "option": 2,
+        "why": "Зам, агаарын эсэргүүцлийг орхидог. Энэ нь мөн тормозлоно."
+      },
+      "taught": []
+    }
+  ]
+}

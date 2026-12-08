@@ -1074,7 +1074,7 @@
     },
     {
       "id": "q35",
-      "q_zh": "函数y=√(x+2)/(x-4)+lg(x-1)的定义域是（　）.",
+      "q_zh": "函数y=√(x+2) / (x−4)+lg(x-1)的定义域是（　）.",
       "q_en": "The domain of the function y=√(x+2)/(x-4)+lg(x-1) is ( ).",
       "ask": {
         "options": [
