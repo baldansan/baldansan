@@ -48,7 +48,10 @@
         "option": 1,
         "why": "Баруун үзүүр 2 нээлттэй, гэтэл хаалттай гэж андуурдаг."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-set-element"
+      ]
     },
     {
       "id": "q02",
@@ -79,7 +82,11 @@
         "option": 1,
         "why": "3-ыг N-ийн хаалттай үзүүрээр нь оруулчихдаг. M дээр 3 нээлттэй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-set-intersect",
+        "m-set-interval-ops"
+      ]
     },
     {
       "id": "q03",
@@ -110,7 +117,10 @@
         "option": 1,
         "why": "Завсар авдаг. «> 0» бол хоёр талын хэсэг."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-ineq-quad-factor"
+      ]
     },
     {
       "id": "q04",
@@ -141,7 +151,10 @@
         "option": 1,
         "why": "x + 2 = 0 -ээс x = −2 гарна, тэмдгийг эргүүлж 2 гэдэг."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-domain-fraction"
+      ]
     },
     {
       "id": "q05",
@@ -172,7 +185,10 @@
         "option": 1,
         "why": "b > 0 гэж андуурч хоёрдугаар мөч гэдэг. ab > 0 бол a, b ижил тэмдэгтэй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-quadrant"
+      ]
     },
     {
       "id": "q06",
@@ -203,7 +219,10 @@
         "option": 1,
         "why": "Гуравдугаар мөчид косинус сөрөг гэдгийг мартдаг."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-special-angles"
+      ]
     },
     {
       "id": "q07",
@@ -234,7 +253,11 @@
         "option": 2,
         "why": "Томьёо тэгш хэмгүй харагдаад «ямар ч биш» гэж шийддэг. f(−x)-ийг бодож үз."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-even-odd",
+        "m-log-func"
+      ]
     },
     {
       "id": "q08",
@@ -265,7 +288,10 @@
         "option": 2,
         "why": "Бутархайг зөвхөн эргүүлчихдэг. x-ийг y-ээр илэрхийлээд солих хэрэгтэй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-inverse-compute"
+      ]
     },
     {
       "id": "q09",
@@ -296,7 +322,11 @@
         "option": 2,
         "why": "sin x-ийн өсөх завсар [−π/2, π/2]-ийг cos x дээр хэрэглэчихдэг."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-cos-graph",
+        "m-monotone"
+      ]
     },
     {
       "id": "q10",
@@ -327,7 +357,10 @@
         "option": 1,
         "why": "(n − 1)-ийн оронд n-ээр үржүүлж 205 гаргадаг."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-arith-term"
+      ]
     },
     {
       "id": "q11",
@@ -358,7 +391,10 @@
         "option": 2,
         "why": "Хуваарийн x = −4-ийг мөн хаалттай авчихдаг. Хуваарь тэг болохгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-ineq-fraction"
+      ]
     },
     {
       "id": "q12",
@@ -389,7 +425,10 @@
         "option": 1,
         "why": "Нөхцөлд эерэг гэж заагаагүй тул ± хоёулаа байна."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-geo-mid"
+      ]
     },
     {
       "id": "q13",
@@ -420,7 +459,11 @@
         "option": 1,
         "why": "Налалт сөрөг бол өнцөг мохоо. 60° гэж тэмдгийг орхидог."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-incl-angle",
+        "m-slope"
+      ]
     },
     {
       "id": "q14",
@@ -451,7 +494,10 @@
         "option": 1,
         "why": "15/17 нь sin B. Эсрэг катет нь BC."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-solve-triangle"
+      ]
     },
     {
       "id": "q15",
@@ -482,7 +528,10 @@
         "option": 1,
         "why": "6 нь a₂. Индексээ шалга."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-geo-term"
+      ]
     },
     {
       "id": "q16",
@@ -513,7 +562,10 @@
         "option": 2,
         "why": "Мөчүүдийн дарааллыг андуурч гуравдугаар мөчийг авдаг."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-quadrant"
+      ]
     },
     {
       "id": "q17",
@@ -544,7 +596,10 @@
         "option": 1,
         "why": "a − 1 = ±3-аас 1-ийг нэмэхээ мартаж a = ±3 гэдэг."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-distance"
+      ]
     },
     {
       "id": "q18",
@@ -575,7 +630,10 @@
         "option": 1,
         "why": "Огтлолын хэмжээг сольж 3x − 2y + 6 = 0 гэдэг. M, N-ээр шалга."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-line-point-slope"
+      ]
     },
     {
       "id": "q19",
@@ -606,7 +664,11 @@
         "option": 3,
         "why": "0 < суурь < 1 үед зэрэг нэмэгдвэл утга буурна. Үүнийг эсрэгээр бодно."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-exp-compare",
+        "m-power-func"
+      ]
     },
     {
       "id": "q20",
@@ -637,7 +699,10 @@
         "option": 2,
         "why": "Баруун талд r-ийн оронд r² бичих ёстой, 4 гэж үлдээдэг."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-circle-std"
+      ]
     },
     {
       "id": "q21",
@@ -668,7 +733,10 @@
         "option": 2,
         "why": "cos(π − x)-ийн тэмдгийг sin-тэй адил гэж бодно. Косинус сөрөг болно."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-yindao-basic"
+      ]
     },
     {
       "id": "q22",
@@ -699,7 +767,10 @@
         "option": 1,
         "why": "43 нь a₁₁. 9d гэхийн оронд 10d авчихдаг."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-arith-term"
+      ]
     },
     {
       "id": "q23",
@@ -730,7 +801,11 @@
         "option": 1,
         "why": "Квадратыг бүх тоон дээр өснө гэж бодно. Сөрөг тоон дээр буурна."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-power-func",
+        "m-ineq-property"
+      ]
     },
     {
       "id": "q24",
@@ -761,7 +836,10 @@
         "option": 1,
         "why": "Төвийн координатын тэмдгийг эргүүлж бичдэг."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-circle-std"
+      ]
     },
     {
       "id": "q25",
@@ -792,7 +870,10 @@
         "option": 1,
         "why": "Суурь нь a биш a − 1. a > 1 гэж шууд авдаг."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-exp-func"
+      ]
     },
     {
       "id": "q26",
@@ -823,7 +904,10 @@
         "option": 1,
         "why": "5/9 нь cos²α. Давхар өнцгийн томьёог андуурна."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-double-angle"
+      ]
     },
     {
       "id": "q27",
@@ -854,7 +938,10 @@
         "option": 1,
         "why": "Тэмдгийг буруу шилжүүлж a = 4 гэдэг."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-line-intersect"
+      ]
     },
     {
       "id": "q28",
@@ -885,7 +972,10 @@
         "option": 1,
         "why": "mn > 0 гэхэд m, n хоёул сөрөг байж болно, тэр үед график байхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-ellipse-std"
+      ]
     },
     {
       "id": "q29",
@@ -916,7 +1006,10 @@
         "option": 1,
         "why": "lg-ийг тайлаагүй орхиж 1000 гэж хариулдаг."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-log-rules"
+      ]
     },
     {
       "id": "q30",
@@ -947,7 +1040,10 @@
         "option": 1,
         "why": "Язгуур авахгүй 3 + 2 = 5 гэж нэмдэг."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-distance"
+      ]
     },
     {
       "id": "q31",
@@ -978,7 +1074,10 @@
         "option": 1,
         "why": "2π-ийг 3-аар үржүүлж 6π гаргадаг. Хуваана."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-trig-period"
+      ]
     },
     {
       "id": "q32",
@@ -1009,7 +1108,10 @@
         "option": 1,
         "why": "Директрисийн тэмдгийг фокустай андуурна. Дээш нээгдэх параболд директрис доор."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-parabola-directrix"
+      ]
     },
     {
       "id": "q33",
@@ -1040,7 +1142,10 @@
         "option": 1,
         "why": "Налалтыг урвуугаар нь (2) авдаг."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-line-parallel"
+      ]
     },
     {
       "id": "q34",
@@ -1071,7 +1176,11 @@
         "option": 1,
         "why": "3/5 нь cos(α/2). (1 + cos α) ба (1 − cos α)-г андуурна."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-half-angle-sin",
+        "m-same-angle"
+      ]
     },
     {
       "id": "q35",
@@ -1102,7 +1211,11 @@
         "option": 1,
         "why": "Нийлбэр өнцгийн синус нь хасах өнцгийнхөөс их гэдгийг эсрэгээр авна."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-sum-formula",
+        "m-trig-identity"
+      ]
     },
     {
       "id": "q36",
@@ -1133,7 +1246,10 @@
         "option": 1,
         "why": "0-ийг утгад оруулж хаалттай бичдэг. Бутархай 0 болдоггүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-func-range"
+      ]
     },
     {
       "id": "q37",
@@ -1164,7 +1280,10 @@
         "option": 1,
         "why": "p-ийн тэмдгийг шууд директрист тавьдаг. x = −p."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-parabola-directrix"
+      ]
     },
     {
       "id": "q38",
@@ -1195,7 +1314,11 @@
         "option": 1,
         "why": "α/2 нь хоёрдугаар мөчид, тангенс сөрөг. Тэмдгийг орхидог."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-half-angle-sin",
+        "m-same-angle"
+      ]
     },
     {
       "id": "q39",
@@ -1226,7 +1349,10 @@
         "option": 1,
         "why": "Тэмдгийг орхиж 2/5 гэдэг. cos(π/2 + α) нь −sin α."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-yindao-half-pi"
+      ]
     },
     {
       "id": "q40",
@@ -1253,7 +1379,11 @@
         "sin(−x) = −sin x, функц сондгой.",
         "Тиймээс «тэгш функц» гэсэн мэдэгдэл буруу."
       ],
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-sin-graph",
+        "m-even-odd"
+      ]
     },
     {
       "id": "q41",
@@ -1284,7 +1414,11 @@
         "option": 1,
         "why": "Алхам 4 байхад 5 гэж тоолж 13 гаргадаг."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-seq-reciprocal",
+        "m-arith-def"
+      ]
     },
     {
       "id": "q42",
@@ -1315,7 +1449,10 @@
         "option": 1,
         "why": "«≥» дээр тэнцэхийг хасаж x > 1/3 гэдэг."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-log-ineq"
+      ]
     },
     {
       "id": "q43",
@@ -1346,7 +1483,11 @@
         "option": 1,
         "why": "Фокус x тэнхлэг дээр тул том хуваарь x²-д. Сольж бичдэг."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-ellipse-std",
+        "m-ellipse-def"
+      ]
     },
     {
       "id": "q44",
@@ -1377,7 +1518,10 @@
         "option": 1,
         "why": "Хасахын оронд нэмж (1, 6) гаргадаг."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-vector-ops"
+      ]
     },
     {
       "id": "q45",
@@ -1408,7 +1552,11 @@
         "option": 1,
         "why": "Перпендикуляр гэж параллель (налалт 2) авдаг. Налалт нь −1/налалт."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-line-perp",
+        "m-line-intersect"
+      ]
     },
     {
       "id": "q46",
@@ -1439,7 +1587,11 @@
         "option": 3,
         "why": "Нэг язгуурынхыг л авч −4 гаргадаг. Хоёр язгуурыг нэмнэ."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-complex-root",
+        "m-complex-ops"
+      ]
     },
     {
       "id": "q47",
@@ -1470,7 +1622,11 @@
         "option": 3,
         "why": "Геометр нийлбэрийн эхний гишүүнийг 1 гэж авдаг, тэгвэл 3 гэж эхэлнэ."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-seq-sum-method",
+        "m-geo-sum"
+      ]
     },
     {
       "id": "q48",
@@ -1501,7 +1657,11 @@
         "option": 1,
         "why": "2/5 нь хоёр бөмбөг нэг өнгөтэй байх магадлал."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-prob-classic",
+        "m-prob-complement"
+      ]
     }
   ]
 }

@@ -391,6 +391,9 @@
       "taught": [
         "a1",
         "a2"
+      ],
+      "concepts": [
+        "l-read-seq-vec"
       ]
     },
     {
@@ -425,6 +428,9 @@
       "taught": [
         "a1",
         "a3"
+      ],
+      "concepts": [
+        "l-read-seq-vec"
       ]
     },
     {
@@ -457,6 +463,9 @@
       },
       "taught": [
         "a2"
+      ],
+      "concepts": [
+        "l-read-seq-vec"
       ]
     },
     {
@@ -490,6 +499,9 @@
       },
       "taught": [
         "b1"
+      ],
+      "concepts": [
+        "l-read-seq-vec"
       ]
     },
     {
@@ -522,6 +534,9 @@
       },
       "taught": [
         "c1"
+      ],
+      "concepts": [
+        "l-read-seq-vec"
       ]
     }
   ]

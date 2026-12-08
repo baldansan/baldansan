@@ -46,7 +46,10 @@
         "option": 1,
         "why": "Чиглэл урвуу: −1 бүхэл боловч натурал биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-set-subset"
+      ]
     },
     {
       "id": "t02",
@@ -72,7 +75,10 @@
       "explain": [
         "U-д байгаа, A-д байхгүй: {1, 3, 4}."
       ],
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-set-complement"
+      ]
     },
     {
       "id": "t03",
@@ -102,7 +108,10 @@
         "option": 1,
         "why": "≤ бол хязгаарыг оруулна (дөрвөлжин хаалт)."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-ineq-quad-factor"
+      ]
     },
     {
       "id": "t04",
@@ -133,7 +142,11 @@
         "option": 1,
         "why": "x = 0-д хуваарь 0."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-domain-sqrt",
+        "m-domain-fraction"
+      ]
     },
     {
       "id": "t05",
@@ -159,7 +172,10 @@
       "explain": [
         "I (+,+), II (−,+), III (−,−), IV (+,−)."
       ],
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-quadrant"
+      ]
     },
     {
       "id": "t06",
@@ -185,7 +201,10 @@
       "explain": [
         "(3x − 1)(x − 2) ≤ 0 → язгуур 1/3, 2 → дунд нь."
       ],
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-ineq-quad-factor"
+      ]
     },
     {
       "id": "t07",
@@ -215,7 +234,10 @@
         "option": 1,
         "why": "tan 30°."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-special-angles"
+      ]
     },
     {
       "id": "t08",
@@ -245,7 +267,10 @@
         "option": 1,
         "why": "Сондгой функцийн дүрэм."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-even-odd"
+      ]
     },
     {
       "id": "t09",
@@ -275,7 +300,10 @@
         "option": 1,
         "why": "Тэмдэг буруу: эхлээд 4-ийг хасна."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-inverse-compute"
+      ]
     },
     {
       "id": "t10",
@@ -305,7 +333,11 @@
         "option": 2,
         "why": "1/x буурах мэт боловч (−∞,0) ∪ (0,+∞) тус тусдаа л буурна."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-monotone",
+        "m-linear-func"
+      ]
     },
     {
       "id": "t11",
@@ -335,7 +367,10 @@
         "option": 1,
         "why": "x = −3-д хуваарь 0 → дугуй хаалт."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-ineq-fraction"
+      ]
     },
     {
       "id": "t12",
@@ -361,7 +396,10 @@
       "explain": [
         "(4 + 12)/2 = 8 → a₈ = (a₄ + a₁₂)/2."
       ],
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-arith-mid"
+      ]
     },
     {
       "id": "t13",
@@ -391,7 +429,10 @@
         "option": 2,
         "why": "Налуу өнцөг сөрөг байдаггүй, [0°, 180°) муж."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-incl-angle"
+      ]
     },
     {
       "id": "t14",
@@ -421,7 +462,10 @@
         "option": 1,
         "why": "Δx/Δy урвуу хуваасан."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-slope"
+      ]
     },
     {
       "id": "t15",
@@ -451,7 +495,10 @@
         "option": 1,
         "why": "sin α = y/r."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-trig-terminal"
+      ]
     },
     {
       "id": "t16",
@@ -477,7 +524,10 @@
       "explain": [
         "Харьцаа −3 тогтмол. B арифметик, C/D аль нь ч биш."
       ],
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-geo-def"
+      ]
     },
     {
       "id": "t17",
@@ -507,7 +557,10 @@
         "option": 1,
         "why": "(−1)ⁿ бол a₁ сөрөг болно."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-seq-def"
+      ]
     },
     {
       "id": "t18",
@@ -537,7 +590,10 @@
         "option": 2,
         "why": "(0, −3) бас хангана."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-coord-plane"
+      ]
     },
     {
       "id": "t19",
@@ -563,7 +619,10 @@
       "explain": [
         "y = kx + b, k = −2, b = 4."
       ],
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-line-point-slope"
+      ]
     },
     {
       "id": "t20",
@@ -593,7 +652,10 @@
         "option": 1,
         "why": "r² = 9, r = 3."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-circle-std"
+      ]
     },
     {
       "id": "t21",
@@ -623,7 +685,10 @@
         "option": 2,
         "why": "2cos α — томьёог андуурсан."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-double-angle"
+      ]
     },
     {
       "id": "t22",
@@ -649,7 +714,10 @@
       "explain": [
         "(tan α + 1)/(tan α − 1) = 4/2 = 2."
       ],
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-tan-from-sincos"
+      ]
     },
     {
       "id": "t23",
@@ -679,7 +747,11 @@
         "option": 1,
         "why": "q = −3 ч хангана."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-geo-term",
+        "m-geo-def"
+      ]
     },
     {
       "id": "t24",
@@ -709,7 +781,10 @@
         "option": 1,
         "why": "6d гэж авсан; (n−1)d."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-arith-term"
+      ]
     },
     {
       "id": "t25",
@@ -735,7 +810,10 @@
       "explain": [
         "Сөрөгөөр үржүүлэх/хуваахад > → <. Нэмэхэд өөрчлөгдөхгүй."
       ],
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-ineq-property"
+      ]
     },
     {
       "id": "t26",
@@ -762,7 +840,10 @@
         "3¹ = 3, тиймээс (1, 3)-ийг дайрна, (1, 0) биш. Илтгэгч функц (0, 1)-ийг дайрна.",
         "Суурь 3 > 1 → өсөх."
       ],
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-exp-func"
+      ]
     },
     {
       "id": "t27",
@@ -792,7 +873,11 @@
         "option": 1,
         "why": "cos-ийн тэмдгийг эерэг авсан."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-double-angle",
+        "m-same-angle"
+      ]
     },
     {
       "id": "t28",
@@ -822,7 +907,10 @@
         "option": 1,
         "why": "x, y солигдсон."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-line-intersect"
+      ]
     },
     {
       "id": "t29",
@@ -852,7 +940,10 @@
         "option": 2,
         "why": "a/c — урвуу."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-hyperbola-ecc"
+      ]
     },
     {
       "id": "t30",
@@ -882,7 +973,10 @@
         "option": 3,
         "why": "Нийлбэр биш үржвэр."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-log-rules"
+      ]
     },
     {
       "id": "t31",
@@ -908,7 +1002,10 @@
       "explain": [
         "2π/4 = π/2. 3 ба π/6 үед нөлөөгүй."
       ],
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-trig-period"
+      ]
     },
     {
       "id": "t32",
@@ -938,7 +1035,10 @@
         "option": 1,
         "why": "Тэмдэг: −12x → фокус зүүн талд."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-parabola-std"
+      ]
     },
     {
       "id": "t33",
@@ -968,7 +1068,10 @@
         "option": 1,
         "why": "k = −1/3, параллель биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-line-parallel"
+      ]
     },
     {
       "id": "t34",
@@ -998,7 +1101,11 @@
         "option": 1,
         "why": "Энэ нь cos 15° = sin 75°."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-sum-formula",
+        "m-special-angles"
+      ]
     },
     {
       "id": "t35",
@@ -1028,7 +1135,10 @@
         "option": 1,
         "why": "√(x²) = |x|, сөрөг x-д зөрнө."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-same-function"
+      ]
     },
     {
       "id": "t36",
@@ -1054,7 +1164,10 @@
       "explain": [
         "cos²(α/2) = (1 + 1/9)/2 = 5/9 → cos(α/2) = √5/3 (α/2 1-р квадрант, эерэг)."
       ],
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-half-angle-cos"
+      ]
     },
     {
       "id": "t37",
@@ -1084,7 +1197,10 @@
         "option": 1,
         "why": "x = 7 шууд орлуулсан."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-domain-abstract"
+      ]
     },
     {
       "id": "t38",
@@ -1110,7 +1226,11 @@
       "explain": [
         "200° 3-р квадрант: sin, cos хоёулаа сөрөг. −30° → sin сөрөг. 100° 2-р квадрант → cos сөрөг."
       ],
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-special-obtuse",
+        "m-angle-quadrant"
+      ]
     },
     {
       "id": "t39",
@@ -1136,7 +1256,10 @@
       "explain": [
         "sin(−2x) = −sin 2x → сондгой. +1, фаз нэмэх нь тэгш хэмийг эвдэнэ; cos тэгш."
       ],
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-even-odd"
+      ]
     },
     {
       "id": "t40",
@@ -1162,7 +1285,10 @@
       "explain": [
         "a₃ = 2 + 2 = 4, a₄ = 4 + 4 = 8."
       ],
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-seq-recur"
+      ]
     },
     {
       "id": "t41",
@@ -1192,7 +1318,10 @@
         "option": 1,
         "why": "3 − x > 0 нөхцлийг мартсан."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-log-ineq"
+      ]
     },
     {
       "id": "t42",
@@ -1222,7 +1351,10 @@
         "option": 1,
         "why": "Фокус x тэнхлэг дээр → том хуваарь x²-ийн доор."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-ellipse-std"
+      ]
     },
     {
       "id": "t43",
@@ -1252,7 +1384,10 @@
         "option": 1,
         "why": "Фокус y тэнхлэг дээр тул том хуваарь y²-т."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-ellipse-std"
+      ]
     },
     {
       "id": "t44",
@@ -1282,7 +1417,10 @@
         "option": 1,
         "why": "½AC = ½(AB + AD) = AP, BP биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-vector-ops"
+      ]
     },
     {
       "id": "t45",
@@ -1313,7 +1451,10 @@
         "option": 3,
         "why": "Зөвхөн бодит тэнхлэгийг авч үзсэн."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-complex-ops"
+      ]
     },
     {
       "id": "t46",
@@ -1339,7 +1480,10 @@
       "explain": [
         "S₂ = 3, S₄ − S₂ = 12 → харьцаа 4 → S₆ − S₄ = 48 → S₆ = 63."
       ],
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-geo-sum"
+      ]
     },
     {
       "id": "t47",
@@ -1369,7 +1513,10 @@
         "option": 1,
         "why": "2a + 3b."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-vector-ops"
+      ]
     },
     {
       "id": "t48",
@@ -1400,7 +1547,10 @@
         "option": 1,
         "why": "0.6³ = 3:0-ийн магадлал."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-prob-classic"
+      ]
     }
   ],
   "exam_date": "2026-11-14"

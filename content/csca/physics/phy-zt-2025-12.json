@@ -48,7 +48,10 @@
         "option": 1,
         "why": "Түлхэлт (冲量) нь хүч ба хугацааны үржвэр тул скаляр мэт санагддаг. Үнэндээ хүчний чиглэлтэй нь вектор."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-scalar-vector"
+      ]
     },
     {
       "id": "q02",
@@ -79,7 +82,11 @@
         "option": 1,
         "why": "50 Н нь Дэлхий дээрх хүндийн хүч. 2/5-аар үржүүлэхээ мартсан хариу."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-gravity",
+        "p-mass-weight"
+      ]
     },
     {
       "id": "q03",
@@ -110,7 +117,10 @@
         "option": 1,
         "why": "11 см-ийг суналт гэж авсан алдаа: 200×0.11=22 Н. Суналт нь шинэ урт ба анхны уртын зөрүү."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-hooke"
+      ]
     },
     {
       "id": "q04",
@@ -141,7 +151,10 @@
         "option": 1,
         "why": "10 Н нь хамгийн их тайван үрэлт. Объект хөдлөөгүй үед үрэлт нь татах хүчтэй тэнцүү."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-static-friction"
+      ]
     },
     {
       "id": "q05",
@@ -172,7 +185,11 @@
         "option": 3,
         "why": "1 Н нь хамгийн бага утга (9−3−5). Асуулт хамгийн их утгыг асууж байна."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-force-composition",
+        "p-force-range"
+      ]
     },
     {
       "id": "q06",
@@ -203,7 +220,11 @@
         "option": 1,
         "why": "x=at² гэж ½-г мартвал a=2, F=6 Н гарна."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-x-at",
+        "p-newton2"
+      ]
     },
     {
       "id": "q07",
@@ -233,7 +254,10 @@
         "option": 1,
         "why": "37.5 нь ½at² буюу шилжилт. Асуулт хурдыг асууж байна."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-v-at"
+      ]
     },
     {
       "id": "q08",
@@ -264,7 +288,10 @@
         "option": 1,
         "why": "45 м нь унасан зам. Асуулт газраас өндрийг асууж байна."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-free-fall"
+      ]
     },
     {
       "id": "q09",
@@ -295,7 +322,11 @@
         "option": 1,
         "why": "sin30°-ийг орхивол a=10 болж 80 м гарна."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-incline-motion",
+        "p-x-at"
+      ]
     },
     {
       "id": "q10",
@@ -326,7 +357,10 @@
         "option": 1,
         "why": "0.5 м/с² нь хамгийн бага утга ((7−5)/4)."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-force-range"
+      ]
     },
     {
       "id": "q11",
@@ -357,7 +391,11 @@
         "option": 1,
         "why": "1.2×5×0.4=2.4 нь үржүүлсэн алдаа. B=F/(IL) гэдгийг санаарай."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-ampere-solve",
+        "p-ampere-force"
+      ]
     },
     {
       "id": "q12",
@@ -387,7 +425,10 @@
         "option": 1,
         "why": "π-г нэмэх нь давтамжтай холилдсон алдаа. ω=v/R-д π орохгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-circular-basic"
+      ]
     },
     {
       "id": "q13",
@@ -419,7 +460,11 @@
         "why": "2π м/с нь замыг хугацаанд хуваасан дундаж хурдац (2πR/t). Дундаж хурд шилжилтээр бодогдоно."
       },
       "taught": [],
-      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"><path d=\"M40 100 A60 60 0 0 1 160 100 A60 60 0 0 0 280 100\"/><text x=\"32\" y=\"120\" font-size=\"12\" fill=\"#333\" stroke=\"none\">A</text><text x=\"156\" y=\"120\" font-size=\"12\" fill=\"#333\" stroke=\"none\">B</text><text x=\"276\" y=\"120\" font-size=\"12\" fill=\"#333\" stroke=\"none\">C</text></svg>"
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"><path d=\"M40 100 A60 60 0 0 1 160 100 A60 60 0 0 0 280 100\"/><text x=\"32\" y=\"120\" font-size=\"12\" fill=\"#333\" stroke=\"none\">A</text><text x=\"156\" y=\"120\" font-size=\"12\" fill=\"#333\" stroke=\"none\">B</text><text x=\"276\" y=\"120\" font-size=\"12\" fill=\"#333\" stroke=\"none\">C</text></svg>",
+      "concepts": [
+        "p-average-velocity",
+        "p-displacement"
+      ]
     },
     {
       "id": "q14",
@@ -450,7 +495,10 @@
         "option": 1,
         "why": "Дундаж хурдац=зам/хугацаа, дундаж хурд=шилжилт/хугацаа. Тойрсон үед тэдгээр өөр."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-speed-velocity"
+      ]
     },
     {
       "id": "q15",
@@ -480,7 +528,10 @@
         "option": 1,
         "why": "36 нь ½mv² буюу динамик энерги (Ж). Нэгж нь кг·м/с биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-momentum"
+      ]
     },
     {
       "id": "q16",
@@ -511,7 +562,11 @@
         "option": 1,
         "why": "60 нь mg sin30°·t буюу нийлбэр хүчний түлхэлт. Асуулт хүндийн хүчний түлхэлт."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-impulse",
+        "p-gravity"
+      ]
     },
     {
       "id": "q17",
@@ -543,7 +598,10 @@
         "why": "6 м нь хамгийн өндөр цэг. 0～6 с-д эхлэл ба төгсгөл 0 тул шилжилт 0."
       },
       "taught": [],
-      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"><path d=\"M40 20 V130 H300\"/><path d=\"M40 130 L160 40 H240 L280 130\" stroke=\"#c0392b\"/><text x=\"22\" y=\"44\" font-size=\"12\" fill=\"#333\" stroke=\"none\">6</text><text x=\"158\" y=\"148\" font-size=\"12\" fill=\"#333\" stroke=\"none\">3</text><text x=\"238\" y=\"148\" font-size=\"12\" fill=\"#333\" stroke=\"none\">5</text><text x=\"278\" y=\"148\" font-size=\"12\" fill=\"#333\" stroke=\"none\">6</text><text x=\"26\" y=\"18\" font-size=\"12\" fill=\"#333\" stroke=\"none\">x</text><text x=\"300\" y=\"148\" font-size=\"12\" fill=\"#333\" stroke=\"none\">t</text></svg>"
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"><path d=\"M40 20 V130 H300\"/><path d=\"M40 130 L160 40 H240 L280 130\" stroke=\"#c0392b\"/><text x=\"22\" y=\"44\" font-size=\"12\" fill=\"#333\" stroke=\"none\">6</text><text x=\"158\" y=\"148\" font-size=\"12\" fill=\"#333\" stroke=\"none\">3</text><text x=\"238\" y=\"148\" font-size=\"12\" fill=\"#333\" stroke=\"none\">5</text><text x=\"278\" y=\"148\" font-size=\"12\" fill=\"#333\" stroke=\"none\">6</text><text x=\"26\" y=\"18\" font-size=\"12\" fill=\"#333\" stroke=\"none\">x</text><text x=\"300\" y=\"148\" font-size=\"12\" fill=\"#333\" stroke=\"none\">t</text></svg>",
+      "concepts": [
+        "p-xt-graph"
+      ]
     },
     {
       "id": "q18",
@@ -574,7 +632,10 @@
         "option": 1,
         "why": "96 Ж нь нийт хүчний ажил ((30−6)×4). Асуулт зөвхөн F хүчний ажил."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-work-basic"
+      ]
     },
     {
       "id": "q19",
@@ -605,7 +666,10 @@
         "option": 1,
         "why": "16 нь (Δv)²=4² тул гарсан. Хурдны зөрүүг биш квадратуудын зөрүүг ав."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-work-energy-theorem"
+      ]
     },
     {
       "id": "q20",
@@ -636,7 +700,10 @@
         "option": 1,
         "why": "√2/2 нь харьцааг урвуу авсан хариу. n=sin(агаар)/sin(орчин)."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-refraction"
+      ]
     },
     {
       "id": "q21",
@@ -666,7 +733,10 @@
         "option": 1,
         "why": "0.25 нь үе (с). Давтамж нь үеийн урвуу."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-shm-basic"
+      ]
     },
     {
       "id": "q22",
@@ -696,7 +766,10 @@
         "option": 1,
         "why": "0.5 нь f/v гэж урвуу хуваасан алдаа."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-wave"
+      ]
     },
     {
       "id": "q23",
@@ -727,7 +800,11 @@
         "option": 1,
         "why": "Хоёр цэнэг хоёулаа өссөн тул 3 дахин биш, 3×3=9 дахин."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-coulomb",
+        "p-ratio"
+      ]
     },
     {
       "id": "q24",
@@ -758,7 +835,10 @@
         "option": 1,
         "why": "gh=32 гэж язгуур авахаа мартсан алдаа."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-free-fall"
+      ]
     },
     {
       "id": "q25",
@@ -790,7 +870,11 @@
         "why": "Зүүн тал нь өргөн мэт харагдаж Fₐ-г их гэж буруу уншдаг."
       },
       "taught": [],
-      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"><path d=\"M20 30 L300 65\"/><path d=\"M20 55 L300 72\"/><path d=\"M20 80 L300 80\"/><path d=\"M20 105 L300 88\"/><path d=\"M20 130 L300 95\"/><circle cx=\"70\" cy=\"80\" r=\"4\" fill=\"#333\"/><circle cx=\"250\" cy=\"80\" r=\"4\" fill=\"#333\"/><text x=\"66\" y=\"70\" font-size=\"12\" fill=\"#333\" stroke=\"none\">a</text><text x=\"246\" y=\"70\" font-size=\"12\" fill=\"#333\" stroke=\"none\">b</text></svg>"
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"><path d=\"M20 30 L300 65\"/><path d=\"M20 55 L300 72\"/><path d=\"M20 80 L300 80\"/><path d=\"M20 105 L300 88\"/><path d=\"M20 130 L300 95\"/><circle cx=\"70\" cy=\"80\" r=\"4\" fill=\"#333\"/><circle cx=\"250\" cy=\"80\" r=\"4\" fill=\"#333\"/><text x=\"66\" y=\"70\" font-size=\"12\" fill=\"#333\" stroke=\"none\">a</text><text x=\"246\" y=\"70\" font-size=\"12\" fill=\"#333\" stroke=\"none\">b</text></svg>",
+      "concepts": [
+        "p-field-lines",
+        "p-efield"
+      ]
     },
     {
       "id": "q26",
@@ -820,7 +904,10 @@
         "option": 1,
         "why": "100 Ом нь цуваа холболтын нийлбэр."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-series-parallel-r"
+      ]
     },
     {
       "id": "q27",
@@ -852,7 +939,11 @@
         "why": "0.24 А нь 12/(20+30), цуваа гэж бодсон алдаа."
       },
       "taught": [],
-      "note": "ocr-partial"
+      "note": "ocr-partial",
+      "concepts": [
+        "p-series-parallel-r",
+        "p-parallel-current"
+      ]
     },
     {
       "id": "q28",
@@ -883,7 +974,10 @@
         "option": 1,
         "why": "Даралт ихсэхэд эзлэхүүн бас ихсэнэ гэж андуурдаг."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-gas-laws"
+      ]
     },
     {
       "id": "q29",
@@ -914,7 +1008,10 @@
         "option": 1,
         "why": "10-ийн зэргийг буруу тооцсон хариу: 10⁻⁶×10³=10⁻³ гэж авч 20-г 2.0 болгохоо мартсан."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-efield"
+      ]
     },
     {
       "id": "q30",
@@ -944,7 +1041,10 @@
         "option": 1,
         "why": "Тесла, Вебер нь соронзон орны нэгж. Цахилгаан орны биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-si-units"
+      ]
     },
     {
       "id": "q31",
@@ -975,7 +1075,10 @@
         "option": 1,
         "why": "40° нь ойх өнцөг. Асуулт хоёр туяаны хоорондох өнцөг."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-reflection"
+      ]
     },
     {
       "id": "q32",
@@ -1006,7 +1109,11 @@
         "option": 1,
         "why": "0.8 А нь F/L буюу B-г орхисон алдаа (0.4/0.5)."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-ampere-solve",
+        "p-ampere-force"
+      ]
     },
     {
       "id": "q33",
@@ -1037,7 +1144,10 @@
         "option": 1,
         "why": "1.44 нь температурын харьцааг урвуу авсан хариу."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-gas-laws"
+      ]
     },
     {
       "id": "q34",
@@ -1069,7 +1179,10 @@
         "why": "Алслагдсан цэг дээр орон өндөр гэж буруу бодсон."
       },
       "taught": [],
-      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"><path d=\"M60 80 L300 10\"/><path d=\"M60 80 L300 45\"/><path d=\"M60 80 L300 80\"/><path d=\"M60 80 L300 115\"/><path d=\"M60 80 L300 150\"/><circle cx=\"60\" cy=\"80\" r=\"5\" fill=\"#333\"/><circle cx=\"110\" cy=\"80\" r=\"3\" fill=\"#333\"/><circle cx=\"220\" cy=\"80\" r=\"3\" fill=\"#333\"/><text x=\"104\" y=\"70\" font-size=\"12\" fill=\"#333\" stroke=\"none\">a</text><text x=\"214\" y=\"70\" font-size=\"12\" fill=\"#333\" stroke=\"none\">b</text></svg>"
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"><path d=\"M60 80 L300 10\"/><path d=\"M60 80 L300 45\"/><path d=\"M60 80 L300 80\"/><path d=\"M60 80 L300 115\"/><path d=\"M60 80 L300 150\"/><circle cx=\"60\" cy=\"80\" r=\"5\" fill=\"#333\"/><circle cx=\"110\" cy=\"80\" r=\"3\" fill=\"#333\"/><circle cx=\"220\" cy=\"80\" r=\"3\" fill=\"#333\"/><text x=\"104\" y=\"70\" font-size=\"12\" fill=\"#333\" stroke=\"none\">a</text><text x=\"214\" y=\"70\" font-size=\"12\" fill=\"#333\" stroke=\"none\">b</text></svg>",
+      "concepts": [
+        "p-field-lines"
+      ]
     },
     {
       "id": "q35",
@@ -1100,7 +1213,11 @@
         "option": 1,
         "why": "240/50=4.8 нь нийт массыг биш зөвхөн тэргний массыг хуваасан алдаа."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-momentum-cons",
+        "p-collision-energy"
+      ]
     },
     {
       "id": "q36",
@@ -1131,7 +1248,10 @@
         "option": 1,
         "why": "9 Ж нь өгсөх үеийн өөрчлөлт. Нийт нь эхлэл төгсгөлөөр тодорхойлогдоно."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-gravity-pe"
+      ]
     },
     {
       "id": "q37",
@@ -1162,7 +1282,10 @@
         "option": 1,
         "why": "2:5 нь эсэргүүцлийн харьцаа. Гүйдэл эсэргүүцэлтэй урвуу."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-parallel-current"
+      ]
     },
     {
       "id": "q38",
@@ -1193,7 +1316,10 @@
         "option": 1,
         "why": "4.5×10⁴ нь зөвхөн нэг цэнэгийн орон. Хоёр нь нэг чигт нэмэгдэнэ."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-point-field"
+      ]
     },
     {
       "id": "q39",
@@ -1224,7 +1350,11 @@
         "option": 1,
         "why": "35 нь 15+20 гэж вектор нийлбэрийг тоон нийлбэрээр бодсон алдаа."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-projectile",
+        "p-mech-energy"
+      ]
     },
     {
       "id": "q40",
@@ -1256,7 +1386,11 @@
         "why": "Алс байвал ω их гэж бодох нь алдаа. Нэг дискэн дээр ω бүгдэд ижил."
       },
       "taught": [],
-      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"><circle cx=\"160\" cy=\"80\" r=\"70\"/><circle cx=\"160\" cy=\"80\" r=\"3\" fill=\"#333\"/><circle cx=\"200\" cy=\"80\" r=\"6\" fill=\"#333\"/><circle cx=\"222\" cy=\"80\" r=\"6\" fill=\"#333\"/><text x=\"196\" y=\"68\" font-size=\"12\" fill=\"#333\" stroke=\"none\">B</text><text x=\"218\" y=\"68\" font-size=\"12\" fill=\"#333\" stroke=\"none\">A</text></svg>"
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"><circle cx=\"160\" cy=\"80\" r=\"70\"/><circle cx=\"160\" cy=\"80\" r=\"3\" fill=\"#333\"/><circle cx=\"200\" cy=\"80\" r=\"6\" fill=\"#333\"/><circle cx=\"222\" cy=\"80\" r=\"6\" fill=\"#333\"/><text x=\"196\" y=\"68\" font-size=\"12\" fill=\"#333\" stroke=\"none\">B</text><text x=\"218\" y=\"68\" font-size=\"12\" fill=\"#333\" stroke=\"none\">A</text></svg>",
+      "concepts": [
+        "p-coaxial-belt",
+        "p-circular-basic"
+      ]
     },
     {
       "id": "q41",
@@ -1287,7 +1421,10 @@
         "option": 1,
         "why": "Сөрөг ажлыг тэмдэггүйгээр авбал +600 В гарна."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-potential-diff"
+      ]
     },
     {
       "id": "q42",
@@ -1318,7 +1455,10 @@
         "option": 1,
         "why": "6q ба −2q-ийг нийлүүлэхдээ тэмдгийг үл тооцвол 4q болж 4/3 гарна."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-coulomb-contact"
+      ]
     },
     {
       "id": "q43",
@@ -1349,7 +1489,11 @@
         "option": 1,
         "why": "Хурдны зөрүү (40) ижил гэж бодвол 90 гарна. Харин v²-ийн зөрүү ижил."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-collision-energy",
+        "p-work-energy-theorem"
+      ]
     },
     {
       "id": "q44",
@@ -1381,7 +1525,11 @@
         "why": "32 нь ½-г мартсан алдаа (mv²)."
       },
       "taught": [],
-      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"><path d=\"M40 20 V130 H300\"/><path d=\"M40 50 H100 V90 H220\" stroke=\"#c0392b\"/><path d=\"M100 90 V130 M220 90 V130\" stroke-dasharray=\"4 4\"/><text x=\"22\" y=\"54\" font-size=\"12\" fill=\"#333\" stroke=\"none\">4</text><text x=\"22\" y=\"94\" font-size=\"12\" fill=\"#333\" stroke=\"none\">2</text><text x=\"98\" y=\"148\" font-size=\"12\" fill=\"#333\" stroke=\"none\">1</text><text x=\"218\" y=\"148\" font-size=\"12\" fill=\"#333\" stroke=\"none\">3</text><text x=\"26\" y=\"18\" font-size=\"12\" fill=\"#333\" stroke=\"none\">F</text><text x=\"300\" y=\"148\" font-size=\"12\" fill=\"#333\" stroke=\"none\">t</text></svg>"
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"><path d=\"M40 20 V130 H300\"/><path d=\"M40 50 H100 V90 H220\" stroke=\"#c0392b\"/><path d=\"M100 90 V130 M220 90 V130\" stroke-dasharray=\"4 4\"/><text x=\"22\" y=\"54\" font-size=\"12\" fill=\"#333\" stroke=\"none\">4</text><text x=\"22\" y=\"94\" font-size=\"12\" fill=\"#333\" stroke=\"none\">2</text><text x=\"98\" y=\"148\" font-size=\"12\" fill=\"#333\" stroke=\"none\">1</text><text x=\"218\" y=\"148\" font-size=\"12\" fill=\"#333\" stroke=\"none\">3</text><text x=\"26\" y=\"18\" font-size=\"12\" fill=\"#333\" stroke=\"none\">F</text><text x=\"300\" y=\"148\" font-size=\"12\" fill=\"#333\" stroke=\"none\">t</text></svg>",
+      "concepts": [
+        "p-ft-graph",
+        "p-work-energy-theorem"
+      ]
     },
     {
       "id": "q45",
@@ -1412,7 +1560,11 @@
         "option": 1,
         "why": "4.2 нь A цэгийн хурдыг ашигласан алдаа (7×0.6)."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-projectile-table",
+        "p-wet-incline"
+      ]
     },
     {
       "id": "q46",
@@ -1444,7 +1596,11 @@
         "why": "v их бол ЭХХ их, Ампер хүч их тул татах хүч их болно."
       },
       "taught": [],
-      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"><path d=\"M20 40 H300 M20 120 H300\"/><path d=\"M20 40 V120\"/><text x=\"4\" y=\"84\" font-size=\"12\" fill=\"#333\" stroke=\"none\">R</text><path d=\"M180 40 V120\" stroke=\"#c0392b\"/><path d=\"M200 80 H250 M240 72 L250 80 L240 88\"/><text x=\"176\" y=\"34\" font-size=\"12\" fill=\"#333\" stroke=\"none\">a</text><text x=\"176\" y=\"138\" font-size=\"12\" fill=\"#333\" stroke=\"none\">b</text><path d=\"M76 61 L84 69 M76 69 L84 61\" stroke-width=\"1\"/><path d=\"M76 91 L84 99 M76 99 L84 91\" stroke-width=\"1\"/><path d=\"M116 61 L124 69 M116 69 L124 61\" stroke-width=\"1\"/><path d=\"M116 91 L124 99 M116 99 L124 91\" stroke-width=\"1\"/><path d=\"M226 61 L234 69 M226 69 L234 61\" stroke-width=\"1\"/><path d=\"M226 91 L234 99 M226 99 L234 91\" stroke-width=\"1\"/><path d=\"M266 61 L274 69 M266 69 L274 61\" stroke-width=\"1\"/><path d=\"M266 91 L274 99 M266 99 L274 91\" stroke-width=\"1\"/></svg>"
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"><path d=\"M20 40 H300 M20 120 H300\"/><path d=\"M20 40 V120\"/><text x=\"4\" y=\"84\" font-size=\"12\" fill=\"#333\" stroke=\"none\">R</text><path d=\"M180 40 V120\" stroke=\"#c0392b\"/><path d=\"M200 80 H250 M240 72 L250 80 L240 88\"/><text x=\"176\" y=\"34\" font-size=\"12\" fill=\"#333\" stroke=\"none\">a</text><text x=\"176\" y=\"138\" font-size=\"12\" fill=\"#333\" stroke=\"none\">b</text><path d=\"M76 61 L84 69 M76 69 L84 61\" stroke-width=\"1\"/><path d=\"M76 91 L84 99 M76 99 L84 91\" stroke-width=\"1\"/><path d=\"M116 61 L124 69 M116 69 L124 61\" stroke-width=\"1\"/><path d=\"M116 91 L124 99 M116 99 L124 91\" stroke-width=\"1\"/><path d=\"M226 61 L234 69 M226 69 L234 61\" stroke-width=\"1\"/><path d=\"M226 91 L234 99 M226 99 L234 91\" stroke-width=\"1\"/><path d=\"M266 61 L274 69 M266 69 L274 61\" stroke-width=\"1\"/><path d=\"M266 91 L274 99 M266 99 L274 91\" stroke-width=\"1\"/></svg>",
+      "concepts": [
+        "p-induction-force",
+        "p-motional-emf"
+      ]
     },
     {
       "id": "q47",
@@ -1475,7 +1631,11 @@
         "option": 1,
         "why": "3.2 Ж нь зөвхөн цахилгаан хүчний ажил (0.8×4)."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-net-work",
+        "p-work-energy-theorem"
+      ]
     },
     {
       "id": "q48",
@@ -1507,7 +1667,11 @@
         "why": "Хүч зайнаас хамаарна. Тогтмол хурдатгал биш."
       },
       "taught": [],
-      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"><path d=\"M160 22 L70 128 H250 Z\"/><circle cx=\"160\" cy=\"22\" r=\"5\" fill=\"#333\"/><circle cx=\"70\" cy=\"128\" r=\"5\" fill=\"#333\"/><circle cx=\"250\" cy=\"128\" r=\"5\" fill=\"#333\"/><circle cx=\"160\" cy=\"92\" r=\"3\"/><text x=\"168\" y=\"26\" font-size=\"12\" fill=\"#333\" stroke=\"none\">a</text><text x=\"54\" y=\"142\" font-size=\"12\" fill=\"#333\" stroke=\"none\">b</text><text x=\"254\" y=\"142\" font-size=\"12\" fill=\"#333\" stroke=\"none\">c</text><text x=\"166\" y=\"96\" font-size=\"12\" fill=\"#333\" stroke=\"none\">O</text></svg>"
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"><path d=\"M160 22 L70 128 H250 Z\"/><circle cx=\"160\" cy=\"22\" r=\"5\" fill=\"#333\"/><circle cx=\"70\" cy=\"128\" r=\"5\" fill=\"#333\"/><circle cx=\"250\" cy=\"128\" r=\"5\" fill=\"#333\"/><circle cx=\"160\" cy=\"92\" r=\"3\"/><text x=\"168\" y=\"26\" font-size=\"12\" fill=\"#333\" stroke=\"none\">a</text><text x=\"54\" y=\"142\" font-size=\"12\" fill=\"#333\" stroke=\"none\">b</text><text x=\"254\" y=\"142\" font-size=\"12\" fill=\"#333\" stroke=\"none\">c</text><text x=\"166\" y=\"96\" font-size=\"12\" fill=\"#333\" stroke=\"none\">O</text></svg>",
+      "concepts": [
+        "p-coulomb-vector",
+        "p-charged-particle"
+      ]
     }
   ]
 }

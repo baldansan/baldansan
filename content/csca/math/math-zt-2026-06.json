@@ -48,7 +48,11 @@
         "option": 3,
         "why": "x=-3-ыг мартаж B={3} гэж бичсэн."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-set-subset",
+        "m-set-element"
+      ]
     },
     {
       "id": "q02",
@@ -79,7 +83,10 @@
         "option": 3,
         "why": "Нэгдэл (∪)-ийг огтлолцол гэж андуурсан."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-set-intersect"
+      ]
     },
     {
       "id": "q03",
@@ -110,7 +117,10 @@
         "option": 2,
         "why": "Тэмдгийг эсрэгээр авч, гаднах хэсгийг сонгосон."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-ineq-quad-factor"
+      ]
     },
     {
       "id": "q04",
@@ -141,7 +151,10 @@
         "option": 1,
         "why": "Хасах цэгүүдийг мужаар нь авсан."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-domain-fraction"
+      ]
     },
     {
       "id": "q05",
@@ -172,7 +185,11 @@
         "option": 1,
         "why": "-2x-ийн тэмдэг солигдохыг анзаараагүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-quadrant",
+        "m-coord-plane"
+      ]
     },
     {
       "id": "q06",
@@ -203,7 +220,10 @@
         "option": 2,
         "why": "tan(π/6)=√3/3-тай андуурсан."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-special-angles"
+      ]
     },
     {
       "id": "q07",
@@ -234,7 +254,10 @@
         "option": 3,
         "why": "Асуулт «буруу»-г асууж байхад зөв өгүүлбэр сонгосон."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-even-odd"
+      ]
     },
     {
       "id": "q08",
@@ -265,7 +288,10 @@
         "option": 1,
         "why": "Урвуу функцийн мужийг [-1,1] хэвээр үлдээсэн."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-inverse-compute"
+      ]
     },
     {
       "id": "q09",
@@ -296,7 +322,11 @@
         "option": 2,
         "why": "3^x-ийг буурах гэж андуурсан."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-exp-func",
+        "m-monotone"
+      ]
     },
     {
       "id": "q10",
@@ -327,7 +357,10 @@
         "option": 1,
         "why": "Тэмдгийг эсрэгээр шийдсэн."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-ineq-fraction"
+      ]
     },
     {
       "id": "q11",
@@ -358,7 +391,10 @@
         "option": 1,
         "why": "III мөчийн цэгийг сонгосон."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-quadrant"
+      ]
     },
     {
       "id": "q12",
@@ -389,7 +425,10 @@
         "option": 1,
         "why": "Сөрөг утгыг орхисон."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-geo-mid"
+      ]
     },
     {
       "id": "q13",
@@ -420,7 +459,11 @@
         "option": 1,
         "why": "Налууны абсолют утгаар 60° гэж авсан."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-incl-angle",
+        "m-slope"
+      ]
     },
     {
       "id": "q14",
@@ -451,7 +494,11 @@
         "option": 1,
         "why": "2√5/5 нь cosα, sinα биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-trig-terminal",
+        "m-trig-def"
+      ]
     },
     {
       "id": "q15",
@@ -481,7 +528,10 @@
         "option": 1,
         "why": "Хүртэгч, хуваагчийг сольсон."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-slope"
+      ]
     },
     {
       "id": "q16",
@@ -512,7 +562,10 @@
         "option": 1,
         "why": "n-1-ийн оронд n-ийг авч 3+10×4=43 гэсэн."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-arith-term"
+      ]
     },
     {
       "id": "q17",
@@ -543,7 +596,10 @@
         "option": 1,
         "why": "Язгуур авахаа мартсан."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-distance"
+      ]
     },
     {
       "id": "q18",
@@ -574,7 +630,10 @@
         "option": 1,
         "why": "Налууны тэмдгийг орхисон."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-line-point-slope"
+      ]
     },
     {
       "id": "q19",
@@ -605,7 +664,10 @@
         "option": 1,
         "why": "Төвийн координатын тэмдгийг эсрэгээр бичсэн."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-circle-std"
+      ]
     },
     {
       "id": "q20",
@@ -636,7 +698,11 @@
         "option": 1,
         "why": "Тэмдгийн хоёр боломжийг авсангүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-same-angle",
+        "m-tan-from-sincos"
+      ]
     },
     {
       "id": "q21",
@@ -667,7 +733,11 @@
         "option": 3,
         "why": "a₁₀₀-ийн зэргийн тэгш, сондгойг буруу тооцсон."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-geo-sum",
+        "m-geo-def"
+      ]
     },
     {
       "id": "q22",
@@ -698,7 +768,10 @@
         "option": 2,
         "why": "c-ийн тэмдгийг шалгалгүй хоёр талыг үржүүлсэн."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-ineq-property"
+      ]
     },
     {
       "id": "q23",
@@ -729,7 +802,11 @@
         "option": 1,
         "why": "y=x²-тай андуурч y тэнхлэгт тэгш хэмтэй гэсэн."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-power-func",
+        "m-even-odd"
+      ]
     },
     {
       "id": "q24",
@@ -760,7 +837,10 @@
         "option": 1,
         "why": "5d-ийн оронд 6d авч 2+18=20 гэсэн."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-arith-term"
+      ]
     },
     {
       "id": "q25",
@@ -791,7 +871,10 @@
         "option": 1,
         "why": "sin²α-ийн оронд 2sinα-г авсан."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-double-angle"
+      ]
     },
     {
       "id": "q26",
@@ -822,7 +905,10 @@
         "option": 1,
         "why": "x, y-ийг солиж бичсэн."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-line-intersect"
+      ]
     },
     {
       "id": "q27",
@@ -853,7 +939,10 @@
         "option": 1,
         "why": "r-ийг квадратлаагүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-circle-from-data"
+      ]
     },
     {
       "id": "q28",
@@ -884,7 +973,10 @@
         "option": 2,
         "why": "Гиперболд c²=a²-b² гэж авсан (энэ нь эллипс)."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-hyperbola-focus"
+      ]
     },
     {
       "id": "q29",
@@ -915,7 +1007,10 @@
         "option": 2,
         "why": "Харьцааг хуваалгүй log₃81=4-ийг хариу гэсэн."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-log-rules"
+      ]
     },
     {
       "id": "q30",
@@ -946,7 +1041,10 @@
         "option": 2,
         "why": "Зэргийг n-1 биш n гэж авсан (a₁=-3/2 болно)."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-geo-term"
+      ]
     },
     {
       "id": "q31",
@@ -977,7 +1075,11 @@
         "option": 3,
         "why": "[0,π/2] дахь өсөлтийг [0,π] хүртэл тооцсон."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-sin-graph",
+        "m-even-odd"
+      ]
     },
     {
       "id": "q32",
@@ -1008,7 +1110,11 @@
         "option": 2,
         "why": "Фокусыг (0,±2) гэж хоёр талд бичсэн."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-parabola-directrix",
+        "m-parabola-std"
+      ]
     },
     {
       "id": "q33",
@@ -1039,7 +1145,10 @@
         "option": 1,
         "why": "Налууны үржвэрийг -1-ээр шалгалгүй сонгосон."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-line-parallel"
+      ]
     },
     {
       "id": "q34",
@@ -1070,7 +1179,10 @@
         "option": 1,
         "why": "Хуваагчид 1-tanα·tanβ гэж (нийлбэрийн томьёо) хэрэглэсэн."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-tan-sumdiff"
+      ]
     },
     {
       "id": "q35",
@@ -1101,7 +1213,11 @@
         "option": 2,
         "why": "Логарифмын нөхцөл x>1-ийг орхисон."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-domain-fraction",
+        "m-domain-sqrt"
+      ]
     },
     {
       "id": "q36",
@@ -1132,7 +1248,10 @@
         "option": 1,
         "why": "Хагас өнцгийн мөчийг шалгаж, тэмдгийг алдсан."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-half-angle-sin"
+      ]
     },
     {
       "id": "q37",
@@ -1163,7 +1282,10 @@
         "option": 1,
         "why": "cos(π-α)-ийн сөрөг тэмдгийг орхисон."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-yindao-basic"
+      ]
     },
     {
       "id": "q38",
@@ -1194,7 +1316,10 @@
         "option": 1,
         "why": "1/3 нь cos(α/2), sin биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-half-angle-sin"
+      ]
     },
     {
       "id": "q39",
@@ -1225,7 +1350,11 @@
         "option": 3,
         "why": "Үеийг tan x-ийнх шиг π гэж авсан (энд π/3)."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-tan-func",
+        "m-monotone"
+      ]
     },
     {
       "id": "q40",
@@ -1256,7 +1385,10 @@
         "option": 1,
         "why": "Фокусыг x тэнхлэгт гэж бичсэн."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-ellipse-std"
+      ]
     },
     {
       "id": "q41",
@@ -1287,7 +1419,10 @@
         "option": 2,
         "why": "2n-ийн ялгаврыг (+2) тооцоогүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-sn-an"
+      ]
     },
     {
       "id": "q42",
@@ -1318,7 +1453,10 @@
         "option": 3,
         "why": "a>1 үед функц өсдгийг анзаараагүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-log-func"
+      ]
     },
     {
       "id": "q43",
@@ -1349,7 +1487,10 @@
         "option": 2,
         "why": "Асимптотын налууг a/b гэж сольсон."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-hyperbola-std"
+      ]
     },
     {
       "id": "q44",
@@ -1380,7 +1521,11 @@
         "option": 1,
         "why": "Язгуур авахаа мартсан."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-vector-ops",
+        "m-vector-basic"
+      ]
     },
     {
       "id": "q45",
@@ -1411,7 +1556,11 @@
         "option": 1,
         "why": "a₁=3-ыг орхиж 1 гэж авсан."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-sn-an",
+        "m-geo-sum"
+      ]
     },
     {
       "id": "q46",
@@ -1442,7 +1591,10 @@
         "option": 1,
         "why": "1/i=i гэж андуурсан (үнэндээ -i)."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-complex-ops"
+      ]
     },
     {
       "id": "q47",
@@ -1473,7 +1625,11 @@
         "option": 2,
         "why": "b₁=3 гэж бодож bₙ=3n авсан."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-seq-reciprocal",
+        "m-seq-recur"
+      ]
     },
     {
       "id": "q48",
@@ -1504,7 +1660,10 @@
         "option": 1,
         "why": "P(3)-ыг P(2)-оос их гэж таасан."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-prob-classic"
+      ]
     }
   ]
 }

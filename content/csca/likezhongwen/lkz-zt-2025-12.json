@@ -47,7 +47,10 @@
         "option": 1,
         "why": "重量 zhòngliàng; энд chóng нь зөвхөн 重复-д."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-d-hang-zhong"
+      ]
     },
     {
       "id": "q02",
@@ -77,7 +80,10 @@
         "option": 1,
         "why": "传递 chuándì; ердийн дуудлага, өөр биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-d-hang-zhong"
+      ]
     },
     {
       "id": "q03",
@@ -107,7 +113,10 @@
         "option": 1,
         "why": "强大 qiángdà; хамгийн ердийн дуудлага."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-d-hang-zhong"
+      ]
     },
     {
       "id": "q04",
@@ -137,7 +146,11 @@
         "option": 2,
         "why": "归还 guīhuán; huán дуудлагатай, өөр биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-d-zhuci",
+        "l-d-hang-zhong"
+      ]
     },
     {
       "id": "q05",
@@ -167,7 +180,11 @@
         "option": 1,
         "why": "溶 нь уусах; металл хайлахад 熔."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-v-state",
+        "l-z-homophone"
+      ]
     },
     {
       "id": "q06",
@@ -197,7 +214,11 @@
         "option": 1,
         "why": "气 qì ижил дуудлагатай боловч 仪气 гэдэг үг байхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-v-instrument",
+        "l-z-homophone"
+      ]
     },
     {
       "id": "q07",
@@ -227,7 +248,11 @@
         "option": 1,
         "why": "原 yuán ижил дуудлагатай; 能原 гэдэг үг байхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-v-nature",
+        "l-z-homophone"
+      ]
     },
     {
       "id": "q08",
@@ -257,7 +282,10 @@
         "option": 1,
         "why": "烧 shāo (шатаах) 火 түлхүүртэй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-radical-meaning"
+      ]
     },
     {
       "id": "q09",
@@ -287,7 +315,10 @@
         "option": 1,
         "why": "情 qíng (мэдрэмж) 忄 түлхүүртэй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-radical-meaning"
+      ]
     },
     {
       "id": "q10",
@@ -317,7 +348,10 @@
         "option": 1,
         "why": "chà нь «дутуу, муу» гэсэн утгатай (差一点)."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-d-hang-zhong"
+      ]
     },
     {
       "id": "q11",
@@ -347,7 +381,11 @@
         "option": 3,
         "why": "反射 нь тусах; 沿___传播 дотор орохгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-p-method",
+        "l-p-light-plant"
+      ]
     },
     {
       "id": "q12",
@@ -377,7 +415,11 @@
         "option": 1,
         "why": "吸收 нь хар өнгөд тохирно; толь гэрлийг тусгана."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-p-method",
+        "l-p-light-plant"
+      ]
     },
     {
       "id": "q13",
@@ -407,7 +449,11 @@
         "option": 1,
         "why": "反射 нь эсрэг нөлөө; цагаан өнгө дулааныг тусгана."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-p-method",
+        "l-p-energy-climate"
+      ]
     },
     {
       "id": "q14",
@@ -437,7 +483,11 @@
         "option": 1,
         "why": "温度 нь шахахаас шууд өөрчлөгдөхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-p-method",
+        "l-v-quantity"
+      ]
     },
     {
       "id": "q15",
@@ -467,7 +517,11 @@
         "option": 1,
         "why": "压强 нь Pa-аар хэмжигдэнэ, ℃-аар биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-p-method",
+        "l-v-quantity"
+      ]
     },
     {
       "id": "q16",
@@ -497,7 +551,11 @@
         "option": 2,
         "why": "面积 нь «талбай»; 提出面积 гэсэн хослол байхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-v-experiment",
+        "l-p-method"
+      ]
     },
     {
       "id": "q17",
@@ -527,7 +585,11 @@
         "option": 3,
         "why": "测量 нь үйл үг; 的___等于 дотор нэр үг хэрэгтэй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-v-quantity",
+        "l-p-method"
+      ]
     },
     {
       "id": "q18",
@@ -557,7 +619,11 @@
         "option": 3,
         "why": "形成 нь үйл үг; 保持不变-ийн өмнө нэр үг хэрэгтэй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-v-quantity",
+        "l-p-method"
+      ]
     },
     {
       "id": "q19",
@@ -587,7 +653,11 @@
         "option": 3,
         "why": "稳定 нь тэмдэг нэр; 可以___长度 дотор үйл үг хэрэгтэй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-v-instrument",
+        "l-p-method"
+      ]
     },
     {
       "id": "q20",
@@ -617,7 +687,11 @@
         "option": 2,
         "why": "测量 нь хэмжих; үүл хэмжигдэхгүй, үүснэ."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-p-method",
+        "l-v-nature"
+      ]
     },
     {
       "id": "q21",
@@ -647,7 +721,11 @@
         "option": 2,
         "why": "污染 нь бохирдох; энэ өгүүлбэр байгалийн эргэлтийг хэлж байна."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-p-method",
+        "l-p-resource-exp"
+      ]
     },
     {
       "id": "q22",
@@ -677,7 +755,11 @@
         "option": 1,
         "why": "减少 нь багасгах; 减少现象 гэж хэлж болно ч томьёонд тохирохгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-p-method",
+        "l-ciyi-explain"
+      ]
     },
     {
       "id": "q23",
@@ -707,7 +789,11 @@
         "option": 1,
         "why": "增加 нь эсрэг утга; мод CO₂-г багасгана."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-p-method",
+        "l-p-energy-climate"
+      ]
     },
     {
       "id": "q24",
@@ -737,7 +823,11 @@
         "option": 2,
         "why": "资源 нь нөөц; 造成空气资源 гэсэн хослол байхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-p-method",
+        "l-v-nature"
+      ]
     },
     {
       "id": "q25",
@@ -767,7 +857,11 @@
         "option": 1,
         "why": "增加 нь үйл үг; 的___ дотор нэр үг хэрэгтэй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-p-method",
+        "l-p-resource-exp"
+      ]
     },
     {
       "id": "q26",
@@ -797,7 +891,11 @@
         "option": 3,
         "why": "滑动 нь гулсах; эргэхээс өөр хөдөлгөөн."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-syn-pairs",
+        "l-syn-method"
+      ]
     },
     {
       "id": "q27",
@@ -827,7 +925,11 @@
         "option": 1,
         "why": "困难 нь 复杂-тай ойролцоо, эсрэг биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-ant-pairs",
+        "l-ant-method"
+      ]
     },
     {
       "id": "q28",
@@ -857,7 +959,11 @@
         "option": 2,
         "why": "相关 нь холбоотой; нийцэх биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-syn-pairs",
+        "l-syn-method"
+      ]
     },
     {
       "id": "q29",
@@ -887,7 +993,11 @@
         "option": 1,
         "why": "重 нь хүнд; өндрийн эсрэг биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-ant-pairs",
+        "l-ant-method"
+      ]
     },
     {
       "id": "q30",
@@ -917,7 +1027,11 @@
         "option": 1,
         "why": "漂亮 нь гоё; бат бөхтэй холбоогүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-syn-pairs",
+        "l-syn-method"
+      ]
     },
     {
       "id": "q31",
@@ -947,7 +1061,11 @@
         "option": 3,
         "why": "冷却 нь хөрөх; хатуурахтай ойролцоо."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-ant-pairs",
+        "l-ant-method"
+      ]
     },
     {
       "id": "q32",
@@ -977,7 +1095,11 @@
         "option": 1,
         "why": "升高 нь 上升-тэй ижил утгатай."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-ant-pairs",
+        "l-ant-method"
+      ]
     },
     {
       "id": "q33",
@@ -1007,7 +1129,11 @@
         "option": 1,
         "why": "慢慢 нь эсрэг утга."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-syn-pairs",
+        "l-syn-method"
+      ]
     },
     {
       "id": "q34",
@@ -1037,7 +1163,11 @@
         "option": 1,
         "why": "能量 нь 5-р нүхэнд (这些能量) орно."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-p-method",
+        "l-p-energy-climate"
+      ]
     },
     {
       "id": "q35",
@@ -1067,7 +1197,11 @@
         "option": 1,
         "why": "储存 нь дараагийн нүх (并储存在体内)."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-p-method",
+        "l-p-energy-climate"
+      ]
     },
     {
       "id": "q36",
@@ -1097,7 +1231,11 @@
         "option": 1,
         "why": "释放 нь 38-р нүх; 体内-д хуримтлагдана."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-p-method",
+        "l-p-energy-climate"
+      ]
     },
     {
       "id": "q37",
@@ -1127,7 +1265,11 @@
         "option": 1,
         "why": "来源 нь эхний нүх."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-p-method",
+        "l-p-energy-climate"
+      ]
     },
     {
       "id": "q38",
@@ -1157,7 +1299,11 @@
         "option": 1,
         "why": "储存 нь өмнө нь '储存的' гэж орсон; энд эсрэг үйлдэл."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-p-method",
+        "l-p-energy-climate"
+      ]
     },
     {
       "id": "q39",
@@ -1187,7 +1333,11 @@
         "option": 1,
         "why": "排放 нь үйл үг; 温室___ дотор нэр үг."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-p-method",
+        "l-p-energy-climate"
+      ]
     },
     {
       "id": "q40",
@@ -1217,7 +1367,11 @@
         "option": 1,
         "why": "气体 нь 39-р нүх."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-p-method",
+        "l-p-energy-climate"
+      ]
     },
     {
       "id": "q41",
@@ -1247,7 +1401,11 @@
         "option": 2,
         "why": "变暖 нь 逐渐___ дотор орно."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-p-method",
+        "l-p-energy-climate"
+      ]
     },
     {
       "id": "q42",
@@ -1277,7 +1435,11 @@
         "option": 1,
         "why": "全球 нь 41-р нүх."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-p-method",
+        "l-p-energy-climate"
+      ]
     },
     {
       "id": "q43",
@@ -1307,7 +1469,11 @@
         "option": 1,
         "why": "气体效应 гэж хэлдэггүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-p-method",
+        "l-p-energy-climate"
+      ]
     },
     {
       "id": "q44",
@@ -1337,7 +1503,11 @@
         "option": 1,
         "why": "误差 нь нэр үг; 越___ дотор тэмдэг нэр."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-p-method",
+        "l-v-experiment"
+      ]
     },
     {
       "id": "q45",
@@ -1367,7 +1537,11 @@
         "option": 1,
         "why": "精确 нь тэмдэг нэр; 有-ийн дараа нэр үг."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-p-method",
+        "l-v-experiment"
+      ]
     },
     {
       "id": "q46",
@@ -1397,7 +1571,11 @@
         "option": 1,
         "why": "结果 нь 47-р нүх; 做结果 гэж хэлдэггүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-p-method",
+        "l-v-experiment"
+      ]
     },
     {
       "id": "q47",
@@ -1427,7 +1605,11 @@
         "option": 1,
         "why": "实验 нь 46-р нүх."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-p-method",
+        "l-v-experiment"
+      ]
     },
     {
       "id": "q48",
@@ -1457,7 +1639,11 @@
         "option": 1,
         "why": "结果 нь өмнө нь орсон; энд шинэ бүтээл ойлголт."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-p-method",
+        "l-v-experiment"
+      ]
     },
     {
       "id": "q49",
@@ -1487,7 +1673,10 @@
         "option": 1,
         "why": "决定 + 到 гэж хэрэглэхгүй; 取决于 тогтсон."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-j-quejue"
+      ]
     },
     {
       "id": "q50",
@@ -1517,7 +1706,10 @@
         "option": 1,
         "why": "跟 нь 随着-ийн оронд ном зохиолын хэллэгт орохгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-j-suizhe"
+      ]
     },
     {
       "id": "q51",
@@ -1547,7 +1739,10 @@
         "option": 3,
         "why": "大于 нь «-аас их»; 之间-тэй цуг орохгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-j-range-measure"
+      ]
     },
     {
       "id": "q52",
@@ -1577,7 +1772,10 @@
         "option": 2,
         "why": "把 нь объект өмнө гаргахад; 血压计 нь объект биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-j-range-measure"
+      ]
     },
     {
       "id": "q53",
@@ -1603,7 +1801,11 @@
       "explain": [
         "起…作用 = …үүрэг гүйцэтгэнэ."
       ],
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-j-budan",
+        "l-j-qizuoyong"
+      ]
     },
     {
       "id": "q54",
@@ -1633,7 +1835,10 @@
         "option": 3,
         "why": "表示 нь хүний санал; судалгаа 表明."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-j-biaoming"
+      ]
     },
     {
       "id": "q55",
@@ -1663,7 +1868,10 @@
         "option": 1,
         "why": "相反 нь эсрэг үр дүнд."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-j-bi-zhan"
+      ]
     },
     {
       "id": "q56",
@@ -1689,7 +1897,10 @@
       "explain": [
         "发生 + урвал = урвал явагдана. Үйл үг + объект."
       ],
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-j-qizuoyong"
+      ]
     },
     {
       "id": "q57",
@@ -1719,7 +1930,10 @@
         "option": 1,
         "why": "越来越 нь «улам» ганцаараа; хос 越 хэрэгтэй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-j-yue"
+      ]
     },
     {
       "id": "q58",
@@ -1749,7 +1963,10 @@
         "option": 1,
         "why": "可是 нь эсрэг утга (гэхдээ)."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-j-budan"
+      ]
     },
     {
       "id": "q59",
@@ -1779,7 +1996,10 @@
         "option": 1,
         "why": "才 нь «зөвхөн тэр үед» гэсэн."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-j-yidan"
+      ]
     },
     {
       "id": "q60",
@@ -1809,7 +2029,10 @@
         "option": 2,
         "why": "所以 нь үр дүнг эхлүүлнэ; энд шалтгаан хэрэгтэй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-j-yinwei"
+      ]
     },
     {
       "id": "q61",
@@ -1839,7 +2062,10 @@
         "option": 1,
         "why": "经过 нь хугацаа, газар дамжихад."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-j-shide-cai"
+      ]
     },
     {
       "id": "q62",
@@ -1865,7 +2091,10 @@
       "explain": [
         "由 A 组成 = A-аас бүрдэнэ."
       ],
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-j-quejue"
+      ]
     },
     {
       "id": "q63",
@@ -1895,7 +2124,10 @@
         "option": 1,
         "why": "关于 нь «-ийн тухай»; 有关 гэж хэлнэ."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-j-quejue"
+      ]
     },
     {
       "id": "q64",
@@ -1921,7 +2153,10 @@
       "explain": [
         "把 A 称为 B = А-г В гэж нэрлэнэ."
       ],
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-j-quejue"
+      ]
     },
     {
       "id": "q65",
@@ -1951,7 +2186,10 @@
         "option": 2,
         "why": "对…说 нь «хэлэх»; «хувьд» биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-j-duilai"
+      ]
     },
     {
       "id": "q66",
@@ -1981,7 +2219,10 @@
         "option": 2,
         "why": "除非 нь «-аас бусад»; өөр утга."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-j-budan"
+      ]
     },
     {
       "id": "q67",
@@ -2011,7 +2252,10 @@
         "option": 2,
         "why": "才 нь нөхцөл заахад."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-j-yidan"
+      ]
     },
     {
       "id": "q68",
@@ -2041,7 +2285,10 @@
         "option": 1,
         "why": "所以 нь шалтгаан-үр дүн; энд эсрэг."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-j-yidan"
+      ]
     },
     {
       "id": "q69",
@@ -2071,7 +2318,10 @@
         "option": 1,
         "why": "还是 нь «эсвэл» (асуулт)."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-j-budan"
+      ]
     },
     {
       "id": "q70",
@@ -2101,7 +2351,10 @@
         "option": 1,
         "why": "从此 нь «тэр цагаас»; үр дүн биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-j-yinwei"
+      ]
     },
     {
       "id": "q71",
@@ -2131,7 +2384,10 @@
         "option": 2,
         "why": "电流 ба 电阻 өөр ойлголт."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-r-detail"
+      ]
     },
     {
       "id": "q72",
@@ -2161,7 +2417,11 @@
         "option": 2,
         "why": "电阻太大 нь бичвэрт байхгүй; тэг болдог гэсэн."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-r-reason",
+        "l-r-detail"
+      ]
     },
     {
       "id": "q73",
@@ -2191,7 +2451,10 @@
         "option": 1,
         "why": "1911 он нь түүхэн явдал; одоогийн ажил биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-r-detail"
+      ]
     },
     {
       "id": "q74",
@@ -2221,7 +2484,10 @@
         "option": 3,
         "why": "扫码 нь жижиг мэдээлэл; гол санаа биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-r-main"
+      ]
     },
     {
       "id": "q75",
@@ -2251,7 +2517,11 @@
         "option": 2,
         "why": "Бичвэр: 减少了汽车尾气; нэмсэн биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-r-true-false",
+        "l-r-detail"
+      ]
     },
     {
       "id": "q76",
@@ -2281,7 +2551,11 @@
         "option": 1,
         "why": "Урд нь 方便 гэж магтсан; 不过 дараа нь өөр асуудал."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-r-detail",
+        "l-r-reason"
+      ]
     },
     {
       "id": "q77",
@@ -2311,7 +2585,10 @@
         "option": 3,
         "why": "Бичвэр: 高年级 -ийн хувь илүү өндөр."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-r-detail"
+      ]
     },
     {
       "id": "q78",
@@ -2341,7 +2618,10 @@
         "option": 1,
         "why": "睡得太多 нь бичвэрт байхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-r-reason"
+      ]
     },
     {
       "id": "q79",
@@ -2371,7 +2651,10 @@
         "option": 1,
         "why": "Бичвэрт нар ба од дурдаагүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-r-detail"
+      ]
     },
     {
       "id": "q80",
@@ -2401,7 +2684,10 @@
         "option": 1,
         "why": "磁针 нь хожмын хувилбар; 司南 биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-r-detail"
+      ]
     }
   ]
 }

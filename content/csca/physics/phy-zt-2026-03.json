@@ -48,7 +48,10 @@
         "option": 1,
         "why": "Ньютон бол хүчний нэгж. Даралтын томьёонд хүч орсон учраас андуурдаг."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-si-units"
+      ]
     },
     {
       "id": "q02",
@@ -79,7 +82,10 @@
         "option": 1,
         "why": "Импульсийг скаляр гэж андуурч, 2 гэж тоолдог."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-scalar-vector"
+      ]
     },
     {
       "id": "q03",
@@ -109,7 +115,11 @@
         "option": 1,
         "why": "Ньютоны тоог шууд кг гэж авдаг. g-д хуваахаа мартдаг."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-gravity",
+        "p-mass-weight"
+      ]
     },
     {
       "id": "q04",
@@ -139,7 +149,10 @@
         "option": 1,
         "why": "15 Н бол хамгийн их утга (нэг чиглэлтэй үед)."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-force-range"
+      ]
     },
     {
       "id": "q05",
@@ -170,7 +183,10 @@
         "option": 1,
         "why": "3 × 3 = 9 гэж «3-р секунд» гэдгийг 3 дахин авдаг."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-x-at"
+      ]
     },
     {
       "id": "q06",
@@ -201,7 +217,11 @@
         "option": 1,
         "why": "3 с бол нийт хугацаа. Өнгөрсөн 1 с-ийг хасахаа мартдаг."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-free-fall",
+        "p-x-at"
+      ]
     },
     {
       "id": "q07",
@@ -233,7 +253,10 @@
         "why": "Том дугуй тул хурдтай гэж бодож, өнцөг хурдтай андуурдаг."
       },
       "taught": [],
-      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"><circle cx=\"100\" cy=\"80\" r=\"40\"/><circle cx=\"220\" cy=\"80\" r=\"25\"/><line x1=\"105\" y1=\"40.4\" x2=\"223.1\" y2=\"55.2\"/><line x1=\"105\" y1=\"119.6\" x2=\"223.1\" y2=\"104.8\"/><circle cx=\"60\" cy=\"80\" r=\"4\" fill=\"#333\"/><circle cx=\"245\" cy=\"80\" r=\"4\" fill=\"#333\"/><text x=\"48\" y=\"72\" font-size=\"12\" fill=\"#333\" stroke=\"none\">A</text><text x=\"240\" y=\"72\" font-size=\"12\" fill=\"#333\" stroke=\"none\">B</text></svg>"
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"><circle cx=\"100\" cy=\"80\" r=\"40\"/><circle cx=\"220\" cy=\"80\" r=\"25\"/><line x1=\"105\" y1=\"40.4\" x2=\"223.1\" y2=\"55.2\"/><line x1=\"105\" y1=\"119.6\" x2=\"223.1\" y2=\"104.8\"/><circle cx=\"60\" cy=\"80\" r=\"4\" fill=\"#333\"/><circle cx=\"245\" cy=\"80\" r=\"4\" fill=\"#333\"/><text x=\"48\" y=\"72\" font-size=\"12\" fill=\"#333\" stroke=\"none\">A</text><text x=\"240\" y=\"72\" font-size=\"12\" fill=\"#333\" stroke=\"none\">B</text></svg>",
+      "concepts": [
+        "p-coaxial-belt"
+      ]
     },
     {
       "id": "q08",
@@ -264,7 +287,10 @@
         "option": 1,
         "why": "m ÷ F гэж эргүүлж хуваадаг."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-newton2"
+      ]
     },
     {
       "id": "q09",
@@ -295,7 +321,11 @@
         "option": 3,
         "why": "Биет хөдөлдөггүй тул импульс 0 гэж боддог. Гэтэл хүч үйлчилж байгаа бол хугацаагаар үржинэ."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-impulse",
+        "p-static-friction"
+      ]
     },
     {
       "id": "q10",
@@ -326,7 +356,10 @@
         "option": 1,
         "why": "0.2 нь F ÷ I. Дамжуулагчийн урт L-ийг орхидог."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-ampere-force"
+      ]
     },
     {
       "id": "q11",
@@ -358,7 +391,10 @@
         "why": "Шилжилт их цэгийг хурд их гэж боддог. Үнэндээ эсрэгээр."
       },
       "taught": [],
-      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"><line x1=\"20\" y1=\"80\" x2=\"300\" y2=\"80\"/><line x1=\"40\" y1=\"12\" x2=\"40\" y2=\"150\"/><text x=\"30\" y=\"22\" font-size=\"12\" fill=\"#333\" stroke=\"none\">x</text><text x=\"290\" y=\"74\" font-size=\"12\" fill=\"#333\" stroke=\"none\">t</text><path d=\"M40 80 C 55 40, 85 30, 100 30 S 145 40 160 80 S 205 130 220 130 S 265 120 280 80\"/><circle cx=\"160\" cy=\"80\" r=\"4\" fill=\"#333\"/><circle cx=\"220\" cy=\"130\" r=\"4\" fill=\"#333\"/><text x=\"164\" y=\"70\" font-size=\"12\" fill=\"#333\" stroke=\"none\">A</text><text x=\"226\" y=\"124\" font-size=\"12\" fill=\"#333\" stroke=\"none\">B</text></svg>"
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"><line x1=\"20\" y1=\"80\" x2=\"300\" y2=\"80\"/><line x1=\"40\" y1=\"12\" x2=\"40\" y2=\"150\"/><text x=\"30\" y=\"22\" font-size=\"12\" fill=\"#333\" stroke=\"none\">x</text><text x=\"290\" y=\"74\" font-size=\"12\" fill=\"#333\" stroke=\"none\">t</text><path d=\"M40 80 C 55 40, 85 30, 100 30 S 145 40 160 80 S 205 130 220 130 S 265 120 280 80\"/><circle cx=\"160\" cy=\"80\" r=\"4\" fill=\"#333\"/><circle cx=\"220\" cy=\"130\" r=\"4\" fill=\"#333\"/><text x=\"164\" y=\"70\" font-size=\"12\" fill=\"#333\" stroke=\"none\">A</text><text x=\"226\" y=\"124\" font-size=\"12\" fill=\"#333\" stroke=\"none\">B</text></svg>",
+      "concepts": [
+        "p-shm-basic"
+      ]
     },
     {
       "id": "q12",
@@ -390,7 +426,11 @@
         "why": "3 с-д 6 м хүрсэн гэдгийг 6 с-тэй хувааж 1 м/с гэж авдаг."
       },
       "taught": [],
-      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"><line x1=\"40\" y1=\"130\" x2=\"295\" y2=\"130\"/><polygon points=\"295.0,130.0 287.6,133.1 287.6,126.9\" fill=\"#333\"/><line x1=\"40\" y1=\"130\" x2=\"40\" y2=\"12\"/><polygon points=\"40.0,12.0 43.1,19.4 36.9,19.4\" fill=\"#333\"/><text x=\"285\" y=\"146\" font-size=\"12\" fill=\"#333\" stroke=\"none\">t</text><text x=\"24\" y=\"22\" font-size=\"12\" fill=\"#333\" stroke=\"none\">x</text><text x=\"28\" y=\"146\" font-size=\"12\" fill=\"#333\" stroke=\"none\">O</text><line x1=\"40\" y1=\"130\" x2=\"160\" y2=\"30\"/><line x1=\"160\" y1=\"30\" x2=\"280\" y2=\"30\"/><line x1=\"160\" y1=\"30\" x2=\"160\" y2=\"130\" stroke-dasharray=\"4 3\" stroke-width=\"1\"/><line x1=\"40\" y1=\"30\" x2=\"160\" y2=\"30\" stroke-dasharray=\"4 3\" stroke-width=\"1\"/><text x=\"156\" y=\"146\" font-size=\"12\" fill=\"#333\" stroke=\"none\">3</text><text x=\"276\" y=\"146\" font-size=\"12\" fill=\"#333\" stroke=\"none\">6</text><text x=\"22\" y=\"34\" font-size=\"12\" fill=\"#333\" stroke=\"none\">6</text></svg>"
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"><line x1=\"40\" y1=\"130\" x2=\"295\" y2=\"130\"/><polygon points=\"295.0,130.0 287.6,133.1 287.6,126.9\" fill=\"#333\"/><line x1=\"40\" y1=\"130\" x2=\"40\" y2=\"12\"/><polygon points=\"40.0,12.0 43.1,19.4 36.9,19.4\" fill=\"#333\"/><text x=\"285\" y=\"146\" font-size=\"12\" fill=\"#333\" stroke=\"none\">t</text><text x=\"24\" y=\"22\" font-size=\"12\" fill=\"#333\" stroke=\"none\">x</text><text x=\"28\" y=\"146\" font-size=\"12\" fill=\"#333\" stroke=\"none\">O</text><line x1=\"40\" y1=\"130\" x2=\"160\" y2=\"30\"/><line x1=\"160\" y1=\"30\" x2=\"280\" y2=\"30\"/><line x1=\"160\" y1=\"30\" x2=\"160\" y2=\"130\" stroke-dasharray=\"4 3\" stroke-width=\"1\"/><line x1=\"40\" y1=\"30\" x2=\"160\" y2=\"30\" stroke-dasharray=\"4 3\" stroke-width=\"1\"/><text x=\"156\" y=\"146\" font-size=\"12\" fill=\"#333\" stroke=\"none\">3</text><text x=\"276\" y=\"146\" font-size=\"12\" fill=\"#333\" stroke=\"none\">6</text><text x=\"22\" y=\"34\" font-size=\"12\" fill=\"#333\" stroke=\"none\">6</text></svg>",
+      "concepts": [
+        "p-xt-graph",
+        "p-average-velocity"
+      ]
     },
     {
       "id": "q13",
@@ -420,7 +460,11 @@
         "option": 1,
         "why": "Нийт массыг анхны хурдаар үржүүлдэг (8 × 4)."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-momentum-cons",
+        "p-collision-energy"
+      ]
     },
     {
       "id": "q14",
@@ -452,7 +496,11 @@
         "why": "Муруй зам урт харагдаж, B-г хурдан гэж боддог. Эцсийн цэг ижил."
       },
       "taught": [],
-      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"><line x1=\"40\" y1=\"130\" x2=\"295\" y2=\"130\"/><polygon points=\"295.0,130.0 287.6,133.1 287.6,126.9\" fill=\"#333\"/><line x1=\"40\" y1=\"130\" x2=\"40\" y2=\"12\"/><polygon points=\"40.0,12.0 43.1,19.4 36.9,19.4\" fill=\"#333\"/><text x=\"285\" y=\"146\" font-size=\"12\" fill=\"#333\" stroke=\"none\">t</text><text x=\"24\" y=\"22\" font-size=\"12\" fill=\"#333\" stroke=\"none\">x</text><text x=\"28\" y=\"146\" font-size=\"12\" fill=\"#333\" stroke=\"none\">O</text><line x1=\"40\" y1=\"130\" x2=\"240\" y2=\"40\"/><path d=\"M40 130 Q 190 130 240 40\"/><line x1=\"240\" y1=\"40\" x2=\"240\" y2=\"130\" stroke-dasharray=\"4 3\" stroke-width=\"1\"/><line x1=\"40\" y1=\"40\" x2=\"240\" y2=\"40\" stroke-dasharray=\"4 3\" stroke-width=\"1\"/><text x=\"14\" y=\"44\" font-size=\"12\" fill=\"#333\" stroke=\"none\">24</text><text x=\"232\" y=\"146\" font-size=\"12\" fill=\"#333\" stroke=\"none\">20</text><text x=\"250\" y=\"50\" font-size=\"12\" fill=\"#333\" stroke=\"none\">A</text><text x=\"200\" y=\"100\" font-size=\"12\" fill=\"#333\" stroke=\"none\">B</text></svg>"
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"><line x1=\"40\" y1=\"130\" x2=\"295\" y2=\"130\"/><polygon points=\"295.0,130.0 287.6,133.1 287.6,126.9\" fill=\"#333\"/><line x1=\"40\" y1=\"130\" x2=\"40\" y2=\"12\"/><polygon points=\"40.0,12.0 43.1,19.4 36.9,19.4\" fill=\"#333\"/><text x=\"285\" y=\"146\" font-size=\"12\" fill=\"#333\" stroke=\"none\">t</text><text x=\"24\" y=\"22\" font-size=\"12\" fill=\"#333\" stroke=\"none\">x</text><text x=\"28\" y=\"146\" font-size=\"12\" fill=\"#333\" stroke=\"none\">O</text><line x1=\"40\" y1=\"130\" x2=\"240\" y2=\"40\"/><path d=\"M40 130 Q 190 130 240 40\"/><line x1=\"240\" y1=\"40\" x2=\"240\" y2=\"130\" stroke-dasharray=\"4 3\" stroke-width=\"1\"/><line x1=\"40\" y1=\"40\" x2=\"240\" y2=\"40\" stroke-dasharray=\"4 3\" stroke-width=\"1\"/><text x=\"14\" y=\"44\" font-size=\"12\" fill=\"#333\" stroke=\"none\">24</text><text x=\"232\" y=\"146\" font-size=\"12\" fill=\"#333\" stroke=\"none\">20</text><text x=\"250\" y=\"50\" font-size=\"12\" fill=\"#333\" stroke=\"none\">A</text><text x=\"200\" y=\"100\" font-size=\"12\" fill=\"#333\" stroke=\"none\">B</text></svg>",
+      "concepts": [
+        "p-xt-graph",
+        "p-displacement"
+      ]
     },
     {
       "id": "q15",
@@ -484,7 +532,11 @@
         "why": "(4 − 2)² гэж квадратыг зөрүүнээс авдаг. Квадратын зөрүүг ав."
       },
       "taught": [],
-      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"><line x1=\"40\" y1=\"130\" x2=\"295\" y2=\"130\"/><polygon points=\"295.0,130.0 287.6,133.1 287.6,126.9\" fill=\"#333\"/><line x1=\"40\" y1=\"130\" x2=\"40\" y2=\"12\"/><polygon points=\"40.0,12.0 43.1,19.4 36.9,19.4\" fill=\"#333\"/><text x=\"285\" y=\"146\" font-size=\"12\" fill=\"#333\" stroke=\"none\">t</text><text x=\"24\" y=\"22\" font-size=\"12\" fill=\"#333\" stroke=\"none\">v</text><text x=\"28\" y=\"146\" font-size=\"12\" fill=\"#333\" stroke=\"none\">O</text><line x1=\"40\" y1=\"80\" x2=\"120\" y2=\"30\"/><line x1=\"120\" y1=\"30\" x2=\"280\" y2=\"30\"/><line x1=\"40\" y1=\"30\" x2=\"120\" y2=\"30\" stroke-dasharray=\"4 3\" stroke-width=\"1\"/><line x1=\"120\" y1=\"30\" x2=\"120\" y2=\"130\" stroke-dasharray=\"4 3\" stroke-width=\"1\"/><text x=\"24\" y=\"84\" font-size=\"12\" fill=\"#333\" stroke=\"none\">2</text><text x=\"24\" y=\"34\" font-size=\"12\" fill=\"#333\" stroke=\"none\">4</text><text x=\"116\" y=\"146\" font-size=\"12\" fill=\"#333\" stroke=\"none\">2</text><text x=\"276\" y=\"146\" font-size=\"12\" fill=\"#333\" stroke=\"none\">6</text></svg>"
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"><line x1=\"40\" y1=\"130\" x2=\"295\" y2=\"130\"/><polygon points=\"295.0,130.0 287.6,133.1 287.6,126.9\" fill=\"#333\"/><line x1=\"40\" y1=\"130\" x2=\"40\" y2=\"12\"/><polygon points=\"40.0,12.0 43.1,19.4 36.9,19.4\" fill=\"#333\"/><text x=\"285\" y=\"146\" font-size=\"12\" fill=\"#333\" stroke=\"none\">t</text><text x=\"24\" y=\"22\" font-size=\"12\" fill=\"#333\" stroke=\"none\">v</text><text x=\"28\" y=\"146\" font-size=\"12\" fill=\"#333\" stroke=\"none\">O</text><line x1=\"40\" y1=\"80\" x2=\"120\" y2=\"30\"/><line x1=\"120\" y1=\"30\" x2=\"280\" y2=\"30\"/><line x1=\"40\" y1=\"30\" x2=\"120\" y2=\"30\" stroke-dasharray=\"4 3\" stroke-width=\"1\"/><line x1=\"120\" y1=\"30\" x2=\"120\" y2=\"130\" stroke-dasharray=\"4 3\" stroke-width=\"1\"/><text x=\"24\" y=\"84\" font-size=\"12\" fill=\"#333\" stroke=\"none\">2</text><text x=\"24\" y=\"34\" font-size=\"12\" fill=\"#333\" stroke=\"none\">4</text><text x=\"116\" y=\"146\" font-size=\"12\" fill=\"#333\" stroke=\"none\">2</text><text x=\"276\" y=\"146\" font-size=\"12\" fill=\"#333\" stroke=\"none\">6</text></svg>",
+      "concepts": [
+        "p-vt-graph",
+        "p-work-energy-theorem"
+      ]
     },
     {
       "id": "q16",
@@ -515,7 +567,10 @@
         "option": 2,
         "why": "Өнцгийн хэмжээг шууд хуваадаг (45 ÷ 30). Синус авах ёстой."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-refraction"
+      ]
     },
     {
       "id": "q17",
@@ -546,7 +601,11 @@
         "option": 2,
         "why": "x-t дээрх налуу шулууныг хурдсал гэж андуурдаг. Налуу нь хурд тогтмол гэсэн үг."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-xt-graph",
+        "p-vt-graph"
+      ]
     },
     {
       "id": "q18",
@@ -577,7 +636,10 @@
         "option": 1,
         "why": "Шилжилт, замыг сольж авдаг."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-displacement"
+      ]
     },
     {
       "id": "q19",
@@ -608,7 +670,10 @@
         "option": 1,
         "why": "f ÷ v гэж эргүүлж хуваадаг."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-wave"
+      ]
     },
     {
       "id": "q20",
@@ -639,7 +704,10 @@
         "option": 1,
         "why": "Язгуур авахаа мартаж v² = 400 гэж үлдээдэг."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-free-fall"
+      ]
     },
     {
       "id": "q21",
@@ -670,7 +738,10 @@
         "option": 3,
         "why": "Жигд хөдөлгөөнийг заавал гэж авдаг. Тайван байх боломж бас бий."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-equilibrium"
+      ]
     },
     {
       "id": "q22",
@@ -702,7 +773,10 @@
         "why": "sinθ-г сонгодог. Шилжилттэй өнцөг θ тул cosθ."
       },
       "taught": [],
-      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"><line x1=\"30\" y1=\"130\" x2=\"290\" y2=\"130\"/><rect x=\"100\" y=\"90\" width=\"70\" height=\"40\"/><line x1=\"170\" y1=\"100\" x2=\"260\" y2=\"100\" stroke-dasharray=\"4 3\" stroke-width=\"1\"/><line x1=\"170\" y1=\"100\" x2=\"250\" y2=\"50\"/><polygon points=\"250.0,50.0 245.4,56.5 242.1,51.3\" fill=\"#333\"/><text x=\"256\" y=\"48\" font-size=\"12\" fill=\"#333\" stroke=\"none\">F</text><text x=\"222\" y=\"94\" font-size=\"12\" fill=\"#333\" stroke=\"none\">θ</text></svg>"
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"><line x1=\"30\" y1=\"130\" x2=\"290\" y2=\"130\"/><rect x=\"100\" y=\"90\" width=\"70\" height=\"40\"/><line x1=\"170\" y1=\"100\" x2=\"260\" y2=\"100\" stroke-dasharray=\"4 3\" stroke-width=\"1\"/><line x1=\"170\" y1=\"100\" x2=\"250\" y2=\"50\"/><polygon points=\"250.0,50.0 245.4,56.5 242.1,51.3\" fill=\"#333\"/><text x=\"256\" y=\"48\" font-size=\"12\" fill=\"#333\" stroke=\"none\">F</text><text x=\"222\" y=\"94\" font-size=\"12\" fill=\"#333\" stroke=\"none\">θ</text></svg>",
+      "concepts": [
+        "p-work-basic"
+      ]
     },
     {
       "id": "q23",
@@ -733,7 +807,11 @@
         "option": 1,
         "why": "Дээд цэгт бүх хурд 0 гэж боддог. Хэвтээ бүрэлдэхүүн үлддэг."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-projectile",
+        "p-curvilinear"
+      ]
     },
     {
       "id": "q24",
@@ -764,7 +842,10 @@
         "option": 1,
         "why": "Өмнөх 6.0 Н-г хэвээр авдаг. Шахалтын хэмжээ өөр."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-hooke"
+      ]
     },
     {
       "id": "q25",
@@ -795,7 +876,10 @@
         "option": 1,
         "why": "Хоёр хэмжигдэхүүн хамт буурна гэж андуурдаг. Эсрэг хамааралтай."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-gas-laws"
+      ]
     },
     {
       "id": "q26",
@@ -826,7 +910,11 @@
         "option": 1,
         "why": "W = F·s тул хүч гэж боддог. Энд босоо тэнхлэг нь ажил, хэвтээ нь хугацаа."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-power",
+        "p-graph-slope"
+      ]
     },
     {
       "id": "q27",
@@ -857,7 +945,10 @@
         "option": 1,
         "why": "Урсгал өсөхөд ЦХХ ч өснө гэж боддог. Хувь өөрчлөлт нь тогтмол."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-induction"
+      ]
     },
     {
       "id": "q28",
@@ -888,7 +979,10 @@
         "option": 1,
         "why": "Толиноос хэмжсэн 40°-ыг шууд өнцөг гэж авдаг."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-reflection"
+      ]
     },
     {
       "id": "q29",
@@ -919,7 +1013,11 @@
         "option": 2,
         "why": "Зайны харьцааг шууд ашигладаг (1:2). Квадрат авах ёстой."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-point-field",
+        "p-ratio"
+      ]
     },
     {
       "id": "q30",
@@ -950,7 +1048,11 @@
         "option": 2,
         "why": "sin60° авч 50√3 гаргадаг. Орны дагуух бүрэлдэхүүн нь cos."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-uniform-field",
+        "p-trig-basic"
+      ]
     },
     {
       "id": "q31",
@@ -982,7 +1084,11 @@
         "why": "sinC = 1/n → 30° гэж тооцдог. Гэхдээ гэрлийн чиглэл нь эсрэг."
       },
       "taught": [],
-      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"><line x1=\"10\" y1=\"90\" x2=\"310\" y2=\"90\"/><line x1=\"160\" y1=\"20\" x2=\"160\" y2=\"155\" stroke-dasharray=\"4 3\" stroke-width=\"1\"/><line x1=\"90\" y1=\"20\" x2=\"160\" y2=\"90\"/><polygon points=\"160.0,90.0 152.6,87.0 157.0,82.6\" fill=\"#333\"/><line x1=\"160\" y1=\"90\" x2=\"183\" y2=\"150\"/><polygon points=\"183.0,150.0 177.5,144.2 183.3,142.0\" fill=\"#333\"/><line x1=\"50\" y1=\"100\" x2=\"35\" y2=\"118\" stroke-width=\"1\" stroke=\"#999\"/><line x1=\"80\" y1=\"100\" x2=\"65\" y2=\"118\" stroke-width=\"1\" stroke=\"#999\"/><line x1=\"110\" y1=\"100\" x2=\"95\" y2=\"118\" stroke-width=\"1\" stroke=\"#999\"/><line x1=\"140\" y1=\"100\" x2=\"125\" y2=\"118\" stroke-width=\"1\" stroke=\"#999\"/><line x1=\"170\" y1=\"100\" x2=\"155\" y2=\"118\" stroke-width=\"1\" stroke=\"#999\"/><line x1=\"200\" y1=\"100\" x2=\"185\" y2=\"118\" stroke-width=\"1\" stroke=\"#999\"/><line x1=\"230\" y1=\"100\" x2=\"215\" y2=\"118\" stroke-width=\"1\" stroke=\"#999\"/><line x1=\"260\" y1=\"100\" x2=\"245\" y2=\"118\" stroke-width=\"1\" stroke=\"#999\"/><line x1=\"290\" y1=\"100\" x2=\"275\" y2=\"118\" stroke-width=\"1\" stroke=\"#999\"/><text x=\"120\" y=\"60\" font-size=\"12\" fill=\"#333\" stroke=\"none\">i</text></svg>"
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"><line x1=\"10\" y1=\"90\" x2=\"310\" y2=\"90\"/><line x1=\"160\" y1=\"20\" x2=\"160\" y2=\"155\" stroke-dasharray=\"4 3\" stroke-width=\"1\"/><line x1=\"90\" y1=\"20\" x2=\"160\" y2=\"90\"/><polygon points=\"160.0,90.0 152.6,87.0 157.0,82.6\" fill=\"#333\"/><line x1=\"160\" y1=\"90\" x2=\"183\" y2=\"150\"/><polygon points=\"183.0,150.0 177.5,144.2 183.3,142.0\" fill=\"#333\"/><line x1=\"50\" y1=\"100\" x2=\"35\" y2=\"118\" stroke-width=\"1\" stroke=\"#999\"/><line x1=\"80\" y1=\"100\" x2=\"65\" y2=\"118\" stroke-width=\"1\" stroke=\"#999\"/><line x1=\"110\" y1=\"100\" x2=\"95\" y2=\"118\" stroke-width=\"1\" stroke=\"#999\"/><line x1=\"140\" y1=\"100\" x2=\"125\" y2=\"118\" stroke-width=\"1\" stroke=\"#999\"/><line x1=\"170\" y1=\"100\" x2=\"155\" y2=\"118\" stroke-width=\"1\" stroke=\"#999\"/><line x1=\"200\" y1=\"100\" x2=\"185\" y2=\"118\" stroke-width=\"1\" stroke=\"#999\"/><line x1=\"230\" y1=\"100\" x2=\"215\" y2=\"118\" stroke-width=\"1\" stroke=\"#999\"/><line x1=\"260\" y1=\"100\" x2=\"245\" y2=\"118\" stroke-width=\"1\" stroke=\"#999\"/><line x1=\"290\" y1=\"100\" x2=\"275\" y2=\"118\" stroke-width=\"1\" stroke=\"#999\"/><text x=\"120\" y=\"60\" font-size=\"12\" fill=\"#333\" stroke=\"none\">i</text></svg>",
+      "concepts": [
+        "p-total-reflection",
+        "p-refraction"
+      ]
     },
     {
       "id": "q32",
@@ -1014,7 +1120,10 @@
         "why": "Хэвтээ хэсгийг «эзэлхүүн тогтмол» гэж андуурдаг. Тогтмол нь даралт."
       },
       "taught": [],
-      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"><line x1=\"40\" y1=\"130\" x2=\"295\" y2=\"130\"/><polygon points=\"295.0,130.0 287.6,133.1 287.6,126.9\" fill=\"#333\"/><line x1=\"40\" y1=\"130\" x2=\"40\" y2=\"12\"/><polygon points=\"40.0,12.0 43.1,19.4 36.9,19.4\" fill=\"#333\"/><text x=\"285\" y=\"146\" font-size=\"12\" fill=\"#333\" stroke=\"none\">T</text><text x=\"24\" y=\"22\" font-size=\"12\" fill=\"#333\" stroke=\"none\">P</text><text x=\"28\" y=\"146\" font-size=\"12\" fill=\"#333\" stroke=\"none\">O</text><line x1=\"40\" y1=\"130\" x2=\"160\" y2=\"60\" stroke-dasharray=\"4 3\" stroke-width=\"1\"/><line x1=\"80\" y1=\"60\" x2=\"160\" y2=\"60\"/><line x1=\"160\" y1=\"60\" x2=\"240\" y2=\"13.3\"/></svg>"
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"><line x1=\"40\" y1=\"130\" x2=\"295\" y2=\"130\"/><polygon points=\"295.0,130.0 287.6,133.1 287.6,126.9\" fill=\"#333\"/><line x1=\"40\" y1=\"130\" x2=\"40\" y2=\"12\"/><polygon points=\"40.0,12.0 43.1,19.4 36.9,19.4\" fill=\"#333\"/><text x=\"285\" y=\"146\" font-size=\"12\" fill=\"#333\" stroke=\"none\">T</text><text x=\"24\" y=\"22\" font-size=\"12\" fill=\"#333\" stroke=\"none\">P</text><text x=\"28\" y=\"146\" font-size=\"12\" fill=\"#333\" stroke=\"none\">O</text><line x1=\"40\" y1=\"130\" x2=\"160\" y2=\"60\" stroke-dasharray=\"4 3\" stroke-width=\"1\"/><line x1=\"80\" y1=\"60\" x2=\"160\" y2=\"60\"/><line x1=\"160\" y1=\"60\" x2=\"240\" y2=\"13.3\"/></svg>",
+      "concepts": [
+        "p-gas-graph"
+      ]
     },
     {
       "id": "q33",
@@ -1045,7 +1154,10 @@
         "option": 2,
         "why": "Дамжуулагч оронтой параллель бол F = 0 болдог. Тиймээс 0 боломжтой."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-ampere-solve"
+      ]
     },
     {
       "id": "q34",
@@ -1077,7 +1189,10 @@
         "why": "Шулуун шугамууд тул жигд оронд тооцдог. Гэтэл шугам нь холдох тусам сарнидаг."
       },
       "taught": [],
-      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"><line x1=\"30\" y1=\"80\" x2=\"300\" y2=\"10\"/><line x1=\"30\" y1=\"80\" x2=\"300\" y2=\"45\"/><line x1=\"30\" y1=\"80\" x2=\"300\" y2=\"80\"/><line x1=\"30\" y1=\"80\" x2=\"300\" y2=\"115\"/><line x1=\"30\" y1=\"80\" x2=\"300\" y2=\"150\"/><circle cx=\"30\" cy=\"80\" r=\"4\" fill=\"#333\"/><circle cx=\"80\" cy=\"62\" r=\"4\" fill=\"#333\"/><circle cx=\"240\" cy=\"46\" r=\"4\" fill=\"#333\"/><text x=\"70\" y=\"52\" font-size=\"12\" fill=\"#333\" stroke=\"none\">a</text><text x=\"240\" y=\"38\" font-size=\"12\" fill=\"#333\" stroke=\"none\">b</text></svg>"
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"><line x1=\"30\" y1=\"80\" x2=\"300\" y2=\"10\"/><line x1=\"30\" y1=\"80\" x2=\"300\" y2=\"45\"/><line x1=\"30\" y1=\"80\" x2=\"300\" y2=\"80\"/><line x1=\"30\" y1=\"80\" x2=\"300\" y2=\"115\"/><line x1=\"30\" y1=\"80\" x2=\"300\" y2=\"150\"/><circle cx=\"30\" cy=\"80\" r=\"4\" fill=\"#333\"/><circle cx=\"80\" cy=\"62\" r=\"4\" fill=\"#333\"/><circle cx=\"240\" cy=\"46\" r=\"4\" fill=\"#333\"/><text x=\"70\" y=\"52\" font-size=\"12\" fill=\"#333\" stroke=\"none\">a</text><text x=\"240\" y=\"38\" font-size=\"12\" fill=\"#333\" stroke=\"none\">b</text></svg>",
+      "concepts": [
+        "p-field-lines"
+      ]
     },
     {
       "id": "q35",
@@ -1108,7 +1223,10 @@
         "option": 3,
         "why": "Ороомог хөдөлж буй ч харьцангуй хөдөлгөөн бий. Урсгал өөрчлөгддөг."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-induction"
+      ]
     },
     {
       "id": "q36",
@@ -1139,7 +1257,11 @@
         "option": 1,
         "why": "Ek = ½mv² тул парабол гэж боддог. Гэхдээ v² ∝ h тул h-тай шулуун."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-work-energy-theorem",
+        "p-graph-slope"
+      ]
     },
     {
       "id": "q37",
@@ -1171,7 +1293,11 @@
         "why": "μmg = 20 Н-г шууд авдаг. Тайван үрэлт нь хөдөлгөх хүчээр тодорхойлогдоно."
       },
       "taught": [],
-      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"><line x1=\"30\" y1=\"120\" x2=\"290\" y2=\"120\"/><rect x=\"130\" y=\"80\" width=\"60\" height=\"40\"/><line x1=\"190\" y1=\"100\" x2=\"274\" y2=\"100\"/><polygon points=\"274.0,100.0 266.6,103.1 266.6,96.9\" fill=\"#333\"/><line x1=\"130\" y1=\"100\" x2=\"82\" y2=\"100\"/><polygon points=\"82.0,100.0 89.4,96.9 89.4,103.1\" fill=\"#333\"/><text x=\"262\" y=\"90\" font-size=\"12\" fill=\"#333\" stroke=\"none\">F1</text><text x=\"80\" y=\"90\" font-size=\"12\" fill=\"#333\" stroke=\"none\">F2</text></svg>"
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"><line x1=\"30\" y1=\"120\" x2=\"290\" y2=\"120\"/><rect x=\"130\" y=\"80\" width=\"60\" height=\"40\"/><line x1=\"190\" y1=\"100\" x2=\"274\" y2=\"100\"/><polygon points=\"274.0,100.0 266.6,103.1 266.6,96.9\" fill=\"#333\"/><line x1=\"130\" y1=\"100\" x2=\"82\" y2=\"100\"/><polygon points=\"82.0,100.0 89.4,96.9 89.4,103.1\" fill=\"#333\"/><text x=\"262\" y=\"90\" font-size=\"12\" fill=\"#333\" stroke=\"none\">F1</text><text x=\"80\" y=\"90\" font-size=\"12\" fill=\"#333\" stroke=\"none\">F2</text></svg>",
+      "concepts": [
+        "p-static-friction",
+        "p-force-composition"
+      ]
     },
     {
       "id": "q38",
@@ -1202,7 +1328,11 @@
         "option": 1,
         "why": "2mgh/3 бол кинетик энергийн өсөлт. Алдагдал биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-mech-energy",
+        "p-newton2-friction"
+      ]
     },
     {
       "id": "q39",
@@ -1233,7 +1363,10 @@
         "option": 1,
         "why": "Орны шугамыг бодит зураас гэж боддог. Энэ бол загвар."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-field-lines"
+      ]
     },
     {
       "id": "q40",
@@ -1265,7 +1398,11 @@
         "why": "Нэг диск тул хурд ижил гэж боддог. Ижил нь өнцөг хурд."
       },
       "taught": [],
-      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"><circle cx=\"160\" cy=\"80\" r=\"70\"/><circle cx=\"160\" cy=\"80\" r=\"2\" fill=\"#333\"/><line x1=\"160\" y1=\"80\" x2=\"220\" y2=\"80\" stroke-dasharray=\"4 3\" stroke-width=\"1\"/><circle cx=\"190\" cy=\"80\" r=\"6\"/><circle cx=\"220\" cy=\"80\" r=\"6\"/><text x=\"185\" y=\"68\" font-size=\"12\" fill=\"#333\" stroke=\"none\">A</text><text x=\"215\" y=\"68\" font-size=\"12\" fill=\"#333\" stroke=\"none\">B</text><text x=\"150\" y=\"76\" font-size=\"12\" fill=\"#333\" stroke=\"none\">O</text></svg>"
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"><circle cx=\"160\" cy=\"80\" r=\"70\"/><circle cx=\"160\" cy=\"80\" r=\"2\" fill=\"#333\"/><line x1=\"160\" y1=\"80\" x2=\"220\" y2=\"80\" stroke-dasharray=\"4 3\" stroke-width=\"1\"/><circle cx=\"190\" cy=\"80\" r=\"6\"/><circle cx=\"220\" cy=\"80\" r=\"6\"/><text x=\"185\" y=\"68\" font-size=\"12\" fill=\"#333\" stroke=\"none\">A</text><text x=\"215\" y=\"68\" font-size=\"12\" fill=\"#333\" stroke=\"none\">B</text><text x=\"150\" y=\"76\" font-size=\"12\" fill=\"#333\" stroke=\"none\">O</text></svg>",
+      "concepts": [
+        "p-circular-basic",
+        "p-circular-force"
+      ]
     },
     {
       "id": "q41",
@@ -1296,7 +1433,11 @@
         "option": 1,
         "why": "Зайны өөрчлөлтийг тооцдоггүй. Тэгвэл 4F/5 гарна."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-coulomb-contact",
+        "p-coulomb"
+      ]
     },
     {
       "id": "q42",
@@ -1327,7 +1468,11 @@
         "option": 1,
         "why": "Эерэг цэнэгийн дүрмийг сөрөг цэнэгт хэрэглэдэг."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-potential-diff",
+        "p-potential-energy"
+      ]
     },
     {
       "id": "q43",
@@ -1358,7 +1503,10 @@
         "option": 1,
         "why": "Хоёрыг зэрэгцээ (R/2) гэж үздэг. Гурвуулаа ашиглах ёстой."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-series-parallel-r"
+      ]
     },
     {
       "id": "q44",
@@ -1390,7 +1538,11 @@
         "why": "Шаантагтай хамт налуугаар гулсана гэж боддог. Үрэлтгүй тул хамт явахгүй."
       },
       "taught": [],
-      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"><polygon points=\"30,140 290,140 290,50\"/><polygon points=\"120,109 180,88 180,66 120,66\"/><circle cx=\"150\" cy=\"57\" r=\"9\"/><text x=\"144\" y=\"92\" font-size=\"12\" fill=\"#333\" stroke=\"none\">M</text><text x=\"160\" y=\"40\" font-size=\"12\" fill=\"#333\" stroke=\"none\">m</text></svg>"
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"><polygon points=\"30,140 290,140 290,50\"/><polygon points=\"120,109 180,88 180,66 120,66\"/><circle cx=\"150\" cy=\"57\" r=\"9\"/><text x=\"144\" y=\"92\" font-size=\"12\" fill=\"#333\" stroke=\"none\">M</text><text x=\"160\" y=\"40\" font-size=\"12\" fill=\"#333\" stroke=\"none\">m</text></svg>",
+      "concepts": [
+        "p-newton1",
+        "p-incline-motion"
+      ]
     },
     {
       "id": "q45",
@@ -1421,7 +1573,10 @@
         "option": 2,
         "why": "Холдоход ч түлхэнэ гэж боддог. Холдоход татаж хойш нь барина."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-lenz"
+      ]
     },
     {
       "id": "q46",
@@ -1452,7 +1607,11 @@
         "option": 1,
         "why": "Үрэлтийг тооцдоггүй. T = mg sin30° гэвэл 240 кг гарна."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-equilibrium",
+        "p-kinetic-friction"
+      ]
     },
     {
       "id": "q47",
@@ -1484,7 +1643,11 @@
         "why": "Хүч нь R-тэй урвуу хамааралтай. Шууд пропорц гэж андуурдаг."
       },
       "taught": [],
-      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"><line x1=\"60\" y1=\"50\" x2=\"290\" y2=\"50\"/><line x1=\"60\" y1=\"110\" x2=\"290\" y2=\"110\"/><line x1=\"60\" y1=\"50\" x2=\"60\" y2=\"68\"/><line x1=\"60\" y1=\"92\" x2=\"60\" y2=\"110\"/><rect x=\"52\" y=\"68\" width=\"16\" height=\"24\"/><line x1=\"180\" y1=\"38\" x2=\"180\" y2=\"122\"/><line x1=\"180\" y1=\"80\" x2=\"250\" y2=\"80\"/><polygon points=\"250.0,80.0 242.6,83.1 242.6,76.9\" fill=\"#333\"/><text x=\"30\" y=\"85\" font-size=\"12\" fill=\"#333\" stroke=\"none\">R</text><text x=\"172\" y=\"34\" font-size=\"12\" fill=\"#333\" stroke=\"none\">a</text><text x=\"172\" y=\"136\" font-size=\"12\" fill=\"#333\" stroke=\"none\">b</text><text x=\"254\" y=\"84\" font-size=\"12\" fill=\"#333\" stroke=\"none\">v</text></svg>"
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 160\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"><line x1=\"60\" y1=\"50\" x2=\"290\" y2=\"50\"/><line x1=\"60\" y1=\"110\" x2=\"290\" y2=\"110\"/><line x1=\"60\" y1=\"50\" x2=\"60\" y2=\"68\"/><line x1=\"60\" y1=\"92\" x2=\"60\" y2=\"110\"/><rect x=\"52\" y=\"68\" width=\"16\" height=\"24\"/><line x1=\"180\" y1=\"38\" x2=\"180\" y2=\"122\"/><line x1=\"180\" y1=\"80\" x2=\"250\" y2=\"80\"/><polygon points=\"250.0,80.0 242.6,83.1 242.6,76.9\" fill=\"#333\"/><text x=\"30\" y=\"85\" font-size=\"12\" fill=\"#333\" stroke=\"none\">R</text><text x=\"172\" y=\"34\" font-size=\"12\" fill=\"#333\" stroke=\"none\">a</text><text x=\"172\" y=\"136\" font-size=\"12\" fill=\"#333\" stroke=\"none\">b</text><text x=\"254\" y=\"84\" font-size=\"12\" fill=\"#333\" stroke=\"none\">v</text></svg>",
+      "concepts": [
+        "p-motional-emf",
+        "p-induction-force"
+      ]
     },
     {
       "id": "q48",
@@ -1515,7 +1678,11 @@
         "option": 2,
         "why": "Зам, агаарын эсэргүүцлийг орхидог. Энэ нь мөн тормозлоно."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "p-induction-force",
+        "p-motional-emf"
+      ]
     }
   ]
 }

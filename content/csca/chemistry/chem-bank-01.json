@@ -43,7 +43,10 @@
         "Агаар = N₂, O₂, CO₂… олон бодис → хольц.",
         "Нэрсэн ус, O₂, NaCl цэвэр бодис."
       ],
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-pure-mixture"
+      ]
     },
     {
       "id": "b2",
@@ -73,7 +76,11 @@
         "option": 1,
         "why": "Молекулын тоо; нэг молекулд 2 H."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-mole-calc",
+        "c-mole-concept"
+      ]
     },
     {
       "id": "b3",
@@ -103,7 +110,11 @@
         "option": 1,
         "why": "1 моль гэж авсан."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-mole-calc",
+        "c-gas-molar-volume"
+      ]
     },
     {
       "id": "b4",
@@ -133,7 +144,11 @@
         "option": 1,
         "why": "500 мл-ийг 1 л гэж авсан."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-molarity",
+        "c-mole-calc"
+      ]
     },
     {
       "id": "b5",
@@ -163,7 +178,10 @@
         "option": 1,
         "why": "pH-ийн зөрүү 2 → 10² = 100, 2 биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-ph-calc"
+      ]
     },
     {
       "id": "b6",
@@ -194,7 +212,10 @@
         "option": 1,
         "why": "Зэс гүйдэл дамжуулдаг ч электролит биш — электролит нэгдэл байх ёстой."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-electrolyte"
+      ]
     },
     {
       "id": "b7",
@@ -224,7 +245,11 @@
         "option": 1,
         "why": "H ангижирсан; HCl нь исэлдүүлэгч."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-redox-identify",
+        "c-oxidation-number"
+      ]
     },
     {
       "id": "b8",
@@ -251,7 +276,10 @@
         "Fe (энгийн) + CuSO₄ (нэгдэл) → Cu (энгийн) + FeSO₄ (нэгдэл) = 置换.",
         "B 化合 нэгдэх, C 分解 задрах, D 复分解 солилцоо."
       ],
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-reaction-types4"
+      ]
     },
     {
       "id": "b9",
@@ -281,7 +309,10 @@
         "option": 1,
         "why": "SO₂-ийн хурдыг O₂-ийнх гэж авсан."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-reaction-rate"
+      ]
     },
     {
       "id": "b10",
@@ -308,7 +339,11 @@
         "NH₃ + H₂O → NH₃·H₂O суурилаг → цэнхэр.",
         "SO₂, CO₂, HCl хүчиллэг → улаан."
       ],
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-ion-test-gas",
+        "c-indicator"
+      ]
     },
     {
       "id": "b11",
@@ -339,7 +374,10 @@
         "option": 2,
         "why": "Керосинд хадгалдаг нь зөв."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-substance-uses"
+      ]
     },
     {
       "id": "b12",
@@ -370,7 +408,10 @@
         "option": 1,
         "why": "AgNO₃ бол Cl⁻ шалгах урвалж."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-ion-test-anion"
+      ]
     },
     {
       "id": "b13",
@@ -401,7 +442,11 @@
         "option": 1,
         "why": "Al₂O₃ хоёрдмол тул NaOH-тэй урвалд орно."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-amphoteric",
+        "c-compare-discriminate"
+      ]
     },
     {
       "id": "b14",
@@ -428,7 +473,10 @@
         "CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O (өтгөн H₂SO₄, халаах).",
         "Эфиржилт = хүчил + спирт."
       ],
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-ethanol-acid"
+      ]
     },
     {
       "id": "b15",
@@ -459,7 +507,10 @@
         "option": 2,
         "why": "乙酸 (цууны хүчил)-ийн томьёо."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-structural-formula"
+      ]
     },
     {
       "id": "b16",
@@ -490,7 +541,11 @@
         "option": 1,
         "why": "F ⅦA бүлэг боловч 2-р үе."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-periodic-table",
+        "c-element-infer"
+      ]
     },
     {
       "id": "b17",
@@ -520,7 +575,10 @@
         "option": 1,
         "why": "100 мл-ийг 1 л гэж авсан."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-molarity"
+      ]
     },
     {
       "id": "b18",
@@ -551,7 +609,10 @@
         "option": 3,
         "why": "Үлдсэн урвалжийг анхны саванд буцааж хийх нь бохирдуулна — буруу."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-lab-safety"
+      ]
     }
   ]
 }

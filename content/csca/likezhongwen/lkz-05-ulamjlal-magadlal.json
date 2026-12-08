@@ -464,6 +464,9 @@
       },
       "taught": [
         "a1"
+      ],
+      "concepts": [
+        "l-read-calc-prob"
       ]
     },
     {
@@ -496,6 +499,9 @@
       },
       "taught": [
         "a2"
+      ],
+      "concepts": [
+        "l-read-calc-prob"
       ]
     },
     {
@@ -529,6 +535,9 @@
       },
       "taught": [
         "b1"
+      ],
+      "concepts": [
+        "l-read-calc-prob"
       ]
     },
     {
@@ -561,6 +570,9 @@
       },
       "taught": [
         "c1"
+      ],
+      "concepts": [
+        "l-read-calc-prob"
       ]
     },
     {
@@ -593,6 +605,9 @@
       },
       "taught": [
         "c2"
+      ],
+      "concepts": [
+        "l-read-calc-prob"
       ]
     }
   ]

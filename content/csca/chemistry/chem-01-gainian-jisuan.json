@@ -436,6 +436,10 @@
       "taught": [
         "a1",
         "a2"
+      ],
+      "concepts": [
+        "c-ph-scale",
+        "c-electrolyte"
       ]
     },
     {
@@ -470,6 +474,9 @@
       },
       "taught": [
         "b1"
+      ],
+      "concepts": [
+        "c-mass-fraction"
       ]
     },
     {
@@ -504,6 +511,9 @@
       },
       "taught": [
         "a2"
+      ],
+      "concepts": [
+        "c-ph-calc"
       ]
     },
     {
@@ -538,6 +548,10 @@
       },
       "taught": [
         "b2"
+      ],
+      "concepts": [
+        "c-equation-calc",
+        "c-gas-molar-volume"
       ]
     },
     {
@@ -572,6 +586,10 @@
       },
       "taught": [
         "b3"
+      ],
+      "concepts": [
+        "c-subatomic",
+        "c-ion-formation"
       ]
     },
     {
@@ -607,6 +625,9 @@
       "taught": [
         "b2",
         "b3"
+      ],
+      "concepts": [
+        "c-mole-concept"
       ]
     }
   ]

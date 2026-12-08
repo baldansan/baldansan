@@ -48,7 +48,11 @@
         "option": 1,
         "why": "Сублимаци нь зөвхөн төлөв өөрчлөгдөх физик үзэгдэл."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-phys-chem-change",
+        "c-substance-uses"
+      ]
     },
     {
       "id": "q02",
@@ -79,7 +83,10 @@
         "option": 1,
         "why": "Цилиндр эзлэхүүнийг хэмжинэ, гэхдээ яг тодорхой концентраци бэлтгэх нарийвчлалгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-lab-instruments"
+      ]
     },
     {
       "id": "q03",
@@ -110,7 +117,10 @@
         "option": 1,
         "why": "CaSO4 муу уусдаг тул гантиг дээр бүрхэж урвалыг зогсооно."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-gas-prep"
+      ]
     },
     {
       "id": "q04",
@@ -141,7 +151,10 @@
         "option": 1,
         "why": "CH3OCH3 нь C2H6O гэдгээрээ ижил боловч эфир, спирт биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-structural-formula"
+      ]
     },
     {
       "id": "q05",
@@ -173,7 +186,11 @@
         "option": 1,
         "why": "Протоны тоо ижил гэдгээс нейтроны тоо ч ижил гэж андуурдаг."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-isotope",
+        "c-subatomic"
+      ]
     },
     {
       "id": "q06",
@@ -204,7 +221,10 @@
         "option": 1,
         "why": "H2SO4 хоёр суурьт тул c(H⁺)=0.02 mol/L, pH<2."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-ph-calc"
+      ]
     },
     {
       "id": "q07",
@@ -235,7 +255,10 @@
         "option": 1,
         "why": "Сульфат ууршдаггүй тул утсан дээр үлдэж, сорилд саад болно."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-flame-test"
+      ]
     },
     {
       "id": "q08",
@@ -266,7 +289,10 @@
         "option": 3,
         "why": "BaSO4 усанд уусдаггүй, түдгэлзүүлэг үүсгэнэ."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-solution-basic"
+      ]
     },
     {
       "id": "q09",
@@ -297,7 +323,10 @@
         "option": 1,
         "why": "Нэр нь «хольц» гэж сонсогддог ч найрлага нь зөвхөн H2O."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-pure-mixture"
+      ]
     },
     {
       "id": "q10",
@@ -328,7 +357,11 @@
         "option": 1,
         "why": "Циклопропан нь CnH2n боловч мөчрөгүй цагираг, давхар холбоогүй тул бүтэц өөр."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-homolog",
+        "c-hydrocarbon-names"
+      ]
     },
     {
       "id": "q11",
@@ -359,7 +392,11 @@
         "option": 2,
         "why": "Гуравдугаар урвалд ус O-ийн -2 нь 0 болж ангижруулагч болно."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-oxidizer-reducer",
+        "c-redox-identify"
+      ]
     },
     {
       "id": "q12",
@@ -390,7 +427,10 @@
         "option": 2,
         "why": "Зэс цахилгаан дамжуулах ч нэгдэл биш тул ангилалд ороход тохирохгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-electrolyte"
+      ]
     },
     {
       "id": "q13",
@@ -421,7 +461,11 @@
         "option": 1,
         "why": "18 г нь зөвхөн 1 молийн масс."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-equation-calc",
+        "c-mole-calc"
+      ]
     },
     {
       "id": "q14",
@@ -452,7 +496,10 @@
         "option": 1,
         "why": "Зэс цахилгаан дамжуулах ч нэгдэл биш тул электролит биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-electrolyte"
+      ]
     },
     {
       "id": "q15",
@@ -483,7 +530,11 @@
         "option": 1,
         "why": "Mg ч металл боловч 2 электронтой, радиус нь K-аас бага."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-ion-formation",
+        "c-periodic-law"
+      ]
     },
     {
       "id": "q16",
@@ -514,7 +565,10 @@
         "option": 2,
         "why": "³⁵Cl ба ³⁷Cl нь атомууд, изотоп гэж нэрлэнэ."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-allotrope"
+      ]
     },
     {
       "id": "q17",
@@ -545,7 +599,10 @@
         "option": 1,
         "why": "Na2SO4-д хүхэр +6, О-ийн тоо нэгээр их."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-oxidation-number"
+      ]
     },
     {
       "id": "q18",
@@ -576,7 +633,11 @@
         "option": 1,
         "why": "2, 8, 8 нь Cl⁻ ионы бүтэц (18 электрон)."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-electron-shells",
+        "c-ion-formation"
+      ]
     },
     {
       "id": "q19",
@@ -607,7 +668,10 @@
         "option": 1,
         "why": "NO усанд муу уусах ч агаарт O2-той урвалд орж NO2 болно."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-gas-collect"
+      ]
     },
     {
       "id": "q20",
@@ -638,7 +702,10 @@
         "option": 1,
         "why": "0.02 нь авсан 20 мл-ийн молийн тоо биш, гэхдээ эзлэхүүнтэй хамт буурсан гэж андуурсан үр дүн."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-molarity"
+      ]
     },
     {
       "id": "q21",
@@ -669,7 +736,11 @@
         "option": 1,
         "why": "Cl2 нь Fe²⁺-ийг Fe³⁺ болгодог, эсрэг чиглэл."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-iron-ions",
+        "c-oxidizer-reducer"
+      ]
     },
     {
       "id": "q22",
@@ -700,7 +771,10 @@
         "option": 1,
         "why": "Mg(OH)2 нь зөвхөн хүчилтэй урвалд орно."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-amphoteric"
+      ]
     },
     {
       "id": "q23",
@@ -731,7 +805,10 @@
         "option": 1,
         "why": "Li нь бүлгийн дээд талд, 2-р үед тул Na-аас бага."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-atomic-radius"
+      ]
     },
     {
       "id": "q24",
@@ -762,7 +839,10 @@
         "option": 2,
         "why": "Коэффициентийн харьцаа нь концентрацийн харьцаа гэсэн андуурал."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-equilibrium"
+      ]
     },
     {
       "id": "q25",
@@ -793,7 +873,11 @@
         "option": 1,
         "why": "2.24 L нь 1:1 харьцаа гэж андуурсан үр дүн."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-equation-calc",
+        "c-gas-molar-volume"
+      ]
     },
     {
       "id": "q26",
@@ -824,7 +908,10 @@
         "option": 1,
         "why": "Sulfate нь SO4²⁻, нэг О илүү."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-naming-inorganic"
+      ]
     },
     {
       "id": "q27",
@@ -855,7 +942,11 @@
         "option": 1,
         "why": "NaCl саармаг (pH=7), харин Na2CO3-ынх 7-оос их."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-ph-scale",
+        "c-hydrolysis"
+      ]
     },
     {
       "id": "q28",
@@ -886,7 +977,11 @@
         "option": 1,
         "why": "Орлуулалтад энгийн бодис оролцдог, энд хоёулаа нэгдэл."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-reaction-types4",
+        "c-ion-equation"
+      ]
     },
     {
       "id": "q29",
@@ -917,7 +1012,11 @@
         "option": 1,
         "why": "MgCl2-д зөвхөн ион холбоо байна."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-bond-compare",
+        "c-ionic-bond"
+      ]
     },
     {
       "id": "q30",
@@ -948,7 +1047,10 @@
         "option": 3,
         "why": "Сүүлийнх нь исэлдэлт-ангижрал боловч хоёр нэгдэл оролцох тул орлуулалт биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-reaction-types4"
+      ]
     },
     {
       "id": "q31",
@@ -979,7 +1081,10 @@
         "option": 2,
         "why": "KCl нь урвалын бүтээгдэхүүн, катализатор биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-catalyst"
+      ]
     },
     {
       "id": "q32",
@@ -1010,7 +1115,10 @@
         "option": 1,
         "why": "Хуурай хлорт ус байхгүй тул HClO үүсэхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-bleaching"
+      ]
     },
     {
       "id": "q33",
@@ -1041,7 +1149,10 @@
         "option": 1,
         "why": "Хүчилтөрөгч VIA бүлэгт ч 2-р үед байна."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-periodic-table"
+      ]
     },
     {
       "id": "q34",
@@ -1072,7 +1183,10 @@
         "option": 2,
         "why": "H⁺ орчинд NO₃⁻ нь Fe²⁺-ийг исэлдүүлдэг, хамт орших боломжгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-ion-coexist"
+      ]
     },
     {
       "id": "q35",
@@ -1103,7 +1217,11 @@
         "option": 1,
         "why": "Ус ууршихад давс гарч ирж, уусмал ханасан хэвээр, масс хувь өөрчлөгдөхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-mass-fraction",
+        "c-saturated"
+      ]
     },
     {
       "id": "q36",
@@ -1134,7 +1252,10 @@
         "option": 2,
         "why": "AgNO3 нь Cl⁻ таних урвалж, SO4²⁻-д тохирохгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-ion-test-anion"
+      ]
     },
     {
       "id": "q37",
@@ -1165,7 +1286,11 @@
         "option": 3,
         "why": "CO2 нь 3 атомтай ч 0.5 моль тул 1.5 NA, NH3-аас бага."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-mole-calc",
+        "c-gas-molar-volume"
+      ]
     },
     {
       "id": "q38",
@@ -1196,7 +1321,10 @@
         "option": 1,
         "why": "Халаахад тэнцвэр дулаан шингээх, урвуу чиглэлд шилжинэ."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-le-chatelier"
+      ]
     },
     {
       "id": "q39",
@@ -1227,7 +1355,10 @@
         "option": 1,
         "why": "Эхлээд хатаавал дараагийн уусмалаас дахин чийг орно."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-gas-dry-purify"
+      ]
     },
     {
       "id": "q40",
@@ -1258,7 +1389,11 @@
         "option": 1,
         "why": "O2 хэтэрсэн тул 0.5 моль O2 үлдсэнийг орхисон."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-carbon-burn",
+        "c-multistep-calc"
+      ]
     },
     {
       "id": "q41",
@@ -1289,7 +1424,10 @@
         "option": 1,
         "why": "NaOH нь CO2-ыг ч шингээх тул гол бодис алдагдана."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-impurity-removal"
+      ]
     },
     {
       "id": "q42",
@@ -1320,7 +1458,10 @@
         "option": 1,
         "why": "Хийн мол нэмэгддэг тул даралт ихэсгэхэд тэнцвэр зүүн тийш явна."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-le-chatelier"
+      ]
     },
     {
       "id": "q43",
@@ -1351,7 +1492,10 @@
         "option": 1,
         "why": "Тэнцвэрт реагент үргэлж үлдэнэ."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-equilibrium"
+      ]
     },
     {
       "id": "q44",
@@ -1382,7 +1526,11 @@
         "option": 1,
         "why": "8.4% нь уусмалын массыг зөвхөн усаар (95.6 г) авсан алдаа."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-mass-fraction",
+        "c-equation-calc"
+      ]
     },
     {
       "id": "q45",
@@ -1413,7 +1561,10 @@
         "option": 1,
         "why": "3d нь 4s-ээс дээр эрчим хүчтэй, 4s эхэлж дүүрнэ."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-electron-shells"
+      ]
     },
     {
       "id": "q46",
@@ -1444,7 +1595,11 @@
         "option": 2,
         "why": "BaSO4 нь хүчилд уусдаггүй тул үлдэгдэл бүрэн уусахгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-substance-infer",
+        "c-ion-test-anion"
+      ]
     },
     {
       "id": "q47",
@@ -1475,7 +1630,11 @@
         "option": 1,
         "why": "Y ба Z нь нэг үед, зүүн талынх нь радиус том."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-element-infer",
+        "c-atomic-radius"
+      ]
     },
     {
       "id": "q48",
@@ -1506,7 +1665,10 @@
         "option": 3,
         "why": "2 моль e⁻ нь 0.5 моль O2, 11.2 L. 22.4 L биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-electrolysis"
+      ]
     }
   ]
 }

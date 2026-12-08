@@ -48,7 +48,10 @@
         "option": 1,
         "why": "Хайлах нь төлөвийн өөрчлөлт, шинэ бодис үүсэхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-phys-chem-change"
+      ]
     },
     {
       "id": "q02",
@@ -79,7 +82,11 @@
         "option": 1,
         "why": "Na₂CO₃ бол кальцилсон сод (纯碱), каустик сод биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-substance-uses",
+        "c-formula-read"
+      ]
     },
     {
       "id": "q03",
@@ -106,7 +113,11 @@
         "CH₃CHO нь альдегид, нэр нь 乙醛. Ацетон нь CH₃COCH₃.",
         "Бусад гурав зөв."
       ],
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-hydrocarbon-names",
+        "c-structural-formula"
+      ]
     },
     {
       "id": "q04",
@@ -137,7 +148,11 @@
         "option": 1,
         "why": "FeCl₃ бол 氯化铁. 亚铁 бол +2 валенттай."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-formula-read",
+        "c-valence"
+      ]
     },
     {
       "id": "q05",
@@ -168,7 +183,11 @@
         "option": 3,
         "why": "Давсны уусмал нь хольц, цэвэр бодис биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-molecule-substance",
+        "c-classify-matter"
+      ]
     },
     {
       "id": "q06",
@@ -199,7 +218,10 @@
         "option": 1,
         "why": "Эдгээр нь томьёо ижил бүтэц өөр, тэгэхээр изомер."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-allotrope"
+      ]
     },
     {
       "id": "q07",
@@ -230,7 +252,10 @@
         "option": 1,
         "why": "Na-г тооцохоо мартвал 2x = 6, x = +3 гарна."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-oxidation-number"
+      ]
     },
     {
       "id": "q08",
@@ -261,7 +286,10 @@
         "option": 2,
         "why": "Шавар дотор хатуу хэсгүүд байдаг тул суспенз."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-dispersion"
+      ]
     },
     {
       "id": "q09",
@@ -292,7 +320,10 @@
         "option": 1,
         "why": "Натри шар өнгөтэй. Шилээр харахад алга болно."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-flame-test"
+      ]
     },
     {
       "id": "q10",
@@ -323,7 +354,10 @@
         "option": 1,
         "why": "Аммиакийн ус сул суурь, хэсэгчлэн л ионждог."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-electrolyte"
+      ]
     },
     {
       "id": "q11",
@@ -354,7 +388,11 @@
         "option": 1,
         "why": "HCl өөрөө ионждог тул электролит."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-electrolyte",
+        "c-solution-basic"
+      ]
     },
     {
       "id": "q12",
@@ -385,7 +423,11 @@
         "option": 1,
         "why": "H₂O₂ задрал redox боловч задралын төрөлд орно."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-redox-identify",
+        "c-reaction-types4"
+      ]
     },
     {
       "id": "q13",
@@ -417,7 +459,10 @@
         "why": "Хлор хүчтэй исэлдүүлэгч."
       },
       "taught": [],
-      "note": "ocr-partial"
+      "note": "ocr-partial",
+      "concepts": [
+        "c-oxidizer-reducer"
+      ]
     },
     {
       "id": "q14",
@@ -448,7 +493,10 @@
         "option": 2,
         "why": "H₂ ба D₂ нь молекул, атом биш. Изотоп нь атомуудын хоорондын холбоо."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-isotope"
+      ]
     },
     {
       "id": "q15",
@@ -479,7 +527,11 @@
         "option": 1,
         "why": "NaCl хүчтэй суурь ба хүчтэй хүчлийн давс тул pH = 7."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-hydrolysis",
+        "c-ph-scale"
+      ]
     },
     {
       "id": "q16",
@@ -510,7 +562,11 @@
         "option": 1,
         "why": "Хүчиллэгт лакмус улаан болдог. Фенолфталеин өнгөгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-indicator",
+        "c-ph-scale"
+      ]
     },
     {
       "id": "q17",
@@ -541,7 +597,10 @@
         "option": 1,
         "why": "H₂ усанд муу уусдаг боловч агаараас хөнгөн."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-gas-collect"
+      ]
     },
     {
       "id": "q18",
@@ -572,7 +631,11 @@
         "option": 1,
         "why": "Na⁺-ийн ширхэг 2 дахин олныг мартаж 0.12 гэж гаргана."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-molarity",
+        "c-electrolyte"
+      ]
     },
     {
       "id": "q19",
@@ -599,7 +662,10 @@
         "Натрийн нитрит хортой, давсны оронд хэрэглэж болохгүй.",
         "Бусад гурав зөв."
       ],
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-substance-uses"
+      ]
     },
     {
       "id": "q20",
@@ -630,7 +696,10 @@
         "option": 2,
         "why": "ⅥA нь 34 (Se). Br нь ⅦA."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-periodic-table"
+      ]
     },
     {
       "id": "q21",
@@ -661,7 +730,10 @@
         "option": 1,
         "why": "Хүхрийн хүчил усыг шингээж жин нэмэгддэг. HCl ууршина."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-mass-fraction"
+      ]
     },
     {
       "id": "q22",
@@ -692,7 +764,11 @@
         "option": 1,
         "why": "Эдгээр томьёо ижил тул изомер."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-homolog",
+        "c-four-same"
+      ]
     },
     {
       "id": "q23",
@@ -723,7 +799,10 @@
         "option": 1,
         "why": "Этен давхар холбоо тасарч Br нэмэгдэнэ. Энэ нь нэмэгдэх."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-substitution"
+      ]
     },
     {
       "id": "q24",
@@ -754,7 +833,10 @@
         "option": 2,
         "why": "Тогтмол гэдэг нь тэнцүү гэсэн үг биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-equilibrium"
+      ]
     },
     {
       "id": "q25",
@@ -785,7 +867,10 @@
         "option": 2,
         "why": "CO нь оксид боловч хүчиллэг биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-oxide-classes"
+      ]
     },
     {
       "id": "q26",
@@ -816,7 +901,10 @@
         "option": 1,
         "why": "Катализатор тэнцвэрийг шилжүүлдэггүй, зөвхөн хурдан хүргэнэ."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-catalyst"
+      ]
     },
     {
       "id": "q27",
@@ -847,7 +935,11 @@
         "option": 1,
         "why": "Хоёулаа зөвхөн ковалент холбоотой."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-bond-compare",
+        "c-covalent-bond"
+      ]
     },
     {
       "id": "q28",
@@ -879,7 +971,10 @@
         "why": "Усыг хүчилд хийвэл халуун дусал цацарна."
       },
       "taught": [],
-      "note": "ocr-gap"
+      "note": "ocr-gap",
+      "concepts": [
+        "c-lab-safety"
+      ]
     },
     {
       "id": "q29",
@@ -910,7 +1005,11 @@
         "option": 1,
         "why": "CO₃²⁻-ээс гарсан CO₂ үнэргүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-ion-test-gas",
+        "c-bleaching"
+      ]
     },
     {
       "id": "q30",
@@ -941,7 +1040,10 @@
         "option": 1,
         "why": "Задрал бол нэг бодис хэд болох."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-reaction-types4"
+      ]
     },
     {
       "id": "q31",
@@ -972,7 +1074,10 @@
         "option": 1,
         "why": "Эдгээр нь нэг бүлэг (ⅥA), үе нь өөр."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-periodic-table"
+      ]
     },
     {
       "id": "q32",
@@ -1003,7 +1108,11 @@
         "option": 2,
         "why": "Cl-ийн радиус хамгийн бага, P хамгийн том."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-atomic-radius",
+        "c-periodic-law"
+      ]
     },
     {
       "id": "q33",
@@ -1035,7 +1144,11 @@
         "why": "2, 8, 8 бол аргон (18) эсвэл S²⁻ ион."
       },
       "taught": [],
-      "note": "figure-missing"
+      "note": "figure-missing",
+      "concepts": [
+        "c-electron-shells",
+        "c-subatomic"
+      ]
     },
     {
       "id": "q34",
@@ -1066,7 +1179,10 @@
         "option": 1,
         "why": "pH = 2 бол шингэлэхээс өмнөх уусмалынх."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-ph-calc"
+      ]
     },
     {
       "id": "q35",
@@ -1097,7 +1213,10 @@
         "option": 1,
         "why": "0.15 бол H₂-ийн хурд. Коэффициентээр хөрвүүлэх хэрэгтэй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-reaction-rate"
+      ]
     },
     {
       "id": "q36",
@@ -1128,7 +1247,10 @@
         "option": 1,
         "why": "Давсны хүчил Cl⁻ нэмж, шалгалтыг буруу болгоно."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-ion-test-anion"
+      ]
     },
     {
       "id": "q37",
@@ -1159,7 +1281,10 @@
         "option": 3,
         "why": "Д дулаан ялгаруулдаг боловч хийн молийн тоо өөрчлөгдөхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-le-chatelier"
+      ]
     },
     {
       "id": "q38",
@@ -1190,7 +1315,10 @@
         "option": 2,
         "why": "Бензол + Br₂ нь орлох урвал (C₆H₅Br ба HBr)."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-addition"
+      ]
     },
     {
       "id": "q39",
@@ -1221,7 +1349,10 @@
         "option": 1,
         "why": "CO₂, карбонат зэрэг нь органик биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-organic-basics"
+      ]
     },
     {
       "id": "q40",
@@ -1252,7 +1383,11 @@
         "option": 1,
         "why": "4.5 нь O₂-ийн моль. Коэффициентээр хөрвүүлнэ."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-equation-calc",
+        "c-mole-calc"
+      ]
     },
     {
       "id": "q41",
@@ -1283,7 +1418,11 @@
         "option": 3,
         "why": "Г-д Cl⁻-ийн моль хамгийн их ч концентраци биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-molarity",
+        "c-electrolyte"
+      ]
     },
     {
       "id": "q42",
@@ -1314,7 +1453,10 @@
         "option": 1,
         "why": "Даралт нэмэхэд хийн молийн тоо цөөрөх тал руу шилжинэ."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-le-chatelier"
+      ]
     },
     {
       "id": "q43",
@@ -1345,7 +1487,10 @@
         "option": 2,
         "why": "Цууны хүчилд -COOH бий, -CHO биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-aldehyde"
+      ]
     },
     {
       "id": "q44",
@@ -1376,7 +1521,10 @@
         "option": 2,
         "why": "Хүчиллэгт NO₃⁻ нь исэлдүүлэгч болж Fe²⁺-ийг исэлдүүлнэ."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-ion-coexist"
+      ]
     },
     {
       "id": "q45",
@@ -1407,7 +1555,11 @@
         "option": 1,
         "why": "3.2 g бол хүчилтөрөгчийн масс, CuO биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-diff-method",
+        "c-multistep-calc"
+      ]
     },
     {
       "id": "q46",
@@ -1438,7 +1590,11 @@
         "option": 1,
         "why": "AlCl₃-ыг ууршуулахад усан хүчил ууршиж хатуу хэсэг нь гидроксид болно."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-experiment-eval",
+        "c-impurity-removal"
+      ]
     },
     {
       "id": "q47",
@@ -1469,7 +1625,11 @@
         "option": 2,
         "why": "Mg(OH)₂ хүчилд уусна, гэхдээ бөмбөлөг гарахгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-substance-infer",
+        "c-ion-test-anion"
+      ]
     },
     {
       "id": "q48",
@@ -1500,7 +1660,11 @@
         "option": 1,
         "why": "NiOOH нь Ni +3 → +2 болж электрон авна, ангижирна."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-galvanic-cell",
+        "c-oxidizer-reducer"
+      ]
     }
   ]
 }

@@ -19,7 +19,16 @@ export function CscaConceptMap({ subject, chapters, concepts }: { subject: CscaS
 
   // Дараагийн санал: урьдчилсан ойлголт нь бүгд сурагдсан, өөрөө сураагүй эхний ойлголт.
   const next = concepts.find((c) => progress[c.id]?.status !== "learned" && c.prereq.every((p) => !byId.has(p) || progress[p]?.status === "learned"));
-  const shakyList = concepts.filter((c) => progress[c.id]?.status === "shaky");
+  // Давталт: эргэлзээтэй → 3 хоногийн дараа, сурсан → 7 хоногийн дараа дахин асууна.
+  const now = Date.now();
+  const DAY = 86400000;
+  const due = concepts.filter((c) => {
+    const p = progress[c.id];
+    if (!p) return false;
+    if (p.status === "shaky") return true;
+    return p.status === "learned" && now - p.at > 7 * DAY;
+  });
+  const shakyList = due;
 
   return (
     <div>
@@ -54,12 +63,17 @@ export function CscaConceptMap({ subject, chapters, concepts }: { subject: CscaS
       {shakyList.length ? (
         <section className="csca-section">
           <h2>Давтах хэрэгтэй</h2>
+          <p className="csca-note" style={{ margin: "0 0 6px" }}>Эргэлзээтэй ойлголт, эсвэл сурснаас хойш 7 хоног өнгөрсөн — дахин 3 дасгал хий.</p>
           <div className="csca-row">
-            {shakyList.map((c) => (
-              <Link key={c.id} href={`/csca/${subject}/c/${c.id}`} className="csca-chip is-shaky">
-                ~ {c.title_mn}
-              </Link>
-            ))}
+            {shakyList.map((c) => {
+              const st = progress[c.id]?.status;
+              return (
+                <Link key={c.id} href={`/csca/${subject}/c/${c.id}`} className={`csca-chip${st === "shaky" ? " is-shaky" : ""}`}>
+                  {st === "shaky" ? "~ " : "↻ "}
+                  {c.title_mn}
+                </Link>
+              );
+            })}
           </div>
         </section>
       ) : null}

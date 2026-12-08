@@ -466,6 +466,10 @@
       "taught": [
         "a1",
         "b2"
+      ],
+      "concepts": [
+        "c-element-infer",
+        "c-flame-test"
       ]
     },
     {
@@ -501,6 +505,10 @@
       "taught": [
         "a1",
         "a2"
+      ],
+      "concepts": [
+        "c-element-infer",
+        "c-periodic-law"
       ]
     },
     {
@@ -535,6 +543,9 @@
       },
       "taught": [
         "b1"
+      ],
+      "concepts": [
+        "c-periodic-law"
       ]
     },
     {
@@ -570,6 +581,10 @@
       "taught": [
         "a2",
         "b1"
+      ],
+      "concepts": [
+        "c-valence",
+        "c-formula-from-valence"
       ]
     },
     {
@@ -605,6 +620,9 @@
       "taught": [
         "b1",
         "b2"
+      ],
+      "concepts": [
+        "c-amphoteric"
       ]
     },
     {
@@ -641,6 +659,10 @@
         "a1",
         "a2",
         "b2"
+      ],
+      "concepts": [
+        "c-element-infer",
+        "c-ionic-bond"
       ]
     }
   ]

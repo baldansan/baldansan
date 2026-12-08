@@ -491,6 +491,9 @@
       "taught": [
         "a1",
         "a2"
+      ],
+      "concepts": [
+        "c-homolog"
       ]
     },
     {
@@ -525,6 +528,9 @@
       },
       "taught": [
         "a1"
+      ],
+      "concepts": [
+        "c-allotrope"
       ]
     },
     {
@@ -559,6 +565,10 @@
       },
       "taught": [
         "b1"
+      ],
+      "concepts": [
+        "c-equation-calc",
+        "c-multistep-calc"
       ]
     },
     {
@@ -593,6 +603,9 @@
       },
       "taught": [
         "a2"
+      ],
+      "concepts": [
+        "c-addition"
       ]
     },
     {
@@ -627,6 +640,10 @@
       },
       "taught": [
         "b2"
+      ],
+      "concepts": [
+        "c-oxide-classes",
+        "c-conc-acids"
       ]
     },
     {
@@ -661,6 +678,9 @@
       },
       "taught": [
         "b3"
+      ],
+      "concepts": [
+        "c-gas-colors-props"
       ]
     }
   ]

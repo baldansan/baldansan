@@ -500,6 +500,9 @@
       },
       "taught": [
         "a1"
+      ],
+      "concepts": [
+        "m-distance"
       ]
     },
     {
@@ -535,6 +538,10 @@
       "taught": [
         "b1",
         "b2"
+      ],
+      "concepts": [
+        "m-hyperbola-focus",
+        "m-hyperbola-std"
       ]
     },
     {
@@ -569,6 +576,9 @@
       },
       "taught": [
         "a2"
+      ],
+      "concepts": [
+        "m-line-parallel"
       ]
     },
     {
@@ -603,6 +613,9 @@
       },
       "taught": [
         "c1"
+      ],
+      "concepts": [
+        "m-vector-ops"
       ]
     },
     {
@@ -637,6 +650,9 @@
       },
       "taught": [
         "c2"
+      ],
+      "concepts": [
+        "m-complex-ops"
       ]
     },
     {
@@ -673,6 +689,9 @@
         "b1",
         "b2",
         "b3"
+      ],
+      "concepts": [
+        "m-ellipse-std"
       ]
     },
     {

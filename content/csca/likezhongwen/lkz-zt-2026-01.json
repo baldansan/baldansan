@@ -48,7 +48,10 @@
         "option": 1,
         "why": "好 ихэнхдээ hǎo (сайн) гэж уншигддаг тул андуурна."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-d-zhuci"
+      ]
     },
     {
       "id": "q02",
@@ -80,7 +83,10 @@
         "why": "«行走» нь xíng тул ижил бүлэгт орно, ялгаатай нь биш."
       },
       "taught": [],
-      "note": "ocr-gap"
+      "note": "ocr-gap",
+      "concepts": [
+        "l-d-hang-zhong"
+      ]
     },
     {
       "id": "q03",
@@ -111,7 +117,10 @@
         "option": 1,
         "why": "«重要» нь zhòng тул бусадтай ижил."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-d-hang-zhong"
+      ]
     },
     {
       "id": "q04",
@@ -142,7 +151,10 @@
         "option": 2,
         "why": "«下雨了» дахь 了 нь le, бусадтай ижил."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-d-zhuci"
+      ]
     },
     {
       "id": "q05",
@@ -174,7 +186,10 @@
         "why": "«跑得很快» дахь 得 нь de, бусадтай ижил."
       },
       "taught": [],
-      "note": "ocr-gap"
+      "note": "ocr-gap",
+      "concepts": [
+        "l-d-zhuci"
+      ]
     },
     {
       "id": "q06",
@@ -205,7 +220,11 @@
         "option": 1,
         "why": "«段» ижил дуудлагатай ч «段炼» гэсэн үг байхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-z-homophone",
+        "l-z-science"
+      ]
     },
     {
       "id": "q07",
@@ -236,7 +255,11 @@
         "option": 1,
         "why": "«托» нь tuō гэж уншигдах ч «托延» гэсэн үг байхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-z-homophone",
+        "l-z-science"
+      ]
     },
     {
       "id": "q08",
@@ -268,7 +291,11 @@
         "why": "«公» нь gōng боловч «公整» гэсэн үг байхгүй."
       },
       "taught": [],
-      "note": "ocr-gap"
+      "note": "ocr-gap",
+      "concepts": [
+        "l-z-homophone",
+        "l-z-science"
+      ]
     },
     {
       "id": "q09",
@@ -299,7 +326,10 @@
         "option": 1,
         "why": "«已经» нь болж дууссан үйлийг заадаг тул буруу."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-ciyi-explain"
+      ]
     },
     {
       "id": "q10",
@@ -330,7 +360,10 @@
         "option": 1,
         "why": "«最后的结果» нь үр дүнг заах бөгөөд өгүүлбэрийн хоёр дахь хэсэг юм."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-ciyi-explain"
+      ]
     },
     {
       "id": "q11",
@@ -361,7 +394,10 @@
         "option": 1,
         "why": "«假设» нь таамаглал, тооцоолох хэрэгсэл биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-v-math"
+      ]
     },
     {
       "id": "q12",
@@ -392,7 +428,10 @@
         "option": 1,
         "why": "«蒸发» нь ус нь агаарт ууршихыг заана, давсны тухай биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-v-state"
+      ]
     },
     {
       "id": "q13",
@@ -423,7 +462,10 @@
         "option": 1,
         "why": "«溶解» нь ус өөр зүйлд уусах үед хэрэглэнэ."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-v-state"
+      ]
     },
     {
       "id": "q14",
@@ -454,7 +496,10 @@
         "option": 1,
         "why": "«假设» нь бодолд тавьдаг таамаглал, хийх үйлдэл биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-v-experiment"
+      ]
     },
     {
       "id": "q15",
@@ -485,7 +530,10 @@
         "option": 1,
         "why": "«公式» нь нотлох зүйл биш, нотлогдсон томьёо юм."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-v-experiment"
+      ]
     },
     {
       "id": "q16",
@@ -516,7 +564,10 @@
         "option": 1,
         "why": "«能量» нь энергийг заана, халах шалтгаан нь үрэлт."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-v-mechanics"
+      ]
     },
     {
       "id": "q17",
@@ -547,7 +598,10 @@
         "option": 1,
         "why": "«电流» нь цахилгааны хэмжигдэхүүн, алдаа биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-v-experiment"
+      ]
     },
     {
       "id": "q18",
@@ -578,7 +632,10 @@
         "option": 1,
         "why": "«能量» чиглэлгүй хэмжигдэхүүн."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-v-quantity"
+      ]
     },
     {
       "id": "q19",
@@ -609,7 +666,10 @@
         "option": 2,
         "why": "«电流» нь хүнд, хөнгөнтэй холбоогүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-v-mechanics"
+      ]
     },
     {
       "id": "q20",
@@ -640,7 +700,10 @@
         "option": 1,
         "why": "«结构» нь бүтэц, хоолоор өгөгддөггүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-v-mechanics"
+      ]
     },
     {
       "id": "q21",
@@ -671,7 +734,10 @@
         "option": 1,
         "why": "«持续» нь үргэлжлэхийг хэлнэ, удаан хурдыг биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-c-noun-adj"
+      ]
     },
     {
       "id": "q22",
@@ -702,7 +768,11 @@
         "option": 1,
         "why": "«反复» нь давтахыг хэлнэ, нарийвчлал биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-v-instrument",
+        "l-syn-pairs"
+      ]
     },
     {
       "id": "q23",
@@ -733,7 +803,10 @@
         "option": 1,
         "why": "«稳定» нь тогтвортой байдлыг заана, манан зузаанд хэрэглэхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-c-noun-adj"
+      ]
     },
     {
       "id": "q24",
@@ -764,7 +837,10 @@
         "option": 1,
         "why": "«缓慢» нь хурдыг хэлнэ, хугацааг биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-c-noun-adj"
+      ]
     },
     {
       "id": "q25",
@@ -795,7 +871,10 @@
         "option": 3,
         "why": "«精确» нь нарийн гэсэн утгатай, «保持精确» гэж хэлэхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-c-noun-adj"
+      ]
     },
     {
       "id": "q26",
@@ -826,7 +905,11 @@
         "option": 1,
         "why": "«马虎» нь «认真»-ийн эсрэг утга, ойр утга биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-syn-pairs",
+        "l-syn-method"
+      ]
     },
     {
       "id": "q27",
@@ -857,7 +940,11 @@
         "option": 2,
         "why": "«迅速» нь хурдан гэсэн утга, үнэн зөвтэй холбоогүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-syn-pairs",
+        "l-syn-method"
+      ]
     },
     {
       "id": "q28",
@@ -888,7 +975,11 @@
         "option": 2,
         "why": "«稍微» нь «жаахан» гэсэн утга, «相当»-ийн эсрэг талд ойр."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-syn-pairs",
+        "l-syn-method"
+      ]
     },
     {
       "id": "q29",
@@ -919,7 +1010,11 @@
         "option": 1,
         "why": "«增加» нь «提高»-тэй ижил чиглэл, эсрэг биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-ant-pairs",
+        "l-ant-method"
+      ]
     },
     {
       "id": "q30",
@@ -950,7 +1045,11 @@
         "option": 1,
         "why": "«丰富» нь «充足»-тай ойр утгатай."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-ant-pairs",
+        "l-ant-method"
+      ]
     },
     {
       "id": "q31",
@@ -981,7 +1080,11 @@
         "option": 1,
         "why": "«明确» нь «具体»-тэй ойр, эсрэг биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-ant-pairs",
+        "l-ant-method"
+      ]
     },
     {
       "id": "q32",
@@ -1012,7 +1115,11 @@
         "option": 1,
         "why": "«扩展» нь «扩大»-тай ижил чиглэл."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-ant-pairs",
+        "l-ant-method"
+      ]
     },
     {
       "id": "q33",
@@ -1044,7 +1151,11 @@
         "why": "«胜利» нь «成功»-тай ойр утгатай."
       },
       "taught": [],
-      "note": "ocr-gap"
+      "note": "ocr-gap",
+      "concepts": [
+        "l-ant-pairs",
+        "l-ant-method"
+      ]
     },
     {
       "id": "q34",
@@ -1075,7 +1186,11 @@
         "option": 1,
         "why": "«位置» нь дараагийн хоосон зайд тохирно."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-p-light-plant",
+        "l-p-method"
+      ]
     },
     {
       "id": "q35",
@@ -1106,7 +1221,11 @@
         "option": 1,
         "why": "«变化» нь эхний хоосон зайд орсон."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-p-light-plant",
+        "l-p-method"
+      ]
     },
     {
       "id": "q36",
@@ -1137,7 +1256,11 @@
         "option": 1,
         "why": "«位置» нь байрлал, «照到»-тай нийцэхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-p-light-plant",
+        "l-p-method"
+      ]
     },
     {
       "id": "q37",
@@ -1168,7 +1291,11 @@
         "option": 1,
         "why": "«方向» нь дараагийн хоосон зайд орно, «和»-ийн дараа."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-p-light-plant",
+        "l-p-method"
+      ]
     },
     {
       "id": "q38",
@@ -1199,7 +1326,11 @@
         "option": 1,
         "why": "«长度» нь өмнөх хоосон зайд орсон."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-p-light-plant",
+        "l-p-method"
+      ]
     },
     {
       "id": "q39",
@@ -1230,7 +1361,11 @@
         "option": 1,
         "why": "«制造» нь нүүрсхүчлийн хийд шууд хамаарахгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-p-light-plant",
+        "l-p-method"
+      ]
     },
     {
       "id": "q40",
@@ -1261,7 +1396,11 @@
         "option": 1,
         "why": "«氧气» нь навчнаас гардаг, хүлээн авдаггүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-p-light-plant",
+        "l-p-method"
+      ]
     },
     {
       "id": "q41",
@@ -1292,7 +1431,11 @@
         "option": 1,
         "why": "«吸收» нь өмнө нь орсон, энд тохирохгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-p-light-plant",
+        "l-p-method"
+      ]
     },
     {
       "id": "q42",
@@ -1323,7 +1466,11 @@
         "option": 1,
         "why": "«阳光» нь ялгарахгүй, хүлээн авдаг зүйл."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-p-light-plant",
+        "l-p-method"
+      ]
     },
     {
       "id": "q43",
@@ -1354,7 +1501,11 @@
         "option": 1,
         "why": "«氧气» нь ургамлын хэсэг биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-p-light-plant",
+        "l-p-method"
+      ]
     },
     {
       "id": "q44",
@@ -1385,7 +1536,11 @@
         "option": 1,
         "why": "«节约» нь үйл үг, «重要的»-ийн дараа нэр үг орно."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-p-resource-exp",
+        "l-p-method"
+      ]
     },
     {
       "id": "q45",
@@ -1416,7 +1571,11 @@
         "option": 1,
         "why": "«资源» нь нэр үг, «懂得»-ийн дараа үйл үг орно."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-p-resource-exp",
+        "l-p-method"
+      ]
     },
     {
       "id": "q46",
@@ -1447,7 +1606,11 @@
         "option": 1,
         "why": "«节约» нь үйл үг, «能源»-ийн өмнө тэмдэг нэр хэрэгтэй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-p-resource-exp",
+        "l-p-method"
+      ]
     },
     {
       "id": "q47",
@@ -1478,7 +1641,11 @@
         "option": 1,
         "why": "«节约» нь хэмнэхийг хэлнэ, цуглуулахыг биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-p-resource-exp",
+        "l-p-method"
+      ]
     },
     {
       "id": "q48",
@@ -1509,7 +1676,11 @@
         "option": 1,
         "why": "«回收» нь аль хэдийн дөрөв дэх хоосон зайд орсон."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-p-resource-exp",
+        "l-p-method"
+      ]
     },
     {
       "id": "q49",
@@ -1540,7 +1711,10 @@
         "option": 1,
         "why": "«吃不到» нь хүрч чадахгүй гэсэн утга, хэтэрхий их гэсэнд тохирохгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-j-complement"
+      ]
     },
     {
       "id": "q50",
@@ -1571,7 +1745,10 @@
         "option": 1,
         "why": "«全部» нь бүх зүйл, «只看»-ийн дараа ердийн утга биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-c-verb-obj"
+      ]
     },
     {
       "id": "q51",
@@ -1602,7 +1779,10 @@
         "option": 1,
         "why": "«爱好» нь «感爱好» гэж хэрэглэгддэггүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-j-duilai"
+      ]
     },
     {
       "id": "q52",
@@ -1633,7 +1813,10 @@
         "option": 1,
         "why": "«后来» нь өнгөрсөн цагийн үйл явдалд хэрэглэгддэг."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-c-sequence"
+      ]
     },
     {
       "id": "q53",
@@ -1664,7 +1847,10 @@
         "option": 1,
         "why": "«出去» нь дотроос гадагш гэсэн чиглэл, эсрэг."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-j-complement"
+      ]
     },
     {
       "id": "q54",
@@ -1695,7 +1881,10 @@
         "option": 1,
         "why": "«为了他» гэвэл «түүний төлөө» гэсэн өөр утга болно."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-o-wei-cai"
+      ]
     },
     {
       "id": "q55",
@@ -1726,7 +1915,10 @@
         "option": 1,
         "why": "«个»-ыг үгийн ард тавьж болохгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-o-lihe"
+      ]
     },
     {
       "id": "q56",
@@ -1788,7 +1980,11 @@
         "option": 1,
         "why": "«才»-г өгүүлбэрийн эхэнд тавьж болохгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-o-wei-cai",
+        "l-j-shide-cai"
+      ]
     },
     {
       "id": "q58",
@@ -1819,7 +2015,10 @@
         "option": 1,
         "why": "«沿» нь зам, голын дагуу гэсэн утгатай."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-c-verb-obj"
+      ]
     },
     {
       "id": "q59",
@@ -1850,7 +2049,10 @@
         "option": 1,
         "why": "«还是» нь сонголтыг заана: эсвэл."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-j-buer"
+      ]
     },
     {
       "id": "q60",
@@ -1881,7 +2083,10 @@
         "option": 1,
         "why": "«把» нь тусдаа өгүүлбэрийн бүтэц, «为目的»-тай орохгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-j-quejue"
+      ]
     },
     {
       "id": "q61",
@@ -1912,7 +2117,10 @@
         "option": 1,
         "why": "«统计为» нь тоо бүртгэх, нэр өгөхөд тохирохгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-j-quejue"
+      ]
     },
     {
       "id": "q62",
@@ -1943,7 +2151,10 @@
         "option": 1,
         "why": "«所以» нь «тиймээс» гэсэн утга, тодорхойлолтод хэрэглэхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-j-quejue"
+      ]
     },
     {
       "id": "q63",
@@ -1974,7 +2185,10 @@
         "option": 1,
         "why": "«所以我想说» нь хувийн бодлоор хэлж байгаа, тодорхойлолт биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-j-yidan"
+      ]
     },
     {
       "id": "q64",
@@ -2005,7 +2219,10 @@
         "option": 1,
         "why": "«3/5倍» гэж хэлж болохгүй, бутархайн дараа 倍 орохгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-j-bi-zhan"
+      ]
     },
     {
       "id": "q65",
@@ -2036,7 +2253,10 @@
         "option": 1,
         "why": "«也就是说» нь өмнөх өгүүлбэрийг дахин тайлбарлах, эсрэгцүүлэх биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-j-buer"
+      ]
     },
     {
       "id": "q66",
@@ -2067,7 +2287,10 @@
         "option": 1,
         "why": "«占有作用» гэж хэлдэггүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-j-qizuoyong"
+      ]
     },
     {
       "id": "q67",
@@ -2098,7 +2321,10 @@
         "option": 1,
         "why": "«沿着» нь замын дагуу гэсэн утгатай, цаг хугацаанд тохирохгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-j-suizhe"
+      ]
     },
     {
       "id": "q68",
@@ -2129,7 +2355,10 @@
         "option": 1,
         "why": "«大不相同» нь хоёр зүйл ялгаатай гэсэн утга, дүрмийг үргэлжлүүлэхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-j-buer"
+      ]
     },
     {
       "id": "q69",
@@ -2160,7 +2389,10 @@
         "option": 1,
         "why": "«决定了» нь шалтгаан нь үр дүнг тодорхойлохыг хэлнэ, эсрэг чиглэл."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-j-quejue"
+      ]
     },
     {
       "id": "q70",
@@ -2191,7 +2423,10 @@
         "option": 1,
         "why": "«因为调查» гэвэл шалтгааны өгүүлбэр болж утга алдагдана."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-j-biaoming"
+      ]
     },
     {
       "id": "q71",
@@ -2222,7 +2457,10 @@
         "option": 1,
         "why": "Бичвэрт багшийг сонгох тухай огт байхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-r-main"
+      ]
     },
     {
       "id": "q72",
@@ -2253,7 +2491,10 @@
         "option": 1,
         "why": "«不要急着查词典» гэж шууд хориглосон."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-r-detail"
+      ]
     },
     {
       "id": "q73",
@@ -2284,7 +2525,11 @@
         "option": 1,
         "why": "«丁» дээр «可以倡导减少» гэвэл утга алдагдана."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-c-verb-obj",
+        "l-p-method"
+      ]
     },
     {
       "id": "q74",
@@ -2315,7 +2560,11 @@
         "option": 2,
         "why": "«设计» нь «获得»-тай нийцдэггүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-c-verb-obj",
+        "l-p-method"
+      ]
     },
     {
       "id": "q75",
@@ -2346,7 +2595,10 @@
         "option": 1,
         "why": "«车辆管理» бол бичвэрт хоёрдугаар зүйлд дурдсан."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-p-method"
+      ]
     },
     {
       "id": "q76",
@@ -2377,7 +2629,10 @@
         "option": 1,
         "why": "Бичвэрт элсний нягтын тухай ярьсангүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-r-reason"
+      ]
     },
     {
       "id": "q77",
@@ -2408,7 +2663,10 @@
         "option": 1,
         "why": "«水的比热容比沙子小» нь бичвэрийн эсрэг."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-r-reason"
+      ]
     },
     {
       "id": "q78",
@@ -2439,7 +2697,10 @@
         "option": 1,
         "why": "Өнгө, хэлбэр нь задралтай холбоогүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-r-detail"
+      ]
     },
     {
       "id": "q79",
@@ -2470,7 +2731,10 @@
         "option": 2,
         "why": "«不容易破碎» нь зөвхөн зарим шилийг хэлж байна, бүгдийг биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-r-detail"
+      ]
     },
     {
       "id": "q80",
@@ -2501,7 +2765,10 @@
         "option": 1,
         "why": "«缺点» нь зөвхөн сүүлийн хэсэг."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-r-main"
+      ]
     }
   ]
 }

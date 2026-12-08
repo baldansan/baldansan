@@ -511,6 +511,10 @@
         "a1",
         "b1",
         "c2"
+      ],
+      "concepts": [
+        "l-read-sets",
+        "l-q-ruo-ze"
       ]
     },
     {
@@ -543,6 +547,9 @@
       },
       "taught": [
         "a3"
+      ],
+      "concepts": [
+        "l-read-sets"
       ]
     },
     {
@@ -576,6 +583,9 @@
       "taught": [
         "b1",
         "b2"
+      ],
+      "concepts": [
+        "l-read-sets"
       ]
     },
     {
@@ -608,6 +618,9 @@
       },
       "taught": [
         "c1"
+      ],
+      "concepts": [
+        "l-read-sets"
       ]
     },
     {
@@ -641,6 +654,9 @@
       },
       "taught": [
         "c2"
+      ],
+      "concepts": [
+        "l-read-sets"
       ]
     }
   ]

@@ -312,7 +312,8 @@ function Projectile() {
   const tf = (2 * v * Math.sin(a)) / g;
   const range = v * Math.cos(a) * tf;
   const hmax = (v * Math.sin(a)) ** 2 / (2 * g);
-  const s = 6;
+  // Масштаб: зай W-40-д, өндөр H-40-д багтана.
+  const s = Math.min((W - 40) / Math.max(range, 1), (H - 40) / Math.max(hmax, 1));
   const ox = 20;
   const oy = H - 20;
   const pts: string[] = [];

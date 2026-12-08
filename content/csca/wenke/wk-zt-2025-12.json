@@ -49,7 +49,11 @@
         "option": 1,
         "why": "改革 нь тогтолцоог шинэчлэхэд хэрэглэгддэг; 严肃 нь царай зан, болгоомжлол биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-dongci",
+        "w-dapei-dongbin"
+      ]
     },
     {
       "id": "q02",
@@ -81,7 +85,11 @@
         "option": 1,
         "why": "促使 нь ард нь өгүүлбэр шаарддаг; 徘徊 бол тэнэх, утга нийцэхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-dongci",
+        "w-vocab-lishi"
+      ]
     },
     {
       "id": "q03",
@@ -113,7 +121,11 @@
         "option": 1,
         "why": "集合 нь тушаалаар цуглах; 气候 нь цаг уур, баярт таарахгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-dongci",
+        "w-vocab-jieri"
+      ]
     },
     {
       "id": "q04",
@@ -145,7 +157,11 @@
         "option": 1,
         "why": "重量 бол жин; 比赛 нь тэмцээн, «盲目» -той хослохгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-dongci",
+        "w-dapei-dongbin"
+      ]
     },
     {
       "id": "q05",
@@ -177,7 +193,11 @@
         "option": 1,
         "why": "环境 нь нэр үг; «既…又…» -ийн хоёр тал тэмдэг нэр байх ёстой."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-dongci",
+        "w-dapei-xingming"
+      ]
     },
     {
       "id": "q06",
@@ -209,7 +229,11 @@
         "option": 1,
         "why": "预报 нь цаг агаарт хэрэглэнэ; 节约 нь зардал хэмнэх, хоолны хэмжээнд таарахгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-dongci",
+        "w-dapei-dongbin"
+      ]
     },
     {
       "id": "q07",
@@ -241,7 +265,11 @@
         "option": 1,
         "why": "丰盛 нь хоол, найранд хэрэглэнэ; 制造 бол үйлдвэрлэх."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-dongci",
+        "w-dapei-xingming"
+      ]
     },
     {
       "id": "q08",
@@ -274,7 +302,11 @@
         "option": 1,
         "why": "紧急 нь яаралтай; 培训 нь сургалт, хоббид таарахгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-dongci",
+        "w-fuci"
+      ]
     },
     {
       "id": "q09",
@@ -306,7 +338,11 @@
         "option": 1,
         "why": "加入 нь байгууллага, багт элсэхэд хэрэглэнэ; 保守 бол хуучинсаг."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-dongci",
+        "w-dapei-dongbin"
+      ]
     },
     {
       "id": "q10",
@@ -338,7 +374,11 @@
         "option": 1,
         "why": "到达 нь газар хүрэхэд; «水平» -той 达到 хослоно."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-dongci",
+        "w-vocab-lishi"
+      ]
     },
     {
       "id": "q11",
@@ -370,7 +410,11 @@
         "option": 1,
         "why": "加工 нь боловсруулах; 关系 нь харилцаа, «受到…的» -д таарахгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-dongci",
+        "w-vocab-shehui"
+      ]
     },
     {
       "id": "q12",
@@ -402,7 +446,11 @@
         "option": 1,
         "why": "冲突 нь зөрчил; 适合 нь тохирох, «变化» -д дасах гэсэн утга биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-dongci",
+        "w-vocab-shehui"
+      ]
     },
     {
       "id": "q13",
@@ -434,7 +482,11 @@
         "option": 1,
         "why": "打扫 нь цэвэрлэх; 一帆风顺 нь зам хялбар, «常年坚持» -тэй нийцэхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-dongci",
+        "w-dapei-chengyu"
+      ]
     },
     {
       "id": "q14",
@@ -467,7 +519,11 @@
         "option": 1,
         "why": "推销 нь бараа зарах; 区别 нь ялгаа (нэр үг), үйл үгийг тодотгохгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-dongci",
+        "w-gl-zhuanzhe"
+      ]
     },
     {
       "id": "q15",
@@ -499,7 +555,11 @@
         "option": 1,
         "why": "发明 нь шинээр бүтээх; төмөр зам «迅速发明» гэж болохгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-dongci",
+        "w-fuci"
+      ]
     },
     {
       "id": "q16",
@@ -531,7 +591,11 @@
         "option": 1,
         "why": "一成不变 нь огт өөрчлөгдөөгүй; 匆忙 нь цайны тайван байдалтай зөрөх."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-dongci",
+        "w-dapei-chengyu"
+      ]
     },
     {
       "id": "q17",
@@ -563,7 +627,11 @@
         "option": 1,
         "why": "辩论 нь маргах; «真假» -тай хослохгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-dongci",
+        "w-gl-zhuanzhe"
+      ]
     },
     {
       "id": "q18",
@@ -595,7 +663,11 @@
         "option": 1,
         "why": "缓冲 нь цохилтыг зөөлрүүлэх (buffer); түгжрэлд нийцэхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-dongci",
+        "w-dapei-dongbin"
+      ]
     },
     {
       "id": "q19",
@@ -627,7 +699,11 @@
         "option": 1,
         "why": "付出 нь хүчин чармайлт зарцуулах; «一扫就能» -д таарахгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-dongci",
+        "w-dapei-dongbin"
+      ]
     },
     {
       "id": "q20",
@@ -660,7 +736,11 @@
         "option": 1,
         "why": "追求 нь хүсэн мөрөөдөх; «历史…到汉代» -д 追溯 хэрэгтэй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-dongci",
+        "w-dapei-chengyu"
+      ]
     },
     {
       "id": "q21",
@@ -691,7 +771,10 @@
         "option": 1,
         "why": "«了» нь үйлдэл дууссаныг заана; «一直» -тай үргэлжлэл хэрэгтэй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-zhuci"
+      ]
     },
     {
       "id": "q22",
@@ -722,7 +805,11 @@
         "option": 1,
         "why": "«互相» нь хоёр талын үйлдэл заана; «有了自己的家庭» -д таарахгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-fuci",
+        "w-daici"
+      ]
     },
     {
       "id": "q23",
@@ -753,7 +840,10 @@
         "option": 2,
         "why": "«吗» нь тийм/үгүй гэж хариулах асуулт, «万一» -ийн дараа нийцэхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-yuqici"
+      ]
     },
     {
       "id": "q24",
@@ -784,7 +874,10 @@
         "option": 1,
         "why": "ABAB хэлбэр «里外» -д хэвшээгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-chongdie"
+      ]
     },
     {
       "id": "q25",
@@ -815,7 +908,10 @@
         "option": 2,
         "why": "«怎样» нь яаж гэж арга асууна; энд шалтгаан асуугдаж байна."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-fouding-yiwen"
+      ]
     },
     {
       "id": "q26",
@@ -846,7 +942,10 @@
         "option": 1,
         "why": "«咱们» -д аав багтана; харин аав явахгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-daici"
+      ]
     },
     {
       "id": "q27",
@@ -877,7 +976,10 @@
         "option": 3,
         "why": "«过去» нь «晕过去» (ухаан алдах) -д хэрэглэгддэг, эсрэг утга."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-buyu"
+      ]
     },
     {
       "id": "q28",
@@ -908,7 +1010,10 @@
         "option": 3,
         "why": "«让我留下» нь «намайг үлдээсэн» гэсэн утгатай болно."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-jieci"
+      ]
     },
     {
       "id": "q29",
@@ -938,7 +1043,11 @@
         "option": 1,
         "why": "由 бол «-аас, -ийн зүгээс», 喜爱-тай хослохгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-jieci",
+        "w-beizi"
+      ]
     },
     {
       "id": "q30",
@@ -969,7 +1078,10 @@
         "option": 1,
         "why": "«本人» нь ганц хүн; «商量来商量去» нь олон хүний яриа."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-daici"
+      ]
     },
     {
       "id": "q31",
@@ -1000,7 +1112,10 @@
         "option": 1,
         "why": "«这会儿» = яг одоо; «三年前» -тэй зөрнө."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-shijian-ci"
+      ]
     },
     {
       "id": "q32",
@@ -1031,7 +1146,10 @@
         "option": 1,
         "why": "«认为» нь үнэн зөв дүгнэлт; андуурсан утга биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-jinyi-bianxi"
+      ]
     },
     {
       "id": "q33",
@@ -1062,7 +1180,10 @@
         "option": 1,
         "why": "«至于» нь өөр асуудалд шилжихэд хэрэглэгддэг."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-jieci"
+      ]
     },
     {
       "id": "q34",
@@ -1093,7 +1214,10 @@
         "option": 1,
         "why": "«得多» нь «比» -ийн ялгааг үнэлэх; «一天比一天» -тай нийцэхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-zhuci"
+      ]
     },
     {
       "id": "q35",
@@ -1124,7 +1248,10 @@
         "option": 1,
         "why": "«从» нь эхлэх цэг заана; бүрэлдэхүүн заахгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-jieci"
+      ]
     },
     {
       "id": "q36",
@@ -1155,7 +1282,10 @@
         "option": 3,
         "why": "«终于» нь удаан хүлээснээ эцэст нь болох; тууштай байдлыг заахгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-fuci"
+      ]
     },
     {
       "id": "q37",
@@ -1186,7 +1316,11 @@
         "option": 1,
         "why": "«一边…一边» нь хоёр үйлдлийг зэрэг хийх; энд хоёр зорилго."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-buquan-yuju",
+        "w-gl-dijin"
+      ]
     },
     {
       "id": "q38",
@@ -1217,7 +1351,10 @@
         "option": 2,
         "why": "«如果…就…» нь нөхцөл заана; энд эсрэг утга."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-gl-zhuanzhe"
+      ]
     },
     {
       "id": "q39",
@@ -1248,7 +1385,11 @@
         "option": 1,
         "why": "«不要千万» нь үгийн дараалал буруу."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-bingju",
+        "w-gl-yinguo"
+      ]
     },
     {
       "id": "q40",
@@ -1279,7 +1420,11 @@
         "option": 2,
         "why": "«起来» -г задалж объектыг дараа нь тавьсан нь буруу."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-lihe",
+        "w-buquan-yuju"
+      ]
     },
     {
       "id": "q41",
@@ -1310,7 +1455,11 @@
         "option": 1,
         "why": "«对待» нь хандах гэсэн үйл үг; «很好» -ийн өмнө нэр үг хэрэгтэй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-duanwen",
+        "w-xuanci-xingmingci"
+      ]
     },
     {
       "id": "q42",
@@ -1341,7 +1490,11 @@
         "option": 1,
         "why": "«考察» нь газар дээр нь шалгаж судлах; бодох утга биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-duanwen",
+        "w-xuanci-dongci"
+      ]
     },
     {
       "id": "q43",
@@ -1372,7 +1525,11 @@
         "option": 1,
         "why": "«简单» нь амархан гэсэн утгатай, эд хөрөнгийн хомсдлыг заахгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-duanwen",
+        "w-xuanci-xingmingci"
+      ]
     },
     {
       "id": "q44",
@@ -1403,7 +1560,11 @@
         "option": 1,
         "why": "«普遍» нь тархалтыг заана, нэг эдийг тодорхойлохгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-duanwen",
+        "w-xuanci-xingmingci"
+      ]
     },
     {
       "id": "q45",
@@ -1434,7 +1595,11 @@
         "option": 1,
         "why": "«举» нь дээш өргөх; тавиур дээр номыг өргөөд байхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-duanwen",
+        "w-xuanci-dongci"
+      ]
     },
     {
       "id": "q46",
@@ -1465,7 +1630,11 @@
         "option": 1,
         "why": "«下稳决心» гэж хэлдэггүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-duanwen",
+        "w-xuanci-dongci"
+      ]
     },
     {
       "id": "q47",
@@ -1496,7 +1665,11 @@
         "option": 1,
         "why": "«选举» нь санал өгч сонгох; хувийн шийдэлд таарахгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-wanxing-dongci",
+        "w-xuanci-duanwen"
+      ]
     },
     {
       "id": "q48",
@@ -1527,7 +1700,11 @@
         "option": 1,
         "why": "«原理» нь онолын зарчим, шалтгаан биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-duanwen",
+        "w-xuanci-xingmingci"
+      ]
     },
     {
       "id": "q49",
@@ -1558,7 +1735,11 @@
         "option": 1,
         "why": "«得到困难» гэж хэлэхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-duanwen",
+        "w-xuanci-dongci"
+      ]
     },
     {
       "id": "q50",
@@ -1589,7 +1770,11 @@
         "option": 1,
         "why": "«追问» нь дахин асуух; «对知识的» -д таарахгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-duanwen",
+        "w-xuanci-dongci"
+      ]
     },
     {
       "id": "q51",
@@ -1620,7 +1805,11 @@
         "option": 1,
         "why": "«流传» нь удаан үед дамжигдах; шинэ хандлагад таарахгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-duanwen",
+        "w-xuanci-xingmingci"
+      ]
     },
     {
       "id": "q52",
@@ -1651,7 +1840,11 @@
         "option": 1,
         "why": "«购物» нь ерөнхий худалдаа; тодорхой зүйл эмийг заахгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-duanwen",
+        "w-xuanci-dongci"
+      ]
     },
     {
       "id": "q53",
@@ -1682,7 +1875,11 @@
         "option": 1,
         "why": "«进步» нь ахиц гаргах; «视野» -той хослохгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-duanwen",
+        "w-xuanci-dongci"
+      ]
     },
     {
       "id": "q54",
@@ -1713,7 +1910,11 @@
         "option": 1,
         "why": "«制定» нь дүрэм журам гаргах."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-duanwen",
+        "w-xuanci-dongci"
+      ]
     },
     {
       "id": "q55",
@@ -1744,7 +1945,11 @@
         "option": 1,
         "why": "«传染» нь өвчин дамжих; мэдээлэлд таарахгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-duanwen",
+        "w-xuanci-dongci"
+      ]
     },
     {
       "id": "q56",
@@ -1775,7 +1980,11 @@
         "option": 1,
         "why": "«康复» нь эдгэрэлт; «情况» -той хослохгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-duanwen",
+        "w-xuanci-xingmingci"
+      ]
     },
     {
       "id": "q57",
@@ -1806,7 +2015,11 @@
         "option": 3,
         "why": "«以免» нь дараа нь шалтгаан өгүүлбэр залгана; энд шууд объект хэрэгтэй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-duanwen",
+        "w-xuanci-dongci"
+      ]
     },
     {
       "id": "q58",
@@ -1837,7 +2050,11 @@
         "option": 1,
         "why": "«消化» нь хоол боловсруулах."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-duanwen",
+        "w-xuanci-dongci"
+      ]
     },
     {
       "id": "q59",
@@ -1868,7 +2085,11 @@
         "option": 1,
         "why": "«解放» нь хүн, улсыг чөлөөлөх; хийд таарахгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-duanwen",
+        "w-xuanci-dongci"
+      ]
     },
     {
       "id": "q60",
@@ -1899,7 +2120,11 @@
         "option": 2,
         "why": "«印象» нь сэтгэгдэл; «越大» -тай хэмжигдэхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-duanwen",
+        "w-xuanci-xingmingci"
+      ]
     },
     {
       "id": "q61",
@@ -1930,7 +2155,11 @@
         "option": 3,
         "why": "Энэ нь зохиогчийн зөвлөгөө, түгсэн хэллэг биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-yuedu-xijie",
+        "w-tigan-yuedu"
+      ]
     },
     {
       "id": "q62",
@@ -1961,7 +2190,10 @@
         "option": 1,
         "why": "Эхэд ингэж дурдаагүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-yuedu-liyou"
+      ]
     },
     {
       "id": "q63",
@@ -1992,7 +2224,10 @@
         "option": 1,
         "why": "Эхэд зардлын тухай ярьсангүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-yuedu-liyou"
+      ]
     },
     {
       "id": "q64",
@@ -2023,7 +2258,10 @@
         "option": 1,
         "why": "Зардлын тухай дурдаагүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-yuedu-liyou"
+      ]
     },
     {
       "id": "q65",
@@ -2054,7 +2292,10 @@
         "option": 1,
         "why": "Эхэд «хоол өгөх» гэж бичээгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-yuedu-liyou"
+      ]
     },
     {
       "id": "q66",
@@ -2085,7 +2326,10 @@
         "option": 1,
         "why": "Эхэд ард түмний буруугаар ярьсангүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-yuedu-liyou"
+      ]
     },
     {
       "id": "q67",
@@ -2116,7 +2360,11 @@
         "option": 1,
         "why": "Эхэд сонины зарын тухай байхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-yuedu-liyou",
+        "w-yuedu-xijie"
+      ]
     },
     {
       "id": "q68",
@@ -2147,7 +2395,10 @@
         "option": 1,
         "why": "Эхэд албадсан тухай байхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-yuedu-liyou"
+      ]
     },
     {
       "id": "q69",
@@ -2178,7 +2429,11 @@
         "option": 1,
         "why": "Эхэд 不在于花多少钱 гэж бичсэн."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-yuedu-zhuzhi",
+        "w-yuedu-tuili"
+      ]
     },
     {
       "id": "q70",
@@ -2209,7 +2464,11 @@
         "option": 1,
         "why": "Тээврийн хэрэгсэл гэж ярьсангүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-yuedu-tuili",
+        "w-yuedu-xijie"
+      ]
     },
     {
       "id": "q71",
@@ -2240,7 +2499,10 @@
         "option": 1,
         "why": "Хурд, зардлын тухай байхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-yuedu-xijie"
+      ]
     },
     {
       "id": "q72",
@@ -2271,7 +2533,10 @@
         "option": 1,
         "why": "Эхэд эмнэлэг дурдаагүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-yuedu-xijie"
+      ]
     },
     {
       "id": "q73",
@@ -2302,7 +2567,10 @@
         "option": 1,
         "why": "Эхэд «үнэгүй» гэж дурдаагүй, зөвхөн үнэ бага."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-yuedu-liyou"
+      ]
     },
     {
       "id": "q74",
@@ -2333,7 +2601,10 @@
         "option": 2,
         "why": "15% нь нийт хүн амд өндөр настны хувь, ганц амьдрагчдын хувь биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-yuedu-shuzi"
+      ]
     },
     {
       "id": "q75",
@@ -2364,7 +2635,11 @@
         "option": 1,
         "why": "Эхэд өндөр настны орлогын тухай байхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-yuedu-liyou",
+        "w-yuedu-shuzi"
+      ]
     },
     {
       "id": "q76",
@@ -2395,7 +2670,10 @@
         "option": 1,
         "why": "«三千万» нь 10 дахин бага."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-yuedu-shuzi"
+      ]
     },
     {
       "id": "q77",
@@ -2426,7 +2704,10 @@
         "option": 1,
         "why": "Энэ нь эхэд бүгдээрээ дурдсан."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-yuedu-panduan"
+      ]
     },
     {
       "id": "q78",
@@ -2457,7 +2738,10 @@
         "option": 3,
         "why": "Энэ нь эсрэг утгатай."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-yuedu-xijie"
+      ]
     },
     {
       "id": "q79",
@@ -2488,7 +2772,10 @@
         "option": 1,
         "why": "Үнийн талаар дурдаагүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-yuedu-xijie"
+      ]
     },
     {
       "id": "q80",
@@ -2519,7 +2806,10 @@
         "option": 1,
         "why": "Эхэд ингэж бичээгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-yuedu-xijie"
+      ]
     }
   ]
 }

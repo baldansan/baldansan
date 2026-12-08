@@ -543,6 +543,10 @@
       },
       "taught": [
         "a1"
+      ],
+      "concepts": [
+        "c-lab-safety",
+        "c-solution-basic"
       ]
     },
     {
@@ -577,6 +581,10 @@
       },
       "taught": [
         "b1"
+      ],
+      "concepts": [
+        "c-gas-dry-purify",
+        "c-gas-prep"
       ]
     },
     {
@@ -611,6 +619,9 @@
       },
       "taught": [
         "b2"
+      ],
+      "concepts": [
+        "c-impurity-removal"
       ]
     },
     {
@@ -645,6 +656,10 @@
       },
       "taught": [
         "a2"
+      ],
+      "concepts": [
+        "c-impurity-removal",
+        "c-lab-safety"
       ]
     },
     {
@@ -679,6 +694,9 @@
       },
       "taught": [
         "b1"
+      ],
+      "concepts": [
+        "c-gas-dry-purify"
       ]
     },
     {
@@ -713,6 +731,9 @@
       },
       "taught": [
         "a2"
+      ],
+      "concepts": [
+        "c-ion-test-anion"
       ]
     }
   ]

@@ -499,6 +499,9 @@
       },
       "taught": [
         "a2"
+      ],
+      "concepts": [
+        "p-gas-laws"
       ]
     },
     {
@@ -567,6 +570,9 @@
       },
       "taught": [
         "b1"
+      ],
+      "concepts": [
+        "p-refraction"
       ]
     },
     {

@@ -48,7 +48,10 @@
         "option": 1,
         "why": "Мөс хайлах нь төлөв өөрчлөгдөхөөс бодис шинэчлэгдэхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-phys-chem-change"
+      ]
     },
     {
       "id": "q02",
@@ -79,7 +82,10 @@
         "option": 1,
         "why": "Sulfate нь Na2SO4. Хүчилтөрөгчийн тоог тоолоорой."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-naming-inorganic"
+      ]
     },
     {
       "id": "q03",
@@ -110,7 +116,11 @@
         "option": 1,
         "why": "-ane нь ханасан (зөвхөн ганц холбоотой) нүүрсустөрөгч."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-hydrocarbon-names",
+        "c-naming-inorganic"
+      ]
     },
     {
       "id": "q04",
@@ -141,7 +151,10 @@
         "option": 1,
         "why": "4H нь дөрвөн атом, молекул биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-formula-read"
+      ]
     },
     {
       "id": "q05",
@@ -172,7 +185,10 @@
         "option": 1,
         "why": "NaCl нь шар дөл өгнө."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-flame-test"
+      ]
     },
     {
       "id": "q06",
@@ -203,7 +219,11 @@
         "option": 2,
         "why": "NH3 нь нэгдэл боловч уусмал нь хольц."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-pure-mixture",
+        "c-classify-matter"
+      ]
     },
     {
       "id": "q07",
@@ -234,7 +254,10 @@
         "option": 2,
         "why": "Алмаз ба бал чулуу бол ижил элементийн өөр энгийн бодис (аллотроп)."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-isotope"
+      ]
     },
     {
       "id": "q08",
@@ -265,7 +288,10 @@
         "option": 1,
         "why": "+6 нь K2MnO4 дахь Mn."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-oxidation-number"
+      ]
     },
     {
       "id": "q09",
@@ -296,7 +322,10 @@
         "option": 1,
         "why": "Ихэнх давсны эсрэг, Ca(OH)2 халахад бага уусна."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-saturated"
+      ]
     },
     {
       "id": "q10",
@@ -327,7 +356,10 @@
         "option": 1,
         "why": "Na нь шар дөл өгнө."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-flame-test"
+      ]
     },
     {
       "id": "q11",
@@ -358,7 +390,11 @@
         "option": 1,
         "why": "CH3COOH нь цууны хүчил, эфир биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-structural-formula",
+        "c-formula-from-valence"
+      ]
     },
     {
       "id": "q12",
@@ -389,7 +425,10 @@
         "option": 2,
         "why": "CO2 уусмал нь H2CO3-оор дамжуулна, өөрөө электролит биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-electrolyte"
+      ]
     },
     {
       "id": "q13",
@@ -420,7 +459,11 @@
         "option": 3,
         "why": "H2 зөв, CO2 ангижруулах чанаргүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-oxidizer-reducer",
+        "c-redox-identify"
+      ]
     },
     {
       "id": "q14",
@@ -451,7 +494,11 @@
         "option": 1,
         "why": "KCl хүчтэй хүчил ба хүчтэй суурь, pH = 7."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-hydrolysis",
+        "c-ph-scale"
+      ]
     },
     {
       "id": "q15",
@@ -482,7 +529,11 @@
         "option": 2,
         "why": "Na2CO3 суурь орчинтой, литмус хөх болно."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-acid-props",
+        "c-indicator"
+      ]
     },
     {
       "id": "q16",
@@ -513,7 +564,11 @@
         "option": 3,
         "why": "NO агаартай урвалд орно, зөвхөн усаар цуглуулна."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-gas-collect",
+        "c-gas-colors-props"
+      ]
     },
     {
       "id": "q17",
@@ -544,7 +599,10 @@
         "option": 1,
         "why": "HCl өөрөө Cl- оруулж, шалгалтыг буруу болгоно."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-ion-test-anion"
+      ]
     },
     {
       "id": "q18",
@@ -575,7 +633,10 @@
         "option": 3,
         "why": "O2 шаталтыг дэмждэг, өөрөө шатдаггүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-substance-uses"
+      ]
     },
     {
       "id": "q19",
@@ -606,7 +667,11 @@
         "option": 1,
         "why": "22 = 10 + 12 нь ионы электроныг протон гэж андуурсан."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-subatomic",
+        "c-ion-formation"
+      ]
     },
     {
       "id": "q20",
@@ -637,7 +702,11 @@
         "option": 1,
         "why": "CO2 нь металл бус элементийн исэл."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-classify-matter",
+        "c-oxide-classes"
+      ]
     },
     {
       "id": "q21",
@@ -668,7 +737,10 @@
         "option": 2,
         "why": "Al энгийн бодис орсон тул орлуулалтын урвал."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-reaction-types4"
+      ]
     },
     {
       "id": "q22",
@@ -700,7 +772,11 @@
         "why": "Нийлэгжилт боловч исэлдэлтийн тоо өөрчлөгдөхгүй."
       },
       "taught": [],
-      "note": "ocr-gap"
+      "note": "ocr-gap",
+      "concepts": [
+        "c-redox-identify",
+        "c-oxidation-number"
+      ]
     },
     {
       "id": "q23",
@@ -731,7 +807,11 @@
         "option": 1,
         "why": "Cu нь CuO-д ангижирна, CuO нь исэлдүүлэгч."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-oxidizer-reducer",
+        "c-redox-identify"
+      ]
     },
     {
       "id": "q24",
@@ -762,7 +842,10 @@
         "option": 1,
         "why": "Электрон үеийн тоо 3 тул 2-р үе биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-periodic-table"
+      ]
     },
     {
       "id": "q25",
@@ -793,7 +876,11 @@
         "option": 1,
         "why": "Хар -> улаан нь CuO ангижрах үед."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-experiment-eval",
+        "c-carbon-burn"
+      ]
     },
     {
       "id": "q26",
@@ -824,7 +911,11 @@
         "option": 1,
         "why": "Mg2+ нь электрон алдсан тул Mg-ээс жижиг."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-atomic-radius",
+        "c-ion-formation"
+      ]
     },
     {
       "id": "q27",
@@ -855,7 +946,11 @@
         "option": 1,
         "why": "Cl атомд электрон 17 байна."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-ion-formation",
+        "c-electron-shells"
+      ]
     },
     {
       "id": "q28",
@@ -886,7 +981,11 @@
         "option": 1,
         "why": "HCl хоёулаа металл бус, ковалент."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-ionic-bond",
+        "c-bond-compare"
+      ]
     },
     {
       "id": "q29",
@@ -917,7 +1016,10 @@
         "option": 2,
         "why": "Тогтмол гэдэг нь тэнцүү гэсэн үг биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-equilibrium"
+      ]
     },
     {
       "id": "q30",
@@ -948,7 +1050,10 @@
         "option": 1,
         "why": "Fe бол ангижруулагч."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-oxidizer-reducer"
+      ]
     },
     {
       "id": "q31",
@@ -979,7 +1084,10 @@
         "option": 1,
         "why": "Метаны гэрлийн урвал нь орлуулалт."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-addition"
+      ]
     },
     {
       "id": "q32",
@@ -1010,7 +1118,11 @@
         "option": 1,
         "why": "NH3 нь суурь, хүчилтэй урвалд орно."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-gas-dry-purify",
+        "c-conc-acids"
+      ]
     },
     {
       "id": "q33",
@@ -1042,7 +1154,10 @@
         "why": "Хүчилтэй урвалд Fe нь Fe3+ биш Fe2+ болно."
       },
       "taught": [],
-      "note": "ocr-gap"
+      "note": "ocr-gap",
+      "concepts": [
+        "c-ion-equation"
+      ]
     },
     {
       "id": "q34",
@@ -1074,7 +1189,11 @@
         "why": "Усан дээр 22.4 L/mol хэрэглэж болохгүй, ус хий биш."
       },
       "taught": [],
-      "note": "ocr-gap"
+      "note": "ocr-gap",
+      "concepts": [
+        "c-mole-concept",
+        "c-molar-mass"
+      ]
     },
     {
       "id": "q35",
@@ -1105,7 +1224,11 @@
         "option": 1,
         "why": "NO2 нь O-ийн тоо таарахгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-redox-special",
+        "c-equation-meaning"
+      ]
     },
     {
       "id": "q36",
@@ -1136,7 +1259,10 @@
         "option": 1,
         "why": "Даралт бууруулбал хийн мольтой тал руу, урвуу тийш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-le-chatelier"
+      ]
     },
     {
       "id": "q37",
@@ -1167,7 +1293,10 @@
         "option": 1,
         "why": "Cu2+ нь хөх өнгөтэй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-ion-coexist"
+      ]
     },
     {
       "id": "q38",
@@ -1199,7 +1328,11 @@
         "why": "H2 ба электроны моль 1:1 биш, 1:2."
       },
       "taught": [],
-      "note": "ocr-gap"
+      "note": "ocr-gap",
+      "concepts": [
+        "c-redox-identify",
+        "c-mole-calc"
+      ]
     },
     {
       "id": "q39",
@@ -1230,7 +1363,11 @@
         "option": 1,
         "why": "11.1% = 10/90, усны массаар хуваасан."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-mass-fraction",
+        "c-mole-calc"
+      ]
     },
     {
       "id": "q40",
@@ -1262,7 +1399,11 @@
         "why": "0.1 нь эзлэхүүнийг 1 л гэж тооцсон."
       },
       "taught": [],
-      "note": "ocr-gap"
+      "note": "ocr-gap",
+      "concepts": [
+        "c-molarity",
+        "c-molar-mass"
+      ]
     },
     {
       "id": "q41",
@@ -1293,7 +1434,11 @@
         "option": 1,
         "why": "Төмрийн нунтаг Fe3+ -ийг Fe2+ болгоно, эсрэг чиглэл."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-iron-ions",
+        "c-impurity-removal"
+      ]
     },
     {
       "id": "q42",
@@ -1325,7 +1470,11 @@
         "why": "4.48 L гэвэл 0.2 моль гэж андуурсан."
       },
       "taught": [],
-      "note": "ocr-gap"
+      "note": "ocr-gap",
+      "concepts": [
+        "c-equation-calc",
+        "c-gas-molar-volume"
+      ]
     },
     {
       "id": "q43",
@@ -1356,7 +1505,11 @@
         "option": 1,
         "why": "5 g гэвэл 0.05 моль CO2 гэж бодсон."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-equation-calc",
+        "c-multistep-calc"
+      ]
     },
     {
       "id": "q44",
@@ -1387,7 +1540,10 @@
         "option": 1,
         "why": "3p4 нь 16 электронтой, хүхэр."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-electron-shells"
+      ]
     },
     {
       "id": "q45",
@@ -1419,7 +1575,10 @@
         "why": "Идэвхтэй металл нь сөрөг электрод, Cu биш."
       },
       "taught": [],
-      "note": "ocr-gap"
+      "note": "ocr-gap",
+      "concepts": [
+        "c-galvanic-cell"
+      ]
     },
     {
       "id": "q46",
@@ -1451,7 +1610,10 @@
         "why": "Этанол хүчил биш, литмус өөрчлөгдөхгүй."
       },
       "taught": [],
-      "note": "ocr-gap"
+      "note": "ocr-gap",
+      "concepts": [
+        "c-ethanol-acid"
+      ]
     },
     {
       "id": "q47",
@@ -1483,7 +1645,11 @@
         "why": "Зүүнээс баруун тийш металл чанар буурна."
       },
       "taught": [],
-      "note": "ocr-gap"
+      "note": "ocr-gap",
+      "concepts": [
+        "c-periodic-law",
+        "c-atomic-radius"
+      ]
     },
     {
       "id": "q48",
@@ -1514,7 +1680,11 @@
         "option": 1,
         "why": "NH3 болон N2H4 хоёр байна."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "c-element-infer",
+        "c-atomic-radius"
+      ]
     }
   ]
 }

@@ -48,7 +48,11 @@
         "option": 1,
         "why": "行 хамгийн түгээмэл нь xíng. Гэвч «银行»-д háng гэж уншина."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-duoyin-2",
+        "w-duoyin-1"
+      ]
     },
     {
       "id": "q02",
@@ -79,7 +83,11 @@
         "option": 1,
         "why": "乐 lè нь «баяр хөөр». «音乐»-д yuè гэж уншина."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-duoyin-2",
+        "w-duoyin-1"
+      ]
     },
     {
       "id": "q03",
@@ -110,7 +118,10 @@
         "option": 1,
         "why": "长大 нь «урт» мэт санагдана. Үнэндээ «өсөх» гэсэн утгатай zhǎng."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-duoyin-1"
+      ]
     },
     {
       "id": "q04",
@@ -141,7 +152,10 @@
         "option": 1,
         "why": "重要 бол хамгийн түгээмэл үг. Тиймээс бүгд zhòng гэж андуурна."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-duoyin-1"
+      ]
     },
     {
       "id": "q05",
@@ -172,7 +186,10 @@
         "option": 1,
         "why": "圆 мөн yuán. Гэвч «公圆» гэдэг үг байхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-tongyin"
+      ]
     },
     {
       "id": "q06",
@@ -203,7 +220,10 @@
         "option": 1,
         "why": "望 мөн wàng гэж уншина. Гэвч «希望» буюу «найдах» гэсэн утгатай."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-tongyin"
+      ]
     },
     {
       "id": "q07",
@@ -234,7 +254,10 @@
         "option": 1,
         "why": "朵 хэлбэрээрээ 杂-тай төстэй. Гэвч duǒ гэж уншина."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-tongyin"
+      ]
     },
     {
       "id": "q08",
@@ -265,7 +288,10 @@
         "option": 1,
         "why": "户 мөн hù. Гэвч «人家» гэсэн утгатай, «爱户» гэж байхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-tongyin"
+      ]
     },
     {
       "id": "q09",
@@ -296,7 +322,10 @@
         "option": 2,
         "why": "跑 нь хөдөлгөөн илэрхийлнэ. Гэвч 足 буюу «хөл»-тэй холбоотой."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-bushou"
+      ]
     },
     {
       "id": "q10",
@@ -327,7 +356,10 @@
         "option": 1,
         "why": "打篮球 бол «тоглох». «Залгах» гэсэн утгатай өгүүлбэр л өөр."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-yizi-duoyi"
+      ]
     },
     {
       "id": "q11",
@@ -358,7 +390,11 @@
         "option": 1,
         "why": "准备 нь «бэлтгэх». Орчинтой хамт хэрэглэдэггүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-dongci",
+        "w-dapei-dongbin"
+      ]
     },
     {
       "id": "q12",
@@ -389,7 +425,11 @@
         "option": 1,
         "why": "节约 нь «хэмнэх». Материалыг хэмнэх гэсэн утга энд тохирохгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-dongci",
+        "w-dapei-dongbin"
+      ]
     },
     {
       "id": "q13",
@@ -420,7 +460,11 @@
         "option": 1,
         "why": "解决 нь асуудалтай хамт ордог. «解决用电» гэж хэлэхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-dongci",
+        "w-dapei-dongbin"
+      ]
     },
     {
       "id": "q14",
@@ -451,7 +495,10 @@
         "option": 1,
         "why": "保护 нь «хамгаалах». Тоотой хамт хэрэглэдэггүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-dongci"
+      ]
     },
     {
       "id": "q15",
@@ -482,7 +529,11 @@
         "option": 3,
         "why": "解决 нь «шийдвэрлэх». Үр дүнтэй хамт хэрэглэдэггүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-dongci",
+        "w-dapei-dongbin"
+      ]
     },
     {
       "id": "q16",
@@ -513,7 +564,10 @@
         "option": 3,
         "why": "健康 нь «эрүүл». Шинэхэн гэдэгтэй нэр үгээр нь нийлэхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-xingmingci"
+      ]
     },
     {
       "id": "q17",
@@ -544,7 +598,11 @@
         "option": 1,
         "why": "水果 нь эрүүл мэндэд тусална. Гэвч «保持水果» гэж хэлэхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-xingmingci",
+        "w-dapei-dongbin"
+      ]
     },
     {
       "id": "q18",
@@ -575,7 +633,10 @@
         "option": 2,
         "why": "画画 нь үйл үг. Гэвч сэтгэл хөдлөлийг заахгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-dongci"
+      ]
     },
     {
       "id": "q19",
@@ -606,7 +667,10 @@
         "option": 1,
         "why": "历史 нь «түүх». Гэхдээ «зурсан» гэдэг үгээс үйлдэл хэрэгтэйг мэднэ."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-dongci"
+      ]
     },
     {
       "id": "q20",
@@ -637,7 +701,11 @@
         "option": 1,
         "why": "画画 нь «зурах». Музейд очоод «зурахыг» ойлгохгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-xingmingci",
+        "w-vocab-lishi"
+      ]
     },
     {
       "id": "q21",
@@ -668,7 +736,11 @@
         "option": 2,
         "why": "规定 нь «дүрэм». Заншилтай нэг утгатай биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-vocab-jieri",
+        "w-xuanci-xingmingci"
+      ]
     },
     {
       "id": "q22",
@@ -699,7 +771,11 @@
         "option": 3,
         "why": "古老 нь «эртний». Нэр үг тул «уралдаан»-ыг гүйцэтгэхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-dongci",
+        "w-dapei-dongbin"
+      ]
     },
     {
       "id": "q23",
@@ -730,7 +806,11 @@
         "option": 1,
         "why": "规定 нь «дүрэм». Жүжиг биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-xingmingci",
+        "w-vocab-jieri"
+      ]
     },
     {
       "id": "q24",
@@ -761,7 +841,11 @@
         "option": 1,
         "why": "京剧 нь жүжиг. Дэлгүүр хийх, чатлахтай холбогдохгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-xingmingci",
+        "w-vocab-shehui"
+      ]
     },
     {
       "id": "q25",
@@ -792,7 +876,11 @@
         "option": 3,
         "why": "举办 нь «зохион байгуулах». Үйл үг тул «根据»-ын дараа орохгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-xingmingci",
+        "w-vocab-shehui"
+      ]
     },
     {
       "id": "q26",
@@ -823,7 +911,10 @@
         "option": 1,
         "why": "Мэдээ сонсоход баярлаж болно. Гэвч «гайхах» гэсэн утга ойр биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-jinyi"
+      ]
     },
     {
       "id": "q27",
@@ -854,7 +945,10 @@
         "option": 1,
         "why": "努力 нь «хичээх». Харин «нухацтай» гэсэн утга биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-jinyi"
+      ]
     },
     {
       "id": "q28",
@@ -885,7 +979,10 @@
         "option": 1,
         "why": "整齐 нь «整理»-тэй нэг үсэгтэй. Харин энэ нь тайлбар үг, үйл үг биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-jinyi"
+      ]
     },
     {
       "id": "q29",
@@ -916,7 +1013,10 @@
         "option": 1,
         "why": "取消 дээр «取» үсэг бий. Утга нь «цуцлах»."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-jinyi"
+      ]
     },
     {
       "id": "q30",
@@ -947,7 +1047,10 @@
         "option": 3,
         "why": "刚才 нь цаг заадаг үг. «Дөнгөж сая» гэсэн утга."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-jinyi"
+      ]
     },
     {
       "id": "q31",
@@ -978,7 +1081,10 @@
         "option": 3,
         "why": "增长 нь «өсөх». Утга нь 增加-тай ойр, эсрэг биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-fanyi"
+      ]
     },
     {
       "id": "q32",
@@ -1009,7 +1115,10 @@
         "option": 1,
         "why": "礼貌 нь сайн чанар. Гэхдээ «даруу»-гийн эсрэг биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-fanyi"
+      ]
     },
     {
       "id": "q33",
@@ -1040,7 +1149,10 @@
         "option": 1,
         "why": "简单 нь «энгийн». Утга нь 容易-тэй ойр, эсрэг биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-fanyi"
+      ]
     },
     {
       "id": "q34",
@@ -1071,7 +1183,11 @@
         "option": 3,
         "why": "方便 нь «тохиромжтой». Тоотой хамт хэрэглэхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-duanwen",
+        "w-dapei-xingming"
+      ]
     },
     {
       "id": "q35",
@@ -1102,7 +1218,11 @@
         "option": 2,
         "why": "分享 нь «хуваалцах». Захиалгатай холбогдохгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-duanwen",
+        "w-dapei-dongbin"
+      ]
     },
     {
       "id": "q36",
@@ -1133,7 +1253,11 @@
         "option": 1,
         "why": "点击 нь үйл үг. «Хоолны товших» гэж болохгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-duanwen",
+        "w-xuanci-xingmingci"
+      ]
     },
     {
       "id": "q37",
@@ -1164,7 +1288,11 @@
         "option": 1,
         "why": "庞大 нь «асар том». Амьдралтай хамт хэрэглэхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-duanwen",
+        "w-dapei-xingming"
+      ]
     },
     {
       "id": "q38",
@@ -1195,7 +1323,11 @@
         "option": 1,
         "why": "点击 нь товших. «Сэтгэгдэл товших» гэж хэлэхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-duanwen",
+        "w-dapei-dongbin"
+      ]
     },
     {
       "id": "q39",
@@ -1226,7 +1358,11 @@
         "option": 2,
         "why": "了解 нь үйл үг. Тоон үгийн дараа хүн заасан нэр хэрэгтэй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-duanwen",
+        "w-xuanci-xingmingci"
+      ]
     },
     {
       "id": "q40",
@@ -1257,7 +1393,11 @@
         "option": 2,
         "why": "了解 нь «ойлгох». Шинэ бүтээгдэхүүн хийсэн нь «оролдсон» гэсэн үг."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-duanwen",
+        "w-xuanci-dongci"
+      ]
     },
     {
       "id": "q41",
@@ -1288,7 +1428,11 @@
         "option": 1,
         "why": "尝试 нь «оролдох». «更好地» -тай хамт бага нийлнэ."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-duanwen",
+        "w-xuanci-dongci"
+      ]
     },
     {
       "id": "q42",
@@ -1319,7 +1463,11 @@
         "option": 2,
         "why": "尝试 нь үйл үг. «文化»-г тодорхойлж чадахгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-duanwen",
+        "w-dapei-xingming"
+      ]
     },
     {
       "id": "q43",
@@ -1350,7 +1498,11 @@
         "option": 1,
         "why": "游客 нь «жуулчин». Арга хэмжээний нэр биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-duanwen",
+        "w-xuanci-xingmingci"
+      ]
     },
     {
       "id": "q44",
@@ -1381,7 +1533,11 @@
         "option": 1,
         "why": "营造 нь «бүтээн тогтоох». «保护»-ын өмнө орохгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-duanwen",
+        "w-xuanci-dongci"
+      ]
     },
     {
       "id": "q45",
@@ -1412,7 +1568,11 @@
         "option": 1,
         "why": "重视 нь «ач холбогдол өгөх». «出» -тэй хамт орохгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-duanwen",
+        "w-xuanci-dongci"
+      ]
     },
     {
       "id": "q46",
@@ -1443,7 +1603,11 @@
         "option": 1,
         "why": "欣赏 нь «сайхныг үзэх». Амьдралыг өөрөө «зарцуулахад» тохирохгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-duanwen",
+        "w-xuanci-dongci"
+      ]
     },
     {
       "id": "q47",
@@ -1474,7 +1638,11 @@
         "option": 1,
         "why": "体验 нь «мэдрэх». Харин «үзэмжийг» таашаахдаа 欣赏 хэрэглэнэ."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-duanwen",
+        "w-xuanci-dongci"
+      ]
     },
     {
       "id": "q48",
@@ -1505,7 +1673,11 @@
         "option": 1,
         "why": "营造 нь «бүрдүүлэх». Хүнийг заасан үг дараа нь орохгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-xuanci-duanwen",
+        "w-xuanci-dongci"
+      ]
     },
     {
       "id": "q49",
@@ -1536,7 +1708,10 @@
         "option": 1,
         "why": "写完 нь «бичиж дуусах». Дахин бичүүлэх шалтгаан биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-buyu"
+      ]
     },
     {
       "id": "q50",
@@ -1567,7 +1742,10 @@
         "option": 1,
         "why": "把 нь объектыг урд нь гаргадаг. Энд объект байхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-shide"
+      ]
     },
     {
       "id": "q51",
@@ -1598,7 +1776,10 @@
         "option": 1,
         "why": "就 нь «аль хэдийн хурдан» гэсэн утгатай. Энд эсрэг."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-fuci"
+      ]
     },
     {
       "id": "q52",
@@ -1629,7 +1810,10 @@
         "option": 1,
         "why": "跟 нь «-тай хамт» гэсэн утгатай. Энд тохирохгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-jieci"
+      ]
     },
     {
       "id": "q53",
@@ -1660,7 +1844,10 @@
         "option": 2,
         "why": "很 нь «比»-тэй хамт орохгүй. Энэ нь түгээмэл алдаа."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-bijiao"
+      ]
     },
     {
       "id": "q54",
@@ -1691,7 +1878,10 @@
         "option": 1,
         "why": "Өгүүлбэрийн хоёр хэсгийн субъект өөр. Тиймээс «不但» субъектийн өмнө байна."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-gl-dijin"
+      ]
     },
     {
       "id": "q55",
@@ -1722,7 +1912,10 @@
         "option": 1,
         "why": "«个» нь үйл үгийн дараа ордог. Үйл үгийн өмнө биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-lihe"
+      ]
     },
     {
       "id": "q56",
@@ -1753,7 +1946,10 @@
         "option": 1,
         "why": "Үйлдэл газрын өмнө орж болохгүй. Харин байрлал эхэлнэ."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-dingyu"
+      ]
     },
     {
       "id": "q57",
@@ -1784,7 +1980,10 @@
         "option": 1,
         "why": "«保持下去» хоёр хэсэг нэг дор байх ёстой. Объект завсар орохгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-bazi"
+      ]
     },
     {
       "id": "q58",
@@ -1815,7 +2014,11 @@
         "option": 1,
         "why": "赢得支持 нь «дэмжлэг олох». Талархах нөхцөлд тохирохгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-jieci",
+        "w-dapei-dongbin"
+      ]
     },
     {
       "id": "q59",
@@ -1846,7 +2049,11 @@
         "option": 1,
         "why": "相当有趣 нь тайлбар нэр. Үйл үг шаардлагатай."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-dapei-xingming",
+        "w-dapei-dongbin"
+      ]
     },
     {
       "id": "q60",
@@ -1877,7 +2084,10 @@
         "option": 3,
         "why": "不太重要 нь киноны санаатай зөрчилдөнө."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-dapei-xingming"
+      ]
     },
     {
       "id": "q61",
@@ -1908,7 +2118,11 @@
         "option": 1,
         "why": "古怪的幻想 нь Ли Байн романтик хэв маягт ойр. Ду Фу нь бодит байдлыг бичдэг."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-dapei-dongbin",
+        "w-dingyu"
+      ]
     },
     {
       "id": "q62",
@@ -1939,7 +2153,11 @@
         "option": 1,
         "why": "快乐玩具 нь хөгжилтэй сонсогдоно. Гэвч чадвар биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-dapei-dongbin",
+        "w-dingyu"
+      ]
     },
     {
       "id": "q63",
@@ -1970,7 +2188,11 @@
         "option": 1,
         "why": "休息休息 нь «ам аван тайвших». Төлөв байдлыг заадаггүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-dapei-xingming",
+        "w-dapei-chengyu"
+      ]
     },
     {
       "id": "q64",
@@ -2001,7 +2223,11 @@
         "option": 1,
         "why": "非常生气 нь сөрөг сэтгэл. Контекстод тохирохгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-dapei-xingming",
+        "w-buquan-yuju"
+      ]
     },
     {
       "id": "q65",
@@ -2032,7 +2258,11 @@
         "option": 1,
         "why": "再有的 гэж хэлэхгүй. «还有的» л зөв."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-buquan-yuju",
+        "w-fuci"
+      ]
     },
     {
       "id": "q66",
@@ -2063,7 +2293,11 @@
         "option": 1,
         "why": "没联系 нь «холбоогүй». «不只……还……» гэсэн бүтцэд нийцэхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-jieci",
+        "w-buquan-yuju"
+      ]
     },
     {
       "id": "q67",
@@ -2094,7 +2328,11 @@
         "option": 1,
         "why": "优美的舞蹈 нь үгээрээ сайхан сонсогдоно. Гэвч шатартай хамааралгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-dingyu",
+        "w-buquan-yuju"
+      ]
     },
     {
       "id": "q68",
@@ -2125,7 +2363,11 @@
         "option": 1,
         "why": "书写材料 нь «цаас» гэдэгтэй холбогдоно. Гэвч бичгийн материал биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-dingyu",
+        "w-buquan-yuju"
+      ]
     },
     {
       "id": "q69",
@@ -2156,7 +2398,11 @@
         "option": 1,
         "why": "飞来飞去 нь шувуунд хамаарна. Загас усанд сэлнэ."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-buquan-yuju",
+        "w-dapei-xingming"
+      ]
     },
     {
       "id": "q70",
@@ -2187,7 +2433,11 @@
         "option": 1,
         "why": "相同样子 нь «адилхан». «特别» гэдэгтэй зөрчилдөнө."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-buquan-yuju",
+        "w-vocab-lishi"
+      ]
     },
     {
       "id": "q71",
@@ -2218,7 +2468,11 @@
         "option": 1,
         "why": "Өгүүлэлд аяллын газрын тухай үг байхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-yuedu-zhuzhi",
+        "w-tigan-yuedu"
+      ]
     },
     {
       "id": "q72",
@@ -2249,7 +2503,10 @@
         "option": 1,
         "why": "Өгүүлэлд «重要的东西不要放进行李箱» гэж бий."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-yuedu-xijie"
+      ]
     },
     {
       "id": "q73",
@@ -2280,7 +2537,11 @@
         "option": 3,
         "why": "丙-д «这样做» гэсэн шалтгаан байна. Эргэлтийн утга байхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-gl-zhuanzhe",
+        "w-jiezi-luoji"
+      ]
     },
     {
       "id": "q74",
@@ -2311,7 +2572,11 @@
         "option": 2,
         "why": "反而 нь «харин эсрэгээр». Энд эсрэг утга байхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-fuci",
+        "w-gl-dijin"
+      ]
     },
     {
       "id": "q75",
@@ -2342,7 +2607,10 @@
         "option": 1,
         "why": "Өгүүлэлд «цэвэр» гэж бичээгүй. Гол нь аюулгүй байдал."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-yuedu-liyou"
+      ]
     },
     {
       "id": "q76",
@@ -2373,7 +2641,10 @@
         "option": 1,
         "why": "Өгүүлэлд жолоочийн нэр байхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-yuedu-xijie"
+      ]
     },
     {
       "id": "q77",
@@ -2404,7 +2675,10 @@
         "option": 1,
         "why": "Ажлын газар гэх мэдээлэл өгүүлэлд байхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-yuedu-tuili"
+      ]
     },
     {
       "id": "q78",
@@ -2435,7 +2709,11 @@
         "option": 1,
         "why": "Өгүүлэлд электрон бүтээгдэхүүн гэж байхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-yuedu-zhuzhi",
+        "w-yuedu-xijie"
+      ]
     },
     {
       "id": "q79",
@@ -2466,7 +2744,10 @@
         "option": 1,
         "why": "Өгүүлэлд жуулчдын тухай бичээгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-yuedu-xijie"
+      ]
     },
     {
       "id": "q80",
@@ -2497,7 +2778,10 @@
         "option": 1,
         "why": "Спортын тэмцээн өгүүлэлд байхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "w-yuedu-xijie"
+      ]
     }
   ]
 }

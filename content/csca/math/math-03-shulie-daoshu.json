@@ -400,6 +400,9 @@
       "taught": [
         "a1",
         "a2"
+      ],
+      "concepts": [
+        "m-sn-an"
       ]
     },
     {
@@ -434,6 +437,9 @@
       },
       "taught": [
         "a3"
+      ],
+      "concepts": [
+        "m-seq-recur"
       ]
     },
     {
@@ -468,6 +474,9 @@
       },
       "taught": [
         "a4"
+      ],
+      "concepts": [
+        "m-arith-term"
       ]
     },
     {

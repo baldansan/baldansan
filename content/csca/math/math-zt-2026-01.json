@@ -48,7 +48,10 @@
         "option": 1,
         "why": "{12} нь олонлог. Олонлог A-д ∈ биш, {12} ⊆ A гэж бичнэ."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-set-element"
+      ]
     },
     {
       "id": "q02",
@@ -79,7 +82,11 @@
         "option": 1,
         "why": "{x | −1 < x < 1} нь огтлолцол A ∩ B. Нэгдэл биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-set-union",
+        "m-set-interval-ops"
+      ]
     },
     {
       "id": "q03",
@@ -110,7 +117,10 @@
         "option": 1,
         "why": "> 0 үед параболын гаднах хэсэг авна. Дотор нь авбал < 0 болно."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-ineq-quad-factor"
+      ]
     },
     {
       "id": "q04",
@@ -141,7 +151,10 @@
         "option": 1,
         "why": "3 + 50 × 4 = 203 нь (n − 1) биш n-ээр үржүүлсэн алдаа."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-arith-term"
+      ]
     },
     {
       "id": "q05",
@@ -173,7 +186,11 @@
         "option": 1,
         "why": "x ≠ 0 нөхцөлийг мартсан. Хуваарь 0 байж болохгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-domain-fraction",
+        "m-domain-sqrt"
+      ]
     },
     {
       "id": "q06",
@@ -204,7 +221,10 @@
         "option": 1,
         "why": "(−3, −4) нь эхийн хувьд тэгш хэмтэй цэг. Хоёр координатын тэмдгийг хоёуланг нь сольсон."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-point-symmetry"
+      ]
     },
     {
       "id": "q07",
@@ -235,7 +255,10 @@
         "option": 1,
         "why": "1/2 нь 30°-ийн синус. 60° дээр sin ба cos-ыг сольсон."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-special-angles"
+      ]
     },
     {
       "id": "q08",
@@ -266,7 +289,11 @@
         "option": 2,
         "why": "Тогтмол гишүүн −2 байгаа ч тэгш чанарыг эвдэхгүй. f(−x) = f(x) шалгана."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-even-odd",
+        "m-power-func"
+      ]
     },
     {
       "id": "q09",
@@ -297,7 +324,10 @@
         "option": 1,
         "why": "Тэмдгийг буруу шилжүүлсэн: −2-ыг нөгөө талд нэмэх ёстой."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-inverse-compute"
+      ]
     },
     {
       "id": "q10",
@@ -328,7 +358,10 @@
         "option": 1,
         "why": "(−2, 3) нь хоёр дахь мөч. Тэмдгүүд эсрэгээрээ."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-quadrant"
+      ]
     },
     {
       "id": "q11",
@@ -359,7 +392,11 @@
         "option": 1,
         "why": "x < 2 үед y = 2 − x буурна. Эргэх цэг x = 0 биш, x = 2."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-abs-value",
+        "m-monotone"
+      ]
     },
     {
       "id": "q12",
@@ -391,7 +428,10 @@
         "option": 1,
         "why": "x = −3/2 дээр хуваарь 0 болно, [ биш ( тавина."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-ineq-fraction"
+      ]
     },
     {
       "id": "q13",
@@ -422,7 +462,10 @@
         "option": 1,
         "why": "6 нь нийлбэр. Хоёрт хуваахаа мартсан."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-roots"
+      ]
     },
     {
       "id": "q14",
@@ -453,7 +496,10 @@
         "option": 2,
         "why": "−2/3 нь х, у-ийн зөрүүг сольсон. Налуу = босоо зөрүү / хэвтээ зөрүү."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-slope"
+      ]
     },
     {
       "id": "q15",
@@ -484,7 +530,11 @@
         "option": 1,
         "why": "√5/5 нь cos α. Эсрэг катетын оронд ойр катетыг авсан."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-trig-terminal",
+        "m-trig-def"
+      ]
     },
     {
       "id": "q16",
@@ -516,7 +566,10 @@
         "option": 1,
         "why": "Өсөж байгаа бүх дарааллыг арифметик гэж тоодог. Ялгавар тогтмол эсэхийг шалга."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-arith-def"
+      ]
     },
     {
       "id": "q17",
@@ -547,7 +600,10 @@
         "option": 1,
         "why": "50 нь язгуур авахаа мартсан хариу."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-distance"
+      ]
     },
     {
       "id": "q18",
@@ -578,7 +634,11 @@
         "option": 1,
         "why": "tan 135° = −1. Налууг +1 гэж авсан."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-incl-angle",
+        "m-line-point-slope"
+      ]
     },
     {
       "id": "q19",
@@ -609,7 +669,10 @@
         "option": 1,
         "why": "Төвийн x нь −3. (x + 3) нь x − (−3) гэсэн үг."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-circle-from-data"
+      ]
     },
     {
       "id": "q20",
@@ -640,7 +703,11 @@
         "option": 1,
         "why": "Хоёр дахь мөчид косинус сөрөг. Эерэг тэмдэг авсан."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-same-angle",
+        "m-angle-quadrant"
+      ]
     },
     {
       "id": "q21",
@@ -671,7 +738,10 @@
         "option": 3,
         "why": "a₁ ба d-г солисон. Ялгавар нь хоёр гишүүний зөрүүгээс гарна."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-arith-term"
+      ]
     },
     {
       "id": "q22",
@@ -702,7 +772,10 @@
         "option": 1,
         "why": "c = 0 үед ac² = bc². Тэнцэтгэл биш хатуу хэвээр үлдэхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-ineq-property"
+      ]
     },
     {
       "id": "q23",
@@ -733,7 +806,10 @@
         "option": 1,
         "why": "Хоёр мужийг андуурсан. (0, +∞) нь x-ийн муж, y нь бүх бодит тоо."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-log-func"
+      ]
     },
     {
       "id": "q24",
@@ -764,7 +840,10 @@
         "option": 1,
         "why": "12/25 нь 2-оор үржүүлэхээ мартсан хариу."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-double-angle"
+      ]
     },
     {
       "id": "q25",
@@ -795,7 +874,10 @@
         "option": 1,
         "why": "x, y-г сольсон. Эхлээд x-г ол, дараа нь y."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-line-intersect"
+      ]
     },
     {
       "id": "q26",
@@ -826,7 +908,11 @@
         "option": 1,
         "why": "16 нь a², a биш. Хагас тэнхлэг a = 4."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-hyperbola-focus",
+        "m-hyperbola-std"
+      ]
     },
     {
       "id": "q27",
@@ -857,7 +943,11 @@
         "option": 1,
         "why": "x⁻² нь буурах функц. 3.1 > 1.4 тул 3.1⁻² < 1.4⁻²."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-exp-compare",
+        "m-power-func"
+      ]
     },
     {
       "id": "q28",
@@ -888,7 +978,10 @@
         "option": 1,
         "why": "Төвийн тэмдгийг буруу авсан: (x − 4), (y + 1)."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-circle-std"
+      ]
     },
     {
       "id": "q29",
@@ -919,7 +1012,10 @@
         "option": 1,
         "why": "Хуваагч, хуваарь солигдсон: зөв нь log_a b = lg b / lg a."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-log-rules"
+      ]
     },
     {
       "id": "q30",
@@ -950,7 +1046,11 @@
         "option": 1,
         "why": "Синус сондгой, косинус тэгш. Хоёрыг андуурсан."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-cos-graph",
+        "m-even-odd"
+      ]
     },
     {
       "id": "q31",
@@ -981,7 +1081,11 @@
         "option": 1,
         "why": "3 нь зөвхөн абсцисс. Директрис хүртэлх зай x + 2 болно."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-parabola-std",
+        "m-parabola-directrix"
+      ]
     },
     {
       "id": "q32",
@@ -1013,7 +1117,10 @@
         "option": 3,
         "why": "a = 0 гэсэн шийдийг орхисон. a-д хуваахгүй, хүчин зүйлд задал."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-line-perp"
+      ]
     },
     {
       "id": "q33",
@@ -1044,7 +1151,10 @@
         "option": 1,
         "why": "5 нь зөвхөн x-ийн зөрүү. y-ийн зөрүүг мартсан."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-distance"
+      ]
     },
     {
       "id": "q34",
@@ -1075,7 +1185,11 @@
         "option": 1,
         "why": "cos α = +3/5 гэж авбал энэ хариу гарна. Хоёр дахь мөчид косинус сөрөг."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-sum-formula",
+        "m-same-angle"
+      ]
     },
     {
       "id": "q35",
@@ -1106,7 +1220,10 @@
         "option": 1,
         "why": "x²/x нь x ≠ 0 үед л y = x. Муж ялгаатай."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-same-function"
+      ]
     },
     {
       "id": "q36",
@@ -1137,7 +1254,10 @@
         "option": 1,
         "why": "α/2 хоёр дахь мөчид байгаа тул косинус сөрөг."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-half-angle-cos"
+      ]
     },
     {
       "id": "q37",
@@ -1168,7 +1288,10 @@
         "option": 2,
         "why": "2/3 нь cos(α/2). Синус ба косинусыг андуурсан."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-half-angle-sin"
+      ]
     },
     {
       "id": "q38",
@@ -1199,7 +1322,10 @@
         "option": 1,
         "why": "cos(π − α) = −cos α. Тэмдгийг мартсан."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-yindao-basic"
+      ]
     },
     {
       "id": "q39",
@@ -1230,7 +1356,11 @@
         "option": 1,
         "why": "π нь tan x-ийн үе. 2x байгаа тул үе хоёр дахин богино."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-trig-period",
+        "m-tan-func"
+      ]
     },
     {
       "id": "q40",
@@ -1261,7 +1391,10 @@
         "option": 1,
         "why": "(−1)ⁿ нь эхний гишүүнийг сөрөг болгоно. Эхнийх нь эерэг."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-seq-def"
+      ]
     },
     {
       "id": "q41",
@@ -1292,7 +1425,10 @@
         "option": 1,
         "why": "x + 2 = 0 гэж авсан. Логарифмын аргумент 1 байх ёстой."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-log-fixed"
+      ]
     },
     {
       "id": "q42",
@@ -1323,7 +1459,10 @@
         "option": 1,
         "why": "Зүүн тийш нээгдэх параболын директрис баруун талд байна."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-parabola-directrix"
+      ]
     },
     {
       "id": "q43",
@@ -1354,7 +1493,10 @@
         "option": 1,
         "why": "4 нь a. Нийлбэр 2a = 8."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-ellipse-def"
+      ]
     },
     {
       "id": "q44",
@@ -1385,7 +1527,11 @@
         "option": 2,
         "why": "AB ба BC харьцаа таардаггүй; AD = 7a + 6b нь AB-ийн үржвэр биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-vector-collinear",
+        "m-vector-ops"
+      ]
     },
     {
       "id": "q45",
@@ -1416,7 +1562,11 @@
         "option": 1,
         "why": "Налуу +3 нь l₁-тэй перпендикуляр биш. Урвуу тоо ба тэмдэг сольж −3 авна."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-line-perp",
+        "m-line-intersect"
+      ]
     },
     {
       "id": "q46",
@@ -1447,7 +1597,11 @@
         "option": 1,
         "why": "m = −(нийлбэр) = −2a. a = √3 үед m = −2√3, a = −√3 үед m = 2√3."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-complex-root",
+        "m-quad-eq"
+      ]
     },
     {
       "id": "q47",
@@ -1478,7 +1632,11 @@
         "option": 1,
         "why": "Энэ нь {aₙ}-ийн нийлбэр. Абсолют утга авсан {bₙ}-ийн q = 3."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-geo-sum",
+        "m-abs-value"
+      ]
     },
     {
       "id": "q48",
@@ -1509,7 +1667,10 @@
         "option": 1,
         "why": "27/100 нь «адил» үзэгдлийн магадлал. Асуулт «өөр» тул 1-ээс хасна."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "m-prob-classic"
+      ]
     }
   ]
 }

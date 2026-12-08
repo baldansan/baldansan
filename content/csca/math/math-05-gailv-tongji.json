@@ -417,6 +417,9 @@
         "a1",
         "a2",
         "a3"
+      ],
+      "concepts": [
+        "m-prob-classic"
       ]
     },
     {
@@ -452,6 +455,9 @@
       "taught": [
         "a1",
         "a4"
+      ],
+      "concepts": [
+        "m-prob-classic"
       ]
     },
     {

@@ -604,6 +604,9 @@
         "b4",
         "c2",
         "c4"
+      ],
+      "concepts": [
+        "m-ineq-fraction"
       ]
     },
     {
@@ -640,6 +643,9 @@
         "a3",
         "a4",
         "c3"
+      ],
+      "concepts": [
+        "m-ineq-property"
       ]
     },
     {
@@ -676,6 +682,10 @@
         "b4",
         "c2",
         "c5"
+      ],
+      "concepts": [
+        "m-log-ineq",
+        "m-log-def"
       ]
     },
     {
@@ -712,6 +722,9 @@
         "b4",
         "c1",
         "c2"
+      ],
+      "concepts": [
+        "m-ineq-quad-factor"
       ]
     }
   ]

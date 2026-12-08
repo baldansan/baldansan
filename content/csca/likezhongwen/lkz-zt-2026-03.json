@@ -48,7 +48,10 @@
         "option": 1,
         "why": "liàng нь нэр үгийн дуудлага. Энд үйл үг байна."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-d-liang-tiao"
+      ]
     },
     {
       "id": "q02",
@@ -79,7 +82,10 @@
         "option": 1,
         "why": "diào нь «шилжүүлэх, шалгах» утгатай үгэнд орно."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-d-liang-tiao"
+      ]
     },
     {
       "id": "q03",
@@ -110,7 +116,10 @@
         "option": 1,
         "why": "盛饭 нь chéng. Бусадтайгаа адил тул ялгаатай нэг биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-d-hang-zhong"
+      ]
     },
     {
       "id": "q04",
@@ -141,7 +150,10 @@
         "option": 1,
         "why": "数量 нь shù. Бусадтайгаа адил."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-d-hang-zhong"
+      ]
     },
     {
       "id": "q05",
@@ -172,7 +184,10 @@
         "option": 1,
         "why": "倒 мөн dǎo/dào гэж уншигдана. 推倒 нь «түлхэж унагах»."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-d-pinyin-pick"
+      ]
     },
     {
       "id": "q06",
@@ -203,7 +218,10 @@
         "option": 1,
         "why": "夜 (шөнө) ижил дуудлагатай боловч утга өөр."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-d-pinyin-pick"
+      ]
     },
     {
       "id": "q07",
@@ -234,7 +252,10 @@
         "option": 1,
         "why": "渡 нь ижил дуудлагатай боловч «гатлах» гэсэн утга."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-d-pinyin-pick"
+      ]
     },
     {
       "id": "q08",
@@ -265,7 +286,10 @@
         "option": 1,
         "why": "稿 нь «ноорог». 报告-ийн зөв үсэг биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-d-pinyin-pick"
+      ]
     },
     {
       "id": "q09",
@@ -296,7 +320,10 @@
         "option": 1,
         "why": "河 нь «氵» (ус) радикалтай, металл биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-radical-meaning"
+      ]
     },
     {
       "id": "q10",
@@ -327,7 +354,10 @@
         "option": 1,
         "why": "Энэ өгүүлбэр зөв. Асуулт «буруу»-г асууж байна."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-v-state"
+      ]
     },
     {
       "id": "q11",
@@ -358,7 +388,11 @@
         "option": 1,
         "why": "蒸发 нь шингэн ууршихыг хэлнэ. Гуурсыг халаах үйлдэл биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-v-experiment",
+        "l-v-instrument"
+      ]
     },
     {
       "id": "q12",
@@ -389,7 +423,10 @@
         "option": 1,
         "why": "记录 = тэмдэглэх. Жинлэх үйлдэл биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-v-instrument"
+      ]
     },
     {
       "id": "q13",
@@ -420,7 +457,10 @@
         "option": 1,
         "why": "蒸发 нь ус багасгах. Шингэлэхийн эсрэг."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-v-chem"
+      ]
     },
     {
       "id": "q14",
@@ -450,7 +490,10 @@
         "option": 1,
         "why": "加热 нь идэвхтэй халаах. Энд нар аажим ууршуулж байна."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-v-state"
+      ]
     },
     {
       "id": "q15",
@@ -480,7 +523,10 @@
         "option": 1,
         "why": "观察 = ажиглах. Бичих үйлдэл биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-v-experiment"
+      ]
     },
     {
       "id": "q16",
@@ -510,7 +556,10 @@
         "option": 1,
         "why": "Шил гөлгөр боловч «болгоомжтой бар» гэдгийн шалтгаан нь эвдрэх."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-v-materials"
+      ]
     },
     {
       "id": "q17",
@@ -540,7 +589,10 @@
         "option": 1,
         "why": "耐热 = халуунд тэсвэртэй. Цахилгаанаас хамгаалахтай холбоогүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-v-materials"
+      ]
     },
     {
       "id": "q18",
@@ -570,7 +622,10 @@
         "option": 1,
         "why": "易碎 нь зөв чанар боловч «галд тавьж болно» гэсэн утгатай нийцэхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-v-materials"
+      ]
     },
     {
       "id": "q19",
@@ -600,7 +655,10 @@
         "option": 1,
         "why": "光滑 = гөлгөр. Багажийн нарийвчлалыг заахгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-v-instrument"
+      ]
     },
     {
       "id": "q20",
@@ -626,7 +684,10 @@
       "explain": [
         "Агааржуулалт шаардах шалтгаан нь хортой байх. Тиймээс 有毒."
       ],
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-v-chem"
+      ]
     },
     {
       "id": "q21",
@@ -656,7 +717,10 @@
         "option": 1,
         "why": "误差 нь хэмжилтийн хазайлт. Урьдчилан дэвшүүлэх зүйл биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-v-experiment"
+      ]
     },
     {
       "id": "q22",
@@ -686,7 +750,10 @@
         "option": 1,
         "why": "对照 = харьцуулалт. Алгасаж болох зүйл биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-v-experiment"
+      ]
     },
     {
       "id": "q23",
@@ -716,7 +783,10 @@
         "option": 1,
         "why": "数据 нь хэмжсэн тоо. Багасгах зүйл нь алдаа."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-v-experiment"
+      ]
     },
     {
       "id": "q24",
@@ -746,7 +816,10 @@
         "option": 1,
         "why": "«假设组» гэж хэллэг байхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-v-experiment"
+      ]
     },
     {
       "id": "q25",
@@ -776,7 +849,10 @@
         "option": 1,
         "why": "数据 нь тоон утга. Өнгө өөрчлөгдөх нь үзэгдэл."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-v-experiment"
+      ]
     },
     {
       "id": "q26",
@@ -806,7 +882,11 @@
         "option": 1,
         "why": "简略 нь эсрэг утгатай."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-syn-pairs",
+        "l-syn-method"
+      ]
     },
     {
       "id": "q27",
@@ -836,7 +916,11 @@
         "option": 1,
         "why": "大意 нь эсрэг утгатай."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-syn-pairs",
+        "l-syn-method"
+      ]
     },
     {
       "id": "q28",
@@ -866,7 +950,11 @@
         "option": 1,
         "why": "易碎 нь эсрэг утгатай."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-syn-pairs",
+        "l-syn-method"
+      ]
     },
     {
       "id": "q29",
@@ -896,7 +984,11 @@
         "option": 1,
         "why": "偶尔 = хааяа. Тасралтгүй гэсэн утгатай нийцэхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-syn-pairs",
+        "l-syn-method"
+      ]
     },
     {
       "id": "q30",
@@ -926,7 +1018,11 @@
         "option": 1,
         "why": "可疑 нь эсрэг утгатай."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-syn-pairs",
+        "l-syn-method"
+      ]
     },
     {
       "id": "q31",
@@ -956,7 +1052,11 @@
         "option": 1,
         "why": "缓 нь 慢-тай ойролцоо. Эсрэг биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-ant-pairs",
+        "l-ant-method"
+      ]
     },
     {
       "id": "q32",
@@ -986,7 +1086,11 @@
         "option": 1,
         "why": "平整 нь гөлгөртэй ойролцоо. Эсрэг биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-ant-pairs",
+        "l-ant-method"
+      ]
     },
     {
       "id": "q33",
@@ -1016,7 +1120,11 @@
         "option": 1,
         "why": "冷 нь температурын утгатай ойролцоо. Эсрэг нь 高."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-ant-pairs",
+        "l-ant-method"
+      ]
     },
     {
       "id": "q34",
@@ -1046,7 +1154,11 @@
         "option": 3,
         "why": "判断 нь дүгнэх. Цаас нь хэмжих багаж."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-c-verb-obj",
+        "l-v-experiment"
+      ]
     },
     {
       "id": "q35",
@@ -1076,7 +1188,11 @@
         "option": 1,
         "why": "判断 нь нэг зүйлийг дүгнэх. Энд хоёр зүйл байна."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-c-verb-obj",
+        "l-v-experiment"
+      ]
     },
     {
       "id": "q36",
@@ -1106,7 +1222,11 @@
         "option": 1,
         "why": "总结 нь өнгөрснийг дүгнэх."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-c-verb-obj",
+        "l-v-experiment"
+      ]
     },
     {
       "id": "q37",
@@ -1136,7 +1256,11 @@
         "option": 1,
         "why": "预测 нь ирээдүйг таамаглах."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-c-verb-obj",
+        "l-v-experiment"
+      ]
     },
     {
       "id": "q38",
@@ -1166,7 +1290,11 @@
         "option": 1,
         "why": "测定 нь тоон хэмжилт хийх."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-c-verb-obj",
+        "l-v-experiment"
+      ]
     },
     {
       "id": "q39",
@@ -1192,7 +1320,10 @@
       "explain": [
         "Зам хуваах хугацаа = хурд."
       ],
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-v-quantity"
+      ]
     },
     {
       "id": "q40",
@@ -1222,7 +1353,10 @@
         "option": 1,
         "why": "面积-ийн нэгж нь тэгш дөрвөлжин см."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-v-quantity"
+      ]
     },
     {
       "id": "q41",
@@ -1248,7 +1382,10 @@
       "explain": [
         "Ампер нь гүйдлийн нэгж."
       ],
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-v-quantity"
+      ]
     },
     {
       "id": "q42",
@@ -1274,7 +1411,10 @@
       "explain": [
         "Дэлхий татах хүч нь 重力."
       ],
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-v-quantity"
+      ]
     },
     {
       "id": "q43",
@@ -1304,7 +1444,10 @@
         "option": 1,
         "why": "体积 хийхэд өндөр бас хэрэгтэй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-v-quantity"
+      ]
     },
     {
       "id": "q44",
@@ -1334,7 +1477,11 @@
         "option": 1,
         "why": "实施 нь бэлэн төлөвлөгөөг биелүүлэх."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-c-verb-obj",
+        "l-v-experiment"
+      ]
     },
     {
       "id": "q45",
@@ -1364,7 +1511,11 @@
         "option": 1,
         "why": "探究 нь шинээр судлах."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-c-verb-obj",
+        "l-v-experiment"
+      ]
     },
     {
       "id": "q46",
@@ -1394,7 +1545,11 @@
         "option": 1,
         "why": "创造 = шинээр бүтээх. Нийтлэлийн үйлдэл биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-c-verb-obj",
+        "l-v-experiment"
+      ]
     },
     {
       "id": "q47",
@@ -1424,7 +1579,11 @@
         "option": 1,
         "why": "改变 нь байгаа зүйлийг өөрчлөх."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-c-verb-obj",
+        "l-v-experiment"
+      ]
     },
     {
       "id": "q48",
@@ -1454,7 +1613,11 @@
         "option": 1,
         "why": "创造 нь шинээр үүсгэх. Хурд бол байгаа зүйл."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-c-verb-obj",
+        "l-v-experiment"
+      ]
     },
     {
       "id": "q49",
@@ -1485,7 +1648,10 @@
         "option": 1,
         "why": "透 нь «ойлгох» утгатай үгэнд орно, 记透 гэж хэлэхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-j-complement"
+      ]
     },
     {
       "id": "q50",
@@ -1515,7 +1681,10 @@
         "option": 1,
         "why": "才 нь «дөнгөж, хожуу» гэсэн утгатай, «是…的»-д орохгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-j-shide-cai"
+      ]
     },
     {
       "id": "q51",
@@ -1545,7 +1714,10 @@
         "option": 2,
         "why": "就 нь «хурдан» гэсэн утгатай. Энд эсрэг."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-j-shide-cai"
+      ]
     },
     {
       "id": "q52",
@@ -1575,7 +1747,10 @@
         "option": 3,
         "why": "和 нь «болон». «对…感兴趣»-д орохгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-j-duilai"
+      ]
     },
     {
       "id": "q53",
@@ -1605,7 +1780,10 @@
         "option": 1,
         "why": "很大 нь «比»-тэй хамт хэрэглэгдэхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-j-bi-zhan"
+      ]
     },
     {
       "id": "q54",
@@ -1635,7 +1813,11 @@
         "option": 1,
         "why": "Subject өөр үед «学生不但» гэж хэлэхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-j-budan",
+        "l-o-lihe"
+      ]
     },
     {
       "id": "q55",
@@ -1665,7 +1847,10 @@
         "option": 2,
         "why": "«喝水杯» нь «аяга уух» гэсэн утгатай болно."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-c-verb-obj"
+      ]
     },
     {
       "id": "q56",
@@ -1696,7 +1881,10 @@
         "option": 2,
         "why": "Тодотголын дараалал алдаатай: «年轻» нь үйлдлийн дундуур орсон."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-o-modifier"
+      ]
     },
     {
       "id": "q57",
@@ -1727,7 +1915,10 @@
         "option": 1,
         "why": "«下去» нь обьектын дараа орохгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-o-ba"
+      ]
     },
     {
       "id": "q58",
@@ -1757,7 +1948,10 @@
         "option": 1,
         "why": "赢得尊重 нь «向她»-тай хэрэглэгдэхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-c-verb-obj"
+      ]
     },
     {
       "id": "q59",
@@ -1787,7 +1981,10 @@
         "option": 1,
         "why": "相当精彩 нь тодотгол. Үйл үг биш."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-c-verb-obj"
+      ]
     },
     {
       "id": "q60",
@@ -1817,7 +2014,10 @@
         "option": 2,
         "why": "Өгүүлбэрийн эерэг өнгө аястай зөрчилдөнө."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-c-verb-obj"
+      ]
     },
     {
       "id": "q61",
@@ -1847,7 +2047,10 @@
         "option": 1,
         "why": "Сэдэвтэй нийцэхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-c-verb-obj"
+      ]
     },
     {
       "id": "q62",
@@ -1877,7 +2080,10 @@
         "option": 1,
         "why": "Сэдэв нь «理科». Утга нийцэхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-c-noun-adj"
+      ]
     },
     {
       "id": "q63",
@@ -1907,7 +2113,10 @@
         "option": 1,
         "why": "Яарсан нөхцөлтэй таарахгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-j-aabb"
+      ]
     },
     {
       "id": "q64",
@@ -1937,7 +2146,10 @@
         "option": 1,
         "why": "开心 нь энэ мэт гүн сэтгэгдлийг илэрхийлэхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-c-verb-obj"
+      ]
     },
     {
       "id": "q65",
@@ -1997,7 +2209,11 @@
         "option": 1,
         "why": "Өгүүлбэрийн эхнийх нь «不是无关» тул «没关系» давтагдана."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-j-buer",
+        "l-c-verb-obj"
+      ]
     },
     {
       "id": "q67",
@@ -2027,7 +2243,11 @@
         "option": 2,
         "why": "Утгад нийцэхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-c-noun-adj",
+        "l-v-instrument"
+      ]
     },
     {
       "id": "q68",
@@ -2057,7 +2277,11 @@
         "option": 2,
         "why": "文字系统 нь бичгийн систем."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-c-noun-adj",
+        "l-v-instrument"
+      ]
     },
     {
       "id": "q69",
@@ -2087,7 +2311,10 @@
         "option": 3,
         "why": "Микроскопын өмнө гүйхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-j-aabb"
+      ]
     },
     {
       "id": "q70",
@@ -2117,7 +2344,10 @@
         "option": 2,
         "why": "«自己特别的» гэдэгтэй «相同» зөрчилдөнө."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-c-noun-adj"
+      ]
     },
     {
       "id": "q71",
@@ -2147,7 +2377,10 @@
         "option": 3,
         "why": "Эхэд төрөл байхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-r-main"
+      ]
     },
     {
       "id": "q72",
@@ -2177,7 +2410,10 @@
         "option": 1,
         "why": "托盘上 нь шууд тавих. Эхэд хориглосон."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-r-detail"
+      ]
     },
     {
       "id": "q73",
@@ -2207,7 +2443,11 @@
         "option": 3,
         "why": "丙 бас багажийн тухай. Харин «但» нь 丁 дээр байна."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-r-position",
+        "l-j-yidan"
+      ]
     },
     {
       "id": "q74",
@@ -2237,7 +2477,11 @@
         "option": 3,
         "why": "甚至 нь «бүр» гэсэн өсөх утга. Энд онцлох хэрэгтэй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-r-position",
+        "l-j-yidan"
+      ]
     },
     {
       "id": "q75",
@@ -2267,7 +2511,10 @@
         "option": 2,
         "why": "Хугацаа хэмнэх тухай эхэд байхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-r-reason"
+      ]
     },
     {
       "id": "q76",
@@ -2297,7 +2544,10 @@
         "option": 1,
         "why": "毫克 нь масс. mL нь эзлэхүүн."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-r-detail"
+      ]
     },
     {
       "id": "q77",
@@ -2323,7 +2573,10 @@
       "explain": [
         "Эхэд: «就能知道它的量程»."
       ],
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-r-detail"
+      ]
     },
     {
       "id": "q78",
@@ -2353,7 +2606,10 @@
         "option": 3,
         "why": "Эхэд байхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-r-main"
+      ]
     },
     {
       "id": "q79",
@@ -2383,7 +2639,10 @@
         "option": 2,
         "why": "Ном зарах тухай эхэд байхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-r-detail"
+      ]
     },
     {
       "id": "q80",
@@ -2413,7 +2672,10 @@
         "option": 1,
         "why": "Эхэд байхгүй."
       },
-      "taught": []
+      "taught": [],
+      "concepts": [
+        "l-r-detail"
+      ]
     }
   ]
 }

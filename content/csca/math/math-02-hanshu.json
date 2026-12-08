@@ -509,6 +509,9 @@
       "taught": [
         "a1",
         "a2"
+      ],
+      "concepts": [
+        "m-inverse-compute"
       ]
     },
     {
@@ -544,6 +547,10 @@
       "taught": [
         "a2",
         "b3"
+      ],
+      "concepts": [
+        "m-tan-func",
+        "m-domain-abstract"
       ]
     },
     {
@@ -578,6 +585,9 @@
       },
       "taught": [
         "a3"
+      ],
+      "concepts": [
+        "m-domain-abstract"
       ]
     },
     {
@@ -613,6 +623,10 @@
       "taught": [
         "b1",
         "b2"
+      ],
+      "concepts": [
+        "m-exp-compare",
+        "m-power-func"
       ]
     },
     {
@@ -647,6 +661,9 @@
       },
       "taught": [
         "c1"
+      ],
+      "concepts": [
+        "m-double-angle"
       ]
     },
     {
@@ -682,6 +699,9 @@
       "taught": [
         "c1",
         "c2"
+      ],
+      "concepts": [
+        "m-half-angle-sin"
       ]
     }
   ]

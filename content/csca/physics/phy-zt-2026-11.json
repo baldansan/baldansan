@@ -48,7 +48,10 @@
       "trap": {
         "option": 1,
         "why": "Шилжилт вектор ч хурд (速率) ба ажил нь скаляр. Бүгд вектор биш."
-      }
+      },
+      "concepts": [
+        "p-scalar-vector"
+      ]
     },
     {
       "id": "q02",
@@ -79,7 +82,10 @@
       "trap": {
         "option": 2,
         "why": "Ампер нь гүйдлийн нэгж. Цэнэгийн нэгж нь кулон."
-      }
+      },
+      "concepts": [
+        "p-si-units"
+      ]
     },
     {
       "id": "q03",
@@ -110,7 +116,10 @@
       "trap": {
         "option": 1,
         "why": "Ажлын «хэмжээ» нь ажил W. Чадал нь түүний хурд."
-      }
+      },
+      "concepts": [
+        "p-power"
+      ]
     },
     {
       "id": "q04",
@@ -141,7 +150,10 @@
       "trap": {
         "option": 1,
         "why": "5 Н нь 500 г масстай биед тохирно. Өндөг тийм хүнд биш."
-      }
+      },
+      "concepts": [
+        "p-gravity"
+      ]
     },
     {
       "id": "q05",
@@ -172,7 +184,10 @@
       "trap": {
         "option": 1,
         "why": "Хоёр үзүүрийн хүчийг нэмж 16 Н гэж болохгүй."
-      }
+      },
+      "concepts": [
+        "p-hooke"
+      ]
     },
     {
       "id": "q06",
@@ -202,7 +217,10 @@
       "trap": {
         "option": 1,
         "why": "17 Н нь хоёр хүч нэг чиглэлтэй үеийн нийлбэр."
-      }
+      },
+      "concepts": [
+        "p-force-composition"
+      ]
     },
     {
       "id": "q07",
@@ -233,7 +251,11 @@
       "trap": {
         "option": 1,
         "why": "40 Н нь үрэлт биш, тулгуурын хүч."
-      }
+      },
+      "concepts": [
+        "p-kinetic-friction",
+        "p-static-friction"
+      ]
     },
     {
       "id": "q08",
@@ -265,7 +287,11 @@
         "option": 1,
         "why": "Хөдөлгөөний чиглэлд «өгсөх хүч» нэмж 4 гэж тоолдог алдаа."
       },
-      "figure": "<svg viewBox=\"0 0 320 160\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"40,140 280,140 280,40\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><g transform=\"rotate(-22 160 92)\"><rect x=\"140\" y=\"62\" width=\"44\" height=\"28\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/></g><text x=\"285\" y=\"150\" font-size=\"12\">v</text></svg>"
+      "figure": "<svg viewBox=\"0 0 320 160\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"40,140 280,140 280,40\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><g transform=\"rotate(-22 160 92)\"><rect x=\"140\" y=\"62\" width=\"44\" height=\"28\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/></g><text x=\"285\" y=\"150\" font-size=\"12\">v</text></svg>",
+      "concepts": [
+        "p-equilibrium",
+        "p-incline-motion"
+      ]
     },
     {
       "id": "q09",
@@ -297,7 +323,10 @@
         "option": 1,
         "why": "3π/2 м нь нумын урт буюу зам, шилжилт биш."
       },
-      "figure": "<svg viewBox=\"0 0 320 160\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M60 20 A120 120 0 0 0 180 140\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"60\" y1=\"20\" x2=\"60\" y2=\"140\" stroke=\"#333\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"60\" y1=\"140\" x2=\"180\" y2=\"140\" stroke=\"#333\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><circle cx=\"60\" cy=\"20\" r=\"5\" fill=\"#333\"/><text x=\"68\" y=\"132\" font-size=\"12\">R</text></svg>"
+      "figure": "<svg viewBox=\"0 0 320 160\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M60 20 A120 120 0 0 0 180 140\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"60\" y1=\"20\" x2=\"60\" y2=\"140\" stroke=\"#333\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"60\" y1=\"140\" x2=\"180\" y2=\"140\" stroke=\"#333\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><circle cx=\"60\" cy=\"20\" r=\"5\" fill=\"#333\"/><text x=\"68\" y=\"132\" font-size=\"12\">R</text></svg>",
+      "concepts": [
+        "p-displacement"
+      ]
     },
     {
       "id": "q10",
@@ -328,7 +357,10 @@
       "trap": {
         "option": 2,
         "why": "«Хэмжээ нь тогтмол» нь дутуу. Чиглэл ч тогтмол байх ёстой."
-      }
+      },
+      "concepts": [
+        "p-acceleration"
+      ]
     },
     {
       "id": "q11",
@@ -358,7 +390,10 @@
       "trap": {
         "option": 1,
         "why": "4 ц нь v/s гэж урвуугаар хуваасан үр дүн."
-      }
+      },
+      "concepts": [
+        "p-speed-velocity"
+      ]
     },
     {
       "id": "q12",
@@ -389,7 +424,10 @@
       "trap": {
         "option": 2,
         "why": "70 м/с нь хоёр хурдыг нэмсэн, хоёр хуваалгүй орхисон алдаа."
-      }
+      },
+      "concepts": [
+        "p-average-velocity"
+      ]
     },
     {
       "id": "q13",
@@ -419,7 +457,10 @@
       "trap": {
         "option": 1,
         "why": "48 м нь x=at² гэж ½-ийг орхисон алдаа."
-      }
+      },
+      "concepts": [
+        "p-x-at"
+      ]
     },
     {
       "id": "q14",
@@ -450,7 +491,10 @@
       "trap": {
         "option": 1,
         "why": "45 м нь унасан зам. Асуулт нь газраас өндөр."
-      }
+      },
+      "concepts": [
+        "p-free-fall"
+      ]
     },
     {
       "id": "q15",
@@ -481,7 +525,10 @@
       "trap": {
         "option": 1,
         "why": "B нь хоёр илэрхийллийг солисон: v=ωR зөрчигдөнө."
-      }
+      },
+      "concepts": [
+        "p-circular-basic"
+      ]
     },
     {
       "id": "q16",
@@ -512,7 +559,11 @@
       "trap": {
         "option": 1,
         "why": "2.6 м/с² нь хоёр хүч нэг чиглэлтэй үеийн (хамгийн их) хурдатгал."
-      }
+      },
+      "concepts": [
+        "p-force-range",
+        "p-newton2"
+      ]
     },
     {
       "id": "q17",
@@ -542,7 +593,10 @@
       "trap": {
         "option": 1,
         "why": "36 нь v×R гэж үржүүлсэн алдаа."
-      }
+      },
+      "concepts": [
+        "p-circular-basic"
+      ]
     },
     {
       "id": "q18",
@@ -573,7 +627,10 @@
       "trap": {
         "option": 1,
         "why": "240 Ж нь mgs гэж массыг ашигласан алдаа."
-      }
+      },
+      "concepts": [
+        "p-work-basic"
+      ]
     },
     {
       "id": "q19",
@@ -604,7 +661,10 @@
       "trap": {
         "option": 1,
         "why": "4 м/с² нь үрэлтийг тооцоогүй үр дүн (20÷5)."
-      }
+      },
+      "concepts": [
+        "p-newton2-friction"
+      ]
     },
     {
       "id": "q20",
@@ -635,7 +695,10 @@
       "trap": {
         "option": 1,
         "why": "2√2 м нь шилжилт, зам биш."
-      }
+      },
+      "concepts": [
+        "p-circular-basic"
+      ]
     },
     {
       "id": "q21",
@@ -665,7 +728,10 @@
       "trap": {
         "option": 1,
         "why": "7.5 нь ½mv гэж андуурсан үр дүн."
-      }
+      },
+      "concepts": [
+        "p-momentum"
+      ]
     },
     {
       "id": "q22",
@@ -696,7 +762,11 @@
       "trap": {
         "option": 1,
         "why": "150 Ж нь зөвхөн татах хүчний ажил."
-      }
+      },
+      "concepts": [
+        "p-net-work",
+        "p-kinetic-friction"
+      ]
     },
     {
       "id": "q23",
@@ -727,7 +797,10 @@
       "trap": {
         "option": 1,
         "why": "20 Ж нь зөвхөн дээд цэг хүртэлх өсөлт."
-      }
+      },
+      "concepts": [
+        "p-gravity-pe"
+      ]
     },
     {
       "id": "q24",
@@ -758,7 +831,11 @@
       "trap": {
         "option": 1,
         "why": "Шилжилт нь байрлалаар тодорхойлогдох тул ижил."
-      }
+      },
+      "concepts": [
+        "p-shm-basic",
+        "p-scalar-vector"
+      ]
     },
     {
       "id": "q25",
@@ -788,7 +865,10 @@
       "trap": {
         "option": 1,
         "why": "12.5 нь f/λ гэж хуваасан алдаа."
-      }
+      },
+      "concepts": [
+        "p-wave"
+      ]
     },
     {
       "id": "q26",
@@ -818,7 +898,11 @@
       "trap": {
         "option": 2,
         "why": "36 кг нь хүндийн хүчний тоог масс гэж андуурсан."
-      }
+      },
+      "concepts": [
+        "p-gravity",
+        "p-mass-weight"
+      ]
     },
     {
       "id": "q27",
@@ -849,7 +933,10 @@
       "trap": {
         "option": 2,
         "why": "Нийт цэнэг 0 хэвээр, торго цэнэгтэй болно."
-      }
+      },
+      "concepts": [
+        "p-charge"
+      ]
     },
     {
       "id": "q28",
@@ -880,7 +967,10 @@
       "trap": {
         "option": 1,
         "why": "F/4 нь зөвхөн зайн нөлөөг тооцоод цэнэгийн нөлөөг орхисон."
-      }
+      },
+      "concepts": [
+        "p-coulomb"
+      ]
     },
     {
       "id": "q29",
@@ -911,7 +1001,11 @@
       "trap": {
         "option": 1,
         "why": "−6q нь цэнэг хуваагдахгүй гэж андуурсан."
-      }
+      },
+      "concepts": [
+        "p-coulomb-contact",
+        "p-charge"
+      ]
     },
     {
       "id": "q30",
@@ -942,7 +1036,10 @@
       "trap": {
         "option": 1,
         "why": "0.03²=9×10⁻⁴ (10⁻³ биш). Зэргийн алдаа 10 дахин зөрүү өгнө."
-      }
+      },
+      "concepts": [
+        "p-point-field"
+      ]
     },
     {
       "id": "q31",
@@ -973,7 +1070,10 @@
       "trap": {
         "option": 1,
         "why": "Зэргийн нийлбэр −9+3=−6 байхад 1.5×10⁻⁴ гэж алдсан."
-      }
+      },
+      "concepts": [
+        "p-potential-energy"
+      ]
     },
     {
       "id": "q32",
@@ -1003,7 +1103,10 @@
       "trap": {
         "option": 1,
         "why": "64 Вт нь U²-г эсэргүүцэлд хуваалгүй орхисон."
-      }
+      },
+      "concepts": [
+        "p-electric-power"
+      ]
     },
     {
       "id": "q33",
@@ -1034,7 +1137,10 @@
       "trap": {
         "option": 1,
         "why": "1∶3 нь эсэргүүцлийн харьцаа, гүйдлийнх биш."
-      }
+      },
+      "concepts": [
+        "p-parallel-current"
+      ]
     },
     {
       "id": "q34",
@@ -1065,7 +1171,10 @@
       "trap": {
         "option": 2,
         "why": "BI/F нь урвуу. Хэмжээсээр шалгавал буруу."
-      }
+      },
+      "concepts": [
+        "p-ampere-force"
+      ]
     },
     {
       "id": "q35",
@@ -1095,7 +1204,10 @@
       "trap": {
         "option": 3,
         "why": "0.075 нь B/S гэж хуваасан алдаа."
-      }
+      },
+      "concepts": [
+        "p-magnetic-flux"
+      ]
     },
     {
       "id": "q36",
@@ -1126,7 +1238,10 @@
       "trap": {
         "option": 1,
         "why": "400 Вт нь нийт чадал UI, дулааных биш."
-      }
+      },
+      "concepts": [
+        "p-electric-power"
+      ]
     },
     {
       "id": "q37",
@@ -1157,7 +1272,10 @@
       "trap": {
         "option": 1,
         "why": "p₀=(3/4)p гэдэг нь p ба p₀-ийг сольсон."
-      }
+      },
+      "concepts": [
+        "p-gas-state"
+      ]
     },
     {
       "id": "q38",
@@ -1188,7 +1306,11 @@
       "trap": {
         "option": 1,
         "why": "90°-ийг тусах өнцөг гэж авбал n=2 гарна. Өнцгийг нормалаас хэмжинэ."
-      }
+      },
+      "concepts": [
+        "p-refraction",
+        "p-reflection"
+      ]
     },
     {
       "id": "q39",
@@ -1220,7 +1342,11 @@
         "option": 1,
         "why": "60 Н=μN нь зөвхөн дээд хязгаар. Бодит үрэлт түүнд хүрээгүй."
       },
-      "figure": "<svg viewBox=\"0 0 320 160\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"200\" y=\"10\" width=\"14\" height=\"140\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><rect x=\"156\" y=\"60\" width=\"44\" height=\"40\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"80\" y1=\"80\" x2=\"152\" y2=\"80\" stroke=\"#333\" stroke-width=\"2\"/><polygon points=\"156,80 144,74 144,86\" fill=\"#333\"/><text x=\"84\" y=\"70\" font-size=\"12\">F</text></svg>"
+      "figure": "<svg viewBox=\"0 0 320 160\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"200\" y=\"10\" width=\"14\" height=\"140\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><rect x=\"156\" y=\"60\" width=\"44\" height=\"40\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"80\" y1=\"80\" x2=\"152\" y2=\"80\" stroke=\"#333\" stroke-width=\"2\"/><polygon points=\"156,80 144,74 144,86\" fill=\"#333\"/><text x=\"84\" y=\"70\" font-size=\"12\">F</text></svg>",
+      "concepts": [
+        "p-static-friction",
+        "p-equilibrium"
+      ]
     },
     {
       "id": "q40",
@@ -1251,7 +1377,11 @@
       "trap": {
         "option": 1,
         "why": "9 Ж нь мөргөлдөхийн өмнөх нийт энерги, алдагдал биш."
-      }
+      },
+      "concepts": [
+        "p-collision-energy",
+        "p-momentum-cons"
+      ]
     },
     {
       "id": "q41",
@@ -1282,7 +1412,10 @@
       "trap": {
         "option": 2,
         "why": "kq/r² нь туршилтын цэнэгийн өөрийн орон, A-гийнх биш."
-      }
+      },
+      "concepts": [
+        "p-efield"
+      ]
     },
     {
       "id": "q42",
@@ -1313,7 +1446,10 @@
       "trap": {
         "option": 1,
         "why": "−300 В нь q-гийн сөрөг тэмдгийг орхисон үр дүн."
-      }
+      },
+      "concepts": [
+        "p-potential-diff"
+      ]
     },
     {
       "id": "q43",
@@ -1344,7 +1480,11 @@
       "trap": {
         "option": 1,
         "why": "1/8 нь зайн өөрчлөлтийг тооцоогүй."
-      }
+      },
+      "concepts": [
+        "p-coulomb-contact",
+        "p-coulomb"
+      ]
     },
     {
       "id": "q44",
@@ -1375,7 +1515,11 @@
       "trap": {
         "option": 1,
         "why": "v²/(2g) нь B дэх хурдыг v гэж андуурсан."
-      }
+      },
+      "concepts": [
+        "p-charged-particle",
+        "p-projectile"
+      ]
     },
     {
       "id": "q45",
@@ -1407,7 +1551,11 @@
         "option": 1,
         "why": "Граммыг килограмм болгоогүй бол 10³ дахин буруу гарна."
       },
-      "figure": "<svg viewBox=\"0 0 320 160\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"80\" y1=\"14\" x2=\"200\" y2=\"14\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"140\" y1=\"14\" x2=\"190\" y2=\"104\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"190\" cy=\"108\" r=\"8\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"40\" y1=\"130\" x2=\"120\" y2=\"130\" stroke=\"#333\" stroke-width=\"2\"/><polygon points=\"124,130 112,124 112,136\" fill=\"#333\"/><text x=\"30\" y=\"124\" font-size=\"12\">E</text></svg>"
+      "figure": "<svg viewBox=\"0 0 320 160\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"80\" y1=\"14\" x2=\"200\" y2=\"14\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"140\" y1=\"14\" x2=\"190\" y2=\"104\" stroke=\"#333\" stroke-width=\"2\"/><circle cx=\"190\" cy=\"108\" r=\"8\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><line x1=\"40\" y1=\"130\" x2=\"120\" y2=\"130\" stroke=\"#333\" stroke-width=\"2\"/><polygon points=\"124,130 112,124 112,136\" fill=\"#333\"/><text x=\"30\" y=\"124\" font-size=\"12\">E</text></svg>",
+      "concepts": [
+        "p-coulomb-vector",
+        "p-efield"
+      ]
     },
     {
       "id": "q46",
@@ -1438,7 +1586,11 @@
       "trap": {
         "option": 1,
         "why": "12 м/с нь эсэргүүцэлгүй үеийн хариу. Эсэргүүцэл хурдыг багасгана."
-      }
+      },
+      "concepts": [
+        "p-newton2-friction",
+        "p-v2-ax"
+      ]
     },
     {
       "id": "q47",
@@ -1469,7 +1621,11 @@
       "trap": {
         "option": 1,
         "why": "Зай хувьсах ч хүч хоёр бөмбөлөгт үргэлж тэнцүү, харьцаа тогтмол."
-      }
+      },
+      "concepts": [
+        "p-newton2",
+        "p-momentum-cons"
+      ]
     },
     {
       "id": "q48",
@@ -1500,7 +1656,11 @@
       "trap": {
         "option": 1,
         "why": "Язгуурыг орхисон: r² -ийг r гэж андуурсан."
-      }
+      },
+      "concepts": [
+        "p-coulomb-vector",
+        "p-equilibrium"
+      ]
     }
   ]
 }

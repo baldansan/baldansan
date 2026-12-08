@@ -493,6 +493,9 @@
       },
       "taught": [
         "b3"
+      ],
+      "concepts": [
+        "p-hooke"
       ]
     },
     {
@@ -528,6 +531,10 @@
       "taught": [
         "b1",
         "b2"
+      ],
+      "concepts": [
+        "p-static-friction",
+        "p-equilibrium"
       ]
     },
     {
@@ -562,6 +569,9 @@
       },
       "taught": [
         "b1"
+      ],
+      "concepts": [
+        "p-force-range"
       ]
     },
     {
@@ -597,6 +607,9 @@
       "taught": [
         "a1",
         "a2"
+      ],
+      "concepts": [
+        "p-free-fall"
       ]
     },
     {
@@ -631,6 +644,9 @@
       },
       "taught": [
         "a2"
+      ],
+      "concepts": [
+        "p-x-at"
       ]
     },
     {
@@ -666,6 +682,9 @@
       "taught": [
         "a2",
         "a3"
+      ],
+      "concepts": [
+        "p-vt-graph"
       ]
     }
   ]

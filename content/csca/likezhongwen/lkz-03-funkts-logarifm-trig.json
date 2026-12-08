@@ -520,6 +520,10 @@
       "taught": [
         "a1",
         "a2"
+      ],
+      "concepts": [
+        "l-read-func",
+        "l-read-sets"
       ]
     },
     {
@@ -553,6 +557,9 @@
       "taught": [
         "b1",
         "b2"
+      ],
+      "concepts": [
+        "l-read-func"
       ]
     },
     {
@@ -586,6 +593,9 @@
       "taught": [
         "c1",
         "c2"
+      ],
+      "concepts": [
+        "l-read-func"
       ]
     },
     {
@@ -618,6 +628,9 @@
       },
       "taught": [
         "b1"
+      ],
+      "concepts": [
+        "l-read-func"
       ]
     },
     {
@@ -652,6 +665,9 @@
       "taught": [
         "a2",
         "a3"
+      ],
+      "concepts": [
+        "l-read-func"
       ]
     }
   ]
