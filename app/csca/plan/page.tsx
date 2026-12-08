@@ -92,6 +92,18 @@ export default async function CscaPlanPage({ searchParams }: { searchParams: Pro
           ))}
         </div>
 
+        <div className="csca-card is-static">
+          <p className="csca-card-t">Өдөр бүр эхлээд: ойлголтын газрын зураг</p>
+          <p className="csca-card-s">Хичээлийн өмнө 2–3 ойлголт сур (5–8 мин тус бүр). Газрын зураг дээрх «Дараагийн алхам» чамд юу сурахыг хэлнэ.</p>
+          <div className="csca-row">
+            {preset.subjects.map((x) => (
+              <Link key={x} href={`/csca/${x}/map`} className="csca-chip">
+                {titleOf(x)}
+              </Link>
+            ))}
+          </div>
+        </div>
+
         {days.map((d, k) => {
           const isToday = k === 0;
           return (
