@@ -4821,23 +4821,6 @@
      "mn": "атомын нийт тоо",
      "en": "total number of atoms"
     }
-   ],
-   "zh_say": [
-    {
-     "zh": "单位物质的量的物质所具有的质量叫做摩尔质量。",
-     "py": "dānwèi wùzhì de liàng de wùzhì suǒ jùyǒu de zhìliàng jiàozuò mó'ěr zhìliàng",
-     "mn": "Нэгж бодисын хэмжээ (1 моль) бодисын массыг молийн масс гэнэ."
-    },
-    {
-     "zh": "摩尔质量的单位是 g/mol。",
-     "py": "mó'ěr zhìliàng de dānwèi shì g/mol",
-     "mn": "Молийн массын нэгж нь г/моль."
-    },
-    {
-     "zh": "求 0.5 mol 水的质量。",
-     "py": "qiú 0.5 mol shuǐ de zhìliàng",
-     "mn": "0.5 моль усны массыг ол."
-    }
    ]
   },
   {

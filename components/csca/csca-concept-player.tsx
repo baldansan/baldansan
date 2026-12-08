@@ -170,6 +170,17 @@ export function CscaConceptPlayer({
         ) : null}
         <p className="csca-stage-t">1 · Яагаад сурдаг вэ</p>
         <Say pose="think" lines={concept.why} />
+        {concept.story ? (
+          <div className="csca-story">
+            <p className="csca-story-k">Түүх</p>
+            <p className="csca-story-t">{concept.story.title}</p>
+            {concept.story.lines.map((l) => (
+              <p key={l} className="csca-story-l">
+                {l}
+              </p>
+            ))}
+          </div>
+        ) : null}
         <button type="button" className="csca-cta" onClick={() => setStage("idea")}>
           Санаа нь →
         </button>
@@ -182,6 +193,12 @@ export function CscaConceptPlayer({
       <div className="csca-wrap">
         {header}
         <p className="csca-stage-t">2 · Санаа</p>
+        {concept.picture ? (
+          <figure className="csca-pic">
+            <div dangerouslySetInnerHTML={{ __html: concept.picture.svg }} />
+            <figcaption>{concept.picture.caption}</figcaption>
+          </figure>
+        ) : null}
         {concept.idea.visual ? (
           concept.idea.visual.kind === "interactive" ? (
             <CscaInteractive name={concept.idea.visual.name} />
@@ -202,19 +219,7 @@ export function CscaConceptPlayer({
             ))}
           </div>
         ) : null}
-        {concept.zh_say?.length ? (
-          <div className="csca-zhsay" translate="no">
-            <p className="csca-zhsay-t">Хятадаар ингэж хэлдэг</p>
-            {concept.zh_say.map((l) => (
-              <div key={l.zh} className="csca-zhsay-l">
-                <p className="csca-zhsay-zh">{l.zh}</p>
-                <p className="csca-zhsay-py">{l.py}</p>
-                <p className="csca-zhsay-mn">{l.mn}</p>
-              </div>
-            ))}
-          </div>
-        ) : null}
-        <button type="button" className="csca-cta" onClick={() => setStage("example")}>
+<button type="button" className="csca-cta" onClick={() => setStage("example")}>
           Нэг жишээг хамт бодъё →
         </button>
       </div>
