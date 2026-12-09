@@ -246,6 +246,13 @@ export function BichlegFeedClient({
   const [autoPause, setAutoPause] = useState(false);
   const [pausedAtSentence, setPausedAtSentence] = useState(false);
   const [listenMode, setListenMode] = useState(false);
+  // «Үгээр урсах» харагдац: өгүүлбэр карт болж урсана, үг бүр пиньинь + утгатай (утсанд үндсэн).
+  const [flowView, setFlowView] = useState(true);
+  useEffect(() => {
+    try {
+      if (localStorage.getItem("bichleg-flow-view") === "0") setFlowView(false);
+    } catch {}
+  }, []);
   const [revealedIdx, setRevealedIdx] = useState<Set<number>>(() => new Set());
   const [hanziSize, setHanziSize] = useState<BichlegHanziSize>(() => readHanziSize());
   const [showTranscript, setShowTranscript] = useState(false);
@@ -1197,6 +1204,88 @@ export function BichlegFeedClient({
     return from < 0 ? [] : activeSubtitles.slice(from, from + 3);
   })();
 
+  /** «Үгээр урсах» карт: үг бүр пиньинь (дээр) + ханз (өнгөт зураас) + монгол утга (доор). */
+  function renderFlowCard(sub: VideoSubtitleRow, on: boolean) {
+    const words = (sub.words?.length ? sub.words : [{ zh: sub.zh ?? "" }]) as SubtitleWord[];
+    const isHan = (t: string) => /[\u3400-\u9fff]/.test(t);
+    let nowIdx = -1;
+    if (on) {
+      const start = Number(sub.start_sec) + totalSubtitleOffset;
+      const span = Math.max(0.4, Number(sub.end_sec) - Number(sub.start_sec));
+      const ratio = Math.min(0.999, Math.max(0, (currentTime - start) / span));
+      const lens = words.map((w) => (isHan(w.zh) ? w.zh.replace(/[^\u3400-\u9fff]/g, "").length : 0));
+      const total = lens.reduce((a, b) => a + b, 0);
+      let acc = 0;
+      for (let i = 0; i < words.length && total > 0; i += 1) {
+        if (!lens[i]) continue;
+        acc += lens[i];
+        nowIdx = i;
+        if (ratio * total < acc) break;
+      }
+    }
+    let colorNo = 0;
+    return (
+      <div
+        key={sub.idx}
+        role="button"
+        tabIndex={0}
+        className={`bs-flow-card${on ? " is-on" : ""}`}
+        translate="no"
+        aria-label={tr(locale, "Энэ мөрийн эхнээс сонсох")}
+        onClick={() => {
+          if (!on) revealSubtitle(sub.idx);
+          seekToSubtitle(sub);
+          if (!on) runOnPlayer((p) => p.playVideo());
+        }}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            seekToSubtitle(sub);
+          }
+        }}
+      >
+        <div className="bs-flow-words">
+          {words.map((w, i) => {
+            if (!isHan(w.zh)) {
+              return <span key={i} className="bs-flow-punct hanzi">{w.zh}</span>;
+            }
+            const c = colorNo++ % 5;
+            const gloss = (w.mn ?? "").split(/[;；]/)[0].trim();
+            return (
+              <button
+                key={i}
+                type="button"
+                className={`bs-flow-w bs-flow-c${c}${i === nowIdx ? " is-now" : ""}${w.key ? " is-key" : ""}`}
+                onClick={(event) => {
+                  event.stopPropagation();
+                  handleWordPick(w);
+                }}
+              >
+                {showPinyin ? <span className="bs-flow-py">{w.pinyin ?? "\u00a0"}</span> : null}
+                <span className="bs-flow-zh hanzi">{w.zh}</span>
+                {on && showMn ? <span className="bs-flow-gl">{gloss || "\u00a0"}</span> : null}
+              </button>
+            );
+          })}
+        </div>
+        {showMn && sub.mn ? <p className="bs-flow-mn">{sub.mn}</p> : null}
+        {on && sub.slang_note ? (
+          <button
+            type="button"
+            className="bs-flow-slang"
+            aria-label={tr(locale, "Залуусын хэллэг")}
+            onClick={(event) => {
+              event.stopPropagation();
+              handleSlangOpen(sub.slang_note!);
+            }}
+          >
+            💬
+          </button>
+        ) : null}
+      </div>
+    );
+  }
+
   /** Хадмалын самбар — видеон дээрх давхарга болон видеоны доорх хэсэг хоёуланд. */
   function renderSubPanel(sub: VideoSubtitleRow) {
     const zhLen = (sub.zh ?? "").length;
@@ -1518,14 +1607,30 @@ export function BichlegFeedClient({
                 {isActive ? <div className="bs-bichleg-actions">{renderActions(video, false)}</div> : null}
 
                 {isActive && videoLayout === "landscape" ? (
-                  <div className="bs-bichleg-below">
+                  <div className={`bs-bichleg-below${flowView && !listenMode ? " bs-bichleg-below--flow" : ""}`}>
+                    {flowView && !listenMode ? (
+                      <>
+                        <div className="bs-bichleg-below-actions">{renderActions(video, true)}</div>
+                        <div className="bs-flow">
+                          {activeSubtitle ? (
+                            renderFlowCard(activeSubtitle, true)
+                          ) : (
+                            <p className="bs-bichleg-below-wait">{hasSubs ? "♪ …" : tr(locale, "Хадмал ачаалж байна…")}</p>
+                          )}
+                          {upcomingSubs.map((sub) => renderFlowCard(sub, false))}
+                        </div>
+                      </>
+                    ) : (
+                      <>
                     {activeSubtitle ? (
                       renderSubPanel(activeSubtitle)
                     ) : (
                       <p className="bs-bichleg-below-wait">♪ …</p>
                     )}
                     <div className="bs-bichleg-below-actions">{renderActions(video, true)}</div>
-                    {upcomingSubs.length && !listenMode ? (
+                      </>
+                    )}
+                    {!flowView && upcomingSubs.length && !listenMode ? (
                       <div className="bs-bichleg-next">
                         <p className="bs-bichleg-next-title">{tr(locale, "Дараагийн өгүүлбэрүүд")}</p>
                         {upcomingSubs.map((sub) => (
@@ -1642,6 +1747,26 @@ export function BichlegFeedClient({
                   <small>{tr(locale, "Өгүүлбэр бүрийн төгсгөлд зогсоно — дагаж хэлэхэд")}</small>
                 </span>
                 <span className={`bs-bichleg-more-switch${autoPause ? " bs-bichleg-more-switch--on" : ""}`} />
+              </button>
+              <button
+                type="button"
+                className="bs-bichleg-more-row"
+                aria-pressed={flowView}
+                onClick={() =>
+                  setFlowView((v) => {
+                    try {
+                      localStorage.setItem("bichleg-flow-view", v ? "0" : "1");
+                    } catch {}
+                    return !v;
+                  })
+                }
+              >
+                <span className="bs-bichleg-more-ico">🀄</span>
+                <span className="bs-bichleg-more-text">
+                  <b>{tr(locale, "Үгээр урсах харагдац")}</b>
+                  <small>{tr(locale, "Үг бүр пиньинь, утгатайгаа; өгүүлбэрүүд доороос урсана")}</small>
+                </span>
+                <span className={`bs-bichleg-more-switch${flowView ? " bs-bichleg-more-switch--on" : ""}`} />
               </button>
               <button
                 type="button"
