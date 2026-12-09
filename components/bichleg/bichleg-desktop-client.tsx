@@ -72,6 +72,7 @@ import {
   fetchVideoSubtitlesClient,
   saveWordFromVideo,
 } from "@/lib/supabase/videos-client";
+import { currentFullscreenElement, exitNativeFullscreen, requestNativeFullscreen } from "@/lib/bichleg/fullscreen";
 import "./bichleg-desktop.css";
 
 type Props = {
@@ -107,7 +108,7 @@ function collectKeyWords(subtitles: VideoSubtitleRow[]): SubtitleWord[] {
   return out;
 }
 
-function Icon({ name }: { name: "play" | "pause" | "prev" | "next" | "loop" | "mic" | "stop" | "sound" | "back" | "bookmark" }) {
+function Icon({ name }: { name: "play" | "pause" | "prev" | "next" | "loop" | "mic" | "stop" | "sound" | "back" | "bookmark" | "full" | "exitfull" }) {
   const common = {
     viewBox: "0 0 24 24",
     width: 18,
@@ -135,6 +136,10 @@ function Icon({ name }: { name: "play" | "pause" | "prev" | "next" | "loop" | "m
       return <svg {...common} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M14 6l-6 6 6 6" /></svg>;
     case "bookmark":
       return <svg {...common} fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"><path d="M6 4h12v17l-6-4-6 4z" /></svg>;
+    case "full":
+      return <svg {...common} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>;
+    case "exitfull":
+      return <svg {...common} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" /></svg>;
   }
 }
 
@@ -156,6 +161,11 @@ export function BichlegDesktopClient({
 
   const playerRef = useRef<YtPlayer | null>(null);
   const transcriptRef = useRef<HTMLDivElement>(null);
+  // Бүтэн дэлгэц (кино горим): тоглуулагч + хадмал + удирдлага хамт томорно.
+  const stageRef = useRef<HTMLDivElement>(null);
+  const [fs, setFs] = useState<"none" | "native" | "fake">("none");
+  const [fsUi, setFsUi] = useState(true);
+  const fsUiTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const peakRef = useRef(0);
   const lastSubIdxRef = useRef<number | null>(null);
   const suppressPauseRef = useRef(false);
@@ -547,6 +557,41 @@ export function BichlegDesktopClient({
     setViewMode((m) => (m === "full" ? "zh" : m === "zh" ? "listen" : "full"));
   }
 
+  /* ---------- бүтэн дэлгэц ---------- */
+  useEffect(() => {
+    const onChange = () => {
+      if (currentFullscreenElement() === stageRef.current && stageRef.current) setFs("native");
+      else setFs((cur) => (cur === "native" ? "none" : cur));
+    };
+    document.addEventListener("fullscreenchange", onChange);
+    document.addEventListener("webkitfullscreenchange", onChange);
+    return () => {
+      document.removeEventListener("fullscreenchange", onChange);
+      document.removeEventListener("webkitfullscreenchange", onChange);
+    };
+  }, []);
+  useEffect(() => () => {
+    if (fsUiTimerRef.current) clearTimeout(fsUiTimerRef.current);
+  }, []);
+
+  function wakeFsUi() {
+    setFsUi(true);
+    if (fsUiTimerRef.current) clearTimeout(fsUiTimerRef.current);
+    fsUiTimerRef.current = setTimeout(() => setFsUi(false), 2800);
+  }
+  async function toggleFullscreen() {
+    const el = stageRef.current;
+    if (!el) return;
+    if (fs !== "none") {
+      if (fs === "native") await exitNativeFullscreen();
+      setFs("none");
+      return;
+    }
+    wakeFsUi();
+    // Native байхгүй/татгалзвал (жишээ нь iPad Safari) CSS-ээр дэлгэц дүүргэнэ.
+    setFs((await requestNativeFullscreen(el)) ? "native" : "fake");
+  }
+
   // Гарын товч
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
@@ -590,8 +635,13 @@ export function BichlegDesktopClient({
         case "B":
           handleSaveSentence();
           break;
+        case "f":
+        case "F":
+          void toggleFullscreen();
+          break;
         case "Escape":
           setPickedWord(null);
+          if (fs === "fake") setFs("none");
           break;
       }
     }
@@ -786,8 +836,10 @@ export function BichlegDesktopClient({
 
           {/* Тоглуулагч */}
           <div
-            className={`bs-bd-player${videoLayout === "portrait" ? " bs-bd-player--portrait" : ""}`}
+            ref={stageRef}
+            className={`bs-bd-player${videoLayout === "portrait" ? " bs-bd-player--portrait" : ""}${fs !== "none" ? " bs-bd-player--fs" : ""}${fs === "fake" ? " bs-bd-player--fake" : ""}${fs !== "none" && !fsUi && isPlaying ? " bs-bd-player--idle" : ""}`}
             data-subbg={subBg}
+            onMouseMove={fs !== "none" ? wakeFsUi : undefined}
           >
             <div className="bs-bd-player-box">
               <BichlegYouTubePlayer
@@ -855,12 +907,81 @@ export function BichlegDesktopClient({
             ) : null}
             {activeSubtitle && viewMode !== "listen" ? (
               <div className="bs-bd-caption" translate="no">
+                {fs !== "none" && viewMode === "full" && showPinyin && activeSubtitle.pinyin ? (
+                  <p className="bs-bd-caption-py">{activeSubtitle.pinyin}</p>
+                ) : null}
                 <p className="bs-bd-caption-zh hanzi">{activeSubtitle.zh}</p>
                 {viewMode === "full" && activeSubtitle.mn ? (
                   <p className="bs-bd-caption-mn">{activeSubtitle.mn}</p>
                 ) : null}
               </div>
             ) : null}
+            {fs === "none" ? (
+              <button
+                type="button"
+                className="bs-bd-fs-corner"
+                onClick={() => void toggleFullscreen()}
+                title={`${tr(locale, "Бүтэн дэлгэц")} (F)`}
+                aria-label={tr(locale, "Бүтэн дэлгэц")}
+              >
+                <Icon name="full" />
+              </button>
+            ) : (
+              <div className="bs-bd-fsbar">
+                <p className="bs-bd-fsbar-title">{title}{episodeLabel ? ` · ${episodeLabel}` : ""}</p>
+                <div className="bs-bd-fsbar-row">
+                  <span className="bs-bd-fsbar-time">{formatSubtitleClock(currentTime)}</span>
+                  <button
+                    type="button"
+                    className="bs-bd-fsbar-bar"
+                    aria-label={tr(locale, "Цаг сонгох")}
+                    onClick={(e) => {
+                      const rect = e.currentTarget.getBoundingClientRect();
+                      const ratio = (e.clientX - rect.left) / rect.width;
+                      if (duration > 0) seekTo(ratio * duration, isPlaying);
+                    }}
+                  >
+                    <span style={{ width: `${progressPct}%` }} />
+                  </button>
+                  <span className="bs-bd-fsbar-time">{formatSubtitleClock(duration)}</span>
+                </div>
+                <div className="bs-bd-fsbar-row bs-bd-fsbar-row--btns">
+                  <button type="button" className="bs-bd-fsbtn" onClick={goPrevSentence} title={`${tr(locale, "Өмнөх өгүүлбэр")} (←)`}>
+                    <Icon name="prev" />
+                  </button>
+                  <button type="button" className="bs-bd-fsbtn bs-bd-fsbtn--play" onClick={togglePlay} title="Space">
+                    <Icon name={isPlaying ? "pause" : "play"} />
+                  </button>
+                  <button type="button" className="bs-bd-fsbtn" onClick={goNextSentence} title={`${tr(locale, "Дараагийн өгүүлбэр")} (→)`}>
+                    <Icon name="next" />
+                  </button>
+                  <button type="button" className={`bs-bd-fsbtn bs-bd-fsbtn--text${repeatLeft > 0 ? " is-on" : ""}`} onClick={() => repeatCurrent(REPEAT_COUNT)} title="L">
+                    <Icon name="loop" /> ×{REPEAT_COUNT}
+                  </button>
+                  <button
+                    type="button"
+                    className={`bs-bd-fsbtn bs-bd-fsbtn--text${Math.abs(displaySpeed - 1) > 0.001 ? " is-on" : ""}`}
+                    onClick={() =>
+                      setPreferredSpeed((c) => {
+                        const next = nextBichlegSpeed(c);
+                        writePreferredSpeed(next);
+                        return next;
+                      })
+                    }
+                    title={tr(locale, "Хурд")}
+                  >
+                    {formatPlaybackRateLabel(displaySpeed)}
+                  </button>
+                  <button type="button" className="bs-bd-fsbtn bs-bd-fsbtn--text" onClick={cycleMode} title="S">
+                    {tr(locale, "Хадмал")}: {modeLabel[viewMode]}
+                  </button>
+                  <span className="bs-bd-spacer" />
+                  <button type="button" className="bs-bd-fsbtn bs-bd-fsbtn--text" onClick={() => void toggleFullscreen()} title="F / Esc">
+                    <Icon name="exitfull" /> {tr(locale, "Гарах")}
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Удирдлага */}
@@ -932,6 +1053,9 @@ export function BichlegDesktopClient({
               title={tr(locale, "Хадмалын цаг")}
             >
               {tr(locale, "Хадмал")} {formatUserSubtitleOffsetLabel(userSubtitleOffset)}
+            </button>
+            <button type="button" className="bs-bd-btn bs-bd-btn--text bs-bd-btn--full" onClick={() => void toggleFullscreen()} title="F">
+              <Icon name="full" /> {tr(locale, "Бүтэн дэлгэц")}
             </button>
             <button
               type="button"
