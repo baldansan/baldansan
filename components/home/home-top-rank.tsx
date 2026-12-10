@@ -42,20 +42,42 @@ export function HomeTopRank({ loggedIn }: { loggedIn: boolean }) {
     setReady(true);
   }, []);
 
+  // Оноо амьд тоологддог ч энэ карт өмнө нь зөвхөн апп шинээр нээгдэхэд л татдаг байсан:
+  // утсанд суулгасан апп цаанаа нээлттэй үлддэг тул хэдэн өдөр хуучин тоо харагддаг байв.
+  // Одоо апп руу буцаж орох бүрд (минутад нэгээс ихгүй) дахин татна.
   useEffect(() => {
     if (!loggedIn || !ready || hidden) return;
     let alive = true;
-    void fetchRankGlobal("7d", 10).then((list) => {
-      if (!alive || list.length === 0) return;
-      setRows(list);
-      try {
-        window.localStorage.setItem(SNAPSHOT_KEY, JSON.stringify(list));
-      } catch {
-        // хадгалж чадаагүй ч зүгээр
-      }
-    });
+    let lastAt = 0;
+    let busy = false;
+    const load = () => {
+      if (busy || document.visibilityState === "hidden") return;
+      if (Date.now() - lastAt < 60_000) return;
+      busy = true;
+      void fetchRankGlobal("7d", 10)
+        .then((list) => {
+          if (!alive || list.length === 0) return;
+          lastAt = Date.now();
+          setRows(list);
+          try {
+            window.localStorage.setItem(SNAPSHOT_KEY, JSON.stringify(list));
+          } catch {
+            // хадгалж чадаагүй ч зүгээр
+          }
+        })
+        .finally(() => {
+          busy = false;
+        });
+    };
+    load();
+    document.addEventListener("visibilitychange", load);
+    window.addEventListener("focus", load);
+    window.addEventListener("pageshow", load);
     return () => {
       alive = false;
+      document.removeEventListener("visibilitychange", load);
+      window.removeEventListener("focus", load);
+      window.removeEventListener("pageshow", load);
     };
   }, [loggedIn, ready, hidden]);
 
