@@ -1,7 +1,13 @@
 "use client";
 
+import { useMemo } from "react";
 import { C } from "@/components/charts";
 import type { ClassInsights } from "@/lib/teacher/class-insights";
+import {
+  fallbackQuestionLabel,
+  prettyLessonLabel,
+  useQuestionTexts,
+} from "@/lib/teacher/use-question-texts";
 import type { AssignRequest } from "./weak-spots-tab";
 
 type Props = {
@@ -16,6 +22,14 @@ function shorten(text: string, n = 140): string {
 
 export function MissedQuestionsTab({ insights, onAssign }: Props) {
   const rows = insights.missed;
+  const missing = useMemo(
+    () =>
+      insights.missed
+        .filter((q) => !q.text)
+        .map((q) => ({ lessonId: q.lessonId, questionId: q.questionId })),
+    [insights.missed]
+  );
+  const textOf = useQuestionTexts(missing);
   if (rows.length === 0) {
     return (
       <p className="rounded-xl bg-white p-5 text-sm text-slate-600 ring-1 ring-slate-200">
@@ -26,8 +40,9 @@ export function MissedQuestionsTab({ insights, onAssign }: Props) {
   }
   return (
     <ol className="flex flex-col gap-2">
-      {rows.map((q, i) => {
-        const lesson = insights.lessonTitles[q.lessonId] ?? q.lessonId;
+      {rows.map((row, i) => {
+        const q = { ...row, text: row.text ?? textOf(row) };
+        const lesson = prettyLessonLabel(insights.lessonTitles[q.lessonId] ?? q.lessonId);
         return (
           <li
             key={`${q.lessonId}-${q.questionId}`}
@@ -39,7 +54,7 @@ export function MissedQuestionsTab({ insights, onAssign }: Props) {
               </span>
               <div className="min-w-0 flex-1">
                 <p className="break-words text-sm font-medium text-slate-900" translate="no">
-                  {q.text ? shorten(q.text) : `Асуулт ${q.questionId}`}
+                  {q.text ? shorten(q.text) : fallbackQuestionLabel(q.questionId)}
                 </p>
                 <p className="mt-0.5 text-xs text-slate-500">
                   <span translate="no">{lesson}</span>

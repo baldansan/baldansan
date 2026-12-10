@@ -28,8 +28,8 @@ export function TeacherSetupForm() {
     return (
       <TeacherShell active="help" showBottomNav={false}>
         <section className="rounded-2xl bg-white p-6 ring-1 ring-slate-200">
-          <h1 className="text-2xl font-bold">Багшийн profile</h1>
-          <p className="mt-2 text-sm text-slate-600">Нэвтэрсний дараа profile үүсгэнэ.</p>
+          <h1 className="text-2xl font-bold">Багшийн бүртгэл</h1>
+          <p className="mt-2 text-sm text-slate-600">Нэвтэрсний дараа багшийн бүртгэлээ үүсгэнэ.</p>
           <Link
             href="/login"
             className="mt-4 inline-flex rounded-full bg-emerald-500 px-5 py-2 text-sm font-semibold text-white"
@@ -61,9 +61,9 @@ export function TeacherSetupForm() {
   return (
     <TeacherShell active="help" showBottomNav={false}>
       <section>
-        <h1 className="text-3xl font-bold tracking-tight">Багшийн profile</h1>
+        <h1 className="text-3xl font-bold tracking-tight">Багшийн бүртгэл</h1>
         <p className="mt-2 text-sm text-slate-600">
-          Classroom үүсгэхийн өмнө багшийн profile-оо хадгална.
+          Анги нээхийн өмнө нэр, ажилладаг сургуулиа бичнэ. 1 минут.
         </p>
       </section>
 
@@ -88,12 +88,12 @@ export function TeacherSetupForm() {
           <input
             value={organization}
             onChange={(e) => setOrganization(e.target.value)}
-            placeholder="Сургалтын төв, сургууль..."
+            placeholder="Жишээ: МУИС, Хятад хэлний тэнхим"
             className="rounded-lg border border-slate-200 px-3 py-2"
           />
         </label>
         <label className="flex flex-col gap-1 text-sm">
-          <span className="font-medium text-slate-700">Bio</span>
+          <span className="font-medium text-slate-700">Товч танилцуулга (заавал биш)</span>
           <textarea
             value={bio}
             onChange={(e) => setBio(e.target.value)}
@@ -104,10 +104,6 @@ export function TeacherSetupForm() {
         {error ? (
           <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-800">{error}</p>
         ) : null}
-        <p className="rounded-xl bg-slate-50 px-4 py-3 text-xs text-slate-600 ring-1 ring-slate-200">
-          Organization account (multi-teacher team) дараагийн шатанд холбогдоно.
-          Одоогоор organization text field нь teacher profile-д хадгалагдана.
-        </p>
         <button
           type="submit"
           disabled={saving}

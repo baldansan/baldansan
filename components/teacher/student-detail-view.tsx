@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { DonutChart, LineChart, StatTile, fmtNum, fmtPct } from "@/components/charts";
 import { TeacherShell } from "@/components/teacher/teacher-shell";
 import { ClassAssignmentComposer } from "@/components/teacher/class-assignment-composer";
@@ -11,6 +11,11 @@ import { formatDuration, fetchStudentTimeline, type TimelineDay } from "@/lib/po
 import { getClassroomById } from "@/lib/supabase/classrooms";
 import { getClassroomStudentProgress } from "@/lib/supabase/teacher-analytics";
 import { fetchStudentDetail, type StudentDetail } from "@/lib/teacher/class-insights";
+import {
+  fallbackQuestionLabel,
+  prettyLessonLabel,
+  useQuestionTexts,
+} from "@/lib/teacher/use-question-texts";
 
 type Props = { classroomId: string; studentUserId: string };
 
@@ -42,6 +47,14 @@ export function StudentDetailView({ classroomId, studentUserId }: Props) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [reloadKey, setReloadKey] = useState(0);
+  const missingTexts = useMemo(
+    () =>
+      (detail?.mistakes ?? [])
+        .filter((m) => !m.text)
+        .map((m) => ({ lessonId: m.lessonId, questionId: m.questionId })),
+    [detail]
+  );
+  const textOf = useQuestionTexts(missingTexts);
 
   useEffect(() => {
     let off = false;
@@ -223,10 +236,10 @@ export function StudentDetailView({ classroomId, studentUserId }: Props) {
             {detail.mistakes.map((m, i) => (
               <li key={`${m.questionId}-${i}`} className="py-2 text-sm">
                 <p className="break-words font-medium text-slate-900" translate="no">
-                  {m.text ?? `Асуулт ${m.questionId}`}
+                  {m.text ?? textOf(m) ?? fallbackQuestionLabel(m.questionId)}
                 </p>
                 <p className="mt-0.5 text-xs text-slate-500">
-                  <span translate="no">{detail.lessonTitles[m.lessonId] ?? m.lessonId}</span> · {shortDate(m.at)} · Хариулсан:{" "}
+                  <span translate="no">{prettyLessonLabel(detail.lessonTitles[m.lessonId] ?? m.lessonId)}</span> · {shortDate(m.at)} · Хариулсан:{" "}
                   <b className="text-red-700" translate="no">
                     {m.selected ?? "—"}
                   </b>{" "}

@@ -386,6 +386,7 @@ export async function getQuizResults(
       .from("classroom_students")
       .select("student_user_id, display_name, email")
       .eq("classroom_id", quiz.classroomId)
+      .or("status.is.null,status.neq.removed")
       .not("student_user_id", "is", null),
     supabase
       .from("class_quiz_attempts")

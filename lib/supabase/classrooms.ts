@@ -313,13 +313,14 @@ async function attachClassroomCounts(
   const [studentsRes, assignmentsRes] = await Promise.all([
     supabase
       .from("classroom_students")
-      .select("classroom_id")
+      .select("classroom_id, status")
       .in("classroom_id", ids),
     supabase.from("assignments").select("classroom_id").in("classroom_id", ids),
   ]);
 
   const studentCounts = new Map<string, number>();
   for (const row of studentsRes.data ?? []) {
+    if (row.status === "removed") continue; // ангиас гарсан
     const cid = String(row.classroom_id);
     studentCounts.set(cid, (studentCounts.get(cid) ?? 0) + 1);
   }
@@ -499,7 +500,13 @@ export async function getClassroomStudents(
     .order("created_at", { ascending: true });
 
   if (error) return { data: null, error: toError(error) };
-  return { data: (data ?? []).map(mapClassroomStudent), error: null };
+  // Ангиас гарсан сурагчийн мөр устдаггүй (status = 'removed', 120-р migration) —
+  // багшид одоогийн гишүүд л харагдана. Тэгэхгүй бол гарсан хүн тоонд орж,
+  // самбарын тоо хоорондоо зөрдөг.
+  return {
+    data: (data ?? []).map(mapClassroomStudent).filter((s) => s.status !== "removed"),
+    error: null,
+  };
 }
 
 export async function addStudentToClassroom(

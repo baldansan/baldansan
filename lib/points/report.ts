@@ -178,10 +178,56 @@ export async function fetchStudentTimeline(opts: {
   if (ledgerRes.error) console.warn("[points] ledger fetch failed:", ledgerRes.error.message);
   if (sessionRes.error) console.warn("[points] sessions fetch failed:", sessionRes.error.message);
 
-  return buildTimeline(
+  const timeline = buildTimeline(
     (ledgerRes.data ?? []) as LedgerRow[],
     (sessionRes.data ?? []) as SessionRow[]
   );
+  await nameTimelineRefs(timeline);
+  return timeline;
+}
+
+/**
+ * Дотоод кодыг («hsk5-l11», «yt-09z3tyJC2iI») хүний уншдаг нэрээр солино —
+ * хичээлийн гарчиг, бичлэгийн нэр. Олдоогүй код байвал нуухгүй, хэвээр үлдээнэ.
+ */
+async function nameTimelineRefs(timeline: TimelineDay[]): Promise<void> {
+  if (!supabase) return;
+  const refs = new Set<string>();
+  for (const d of timeline) {
+    for (const e of d.entries) {
+      if (e.detail && /^[A-Za-z0-9_.:-]{3,80}$/.test(e.detail)) refs.add(e.detail);
+    }
+  }
+  if (refs.size === 0) return;
+  const ids = [...refs].slice(0, 200);
+  const names = new Map<string, string>();
+  try {
+    const [lessonsRes, videosRes] = await Promise.all([
+      supabase.from("lessons").select("id, title").in("id", ids),
+      supabase.from("videos").select("id, title_mn, title_zh").in("id", ids),
+    ]);
+    for (const r of (lessonsRes.data ?? []) as { id: string; title: string | null }[]) {
+      if (r.title) names.set(String(r.id), r.title);
+    }
+    for (const r of (videosRes.data ?? []) as {
+      id: string;
+      title_mn: string | null;
+      title_zh: string | null;
+    }[]) {
+      const t = r.title_mn?.trim() || r.title_zh?.trim();
+      if (t) names.set(String(r.id), t);
+    }
+  } catch {
+    return; // нэргүй ч тайлан ажиллана
+  }
+  for (const d of timeline) {
+    for (const e of d.entries) {
+      if (!e.detail) continue;
+      const name = names.get(e.detail);
+      if (name) e.detail = name;
+      else if (/^hsk\d$/i.test(e.detail)) e.detail = `HSK ${e.detail.slice(3)} үгийн сан`;
+    }
+  }
 }
 
 export function formatDuration(seconds: number): string {
