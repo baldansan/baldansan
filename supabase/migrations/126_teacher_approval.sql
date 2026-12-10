@@ -1,5 +1,6 @@
 -- 126: Багшийн эрхийг админ батална.
--- Ажиллуулах: Supabase SQL editor (дахин ажиллуулахад аюулгүй). Шаардлага: 011, 013, 091, 120.
+-- Ажиллуулах: Supabase SQL editor (дахин ажиллуулахад аюулгүй). Шаардлага: 011, 013, 091.
+-- 120 (хамт сурах бүлэг) ажиллаагүй байсан ч болно — kind баганыг энд өөрөө нэмнэ.
 --
 -- Юу өөрчлөгдөнө:
 --   * teacher_profiles дээр approval_status ('pending' | 'approved' | 'rejected') нэмэгдэнэ.
@@ -13,6 +14,11 @@
 -- =============================================================================
 -- 1. Баганууд
 -- =============================================================================
+-- 120-р migration ажиллаагүй өгөгдлийн санд classrooms.kind байхгүй — энд нэмнэ
+-- (120 нь яг ижил тодорхойлолтоор «if not exists» нэмдэг тул зөрчилдөхгүй).
+alter table public.classrooms
+  add column if not exists kind text not null default 'class';
+
 alter table public.teacher_profiles
   add column if not exists approval_status text not null default 'pending',
   add column if not exists approved_at timestamptz,
@@ -154,7 +160,7 @@ as $$
     (select count(*) from public.classrooms c
       where c.teacher_user_id = u.id and c.kind = 'class'),
     (select count(*) from public.classroom_students cs
-      where cs.status <> 'removed'
+      where coalesce(cs.status, '') <> 'removed'
         and cs.classroom_id in (
           select id from public.classrooms
           where teacher_user_id = u.id and kind = 'class'
