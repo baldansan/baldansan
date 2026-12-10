@@ -64,7 +64,7 @@
 .bs-gj-pop-points {
   font-size: 26px;
   font-weight: 900;
-  color: #6537C2;
+  color: var(--bs-green-700);
   text-shadow: 0 1px 0 #fff;
 }
 .bs-gj-pop-mult {
@@ -116,7 +116,7 @@
   white-space: nowrap;
 }
 .bs-gj-temee--correct .bs-gj-temee-bubble {
-  color: #6537C2;
+  color: var(--bs-green-700);
 }
 .bs-gj-temee--combo .bs-gj-temee-bubble {
   color: #9a5b0b;
@@ -130,7 +130,7 @@
 .bs-gj-sfx {
   width: 32px;
   height: 32px;
-  border: 1px solid var(--app-border, #E8E0F5);
+  border: 1px solid var(--app-border, var(--bs-line));
   border-radius: 999px;
   background:var(--bs-card);
   font-size: 14px;
@@ -156,10 +156,10 @@
   stroke-linecap: round;
 }
 .bs-gj-ring .bs-gj-ring-bg {
-  stroke: #F6F1FF;
+  stroke: var(--bs-bg);
 }
 .bs-gj-ring .bs-gj-ring-fg {
-  stroke: #7C4DDB;
+  stroke: var(--bs-green);
   transition: stroke-dashoffset 1.1s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .bs-gj-ring-txt {
@@ -220,7 +220,7 @@
   margin-top: 12px;
   padding: 8px 12px;
   border-radius: 12px;
-  background: #F3ECFF;
+  background: var(--bs-green-50);
   color: #3F2485;
   font-size: 12px;
   font-weight: 800;

@@ -7,7 +7,7 @@
   width: 100%;
   margin-top: 10px;
   padding: 10px 12px;
-  border: 1.5px solid var(--app-border, #E8E0F5);
+  border: 1.5px solid var(--app-border, var(--bs-line));
   border-radius: 16px;
   background: #fff;
   color: var(--app-text, #2A1F45);
@@ -34,10 +34,10 @@
   width: 40px;
   height: 40px;
   border-radius: 999px;
-  background: var(--app-primary, #7C4DDB);
+  background: var(--app-primary, var(--bs-green));
   color: #fff;
   font-size: 15px;
-  box-shadow: 0 4px 12px rgba(124,77,219, 0.3);
+  box-shadow: 0 4px 12px color-mix(in srgb,var(--bs-green) 30%,transparent);
 }
 
 .bs-lesson-audio-body {
@@ -71,6 +71,6 @@
 .bs-lesson-audio-bar > i {
   display: block;
   height: 100%;
-  background: var(--app-primary, #7C4DDB);
+  background: var(--app-primary, var(--bs-green));
   transition: width 0.25s linear;
 }

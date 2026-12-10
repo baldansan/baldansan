@@ -98,7 +98,7 @@ html[data-theme="dark"] .bs-root{
 /* primary button */
 .bs-cta{display:block;width:calc(100% - 8px);margin:6px 4px 0;border:none;cursor:pointer;background:var(--bs-green);color:#fff;
   font-family:var(--bs-ui);font-weight:700;font-size:15.5px;padding:16px;border-radius:17px;
-  box-shadow:0 8px 20px rgba(124,77,219,.28);transition:transform .15s ease, box-shadow .15s ease}
+  box-shadow:0 8px 20px color-mix(in srgb,var(--bs-green) 28%,transparent);transition:transform .15s ease, box-shadow .15s ease}
 .bs-cta:active{transform:scale(.985)}
 .bs-cta:disabled{opacity:.4;cursor:default;box-shadow:none}
 .bs-cta-secondary{background:var(--bs-card);color:var(--bs-green);box-shadow:inset 0 0 0 2px var(--bs-green);margin-bottom:8px}

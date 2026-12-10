@@ -42,7 +42,7 @@ export default async function HelzuiModulePage({ params }: Props) {
     <MobileAppShell activeTab="books" mainClassName={SHELL_MAIN_NARROW}>
       <Link
         href="/courses/helzui-suuri"
-        className="mb-3 inline-flex text-xs font-bold text-[#7C4DDB]"
+        className="mb-3 inline-flex text-xs font-bold text-[var(--bs-green)]"
       >
         ← Модулууд
       </Link>

@@ -27,7 +27,7 @@
 .bs-pr-link {
   font-size: 12px;
   font-weight: 800;
-  color: #6537C2;
+  color: var(--bs-green-700);
   text-decoration: none;
 }
 .bs-pr-bars {
@@ -52,11 +52,11 @@
 .bs-pr-bar {
   width: 100%;
   border-radius: 4px 4px 2px 2px;
-  background: #E8E0F5;
+  background: var(--bs-line);
   transition: height 0.4s ease;
 }
 .bs-pr-bar--on {
-  background: #7C4DDB;
+  background: var(--bs-green);
 }
 .bs-pr-bar--today {
   outline: 2px solid #3F2485;

@@ -313,7 +313,7 @@
   font-family: var(--font-noto-sc, var(--bs-zh)), "Noto Sans SC", sans-serif;
   font-size: 32px;
   font-weight: 800;
-  color: #7C4DDB;
+  color: var(--bs-green);
   margin: 0;
   line-height: 1.25;
 }
@@ -326,7 +326,7 @@
   margin: 6px 0 0;
   font-size: 15px;
   font-weight: 600;
-  color: #7C4DDB;
+  color: var(--bs-green);
   letter-spacing: 0.02em;
 }
 
@@ -384,7 +384,7 @@
 
 .bs-gr2-formula {
   background: #EFEAF7;
-  border: 1.5px solid #7C4DDB;
+  border: 1.5px solid var(--bs-green);
   border-radius: 14px;
   padding: 14px 16px;
 }
@@ -599,7 +599,7 @@
 .bs-gr2-quiz-opt--ok,
 .bs-gr2-judge-btn--ok {
   background: #EFEAF7;
-  border-color: #7C4DDB;
+  border-color: var(--bs-green);
   color: #351271;
 }
 
@@ -623,7 +623,7 @@
 }
 
 .bs-gr2-quiz-mark--ok {
-  color: #7C4DDB;
+  color: var(--bs-green);
 }
 
 .bs-gr2-judge-row {

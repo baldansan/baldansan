@@ -140,7 +140,7 @@ export function StartWizard({ catalog, fazhanCatalog, onDone, onClose }: Props) 
             {steps.map((s, i) => (
               <span
                 key={s}
-                className={`h-1.5 flex-1 rounded-full ${i <= stepIndex ? "bg-[#7C4DDB]" : "bg-[var(--app-border)]"}`}
+                className={`h-1.5 flex-1 rounded-full ${i <= stepIndex ? "bg-[var(--bs-green)]" : "bg-[var(--app-border)]"}`}
               />
             ))}
           </div>
@@ -336,7 +336,7 @@ export function StartWizard({ catalog, fazhanCatalog, onDone, onClose }: Props) 
                       setPhase("plan");
                     }}
                   >
-                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[var(--app-bg)] text-sm font-black text-[#7C4DDB]">
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[var(--app-bg)] text-sm font-black text-[var(--bs-green)]">
                       {index + 1}
                     </span>
                     <span className="min-w-0 flex-1">

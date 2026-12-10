@@ -895,14 +895,14 @@
   margin: 4px 16px 14px;
   padding: 8px 12px;
   border-radius: 999px;
-  background: rgba(124,77,219, 0.14);
+  background: color-mix(in srgb,var(--bs-green) 14%,transparent);
   color: var(--bd-green-2);
   font-size: 12px;
   font-weight: 800;
   text-decoration: none;
 }
 .bs-bd-sent-link:hover {
-  background: rgba(124,77,219, 0.24);
+  background: color-mix(in srgb,var(--bs-green) 24%,transparent);
 }
 
 /* Хадмалын дэвсгэр (Битүү / Хагас тунгалаг / Дэвсгэргүй) */
@@ -948,7 +948,7 @@
 .bs-bd-fs-corner svg { width: 22px; height: 22px; }
 .bs-bd-player:hover .bs-bd-fs-corner,
 .bs-bd-fs-corner:focus-visible { opacity: 1; }
-.bs-bd-fs-corner:hover { background: rgba(124, 77, 219, 0.9); transform: scale(1.06); }
+.bs-bd-fs-corner:hover { background: color-mix(in srgb,var(--bs-green) 90%,transparent); transform: scale(1.06); }
 @media (hover: none) { .bs-bd-fs-corner { opacity: 1; } }
 .bs-bd-btn--full { border-color: var(--bd-green); color: var(--bd-green); }
 
@@ -1064,7 +1064,7 @@
   backdrop-filter: blur(6px);
 }
 .bs-bd-fsbtn:hover { background: rgba(255, 255, 255, 0.24); }
-.bs-bd-fsbtn--play { min-width: 56px; background: #7c4ddb; }
+.bs-bd-fsbtn--play { min-width: 56px; background: var(--bs-green); }
 .bs-bd-fsbtn--play:hover { background: #8e63e6; }
 .bs-bd-fsbtn.is-on { background: rgba(180, 140, 255, 0.5); }
 .bs-bd-player--fs .bs-bd-unmute,

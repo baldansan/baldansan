@@ -69,7 +69,7 @@ export function GrammarCourseSearch({
                         <p className="zh text-lg font-bold text-[#191324]">
                           {entry.zh}
                         </p>
-                        <p className="text-xs font-semibold text-[#7C4DDB]">
+                        <p className="text-xs font-semibold text-[var(--bs-green)]">
                           {entry.pin}
                         </p>
                         <p className="mt-1 text-sm font-medium text-[var(--app-muted)] line-clamp-2" translate="no">

@@ -176,8 +176,8 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  border: 1px solid color-mix(in srgb, var(--bs-green, #7C4DDB) 40%, transparent);
-  background: color-mix(in srgb, var(--bs-green, #7C4DDB) 10%, #fff);
+  border: 1px solid color-mix(in srgb, var(--bs-green, var(--bs-green)) 40%, transparent);
+  background: color-mix(in srgb, var(--bs-green, var(--bs-green)) 10%, #fff);
   color: var(--bs-green-dark, #371376);
   border-radius: 999px;
   padding: 4px 10px;
@@ -191,8 +191,8 @@
 
 /* 课文 сонсох үед subtitle-тэй тулгаж идэвхтэй өгүүлбэрийг тодруулна */
 .bs-txt-sentence--active {
-  background: color-mix(in srgb, var(--bs-green, #7C4DDB) 12%, transparent);
-  box-shadow: inset 3px 0 0 var(--bs-green, #7C4DDB);
+  background: color-mix(in srgb, var(--bs-green, var(--bs-green)) 12%, transparent);
+  box-shadow: inset 3px 0 0 var(--bs-green, var(--bs-green));
 }
 
 .bs-txt-ruby-line {

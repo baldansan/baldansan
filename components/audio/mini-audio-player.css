@@ -36,7 +36,7 @@
 .bs-mini-bar > i {
   display: block;
   height: 100%;
-  background: var(--app-primary, #7C4DDB);
+  background: var(--app-primary, var(--bs-green));
   transition: width 0.25s linear;
 }
 
@@ -67,9 +67,9 @@
 }
 
 .bs-mini-btn--play {
-  background: var(--app-primary, #7C4DDB);
+  background: var(--app-primary, var(--bs-green));
   color: #fff;
-  box-shadow: 0 4px 12px rgba(124,77,219, 0.35);
+  box-shadow: 0 4px 12px color-mix(in srgb,var(--bs-green) 35%,transparent);
 }
 
 .bs-mini-btn--play svg {
@@ -156,7 +156,7 @@
   background: #F1EEF5;
   font-size: 11px;
   font-weight: 800;
-  color: var(--app-primary-dark, #6537C2);
+  color: var(--app-primary-dark, var(--bs-green-700));
   cursor: pointer;
 }
 

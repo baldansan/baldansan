@@ -16,7 +16,7 @@ export function Hsk30LevelView({ level }: Props) {
     <MobileAppShell activeTab="study" mainClassName={SHELL_MAIN_REVIEW}>
       <Link
         href={HSK30_REVIEW_BASE}
-        className="mb-3 inline-flex text-xs font-bold text-[#7C4DDB]"
+        className="mb-3 inline-flex text-xs font-bold text-[var(--bs-green)]"
       >
         ← Түвшнүүд
       </Link>
@@ -44,7 +44,7 @@ export function Hsk30LevelView({ level }: Props) {
                   <p className="zh text-lg font-bold text-[#191324]">
                     {point.zh}
                   </p>
-                  <p className="text-xs font-semibold text-[#7C4DDB]">
+                  <p className="text-xs font-semibold text-[var(--bs-green)]">
                     {point.pin}
                   </p>
                   <p className="mt-1 text-sm font-medium text-[var(--app-muted)] line-clamp-2" translate="no">

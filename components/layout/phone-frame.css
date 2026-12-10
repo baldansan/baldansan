@@ -22,5 +22,5 @@
   min-height: 100dvh;
   flex-direction: column;
   width: 100%;
-  background: var(--app-bg, #F6F1FF);
+  background: var(--app-bg, var(--bs-bg));
 }

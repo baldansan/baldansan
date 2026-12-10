@@ -21,7 +21,7 @@ export function Hsk30CoursePlayer({ course }: Props) {
     <MobileAppShell activeTab="study" mainClassName={SHELL_MAIN_REVIEW}>
       <Link
         href="/review"
-        className="mb-3 inline-flex text-xs font-bold text-[#7C4DDB]"
+        className="mb-3 inline-flex text-xs font-bold text-[var(--bs-green)]"
       >
         ← Давтах
       </Link>

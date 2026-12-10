@@ -22,7 +22,7 @@
   font-size: 13px;
   font-weight: 800;
   color: #fff;
-  background: #7C4DDB;
+  background: var(--bs-green);
   width: 26px;
   height: 26px;
   border-radius: 8px;
@@ -261,7 +261,7 @@
 }
 
 .hsk30-pt .opt:hover:not(:disabled) {
-  border-color: #7C4DDB;
+  border-color: var(--bs-green);
   background: #F6F3FB;
 }
 
@@ -271,7 +271,7 @@
 
 .hsk30-pt .opt.correct {
   background: #F0EAFA;
-  border-color: #7C4DDB;
+  border-color: var(--bs-green);
 }
 
 .hsk30-pt .opt.wrong {

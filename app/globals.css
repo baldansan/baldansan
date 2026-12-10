@@ -20,7 +20,7 @@
   --app-muted: #6F6787;
   --app-border: #E8E0F5;
   --app-radius: 20px;
-  /* Legacy aliases — orange brand replaced by green (#7C4DDB) */
+  /* Legacy aliases — orange brand replaced by green (var(--bs-green)) */
   --app-orange: var(--app-primary);
   --app-orange-dark: var(--app-primary-dark);
   --app-purple: #8b5cf6;
@@ -135,11 +135,11 @@ body {
 }
 
 .app-course-card {
-  @apply rounded-[20px] border border-emerald-400 bg-gradient-to-br from-[#7C4DDB] via-emerald-500 to-emerald-700 text-white shadow-[var(--app-shadow)];
+  @apply rounded-[20px] border border-emerald-400 bg-gradient-to-br from-[var(--bs-green)] via-emerald-500 to-emerald-700 text-white shadow-[var(--app-shadow)];
 }
 
 .app-course-card-premium {
-  @apply shadow-[0_8px_24px_rgba(124,77,219,0.25)];
+  @apply shadow-[0_8px_24px_color-mix(in_srgb,var(--bs-green)_25%,transparent)];
 }
 
 .app-course-card-korean {
@@ -1872,3 +1872,21 @@ html[data-theme="dark"] .bs-tm-avatar-initial { background: linear-gradient(135d
 .bs-chal-top3{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;font-size:12px;font-weight:800}
 .bs-chal-top3 span{background:#fff;padding:4px 9px;border-radius:999px}
 .bs-chal-btn{display:block;margin-top:12px;padding:11px;border-radius:14px;background:#f59e0b;color:#fff;text-align:center;font-size:14.5px;font-weight:900;text-decoration:none}
+
+/* ============================================================
+   ӨНГӨНИЙ ЗАГВАР (accent) — нил (анхдагч), улбар шар, ягаан, ногоон, цэнхэр.
+   <html data-accent="…"> — lib/theme/accent-pref.ts
+   ============================================================ */
+html[data-accent="orange"],html[data-accent="orange"] .bs-root{--bs-green:#D96A10;--bs-green-700:#B4530A;--bs-green-800:#7A3806;--bs-green-50:#FFF1E0;--bs-green-100:#FFE0BF;--bs-bg:#FFF8EF;--bs-line:#F3E2CC;--bs-tm-soft:#FFF1E0;--app-outer:#FFF8EF;--app-bg:#FFF8EF;--app-primary:#D96A10;--app-primary-dark:#B4530A;--app-primary-light:#FFF1E0;--app-border:#F3E2CC}
+html[data-theme="dark"][data-accent="orange"],html[data-theme="dark"][data-accent="orange"] .bs-root{--bs-green:#F4A24A;--bs-green-700:#FFC88A;--bs-green-800:#FFC88A;--bs-green-50:#3A2410;--bs-green-100:#4D3116;--bs-bg:#14111D;--bs-line:#332C47;--bs-tm-soft:#3A2410;--app-outer:#0E0C15;--app-bg:#14111D;--app-primary:#F4A24A;--app-primary-dark:#D96A10;--app-primary-light:#3A2410;--app-border:#332C47}
+html[data-accent="pink"],html[data-accent="pink"] .bs-root{--bs-green:#D9488B;--bs-green-700:#B8306F;--bs-green-800:#7A1E49;--bs-green-50:#FFEAF3;--bs-green-100:#FFD3E5;--bs-bg:#FFF5F9;--bs-line:#F5DCE8;--bs-tm-soft:#FFEAF3;--app-outer:#FFF5F9;--app-bg:#FFF5F9;--app-primary:#D9488B;--app-primary-dark:#B8306F;--app-primary-light:#FFEAF3;--app-border:#F5DCE8}
+html[data-theme="dark"][data-accent="pink"],html[data-theme="dark"][data-accent="pink"] .bs-root{--bs-green:#F07AB0;--bs-green-700:#FFB3D3;--bs-green-800:#FFB3D3;--bs-green-50:#3A1628;--bs-green-100:#4F2038;--bs-bg:#14111D;--bs-line:#332C47;--bs-tm-soft:#3A1628;--app-outer:#0E0C15;--app-bg:#14111D;--app-primary:#F07AB0;--app-primary-dark:#D9488B;--app-primary-light:#3A1628;--app-border:#332C47}
+html[data-accent="teal"],html[data-accent="teal"] .bs-root{--bs-green:#12927E;--bs-green-700:#0C7565;--bs-green-800:#084D43;--bs-green-50:#E4F6F2;--bs-green-100:#C6ECE4;--bs-bg:#F1FAF8;--bs-line:#D5EAE5;--bs-tm-soft:#E4F6F2;--app-outer:#F1FAF8;--app-bg:#F1FAF8;--app-primary:#12927E;--app-primary-dark:#0C7565;--app-primary-light:#E4F6F2;--app-border:#D5EAE5}
+html[data-theme="dark"][data-accent="teal"],html[data-theme="dark"][data-accent="teal"] .bs-root{--bs-green:#3CC4AE;--bs-green-700:#8FE3D5;--bs-green-800:#8FE3D5;--bs-green-50:#10302B;--bs-green-100:#17423B;--bs-bg:#14111D;--bs-line:#332C47;--bs-tm-soft:#10302B;--app-outer:#0E0C15;--app-bg:#14111D;--app-primary:#3CC4AE;--app-primary-dark:#12927E;--app-primary-light:#10302B;--app-border:#332C47}
+html[data-accent="blue"],html[data-accent="blue"] .bs-root{--bs-green:#3572DB;--bs-green-700:#2457B8;--bs-green-800:#173A7D;--bs-green-50:#E8F0FF;--bs-green-100:#CFDFFF;--bs-bg:#F3F7FF;--bs-line:#D9E4F7;--bs-tm-soft:#E8F0FF;--app-outer:#F3F7FF;--app-bg:#F3F7FF;--app-primary:#3572DB;--app-primary-dark:#2457B8;--app-primary-light:#E8F0FF;--app-border:#D9E4F7}
+html[data-theme="dark"][data-accent="blue"],html[data-theme="dark"][data-accent="blue"] .bs-root{--bs-green:#6C9BF0;--bs-green-700:#A9C5FA;--bs-green-800:#A9C5FA;--bs-green-50:#152340;--bs-green-100:#1E3158;--bs-bg:#14111D;--bs-line:#332C47;--bs-tm-soft:#152340;--app-outer:#0E0C15;--app-bg:#14111D;--app-primary:#6C9BF0;--app-primary-dark:#3572DB;--app-primary-light:#152340;--app-border:#332C47}
+/* Tailwind emerald шат (аппын олон зуун класс үүгээр будагддаг) — өнгөний загвар бүрд */
+html[data-accent="orange"]{--color-emerald-50:#fff8ef;--color-emerald-100:#ffeed9;--color-emerald-200:#ffdcb3;--color-emerald-300:#fcc588;--color-emerald-400:#f5a352;--color-emerald-500:#ea8527;--color-emerald-600:#d96a10;--color-emerald-700:#b4530a;--color-emerald-800:#8f4208;--color-emerald-900:#7a3806;--color-emerald-950:#4a2204;}
+html[data-accent="pink"]{--color-emerald-50:#fff5f9;--color-emerald-100:#ffe6f0;--color-emerald-200:#ffcde1;--color-emerald-300:#fbaaca;--color-emerald-400:#f27fae;--color-emerald-500:#e5629b;--color-emerald-600:#d9488b;--color-emerald-700:#b8306f;--color-emerald-800:#962659;--color-emerald-900:#7a1e49;--color-emerald-950:#4a122c;}
+html[data-accent="teal"]{--color-emerald-50:#f1faf8;--color-emerald-100:#dcf3ee;--color-emerald-200:#bde8de;--color-emerald-300:#92d8ca;--color-emerald-400:#5cc2b0;--color-emerald-500:#2fab97;--color-emerald-600:#12927e;--color-emerald-700:#0c7565;--color-emerald-800:#0a5f52;--color-emerald-900:#084d43;--color-emerald-950:#052f29;}
+html[data-accent="blue"]{--color-emerald-50:#f3f7ff;--color-emerald-100:#e3ecff;--color-emerald-200:#cbdcff;--color-emerald-300:#a6c2fb;--color-emerald-400:#7ba2f3;--color-emerald-500:#5588e8;--color-emerald-600:#3572db;--color-emerald-700:#2457b8;--color-emerald-800:#1d4694;--color-emerald-900:#173a7d;--color-emerald-950:#0e2550;}
