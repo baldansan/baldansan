@@ -75,19 +75,21 @@ export const metadata: Metadata = {
     title: "Тэмээ багш",
   },
   openGraph: {
-    title: "Бөөндөө Сурцгаая — Хятад хэл сурах апп",
+    title: "Бөөндөө Сурцгаая — Монгол хүнд зориулсан хятад хэл сурах апп",
     description:
-      "Богино бичлэг, subtitle, vocabulary, quiz ашиглан Хятад хэлийг өдөр бүр бага багаар сур.",
+      "HSK 1–6 ном монгол тайлбартай, жинхэнэ шалгалт, кино бичлэг, ханзны дэвтэр, толь бичиг. Үнэгүй, татах юмгүй.",
     url: siteUrl,
     siteName: "Бөөндөө Сурцгаая",
     locale: "mn_MN",
     type: "website",
+    images: [{ url: "/og/default.jpg", width: 1200, height: 630, alt: "Бөөндөө Сурцгаая — хятад хэл сурах апп" }],
   },
   twitter: {
-    card: "summary",
-    title: "Бөөндөө Сурцгаая",
+    card: "summary_large_image",
+    title: "Бөөндөө Сурцгаая — хятад хэл сурах апп",
     description:
-      "Богино бичлэг, subtitle, vocabulary, quiz ашиглан Хятад хэл сур.",
+      "HSK 1–6 ном монгол тайлбартай, жинхэнэ шалгалт, кино бичлэг, ханзны дэвтэр, толь бичиг. Үнэгүй.",
+    images: ["/og/default.jpg"],
   },
   icons: {
     icon: [
