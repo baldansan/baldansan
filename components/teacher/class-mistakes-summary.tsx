@@ -80,13 +80,16 @@ export function ClassMistakesSummary({ classroomId, insights, hanzi, readOnly = 
         <ul className="mt-2 flex flex-col divide-y divide-slate-100">
           {areas.map((a) => {
             const label = WEAK_SPOT_AREA_LABELS[a.area];
-            const lesson = a.suggestedLessonId
-              ? prettyLessonLabel(insights.lessonTitles[a.suggestedLessonId] ?? a.suggestedLessonId)
+            // «hsk5» мэт курсын код нь хичээл биш (үгийн сангийн тоглоом) — хичээл болгож өгөхгүй.
+            const lessonId =
+              a.suggestedLessonId && !/^hsk\d$/i.test(a.suggestedLessonId) ? a.suggestedLessonId : null;
+            const lesson = lessonId
+              ? prettyLessonLabel(insights.lessonTitles[lessonId] ?? lessonId)
               : null;
             const wrongPct = Math.round((a.wrong / Math.max(1, a.total)) * 100);
             const href =
               `/teacher/assignments/new?classroom=${classroomId}` +
-              (a.suggestedLessonId ? `&lesson=${encodeURIComponent(a.suggestedLessonId)}` : "");
+              (lessonId ? `&lesson=${encodeURIComponent(lessonId)}` : "");
             return (
               <li key={a.area} className="flex flex-wrap items-center gap-x-3 gap-y-2 py-2.5">
                 <span className="min-w-0 flex-1 basis-56">
