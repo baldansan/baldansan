@@ -64,12 +64,14 @@ export function ClassMistakesSummary({ classroomId, insights, hanzi, readOnly = 
     <section className="rounded-2xl bg-white p-5 ring-1 ring-slate-200" aria-label="Анги юун дээр алдаж байна">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-base font-bold text-slate-900">Анги юун дээр алдаж байна</h2>
-        <Link
-          href={`/teacher/classes/${classroomId}?tab=weak`}
-          className="text-xs font-semibold text-emerald-700 hover:underline"
-        >
-          Дэлгэрэнгүй →
-        </Link>
+        {readOnly ? null : (
+          <Link
+            href={`/teacher/classes/${classroomId}?tab=weak`}
+            className="text-xs font-semibold text-emerald-700 hover:underline"
+          >
+            Дэлгэрэнгүй →
+          </Link>
+        )}
       </div>
 
       {areas.length === 0 ? (
@@ -141,12 +143,14 @@ export function ClassMistakesSummary({ classroomId, insights, hanzi, readOnly = 
               </li>
             ))}
           </ul>
-          <Link
-            href={`/teacher/classes/${classroomId}?tab=missed`}
-            className="mt-2 inline-block text-xs font-semibold text-emerald-700 hover:underline"
-          >
-            Бүх алдсан асуулт, «Давтуулах» →
-          </Link>
+          {readOnly ? null : (
+            <Link
+              href={`/teacher/classes/${classroomId}?tab=missed`}
+              className="mt-2 inline-block text-xs font-semibold text-emerald-700 hover:underline"
+            >
+              Бүх алдсан асуулт, «Давтуулах» →
+            </Link>
+          )}
         </div>
       ) : null}
 

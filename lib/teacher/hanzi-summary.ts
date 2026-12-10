@@ -1,4 +1,5 @@
 import { supabase } from "@/lib/supabase/client";
+import { getDemoStudents, isDemoClassroomId } from "@/lib/teacher/demo-class";
 
 /** Багшид харагдах ханзны товч тоо (128-р migration). */
 export type HanziSummary = {
@@ -52,10 +53,18 @@ export async function fetchClassHanziSummary(
 ): Promise<{ available: boolean; byUser: Map<string, HanziSummary> }> {
   const byUser = new Map<string, HanziSummary>();
   if (!supabase) return { available: false, byUser };
-  const { data, error } = await supabase.rpc("teacher_hanzi_summary", {
-    p_classroom: classroomId,
-    p_student: studentUserId ?? null,
-  });
+  // Жишээ анги: ангийн мөргүй тул админы функцээр, сурагчдын id-аар.
+  const demo = isDemoClassroomId(classroomId);
+  const { data, error } = demo
+    ? await supabase.rpc("admin_hanzi_summary", {
+        p_users: studentUserId
+          ? [studentUserId]
+          : (await getDemoStudents(classroomId)).map((s) => s.studentUserId),
+      })
+    : await supabase.rpc("teacher_hanzi_summary", {
+        p_classroom: classroomId,
+        p_student: studentUserId ?? null,
+      });
   if (error) return { available: false, byUser };
   for (const r of (data ?? []) as Row[]) {
     const s = mapRow(r);

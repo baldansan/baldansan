@@ -1,3 +1,9 @@
+import {
+  demoClassroom,
+  demoLevel,
+  getDemoStudents,
+  isDemoClassroomId,
+} from "@/lib/teacher/demo-class";
 import { hasSupabaseConfig, supabase } from "@/lib/supabase/client";
 import { getAuthenticatedUserId } from "@/lib/supabase/auth";
 import {
@@ -400,6 +406,9 @@ export async function getClassroomById(
   if (!supabase) return notConfigured();
   const userId = await requireUserId();
   if (!userId) return { data: null, error: "Not signed in." };
+  if (isDemoClassroomId(classroomId)) {
+    return { data: demoClassroom(demoLevel(classroomId)), error: null };
+  }
 
   const { data, error } = await supabase
     .from("classrooms")
@@ -497,6 +506,10 @@ export async function getClassroomStudents(
   if (!supabase) return notConfigured();
   const userId = await requireUserId();
   if (!userId) return { data: [], error: null };
+  // Жишээ анги (админ): өгөгдлийн санд мөргүй, идэвхтэй сурагчдаас түр бүрдэнэ.
+  if (isDemoClassroomId(classroomId)) {
+    return { data: await getDemoStudents(classroomId), error: null };
+  }
 
   const { data, error } = await supabase
     .from("classroom_students")

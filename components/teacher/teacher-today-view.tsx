@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { DemoClassBanner } from "@/components/teacher/demo-class-banner";
+import { isDemoClassroomId, listDemoClassrooms } from "@/lib/teacher/demo-class";
 import { ClassMistakesSummary } from "@/components/teacher/class-mistakes-summary";
 import { fetchClassHanziSummary, type HanziSummary } from "@/lib/teacher/hanzi-summary";
 import { PendingTeacherRequestsBanner } from "@/components/admin/pending-teacher-requests-banner";
@@ -310,6 +312,19 @@ export function TeacherTodayView() {
   const [pushNote, setPushNote] = useState<string | null>(null);
   const [pushing, setPushing] = useState(false);
   const [allLearners, setAllLearners] = useState<AllLearner[] | null>(null);
+  const [demoClasses, setDemoClasses] = useState<Classroom[]>([]);
+
+  /* --- админд: жишээ ангиуд (идэвхтэй сурагчдаас, нэрийг нуусан) --- */
+  useEffect(() => {
+    if (role !== "admin") return;
+    let alive = true;
+    void listDemoClassrooms().then((list) => {
+      if (alive) setDemoClasses(list);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [role]);
 
   /* --- ангиуд --- */
   useEffect(() => {
@@ -428,7 +443,8 @@ export function TeacherTodayView() {
   );
 
   async function pushInactive() {
-    if (!selectedId || byStatus.inactive.length === 0) return;
+    // Жишээ ангийн хүмүүс жинхэнэ хэрэглэгчид — тэдэнд хэзээ ч сануулга явуулахгүй.
+    if (!selectedId || isDemoClassroomId(selectedId) || byStatus.inactive.length === 0) return;
     setPushing(true);
     const r = await sendClassPush({
       classroomId: selectedId,
@@ -482,8 +498,10 @@ export function TeacherTodayView() {
     );
   }
 
-  const classList = classes ?? [];
+  const classList = useMemo(() => [...(classes ?? []), ...demoClasses], [classes, demoClasses]);
   const selected = classList.find((c) => c.id === selectedId) ?? null;
+  /** Жишээ анги: зөвхөн харагдац — даалгавар, сануулга зэрэг бүх үйлдэл нуугдана. */
+  const demo = isDemoClassroomId(selectedId);
   const hasStudents = (analytics?.totalStudents ?? 0) > 0;
   const hasAssignment = (analytics?.assignmentsCount ?? 0) > 0;
   const hasResult = (analytics?.completedAssignmentsCount ?? 0) > 0;
@@ -504,7 +522,7 @@ export function TeacherTodayView() {
                 : "Эхлээд анги үүсгэнэ үү"}
             </p>
           </div>
-          {selected ? (
+          {selected && !demo ? (
             <Link
               href={`/teacher/assignments/new?classroom=${selected.id}`}
               className="inline-flex rounded-full bg-emerald-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-emerald-700"
@@ -550,13 +568,17 @@ export function TeacherTodayView() {
         ) : null}
       </header>
 
-      <StartGuide
-        hasClass={classList.length > 0}
-        hasStudents={hasStudents}
-        hasAssignment={hasAssignment}
-        hasResult={hasResult}
-        classId={selectedId}
-      />
+      {demo ? (
+        <DemoClassBanner />
+      ) : (
+        <StartGuide
+          hasClass={classList.length > 0}
+          hasStudents={hasStudents}
+          hasAssignment={hasAssignment}
+          hasResult={hasResult}
+          classId={selectedId}
+        />
+      )}
 
       {selected ? (
         <>
@@ -594,10 +616,15 @@ export function TeacherTodayView() {
           </section>
 
           {insights && selected ? (
-            <ClassMistakesSummary classroomId={selected.id} insights={insights} hanzi={hanzi} />
+            <ClassMistakesSummary
+              classroomId={selected.id}
+              insights={insights}
+              hanzi={hanzi}
+              readOnly={demo}
+            />
           ) : null}
 
-          <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
+          <div className={demo ? "grid gap-6" : "grid gap-6 xl:grid-cols-[minmax(0,1fr)_320px]"}>
             {/* Сурагчдын хүснэгт */}
             <section className="min-w-0">
               <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
@@ -684,12 +711,14 @@ export function TeacherTodayView() {
                           </span>
                           <WeakAreaChip area={s.weakArea} />
                         </p>
-                        <Link
-                          href={`/teacher/assignments/new?classroom=${selected.id}&student=${s.userId}`}
-                          className="mt-2 inline-flex rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-800 ring-1 ring-emerald-200"
-                        >
-                          Даалгавар өгөх
-                        </Link>
+                        {demo ? null : (
+                          <Link
+                            href={`/teacher/assignments/new?classroom=${selected.id}&student=${s.userId}`}
+                            className="mt-2 inline-flex rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-800 ring-1 ring-emerald-200"
+                          >
+                            Даалгавар өгөх
+                          </Link>
+                        )}
                       </li>
                     );
                   })}
@@ -750,12 +779,14 @@ export function TeacherTodayView() {
                                 : "—"}
                             </td>
                             <td className="px-3 py-2.5 text-right">
-                              <Link
-                                href={`/teacher/assignments/new?classroom=${selected.id}&student=${s.userId}`}
-                                className="whitespace-nowrap rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800 ring-1 ring-emerald-200 hover:bg-emerald-100"
-                              >
-                                Даалгавар өгөх
-                              </Link>
+                              {demo ? null : (
+                                <Link
+                                  href={`/teacher/assignments/new?classroom=${selected.id}&student=${s.userId}`}
+                                  className="whitespace-nowrap rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800 ring-1 ring-emerald-200 hover:bg-emerald-100"
+                                >
+                                  Даалгавар өгөх
+                                </Link>
+                              )}
                             </td>
                           </tr>
                         );
@@ -784,8 +815,8 @@ export function TeacherTodayView() {
               </p>
             </section>
 
-            {/* Баруун багана: зөвлөмж, даалгаврууд, урьдчилсан харагдац */}
-            <div className="flex min-w-0 flex-col gap-4">
+            {/* Баруун багана: зөвлөмж, даалгаврууд, урьдчилсан харагдац (жишээ ангид нуугдана) */}
+            <div className={demo ? "hidden" : "flex min-w-0 flex-col gap-4"}>
               <section className="rounded-2xl border border-amber-200 bg-amber-50/70 p-4">
                 <h2 className="text-sm font-bold text-amber-950">
                   💡 Одоо юу хийх вэ?

@@ -14,6 +14,8 @@ import { formatDuration, fetchStudentTimeline, type TimelineDay } from "@/lib/po
 import { getClassroomById } from "@/lib/supabase/classrooms";
 import { getClassroomStudentProgress } from "@/lib/supabase/teacher-analytics";
 import { fetchStudentDetail, type StudentDetail } from "@/lib/teacher/class-insights";
+import { DemoClassBanner } from "@/components/teacher/demo-class-banner";
+import { isDemoClassroomId } from "@/lib/teacher/demo-class";
 import { fetchClassHanziSummary, type HanziSummary } from "@/lib/teacher/hanzi-summary";
 import {
   fallbackQuestionLabel,
@@ -126,6 +128,7 @@ export function StudentDetailView({ classroomId, studentUserId }: Props) {
     );
   }
 
+  const demo = isDemoClassroomId(classroomId);
   const p = detail.points;
   const slices = detail.areaStats
     .filter((a) => a.wrong > 0)
@@ -153,7 +156,7 @@ export function StudentDetailView({ classroomId, studentUserId }: Props) {
         ? `Өгсөн ${totalAssignments} даалгаврыг бүгдийг хийсэн.`
         : `Өгсөн ${totalAssignments} даалгавраас ${done}-ийг хийсэн.`
     );
-  } else {
+  } else if (!demo) {
     summaryParts.push("Одоогоор даалгавар өгөөгүй.");
   }
   if (weakAreas[0]) {
@@ -201,11 +204,16 @@ export function StudentDetailView({ classroomId, studentUserId }: Props) {
     <TeacherShell active="help" showBottomNav={false}>
       <section>
         <Link
-          href={`/teacher/classes/${classroomId}`}
+          href={demo ? "/teacher/today" : `/teacher/classes/${classroomId}`}
           className="text-sm font-medium text-slate-600 hover:text-emerald-600"
         >
           ← {className ?? "Анги"}
         </Link>
+        {demo ? (
+          <div className="mt-3">
+            <DemoClassBanner />
+          </div>
+        ) : null}
         <div className="mt-3 flex flex-wrap items-center gap-3">
           <h1 className="text-3xl font-bold tracking-tight" translate="no">
             {detail.name}
@@ -249,7 +257,9 @@ export function StudentDetailView({ classroomId, studentUserId }: Props) {
       <div className="grid gap-4 lg:grid-cols-2">
         <Card title="Даалгаврууд" hint="Ангийн болон зөвхөн энэ сурагчид өгсөн">
           {detail.assignments.length === 0 ? (
-            <p className="text-sm text-slate-500">Даалгавар алга. Доорх хэсгээс өгнө.</p>
+            <p className="text-sm text-slate-500">
+              {demo ? "Жишээ ангид даалгавар байхгүй." : "Даалгавар алга. Доорх хэсгээс өгнө."}
+            </p>
           ) : (
             <ul className="flex max-h-80 flex-col divide-y divide-slate-100 overflow-auto">
               {detail.assignments.map((a) => {
@@ -359,13 +369,15 @@ export function StudentDetailView({ classroomId, studentUserId }: Props) {
                     </span>
                   </span>
                 </span>
-                <button
-                  type="button"
-                  onClick={() => assign(a.area)}
-                  className="shrink-0 rounded-full border border-emerald-300 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-800 hover:bg-emerald-100"
-                >
-                  Дасгал өгөх
-                </button>
+                {demo ? null : (
+                  <button
+                    type="button"
+                    onClick={() => assign(a.area)}
+                    className="shrink-0 rounded-full border border-emerald-300 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-800 hover:bg-emerald-100"
+                  >
+                    Дасгал өгөх
+                  </button>
+                )}
               </li>
             ))}
           </ul>
@@ -388,19 +400,21 @@ export function StudentDetailView({ classroomId, studentUserId }: Props) {
         ) : null}
       </Card>
 
-      <section id="student-assign" className="scroll-mt-4">
+      <section id="student-assign" className={demo ? "hidden" : "scroll-mt-4"}>
         <h2 className="text-lg font-semibold text-slate-900">Даалгавар өгөх</h2>
         <p className="mt-1 text-sm text-slate-600">
           Зөвхөн <span translate="no">{detail.name}</span> харах даалгавар.
         </p>
         <div className="mt-3">
-          <ClassAssignmentComposer
-            classroomId={classroomId}
-            lockedStudentIds={[studentUserId]}
-            lockedLabel={detail.name}
-            prefill={prefill}
-            onCreated={() => setReloadKey((k) => k + 1)}
-          />
+          {demo ? null : (
+            <ClassAssignmentComposer
+              classroomId={classroomId}
+              lockedStudentIds={[studentUserId]}
+              lockedLabel={detail.name}
+              prefill={prefill}
+              onCreated={() => setReloadKey((k) => k + 1)}
+            />
+          )}
         </div>
       </section>
 
