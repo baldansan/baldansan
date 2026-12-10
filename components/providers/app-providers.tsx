@@ -12,6 +12,7 @@ import { ThemeController } from "@/components/theme/theme-controller";
 import { HanziFontLoader } from "@/components/theme/hanzi-font-loader";
 import { FirstVisitIntro } from "@/components/intro/first-visit-intro";
 import { CelebrationLayer } from "@/components/celebrate/celebration-layer";
+import { DeviceLimitGuard } from "@/components/auth/device-limit-guard";
 
 export function AppProviders({ children }: { children: ReactNode }) {
   return (
@@ -27,6 +28,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
         <PendingClassJoin />
         <FirstVisitIntro />
         <FloatingDictionary />
+        <DeviceLimitGuard />
       </GlobalAudioProvider>
     </ActiveHskLevelProvider>
   );

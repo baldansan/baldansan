@@ -7,6 +7,7 @@ import type { ClassInsights } from "@/lib/teacher/class-insights";
 import type { HanziSummary } from "@/lib/teacher/hanzi-summary";
 import {
   fallbackQuestionLabel,
+  isMockTestId,
   prettyLessonLabel,
   useQuestionTexts,
 } from "@/lib/teacher/use-question-texts";
@@ -84,7 +85,13 @@ export function ClassMistakesSummary({ classroomId, insights, hanzi, readOnly = 
             const label = WEAK_SPOT_AREA_LABELS[a.area];
             // «hsk5» мэт курсын код нь хичээл биш (үгийн сангийн тоглоом) — хичээл болгож өгөхгүй.
             const lessonId =
-              a.suggestedLessonId && !/^hsk\d$/i.test(a.suggestedLessonId) ? a.suggestedLessonId : null;
+              a.suggestedLessonId &&
+              !/^hsk\d$/i.test(a.suggestedLessonId) &&
+              !isMockTestId(a.suggestedLessonId)
+                ? a.suggestedLessonId
+                : null;
+            const mockId =
+              a.suggestedLessonId && isMockTestId(a.suggestedLessonId) ? a.suggestedLessonId : null;
             const lesson = lessonId
               ? prettyLessonLabel(insights.lessonTitles[lessonId] ?? lessonId)
               : null;
@@ -111,6 +118,10 @@ export function ClassMistakesSummary({ classroomId, insights, hanzi, readOnly = 
                   {lesson ? (
                     <span className="mt-1 block truncate text-xs text-slate-500">
                       Хамгийн их алдсан хичээл: <span translate="no">{lesson}</span>
+                    </span>
+                  ) : mockId ? (
+                    <span className="mt-1 block truncate text-xs text-slate-500">
+                      Хамгийн их алдсан нь: <span translate="no">{prettyLessonLabel(mockId)}</span>
                     </span>
                   ) : null}
                 </span>

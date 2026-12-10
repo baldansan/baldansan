@@ -64,6 +64,15 @@ export function fallbackQuestionLabel(questionId: string): string {
 
 /** «hsk5» гэх мэт курсын кодыг хичээлийн нэрийн оронд гарахад уншигдахуйц болгоно. */
 export function prettyLessonLabel(label: string): string {
-  const m = /^hsk(\d)$/i.exec(label.trim());
-  return m ? `HSK ${m[1]} үгийн сан` : label;
+  const t = label.trim();
+  const m = /^hsk(\d)$/i.exec(t);
+  if (m) return `HSK ${m[1]} үгийн сан`;
+  // Загвар шалгалтын код: H40000, M12602, N4-01 …
+  if (isMockTestId(t)) return `Загвар шалгалт ${t}`;
+  return label;
+}
+
+/** Хичээл биш, загвар шалгалтын (mock_tests.id) код мөн үү. */
+export function isMockTestId(id: string): boolean {
+  return /^(?:[HM]\d{5}[A-Z]?|N\d-\d{2})$/.test(id.trim());
 }

@@ -63,7 +63,7 @@ export function SchoolStudentCard() {
     return (
       <div className="bs-tm-card mt-2">
         <span className="bs-tm-card-ic bs-tm-card-ic--green" aria-hidden>
-          🎓
+          🪪
         </span>
         <span className="min-w-0 flex-1">
           <span className="bs-tm-card-title">
@@ -82,7 +82,7 @@ export function SchoolStudentCard() {
     <details className="bs-tm-card mt-2" style={{ display: "block" }}>
       <summary className="flex cursor-pointer list-none items-center gap-3 [&::-webkit-details-marker]:hidden">
         <span className="bs-tm-card-ic" aria-hidden>
-          🎓
+          🪪
         </span>
         <span className="flex-1">
           <span className="bs-tm-card-title">Оюутны үнэмлэх</span>

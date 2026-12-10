@@ -313,6 +313,14 @@ export const ADMIN_NAV_OTHER: AdminNavItem[] = [
     adminOnly: true,
   },
   {
+    href: "/admin/devices",
+    label: "Төхөөрөмжийн хязгаар",
+    icon: "📱",
+    hint: "Нэг бүртгэл = 1 утас + 1 компьютер; асаах, олон төхөөрөмжтэй бүртгэлүүд.",
+    match: (p) => p.startsWith("/admin/devices"),
+    adminOnly: true,
+  },
+  {
     href: "/admin/school-students",
     label: "Оюутны дугаар",
     icon: "🎓",
