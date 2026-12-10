@@ -1,7 +1,7 @@
 import { HomeAppView } from "@/components/mobile/home-app-view";
 import { loadMobileHomeData } from "@/lib/mobile-home-data";
 import { helzuiHomeSummary } from "@/lib/helzui/home-summary";
-import { cscaExamDates } from "@/lib/csca/load";
+import { cscaExamDateList } from "@/lib/csca/exam-dates";
 
 export const revalidate = 120;
 
@@ -31,7 +31,7 @@ export default async function HomeAppPage() {
       libraryPreview={libraryPreview}
       helzuiSummary={helzuiHomeSummary()}
       bichlegSuggestion={bichlegSuggestion}
-      cscaExamDates={cscaExamDates()}
+      cscaExamDates={cscaExamDateList()}
     />
   );
 }
