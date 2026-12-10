@@ -21,9 +21,41 @@ function normalize(value: string): string {
     .replace(/[\s.,，。、；;：:！!？?"""''（）()]/g, "");
 }
 
+/** Пиньиний өнгө аясын тэмдгийг хасна (héng → heng) — утсаар тэмдэг шивэх хэцүү. */
+function toneless(value: string): string {
+  return normalize(value)
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[1-5]/g, "");
+}
+
+/**
+ * Бичиж хариулахад зөвд тооцох хувилбарууд. Түлхүүр нь «héng (хэвтээ)»,
+ * «竖钩 (shùgōu)», «忽然 / 突然» мэт тайлбартай бичигдсэн байдаг тул
+ * хаалтын гадна/доторхыг, « / »-ээр тусгаарласныг тус тусад нь зөвшөөрнө.
+ */
+function fillVariants(answer: string): string[] {
+  const out = new Set<string>();
+  const add = (v: string) => {
+    const n = normalize(v);
+    if (n) out.add(n);
+    const t = toneless(v);
+    if (t) out.add(t);
+  };
+  for (const part of answer.split(/\s*[/／]\s*/u)) {
+    add(part);
+    const inside = [...part.matchAll(/[（(]([^（()）]+)[)）]/gu)].map((m) => m[1]!);
+    const outside = part.replace(/[（(][^（()）]*[)）]/gu, " ");
+    add(outside);
+    inside.forEach(add);
+  }
+  return [...out];
+}
+
 function isCorrect(drill: DeepDrill, answer: string): boolean {
-  if (drill.type === "judge") {
-    return normalize(answer) === normalize(drill.answer);
+  if (drill.type === "fill") {
+    const variants = fillVariants(drill.answer);
+    return variants.includes(normalize(answer)) || variants.includes(toneless(answer));
   }
   return normalize(answer) === normalize(drill.answer);
 }

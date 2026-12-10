@@ -424,6 +424,76 @@ function JudgeButtons({
   );
 }
 
+/**
+ * 排列顺序 (A, B, C өгүүлбэрийг зөв дараалалд оруулах). Хариулт нь ГУРВАН үсгийн
+ * дараалал (жнь «CAB») тул нэг дарахад хариулсанд тооцож болохгүй — бүгдийг
+ * дарааллаар нь дарсны дараа «Шалгах».
+ */
+function ParagraphOrderBuilder({
+  options,
+  answer,
+  correctKey,
+  revealed,
+  onAnswer,
+}: {
+  options: MockOption[];
+  answer: string | null;
+  correctKey: string | null;
+  revealed: boolean;
+  onAnswer: (value: string) => void;
+}) {
+  const [picked, setPicked] = useState<string[]>(() =>
+    answer ? answer.split("").filter(Boolean) : []
+  );
+  const built = picked.join(" → ");
+  const ok = revealed && correctKey != null && picked.join("") === correctKey;
+
+  return (
+    <div className="bs-mtp-order">
+      <p className="bs-mtp-order-hint">
+        Өгүүлбэрүүдийг зөв дарааллаар нь нэг нэгээр дар.
+      </p>
+      <p className="bs-mtp-order-built hanzi" translate="no">{built || "…"}</p>
+      <div className="bs-mtp-options">
+        {options.map((opt) => {
+          const pos = picked.indexOf(opt.key);
+          return (
+            <button
+              key={opt.key}
+              type="button"
+              disabled={revealed || pos >= 0}
+              className={`bs-mtp-option${pos >= 0 ? " bs-mtp-option--picked" : ""}`}
+              onClick={() => setPicked((prev) => [...prev, opt.key])}
+            >
+              <span className="bs-mtp-option-key">{pos >= 0 ? `${pos + 1}.` : opt.key}</span>
+              <span className="bs-mtp-option-text hanzi" translate="no">{opt.text}</span>
+            </button>
+          );
+        })}
+      </div>
+      {!revealed ? (
+        <div className="bs-mtp-order-actions">
+          <button type="button" className="bs-mtp-link" onClick={() => setPicked([])}>
+            Цэвэрлэх
+          </button>
+          <button
+            type="button"
+            className="bs-mtp-check"
+            disabled={picked.length !== options.length || options.length === 0}
+            onClick={() => onAnswer(picked.join(""))}
+          >
+            Шалгах
+          </button>
+        </div>
+      ) : correctKey ? (
+        <p className="bs-mtp-order-hint" translate="no">
+          {ok ? "✓ Зөв дараалал" : `Зөв дараалал: ${correctKey.split("").join(" → ")}`}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
 function SentenceOrderBuilder({
   question,
   answer,
@@ -584,12 +654,13 @@ export function MockTestPracticeQuestion({
     );
   } else if (question.q_type === "order") {
     body = (
-      <TextOptionList
+      <ParagraphOrderBuilder
+        key={question.id}
         options={options}
         answer={answer}
         correctKey={correctKey}
         revealed={revealed}
-        onPick={pick}
+        onAnswer={onAnswer}
       />
     );
   } else if (isMockSentenceOrderQuestion(question)) {

@@ -418,8 +418,39 @@ function buildWorkbookQuestions(
     }
   }
 
+  // HSK1–2-ын «ordering» нь жинхэнэ дараалал биш — 选词填空 (үгийн сангаас сонгож нөхөх):
+  //   parts: ["我（  ）是 中国 人。 · A 什么 B 是 C 不"], answer: "C 不"
+  // Үгийн сан бүлгийн эхний асуултад л бичигддэг тул дараагийнхад өмнөхийг хэрэглэнэ.
+  let wordBank: { key: string; word: string }[] = [];
   for (const it of (wb.reading as { ordering?: unknown[] } | undefined)?.ordering ?? []) {
-    const item = it as { n?: number; parts?: Record<string, unknown>; answer?: unknown };
+    const raw = it as { n?: number; parts?: unknown; answer?: unknown };
+    if (Array.isArray(raw?.parts)) {
+      const text = raw.parts.map((x) => String(x)).join(" ");
+      const [sentence, bankText] = text.split(/\s*·\s*/u);
+      if (bankText) {
+        const found = [...bankText.matchAll(/([A-Z])\s+(\S+)/gu)].map((m) => ({
+          key: m[1]!,
+          word: m[2]!,
+        }));
+        if (found.length >= 2) wordBank = found;
+      }
+      const ans = /^\s*([A-Z])(?:\s+(\S+))?/u.exec(String(raw.answer ?? ""));
+      const answerWord = ans ? (wordBank.find((w) => w.key === ans[1])?.word ?? ans[2]) : undefined;
+      if (sentence?.trim() && answerWord && wordBank.some((w) => w.word === answerWord)) {
+        out.push({
+          kind: "choice",
+          n: raw.n,
+          section: "Унших",
+          instruction: "Хоосон зайд тохирох үгийг сонгоорой.",
+          prompt: sentence.trim(),
+          options: wordBank.map((w) => w.word),
+          explanation: explanationOf(it as Record<string, unknown>),
+          answer: answerWord,
+        });
+      }
+      continue;
+    }
+    const item = raw as { n?: number; parts?: Record<string, unknown>; answer?: unknown };
     const parts = item?.parts ?? {};
     const keys = Object.keys(parts);
     const tokens = keys.map((k) => String(parts[k]));
