@@ -2293,3 +2293,44 @@ html[data-theme="dark"] .bs-top10-pt,html[data-theme="dark"] .bs-top10-more a{co
 .bs-bichleg-shell[data-hanzi="s"] .bs-flow-zh{font-size:25px}
 .bs-bichleg-shell[data-hanzi="l"] .bs-flow-zh{font-size:35px}
 @media (prefers-reduced-motion:reduce){.bs-flow-card{animation:none}}
+
+/* ---------------------------------------------------------------- «Өмнөх үг» (/umnuh-ug) */
+.bs-guide{--g-bg:#F6F1FF;--g-card:#fff;--g-ink:#2A1F45;--g-ink2:#4A4063;--g-muted:#6F6787;--g-line:#E8E0F5;--g-pri:#7C4DDB;--g-pri-50:#F3ECFF;--g-pink:#E85D9E;min-height:100vh;background:var(--g-bg);color:var(--g-ink);padding:16px 16px 96px}
+html[data-theme="dark"] .bs-guide{--g-bg:#14111D;--g-card:#1E1A2B;--g-ink:#F1ECFB;--g-ink2:#D5CDE8;--g-muted:#A89FC0;--g-line:#352E4A;--g-pri:#A98BF0;--g-pri-50:#2A2340;--g-pink:#F08BBB}
+.bs-guide-inner{max-width:640px;margin:0 auto}
+.bs-guide-back{display:inline-block;font-size:14px;font-weight:600;color:var(--g-muted);padding:8px 0}
+.bs-guide-hero-img{width:100%;height:auto;border-radius:22px;display:block}
+.bs-guide-kicker{margin:18px 0 4px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--g-pri)}
+.bs-guide-title{font-size:28px;line-height:1.2;font-weight:900;margin:0}
+.bs-guide-lead{margin:8px 0 0;font-size:16px;color:var(--g-ink2)}
+.bs-guide-say{margin:16px 0 0;padding:14px 16px;border-radius:16px;background:var(--g-pri-50);border-left:4px solid var(--g-pri);font-size:15px;line-height:1.6;color:var(--g-ink)}
+.bs-guide-toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.bs-guide-toc a{font-size:13px;font-weight:700;padding:8px 12px;border-radius:999px;background:var(--g-card);border:1px solid var(--g-line);color:var(--g-ink2)}
+.bs-guide-section{margin-top:36px;scroll-margin-top:16px}
+.bs-guide-h2{font-size:20px;font-weight:900;margin:0}
+.bs-guide-p{margin:6px 0 14px;font-size:14px;color:var(--g-muted)}
+.bs-guide-map,.bs-guide-skills,.bs-guide-books,.bs-guide-road{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.bs-guide-map-item,.bs-guide-skill,.bs-guide-book{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:16px;background:var(--g-card);border:1px solid var(--g-line);color:var(--g-ink)}
+.bs-guide-book{flex-direction:column;gap:2px}
+.bs-guide-ic{flex:0 0 40px;height:40px;display:grid;place-items:center;border-radius:12px;background:var(--g-pri-50);font-size:20px}
+.bs-guide-map-item b,.bs-guide-book b{display:block;font-size:16px;font-weight:800}
+.bs-guide-sub{display:block;font-size:13.5px;line-height:1.5;color:var(--g-muted);margin-top:2px}
+.bs-guide-meta{font-size:12px;font-weight:700;color:var(--g-pri)}
+.bs-guide-skill-what{display:block;font-size:15px;font-weight:700}
+.bs-guide-skill-gives{display:block;font-size:14px;font-weight:800;color:var(--g-pink);margin-top:1px}
+.bs-guide-road{gap:0;position:relative}
+.bs-guide-stop{display:flex;gap:14px;position:relative;padding-bottom:18px}
+.bs-guide-stop:not(:last-child)::before{content:"";position:absolute;left:19px;top:40px;bottom:0;width:2px;background:repeating-linear-gradient(to bottom,var(--g-pri) 0 6px,transparent 6px 12px)}
+.bs-guide-stop-dot{flex:0 0 40px;height:40px;border-radius:999px;background:var(--g-pri);color:#fff;font-weight:900;font-size:17px;display:grid;place-items:center;position:relative;z-index:1}
+.bs-guide-stop-body{flex:1;min-width:0;padding:12px 14px;border-radius:16px;background:var(--g-card);border:1px solid var(--g-line)}
+.bs-guide-stop-head{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.bs-guide-stop-head b{font-size:17px;font-weight:900}
+.bs-guide-stop-head span{font-size:12.5px;font-weight:700;color:var(--g-pri)}
+.bs-guide-stop-can{margin:4px 0 0;font-size:14px;line-height:1.5;color:var(--g-ink2)}
+.bs-guide-stop-time{margin:6px 0 0;font-size:12.5px;color:var(--g-muted)}
+.bs-guide-note{margin:4px 0 0;font-size:12.5px;line-height:1.6;color:var(--g-muted)}
+.bs-guide-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.bs-guide-btn{flex:1 1 160px;text-align:center;padding:14px 18px;border-radius:999px;background:var(--g-pri);color:#fff;font-weight:800;font-size:15px}
+html[data-theme="dark"] .bs-guide-btn{color:#14111D}
+.bs-guide-btn--ghost{background:transparent;color:var(--g-pri);border:2px solid var(--g-pri)}
+html[data-theme="dark"] .bs-guide-btn--ghost{color:var(--g-pri)}
