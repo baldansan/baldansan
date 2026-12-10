@@ -2343,3 +2343,79 @@ html[data-theme="dark"] .bs-guide-btn--ghost{color:var(--g-pri)}
 .bs-guide-text{margin:10px 0 0;font-size:15.5px;line-height:1.75;color:var(--g-ink)}
 .bs-guide-link{display:inline-block;margin-top:14px;font-size:14px;font-weight:800;color:var(--g-pri)}
 #road{margin-top:36px}
+
+/* Суулгах карт — нүүрний баннер ба /suulgah хуудас */
+.bs-inst--banner{border:0;background:linear-gradient(135deg,color-mix(in srgb,var(--bs-green) 14%,var(--bs-card)),color-mix(in srgb,#F06AA8 12%,var(--bs-card)));box-shadow:0 6px 18px rgba(124,77,219,.12)}
+.bs-inst-top{display:flex;align-items:center;gap:10px;padding:12px 14px 12px 8px}
+.bs-inst-mascot{flex:none;width:72px;height:72px;object-fit:contain}
+.bs-inst--banner .bs-inst-title{font-size:15.5px;line-height:1.25}
+.bs-inst--banner .bs-inst-sub{margin-top:3px;font-size:12.5px;line-height:1.4}
+.bs-inst-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.bs-inst-go{min-height:38px;padding:0 16px;border:0;border-radius:999px;background:var(--bs-green);color:#fff;font-size:13.5px;font-weight:800;cursor:pointer}
+.bs-inst-later{min-height:38px;padding:0 12px;border:0;border-radius:999px;background:none;color:var(--bs-muted);font-size:13px;font-weight:700;cursor:pointer}
+.bs-inst--banner .bs-inst-panel{padding-top:4px;background:var(--bs-card);border-top:1px solid var(--bs-line)}
+.bs-inst--banner .bs-inst-panel>:first-child{margin-top:12px}
+.bs-inst--page{margin-bottom:0}
+.bs-inst--page .bs-inst-panel{padding:14px}
+.bs-inst-tabs{display:flex;gap:6px;margin-bottom:12px;padding:4px;border-radius:14px;background:var(--bs-bg)}
+.bs-inst-tab{flex:1;min-height:40px;border:0;border-radius:11px;background:none;color:var(--bs-muted);font-size:13.5px;font-weight:800;cursor:pointer}
+.bs-inst-tab em{font-style:normal;font-weight:700;font-size:11px}
+.bs-inst-tab--on{background:var(--bs-card);color:var(--bs-ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.bs-inst-warn-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.bs-inst-warn-actions .bs-inst-copy{margin-top:0;display:inline-flex;align-items:center;text-decoration:none}
+.bs-inst-copy--ghost{background:transparent!important;color:#5A4300!important;border:1.5px solid #5A4300!important}
+.bs-inst-more{display:block;margin-top:14px;font-size:13px;font-weight:800;color:var(--bs-green-700);text-align:center}
+.bs-inst-btn--link{display:grid;place-items:center;margin:12px 0 0;text-decoration:none}
+.bs-inst-okbox .bs-inst-done{margin-top:0}
+.bs-inst-benefits{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.bs-inst-benefits li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:var(--bs-card);border:1px solid var(--bs-line)}
+.bs-inst-benefits li>span{flex:none;font-size:22px;line-height:1.2}
+.bs-inst-benefits p{margin:0;font-size:14.5px;line-height:1.5;color:var(--bs-ink)}
+.bs-suulgah-h2{margin:26px 0 10px;font-size:18px;font-weight:900;color:var(--bs-ink)}
+.bs-suulgah-faq{display:flex;flex-direction:column;gap:8px}
+.bs-suulgah-faq details{padding:12px 14px;border-radius:14px;background:var(--bs-card);border:1px solid var(--bs-line)}
+.bs-suulgah-faq summary{font-size:14.5px;font-weight:800;color:var(--bs-ink);cursor:pointer}
+.bs-suulgah-faq p{margin:8px 0 0;font-size:14px;line-height:1.55;color:var(--bs-ink)}
+
+/* Багш нарын заавар (/bagsh-zaavar) */
+.bz .bz-num{flex:none;display:inline-grid;place-items:center;width:32px;height:32px;margin-right:10px;border-radius:50%;background:var(--bs-green);color:#fff;font-size:16px;font-weight:900}
+.bz-cols{display:grid;gap:14px;margin-top:12px}
+@media (min-width:720px){.bz-cols{grid-template-columns:1fr 300px;align-items:start}}
+.bz-todo{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.bz-todo li{display:flex;gap:10px;align-items:flex-start}
+.bz-todo p{margin:0;font-size:15px;line-height:1.55;color:var(--bs-ink)}
+.bz-pin{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#F06AA8;color:#fff;font-size:12px;font-weight:900;font-style:normal}
+.bz-screen{margin:0;border-radius:18px;border:2px solid var(--bs-ink);background:var(--bs-card);overflow:hidden;box-shadow:0 8px 22px rgba(124,77,219,.14)}
+.bz-bar{display:flex;align-items:center;gap:5px;padding:8px 12px;background:var(--bs-ink);color:var(--bs-card);font-size:12.5px;font-weight:800}
+.bz-bar i{width:7px;height:7px;border-radius:50%;background:color-mix(in srgb,var(--bs-card) 45%,transparent)}
+.bz-bar span{margin-left:6px}
+.bz-body{display:flex;flex-direction:column;gap:9px;padding:12px}
+.bz-screen figcaption{padding:0 12px 9px;font-size:10.5px;font-weight:600;color:var(--bs-muted)}
+.bz-field{display:flex;flex-direction:column;gap:3px;font-size:11px;font-weight:800;color:var(--bs-muted)}
+.bz-field span{padding:8px 10px;border-radius:10px;border:1.5px solid var(--bs-line);background:var(--bs-bg);font-size:13.5px;font-weight:700;color:var(--bs-ink)}
+.bz-btn{position:relative;display:flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:0 12px;border-radius:12px;background:var(--bs-green);color:#fff;font-size:13.5px;font-weight:800}
+.bz-btn--ghost{background:none;color:var(--bs-green-700);border:1.5px solid var(--bs-green)}
+.bz-note{margin:0;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--bs-green) 10%,var(--bs-card));font-size:12.5px;font-weight:700;line-height:1.4;color:var(--bs-ink)}
+.bz-card{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--bs-line);background:var(--bs-bg)}
+.bz-card b{font-size:14px;color:var(--bs-ink)}
+.bz-card small,.bz-kpis small{font-size:11.5px;font-weight:600;color:var(--bs-muted)}
+.bz-code{display:flex;align-items:center;gap:5px;margin:4px 0}
+.bz-code span{display:grid;place-items:center;width:30px;height:38px;border-radius:9px;background:var(--bs-card);border:1.5px solid var(--bs-green);font-size:18px;font-weight:900;color:var(--bs-green-700)}
+.bz-code--in{justify-content:center}
+.bz-q{margin:0;font-size:13px;font-weight:800;color:var(--bs-ink)}
+.bz-tabs{display:flex;flex-wrap:wrap;gap:4px}
+.bz-tabs span{padding:4px 8px;border-radius:999px;border:1.5px solid var(--bs-line);font-size:11px;font-weight:800;color:var(--bs-muted)}
+.bz-tabs span.on{background:var(--bs-green);border-color:var(--bs-green);color:#fff}
+.bz-opts{display:flex;gap:6px}
+.bz-opts span{flex:1;padding:7px 4px;border-radius:10px;border:1.5px solid var(--bs-line);text-align:center;font-size:13.5px;font-weight:800;color:var(--bs-ink)}
+.bz-opts span.ok{border-color:#1E9E5A;background:color-mix(in srgb,#1E9E5A 12%,var(--bs-card))}
+.bz-row{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.bz-row .bz-btn{font-size:12px;padding:0 6px}
+.bz-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.bz-kpis div{display:flex;flex-direction:column;align-items:center;padding:8px 2px;border-radius:10px;background:var(--bs-bg);text-align:center}
+.bz-kpis b{font-size:17px;font-weight:900;color:var(--bs-ink)}
+.bz-bar-row{display:grid;grid-template-columns:86px 1fr 44px;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--bs-ink)}
+.bz-bar-row i{display:block;height:10px;border-radius:999px;background:#F06AA8}
+.bz-bar-row em{font-style:normal;font-size:11px;color:var(--bs-muted);text-align:right}
+.bz-end{margin-top:22px;text-align:center}
+@media print{.bz .bs-guide-toc,.bz .bz-end a{display:none}.bz-step{break-inside:avoid}.bz-screen{box-shadow:none}.bz details>p{display:block}}

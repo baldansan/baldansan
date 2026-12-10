@@ -599,3 +599,27 @@ export function resolveExercisePracticeSource(
   if (hasWorkbook) return "workbook";
   return null;
 }
+
+/**
+ * question_attempts.question_id-д бичих түлхүүр (харагдах дугаар → түлхүүр).
+ * Сурах бичиг, дасгалын дэвтэр хоёул 1-ээс дугаарлагддаг тул «ex:3» хоёр өөр асуултыг
+ * заадаг байсан. Одоо сурах бичгийнх «t:<n>», дэвтрийнх номын жинхэнэ дугаараараа «<n>».
+ */
+export function buildExerciseIdKeys(
+  lesson: HskLessonPackage,
+  source: ExercisePracticeSource
+): Map<number, string> {
+  const keys = new Map<number, string>();
+  const textbookNs = source === "workbook" ? [] : collectQuestionNumbers(buildExerciseQuestions(lesson, "textbook"));
+  const workbookNs = source === "textbook" ? [] : collectQuestionNumbers(buildExerciseQuestions(lesson, "workbook"));
+  for (const n of textbookNs) keys.set(n, `t:${n}`);
+  if (source !== "both") {
+    for (const n of workbookNs) keys.set(n, String(n));
+    return keys;
+  }
+  const taken = new Set(textbookNs);
+  const collides = workbookNs.some((n) => taken.has(n));
+  const offset = collides ? Math.max(...textbookNs) : 0;
+  for (const n of workbookNs) keys.set(n + offset, String(n));
+  return keys;
+}

@@ -2,6 +2,7 @@
 // components/lesson/modules/ExercisesModule.tsx
 // "exercises_textbook" / "exercises_workbook" модуль — интерактив дасгал.
 
+import { isAcceptedSentenceOrder } from "@/lib/quiz/order-alternatives";
 import { useAutoAdvance } from "@/lib/hooks/use-auto-advance";
 import {
   resolveExerciseImageUrl,
@@ -28,6 +29,7 @@ import { QuestionFeedbackButtons } from "@/components/feedback/question-feedback
 import {
   buildExerciseQuestions,
   buildMergedExerciseQuestions,
+  buildExerciseIdKeys,
   countGradableExerciseQuestions,
   type ExerciseQuestion,
 } from "@/lib/lesson/build-exercise-questions";
@@ -200,6 +202,9 @@ export default function ExercisesModule({
     if (source === "both") return buildMergedExerciseQuestions(lesson);
     return buildExerciseQuestions(lesson, source);
   }, [lesson, source]);
+  const exIdKeys = useMemo(() => buildExerciseIdKeys(lesson, source), [lesson, source]);
+  const exQuestionId = (n: number | undefined, stepIndex: number) =>
+    n != null ? `ex:${exIdKeys.get(n) ?? n}` : `ex:step:${stepIndex}`;
   const totalItems = useMemo(() => countGradableItems(questions), [questions]);
   const navEntries = useMemo(() => buildNavEntries(questions), [questions]);
   const firstScrambleQi = useMemo(
@@ -324,8 +329,7 @@ export default function ExercisesModule({
     recordQuestionAttempt({
       lessonId,
       stage: mapExerciseStage(kind),
-      questionId:
-        questionNo != null ? `ex:${questionNo}` : `ex:step:${questionIndex}`,
+      questionId: exQuestionId(questionNo, questionIndex),
       questionType: mapExerciseKind(kind),
       isCorrect: ok,
       selectedAnswer: selected,
@@ -520,7 +524,7 @@ export default function ExercisesModule({
       );
     } else if (q.kind === "scramble") {
       const built = seq.map((i) => q.tokens[i]).join("");
-      const ok = norm(built) === norm(q.answer);
+      const ok = isAcceptedSentenceOrder(built, q.answer);
       setChecked(true);
       setCorrect(ok);
       recordResult(q.n, ok);
@@ -1181,9 +1185,7 @@ export default function ExercisesModule({
           </div>
           <QuestionFeedbackButtons
             lessonId={lessonId}
-            questionId={
-              q.n != null ? `ex:${q.n}` : `ex:step:${qi}`
-            }
+            questionId={exQuestionId(q.n, qi)}
           />
         </>
       )}

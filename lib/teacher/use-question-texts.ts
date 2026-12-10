@@ -78,7 +78,7 @@ export function useQuestionTexts(refs: QuestionRef[]): (r: QuestionRef) => strin
 export function fallbackQuestionLabel(questionId: string): string {
   if (questionId.startsWith("mock:")) return "Жинхэнэ шалгалтын асуулт";
   if (questionId.startsWith("word:")) return "Үгийн асуулт";
-  if (questionId.startsWith("ex:")) return `Дасгалын ${questionId.replace(/^ex:(step:)?/, "")}-р асуулт`;
+  if (questionId.startsWith("ex:")) return `Дасгалын ${questionId.replace(/^ex:(step:|t:)?/, "")}-р асуулт`;
   if (questionId.startsWith("quiz:")) return "Сорилын асуулт";
   if (questionId.startsWith("set:")) return "Багшийн дасгалын асуулт";
   return "Дүрмийн дасгал";

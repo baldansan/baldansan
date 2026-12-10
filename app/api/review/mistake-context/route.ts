@@ -24,6 +24,7 @@ type LessonInfo = { title: string; courseId: string; orderIndex: number | null }
 type LessonCache = {
   info: LessonInfo;
   workbook: unknown;
+  textbook: unknown;
   grammar: HskPackageGrammarPoint[];
   at: number;
 };
@@ -104,6 +105,8 @@ async function loadLessons(ids: string[]): Promise<void> {
           orderIndex: row.order_index == null ? null : Number(row.order_index),
         },
         workbook: study.workbook ?? null,
+        textbook:
+          ((study.lessonTeaching ?? {}) as Record<string, unknown>).exercises_textbook ?? null,
         grammar: Array.isArray(study.grammar) ? (study.grammar as HskPackageGrammarPoint[]) : [],
         at: now,
       });
@@ -205,12 +208,16 @@ export async function POST(request: Request) {
     const ord = /^quiz:(\d+)$/.exec(it.questionId);
     const word = /^word:(\d+)$/.exec(it.questionId);
     const ex = /^ex:(\d+)$/.exec(it.questionId);
+    const exTb = /^ex:t:(\d+)$/.exec(it.questionId);
     const lesson = lessonCache.get(it.lessonId);
 
     if (db) ctx = quizById.get(Number(db[1])) ?? null;
     else if (ord) ctx = quizByOrder.get(`${it.lessonId}:${ord[1]}`) ?? null;
     else if (word) ctx = words.get(Number(word[1])) ?? null;
-    else if (ex && lesson?.workbook) {
+    else if (exTb && lesson?.textbook) {
+      const hit = findByNumber(lesson.textbook, Number(exTb[1]));
+      if (hit) ctx = fromWorkbookItem({ question: hit.q, ...hit });
+    } else if (ex && lesson?.workbook) {
       const hit = findByNumber(lesson.workbook, Number(ex[1]));
       if (hit) ctx = fromWorkbookItem(hit);
     } else if (lesson && lesson.grammar.length > 0) {

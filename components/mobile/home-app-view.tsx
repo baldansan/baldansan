@@ -639,6 +639,9 @@ export function HomeAppView({
         </p>
       )}
 
+      {/* Суулгаагүй хүнд: апп болгож суулгах баннер (суулгасан, «Дараа» дарсан хүнд гарахгүй) */}
+      <InstallAppGuide />
+
       {/* Статус мөр: streak · өнөөдрийн оноо · ангийн байр */}
       <ul className="bs-home-status" aria-label={tr(locale, "Миний статус")}>
         <li>
@@ -751,8 +754,6 @@ export function HomeAppView({
 
       {/* Апп болгож суулгасан хүнээс өдөр бүрийн сануулгын зөвшөөрөл асууна */}
       <PushAfterInstallPrompt loggedIn={loggedIn} />
-
-      <InstallAppGuide />
 
     </MobileAppShell>
   );

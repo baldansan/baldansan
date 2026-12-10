@@ -3,6 +3,7 @@ import {
   normalizeMockSentenceAnswer,
   seqIndicesFromStoredAnswer,
 } from "@/lib/mock-test/sentence-order";
+import { isAcceptedSentenceOrder } from "@/lib/quiz/order-alternatives";
 import type { QuizQuestion } from "@/types/lesson";
 
 export {
@@ -143,16 +144,10 @@ export function gradeQuizSentenceOrder(
   const ordered = parseOrderedCorrectAnswer(question.correctAnswer);
   if (ordered) {
     const expected = ordered.join("");
-    return (
-      normalizeMockSentenceAnswer(userAnswer) ===
-      normalizeMockSentenceAnswer(expected)
-    );
+    return isAcceptedSentenceOrder(userAnswer, expected);
   }
 
   const correct = question.correctAnswer.trim();
   if (!correct) return false;
-  return (
-    normalizeMockSentenceAnswer(userAnswer) ===
-    normalizeMockSentenceAnswer(correct)
-  );
+  return isAcceptedSentenceOrder(userAnswer, correct);
 }

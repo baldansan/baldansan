@@ -7,7 +7,7 @@ import { INTRO_SLIDES, INTRO_THANKS } from "./intro-slides";
 
 // v2: шинэ слайд танилцуулга — өмнөхийг үзсэн хүн ч нэг удаа харна.
 const KEY = "buunduu-intro-seen-v2";
-const SKIP = /^\/(tanilts|admin|teacher|organization|dashboard|login|signup|auth|forgot-password|reset-password|kids|privacy|terms|account|invite|join|debug|deployment-check|offline|tv)(\/|$)/;
+const SKIP = /^\/(tanilts|admin|teacher|organization|dashboard|login|signup|auth|forgot-password|reset-password|kids|privacy|terms|account|invite|join|debug|deployment-check|offline|tv|suulgah|umnuh-ug|bagsh-zaavar)(\/|$)/;
 
 /** Анх удаа орж ирсэн хүнд аппын танилцуулгыг нэг удаа харуулна: хуруугаар гүйлгэдэг 5 слайд. */
 export function FirstVisitIntro() {

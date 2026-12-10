@@ -102,7 +102,7 @@ export function IosStepArt({ step }: ArtProps) {
       <text x="234" y="36" textAnchor="middle" fontSize="14" fontWeight="800" fill={HOT}>Add</text>
       <line x1="16" y1="54" x2="264" y2="54" stroke={LINE} />
       <AppIcon x={30} y={68} size={38} />
-      <text x="80" y="85" fontSize="15" fontWeight="800" fill={INK}>Сурцгаая</text>
+      <text x="80" y="85" fontSize="15" fontWeight="800" fill={INK}>Тэмээ багш</text>
       <text x="80" y="102" fontSize="11" fill={MUTED}>surtsgaay.buunduu.mn</text>
     </Frame>
   );
@@ -141,7 +141,7 @@ export function AndroidStepArt({ step }: ArtProps) {
     <Frame label="Install товчийг дарах">
       <rect x="30" y="12" width="220" height="108" rx="14" fill={CARD} stroke={LINE} />
       <AppIcon x={44} y={26} size={34} />
-      <text x="88" y="41" fontSize="14" fontWeight="800" fill={INK}>Сурцгаая</text>
+      <text x="88" y="41" fontSize="14" fontWeight="800" fill={INK}>Тэмээ багш</text>
       <text x="88" y="56" fontSize="11" fill={MUTED}>Install app?</text>
       <text x="128" y="100" textAnchor="middle" fontSize="13" fill={MUTED}>Cancel</text>
       <Tap x={206} y={95} />
