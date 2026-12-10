@@ -2334,3 +2334,12 @@ html[data-theme="dark"] .bs-guide{--g-bg:#14111D;--g-card:#1E1A2B;--g-ink:#F1ECF
 html[data-theme="dark"] .bs-guide-btn{color:#14111D}
 .bs-guide-btn--ghost{background:transparent;color:var(--g-pri);border:2px solid var(--g-pri)}
 html[data-theme="dark"] .bs-guide-btn--ghost{color:var(--g-pri)}
+.bs-guide-chips{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bs-guide-chip{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;height:100%;padding:10px 12px;border-radius:14px;background:var(--g-card);border:1px solid var(--g-line);color:var(--g-ink);font-size:15px}
+.bs-guide-chip b{font-weight:800}
+.bs-guide-chip-sub{flex:1 0 100%;font-size:12px;line-height:1.4;color:var(--g-muted)}
+.bs-guide-part{padding:18px 16px;border-radius:20px;background:var(--g-card);border:1px solid var(--g-line);margin-top:16px}
+.bs-guide-part .bs-guide-h2{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.bs-guide-text{margin:10px 0 0;font-size:15.5px;line-height:1.75;color:var(--g-ink)}
+.bs-guide-link{display:inline-block;margin-top:14px;font-size:14px;font-weight:800;color:var(--g-pri)}
+#road{margin-top:36px}

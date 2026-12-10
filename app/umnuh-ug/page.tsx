@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { APP_MAP, BOOKS, ROAD, SKILLS } from "@/components/guide/preface-content";
+import { APP_MAP, PARTS, ROAD } from "@/components/guide/preface-content";
 
 export const metadata = {
   title: "Өмнөх үг",
@@ -26,82 +26,56 @@ export default function PrefacePage() {
             priority
           />
           <p className="bs-guide-kicker">Өмнөх үг</p>
-          <h1 className="bs-guide-title">Сайн уу. Би Балдан.</h1>
+          <h1 className="bs-guide-title">Энэ аппыг яагаад, яаж хийсэн бэ</h1>
           <p className="bs-guide-lead">
-            Энэ аппыг нэг удаа эхнээс нь тайлбарлая. Гурван минут.
+            Хэсэг бүрийг нэг шалтгаантай хийсэн. Юунд хэрэгтэйг нь мэдэж байвал сурахад чинь илүү
+            тус болно. Тэгээд багш нь нэг бүрчлэн тайлбарлая.
           </p>
-          <p className="bs-guide-say">
-            Товчхондоо гуравхан юм. Номоо дагаж хичээлээ үзнэ. Үгээ цээжилнэ. Жинхэнэ шалгалтаар
-            өөрийгөө шалгана. Бусад нь энэ гуравт туслах хэрэгсэл.
-          </p>
+          <ul className="bs-guide-chips">
+            {APP_MAP.map((item) => (
+              <li key={item.name}>
+                <Link href={item.href} className="bs-guide-chip">
+                  <span aria-hidden>{item.icon}</span>
+                  <b>{item.name}</b>
+                  <span className="bs-guide-chip-sub">{item.text}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
           <nav className="bs-guide-toc" aria-label="Агуулга">
-            <a href="#map">Хаана юу байдаг</a>
-            <a href="#skills">Дасгал юуг сайжруулдаг</a>
-            <a href="#books">Аль ном</a>
+            {PARTS.map((part) => (
+              <a key={part.id} href={`#${part.id}`}>
+                {part.title}
+              </a>
+            ))}
             <a href="#road">Замын зураг</a>
           </nav>
         </header>
 
-        <section id="map" className="bs-guide-section">
-          <h2 className="bs-guide-h2">1. Хаана юу байдаг</h2>
-          <p className="bs-guide-p">Доод талд таван товч бий. Толь үргэлж дээр.</p>
-          <ul className="bs-guide-map">
-            {APP_MAP.map((item) => (
-              <li key={item.name}>
-                <Link href={item.href} className="bs-guide-map-item">
-                  <span className="bs-guide-ic" aria-hidden>
-                    {item.icon}
-                  </span>
-                  <span>
-                    <b>{item.name}</b>
-                    <span className="bs-guide-sub">{item.text}</span>
-                  </span>
-                </Link>
-              </li>
+        {PARTS.map((part) => (
+          <section key={part.id} id={part.id} className="bs-guide-section bs-guide-part">
+            <h2 className="bs-guide-h2">
+              <span className="bs-guide-ic" aria-hidden>
+                {part.icon}
+              </span>
+              {part.title}
+            </h2>
+            {part.body.map((text, i) => (
+              <p key={i} className="bs-guide-text">
+                {text}
+              </p>
             ))}
-          </ul>
-        </section>
-
-        <section id="skills" className="bs-guide-section">
-          <h2 className="bs-guide-h2">2. Дасгал бүр юуг сайжруулдаг</h2>
-          <p className="bs-guide-p">Нэг ч дасгал зүгээр нэг байгаагүй. Тус бүр нэг чадвар.</p>
-          <ul className="bs-guide-skills">
-            {SKILLS.map((s) => (
-              <li key={s.what} className="bs-guide-skill">
-                <span className="bs-guide-ic" aria-hidden>
-                  {s.icon}
-                </span>
-                <span>
-                  <span className="bs-guide-skill-what">{s.what}</span>
-                  <b className="bs-guide-skill-gives">→ {s.gives}</b>
-                  <span className="bs-guide-sub">{s.note}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
-          <p className="bs-guide-say">
-            Тоглоом бол амралт. Гэхдээ үг давтагдаж байгаа. Би хэлээгүй гэж бодоорой.
-          </p>
-        </section>
-
-        <section id="books" className="bs-guide-section">
-          <h2 className="bs-guide-h2">3. Аль номоор явах вэ</h2>
-          <p className="bs-guide-p">Зорилгоосоо хамаарч нэгийг сонго. Бүгдийг зэрэг үзэх хэрэггүй.</p>
-          <ul className="bs-guide-books">
-            {BOOKS.map((b) => (
-              <li key={b.name}>
-                <Link href={b.href} className="bs-guide-book">
-                  <b translate="no">{b.name}</b>
-                  <span className="bs-guide-meta">{b.meta}</span>
-                  <span className="bs-guide-sub">{b.forWhom}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
+            {part.heart ? <p className="bs-guide-say">{part.heart}</p> : null}
+            {part.href && part.cta ? (
+              <Link href={part.href} className="bs-guide-link">
+                {part.cta} →
+              </Link>
+            ) : null}
+          </section>
+        ))}
 
         <section id="road" className="bs-guide-section">
-          <h2 className="bs-guide-h2">4. Замын зураг</h2>
+          <h2 className="bs-guide-h2">Замын зураг: HSK 1 → 6</h2>
           <p className="bs-guide-p">
             HSK стандарт курсээр эхнээс нь явбал. Үгийн тоо бол энэ аппын хичээлүүдэд байгаа тоо.
           </p>
@@ -132,8 +106,8 @@ export default function PrefacePage() {
 
         <section className="bs-guide-section bs-guide-end">
           <p className="bs-guide-say">
-            Энэ аппад HSK 6 хүртэлх хичээл бүгд бий. Хүрэх эсэх нь надаас биш, чиний өдөр бүрийн
-            хорин минутаас хамаарна. Би эндээ л байна.
+            Энэ бүхнийг хэрэгтэй гэж бодоод та нарт зориулж хийсэн юм шүү. Хэрэгтэй нэг л хүн
+            байсан ч түүнд зориулав. Одоо чамд хичээх л үлдлээ. Амжилт ♡
           </p>
           <div className="bs-guide-cta">
             <Link href="/home" className="bs-guide-btn">
