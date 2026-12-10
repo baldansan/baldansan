@@ -1,18 +1,31 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import { AdminNavBody } from "@/components/admin/admin-sidebar";
 import { resolveAdminPageTitle } from "@/lib/admin/admin-nav";
 import { LocaleToggle } from "@/components/i18n/locale-toggle";
-import { useWorkspaceRole } from "@/components/workspace/workspace-context";
+import {
+  setTeacherPreview,
+  useTeacherPreview,
+  useWorkspaceRole,
+} from "@/components/workspace/workspace-context";
 
 export function AdminTopbar() {
   const pathname = usePathname();
   const title = resolveAdminPageTitle(pathname);
+  const router = useRouter();
   const role = useWorkspaceRole();
+  const { canPreview, previewing } = useTeacherPreview();
   const isAdmin = role === "admin" || (role === "unknown" && pathname.startsWith("/admin"));
+
+  const togglePreview = () => {
+    const next = !previewing;
+    setTeacherPreview(next);
+    // Багшид /admin хуудас байхгүй — багшийн нүүр рүү аваачна.
+    if (next && pathname.startsWith("/admin")) router.push("/teacher/today");
+  };
 
   // Held as "which route is the drawer open for", so navigating away closes it
   // without an effect that re-renders on every route change.
@@ -45,9 +58,29 @@ export function AdminTopbar() {
 
         <div className="flex shrink-0 items-center gap-2">
           <LocaleToggle />
-          <span className="hidden rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 ring-1 ring-emerald-200 sm:inline">
-            {isAdmin ? "Админ" : "Багш"}
-          </span>
+          {canPreview ? (
+            <button
+              type="button"
+              onClick={togglePreview}
+              aria-pressed={previewing}
+              title={
+                previewing
+                  ? "Админы харагдац руу буцах"
+                  : "Батлагдсан багшид яг юу харагдахыг үзэх (таны эрх өөрчлөгдөхгүй)"
+              }
+              className={`rounded-full px-3 py-1 text-xs font-semibold ring-1 ${
+                previewing
+                  ? "bg-amber-100 text-amber-900 ring-amber-300"
+                  : "bg-emerald-50 text-emerald-700 ring-emerald-200 hover:bg-emerald-100"
+              }`}
+            >
+              {previewing ? "👁 Багшийн харагдац · буцах" : "Админ · багшийн нүдээр харах"}
+            </button>
+          ) : (
+            <span className="hidden rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 ring-1 ring-emerald-200 sm:inline">
+              {isAdmin ? "Админ" : "Багш"}
+            </span>
+          )}
           <Link href="/" className="admin-btn-ghost text-xs sm:text-sm">
             Сурагчийн апп →
           </Link>
