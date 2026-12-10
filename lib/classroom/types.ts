@@ -6,6 +6,12 @@ export type TeacherProfile = {
   organization: string | null;
   bio: string | null;
   role: string;
+  /**
+   * Админ баталсан эсэх (126-р migration). Багана байхгүй хуучин өгөгдлийн санд
+   * "approved" гэж үзнэ — SQL ажиллуулах хүртэл хуучин дүрмээрээ ажиллана.
+   */
+  approvalStatus: "pending" | "approved" | "rejected";
+  blocked: boolean;
   weeklyReportEnabled: boolean;
   createdAt?: string;
   updatedAt?: string;

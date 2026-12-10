@@ -36,6 +36,11 @@ function mapTeacherProfile(row: Record<string, unknown>): TeacherProfile {
     organization: row.organization ? String(row.organization) : null,
     bio: row.bio ? String(row.bio) : null,
     role: String(row.role ?? "teacher"),
+    approvalStatus:
+      row.approval_status === "pending" || row.approval_status === "rejected"
+        ? row.approval_status
+        : "approved",
+    blocked: row.blocked === true,
     weeklyReportEnabled: row.weekly_report_enabled !== false,
     createdAt: row.created_at ? String(row.created_at) : undefined,
     updatedAt: row.updated_at ? String(row.updated_at) : undefined,

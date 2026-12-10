@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { PendingTeacherRequestsBanner } from "@/components/admin/pending-teacher-requests-banner";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { TeacherShell } from "@/components/teacher/teacher-shell";
 import { useTeacherAuth } from "@/components/teacher/teacher-auth-gate";
@@ -482,6 +483,7 @@ export function TeacherTodayView() {
 
   return (
     <TeacherShell active="help" showBottomNav={false}>
+      {role === "admin" ? <PendingTeacherRequestsBanner /> : null}
       {/* Гарчиг + анги сонгогч */}
       <header className="flex flex-col gap-3">
         <div className="flex flex-wrap items-end justify-between gap-3">

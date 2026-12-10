@@ -306,7 +306,7 @@ export const ADMIN_NAV_OTHER: AdminNavItem[] = [
     href: "/admin/teachers",
     label: "Багш нар",
     icon: "🧑‍🏫",
-    hint: "Анги үүсгэсэн бүх хүн; шаардлагатай бол хаана.",
+    hint: "Багшийн эрх хүссэн хүмүүсийг батлах, шаардлагатай бол хаах.",
     match: (p) => p.startsWith("/admin/teachers"),
     adminOnly: true,
   },

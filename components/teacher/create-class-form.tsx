@@ -9,6 +9,12 @@ import type { MyOrganization } from "@/lib/b2b/types";
 import { canManageClassrooms } from "@/lib/supabase/organization-permissions";
 import { getMyOrganizationsWithRole } from "@/lib/supabase/organizations";
 import { createClassroom } from "@/lib/supabase/classrooms";
+import { TeacherAccessNotice } from "@/components/teacher/teacher-access-notice";
+import {
+  canOpenClass,
+  fetchTeacherAccess,
+  type TeacherAccess,
+} from "@/lib/teacher/teacher-access";
 
 export function CreateClassForm() {
   const router = useRouter();
@@ -25,6 +31,17 @@ export function CreateClassForm() {
   const [organizationId, setOrganizationId] = useState(prefillOrgId);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [access, setAccess] = useState<TeacherAccess | null>(null);
+
+  useEffect(() => {
+    let mounted = true;
+    void fetchTeacherAccess().then((a) => {
+      if (mounted) setAccess(a);
+    });
+    return () => {
+      mounted = false;
+    };
+  }, []);
 
   useEffect(() => {
     async function load() {
@@ -56,7 +73,11 @@ export function CreateClassForm() {
     });
     setSaving(false);
     if (createError || !data) {
-      setError(createError ?? "Failed to create class.");
+      setError(
+        createError && /row-level security|violates/i.test(createError)
+          ? "Анги нээх эрх хараахан батлагдаагүй байна."
+          : (createError ?? "Анги үүсгэж чадсангүй. Дахин оролдоно уу.")
+      );
       return;
     }
     router.push(`/teacher/classes/${data.id}`);
@@ -76,6 +97,11 @@ export function CreateClassForm() {
         <h1 className="mt-3 text-3xl font-bold tracking-tight">Шинэ анги үүсгэх</h1>
       </section>
 
+      {access === null ? (
+        <p className="text-sm text-slate-600">Ачаалж байна…</p>
+      ) : !canOpenClass(access) && orgs.length === 0 ? (
+        <TeacherAccessNotice access={access as Exclude<TeacherAccess, "admin" | "approved">} />
+      ) : (
       <form
         className="flex flex-col gap-4 rounded-2xl bg-white p-5 ring-1 ring-slate-200 sm:p-6"
         onSubmit={(e) => {
@@ -116,7 +142,7 @@ export function CreateClassForm() {
                   </select>
                 </label>
                 <p className="rounded-xl bg-emerald-50 px-4 py-3 text-xs text-emerald-900 ring-1 ring-emerald-200">
-                  Энэ classroom байгууллагын classroom хэлбэрээр үүснэ.
+                  Энэ анги байгууллагын анги болж үүснэ.
                   {selectedOrg ? ` (${selectedOrg.name})` : ""}
                 </p>
               </>
@@ -130,7 +156,7 @@ export function CreateClassForm() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             required
-            placeholder="Жишээ: HSK5 Morning Group"
+            placeholder="Жишээ: Хятад хэл 2-р курс, А бүлэг"
             className="rounded-lg border border-slate-200 px-3 py-2"
           />
         </label>
@@ -168,6 +194,7 @@ export function CreateClassForm() {
           {saving ? "Үүсгэж байна…" : "Анги үүсгэх"}
         </button>
       </form>
+      )}
     </TeacherShell>
   );
 }
