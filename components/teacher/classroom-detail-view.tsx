@@ -30,6 +30,7 @@ import {
 import { fetchClassInsights, type ClassInsights } from "@/lib/teacher/class-insights";
 import { isCustomAssignment } from "@/lib/classroom/types";
 import { writingListIdFromLessonId } from "@/lib/writing/types";
+import { setIdFromLessonId } from "@/lib/teacher-sets/types";
 import { tr } from "@/lib/i18n/translate";
 import { useUiLocale } from "@/lib/i18n/ui-locale";
 import type {
@@ -363,6 +364,8 @@ export function ClassroomDetailView({ classroomId }: Props) {
                     <p className="text-xs text-slate-500">
                       {writingListIdFromLessonId(a.lessonId)
                         ? `✍️ ${tr(locale, "Ханзны дэвтэр")}`
+                        : setIdFromLessonId(a.lessonId)
+                          ? "🧩 Миний дасгал"
                         : isCustomAssignment(a.lessonId)
                           ? "Хичээл хавсаргаагүй"
                           : `Хичээл ${a.lessonId}`}

@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { getSetsByIds } from "@/lib/supabase/teacher-sets";
+import { questionTextFor, setIdFromLessonId } from "@/lib/teacher-sets/types";
 
 /**
  * Багшийн дэлгэцэд «Асуулт ex:6», «word:1994» гэсэн дотоод код биш, асуултын
@@ -24,6 +26,25 @@ export function useQuestionTexts(refs: QuestionRef[]): (r: QuestionRef) => strin
       return { lessonId: k.slice(0, i), questionId: k.slice(i + 2) };
     });
     void (async () => {
+      // Багшийн өөрийн дасгалын асуултууд — багцаас нь шууд.
+      const setRefs = items.filter((i) => setIdFromLessonId(i.lessonId));
+      if (setRefs.length > 0) {
+        try {
+          const sets = await getSetsByIds(setRefs.map((i) => setIdFromLessonId(i.lessonId)!));
+          const byId = new Map(sets.map((s) => [s.id, s]));
+          const fromSets: Record<string, string> = {};
+          for (const ref of setRefs) {
+            const set = byId.get(setIdFromLessonId(ref.lessonId)!);
+            const text = set ? questionTextFor(set, ref.questionId) : null;
+            if (text) fromSets[keyOf(ref)] = text;
+          }
+          if (!cancelled && Object.keys(fromSets).length > 0) {
+            setTexts((prev) => ({ ...prev, ...fromSets }));
+          }
+        } catch {
+          /* бичвэргүй ч жагсаалт ажиллана */
+        }
+      }
       try {
         const res = await fetch("/api/review/mistake-context", {
           method: "POST",
@@ -40,7 +61,7 @@ export function useQuestionTexts(refs: QuestionRef[]): (r: QuestionRef) => strin
           if (!q) continue;
           out[k] = /::word:\d+$/.test(k) ? `Үг: ${q}` : q;
         }
-        if (!cancelled) setTexts(out);
+        if (!cancelled) setTexts((prev) => ({ ...prev, ...out }));
       } catch {
         /* бичвэргүй ч жагсаалт ажиллана */
       }
@@ -59,6 +80,7 @@ export function fallbackQuestionLabel(questionId: string): string {
   if (questionId.startsWith("word:")) return "Үгийн асуулт";
   if (questionId.startsWith("ex:")) return `Дасгалын ${questionId.replace(/^ex:(step:)?/, "")}-р асуулт`;
   if (questionId.startsWith("quiz:")) return "Сорилын асуулт";
+  if (questionId.startsWith("set:")) return "Багшийн дасгалын асуулт";
   return "Дүрмийн дасгал";
 }
 

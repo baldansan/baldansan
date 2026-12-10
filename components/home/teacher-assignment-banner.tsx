@@ -7,6 +7,7 @@ import { isCustomAssignment, type StudentAssignment } from "@/lib/classroom/type
 import { tr } from "@/lib/i18n/translate";
 import { useUiLocale } from "@/lib/i18n/ui-locale";
 import { writingListIdFromLessonId } from "@/lib/writing/types";
+import { setIdFromLessonId } from "@/lib/teacher-sets/types";
 
 const TYPE_LABELS: Record<string, string> = {
   full_lesson: "Хичээлийг бүтнээр хийх",
@@ -33,6 +34,8 @@ function hrefFor(a: StudentAssignment): string {
   if (isCustomAssignment(a.lessonId)) return "/my-assignments";
   const writing = writingListIdFromLessonId(a.lessonId);
   if (writing) return `/writing/${writing}`;
+  const setId = setIdFromLessonId(a.lessonId);
+  if (setId) return `/sets/${setId}`;
   return lessonPath(a.lessonId);
 }
 

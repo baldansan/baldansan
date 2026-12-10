@@ -7,6 +7,7 @@
  *  2. Supabase таталт: fetchClassInsights, fetchStudentDetail (browser client, RLS).
  */
 
+import { setIdFromLessonId, setLessonId } from "@/lib/teacher-sets/types";
 import { mongoliaDay } from "@/lib/analytics/activity-tracker";
 import {
   buildAreaStats,
@@ -466,6 +467,12 @@ export async function fetchLessonTitles(
       .select("id, title")
       .in("id", unique.slice(i, i + 100));
     for (const r of data ?? []) out[String(r.id)] = String(r.title ?? r.id);
+  }
+  // Багшийн өөрийн дасгал (lesson_id = "set:<id>") — нэрийг teacher_sets-ээс.
+  const setIds = unique.map((id) => setIdFromLessonId(id)).filter((x): x is string => Boolean(x));
+  if (setIds.length > 0) {
+    const { data } = await supabase.from("teacher_sets").select("id, title").in("id", setIds);
+    for (const r of data ?? []) out[setLessonId(String(r.id))] = `Миний дасгал: ${String(r.title ?? "")}`;
   }
   return out;
 }

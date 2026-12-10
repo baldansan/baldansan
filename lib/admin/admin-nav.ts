@@ -223,6 +223,13 @@ export const ADMIN_NAV_TEACHER: AdminNavItem[] = [
     adminOnly: true,
   },
   {
+    href: "/teacher/sets",
+    label: "Миний дасгал",
+    icon: "🧩",
+    hint: "Өөрийн дасгал бэлдэх: тест, үг нөхөх, эвлүүлэх, ханз бичих.",
+    match: (p) => p.startsWith("/teacher/sets"),
+  },
+  {
     href: "/teacher/assignments",
     label: "Даалгавар",
     icon: "📝",

@@ -1,5 +1,6 @@
 "use client";
 
+import { setIdFromLessonId } from "@/lib/teacher-sets/types";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { PublicPageShell } from "@/components/public-page-shell";
@@ -306,7 +307,13 @@ export function MyStandingView() {
             {data.pending.map((a) => (
               <li key={a.id}>
                 <Link
-                  href={isCustomAssignment(a.lessonId) ? "/my-assignments" : lessonPath(a.lessonId)}
+                  href={
+                    isCustomAssignment(a.lessonId)
+                      ? "/my-assignments"
+                      : setIdFromLessonId(a.lessonId)
+                        ? `/sets/${setIdFromLessonId(a.lessonId)}`
+                        : lessonPath(a.lessonId)
+                  }
                   className="flex items-center justify-between gap-3 rounded-xl bg-orange-50 px-3 py-2.5 text-sm ring-1 ring-orange-200"
                 >
                   <span className="min-w-0">

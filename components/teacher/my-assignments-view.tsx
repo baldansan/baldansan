@@ -16,6 +16,7 @@ import {
 import { getStudentAssignments } from "@/lib/supabase/classrooms";
 import { getMyCurriculum } from "@/lib/supabase/curriculum";
 import { writingListIdFromLessonId } from "@/lib/writing/types";
+import { setIdFromLessonId } from "@/lib/teacher-sets/types";
 import { tr } from "@/lib/i18n/translate";
 import { useUiLocale } from "@/lib/i18n/ui-locale";
 
@@ -128,7 +129,8 @@ export function MyAssignmentsView() {
             const completed = isCompleted(a.resultStatus);
             // «Бичих дэвтэр» даалгавар: lesson_id = "writing:<listId>" — хичээл биш.
             const writingListId = writingListIdFromLessonId(a.lessonId);
-            const custom = !writingListId && isCustomAssignment(a.lessonId);
+            const teacherSetId = setIdFromLessonId(a.lessonId);
+            const custom = !writingListId && !teacherSetId && isCustomAssignment(a.lessonId);
             return (
               <li
                 key={a.id}
@@ -154,6 +156,8 @@ export function MyAssignmentsView() {
                   {a.organizationName ? ` · ${a.organizationName}` : ""} ·{" "}
                   {writingListId
                     ? tr(locale, "Ханзны дэвтэр")
+                    : teacherSetId
+                      ? "Багшийн дасгал"
                     : custom
                       ? "Багшийн даалгавар"
                       : `${a.lessonId} хичээл`}{" "}
@@ -201,6 +205,13 @@ export function MyAssignmentsView() {
                     className="mt-3 inline-flex rounded-full bg-emerald-500 px-4 py-2 text-sm font-semibold text-white"
                   >
                     ✍️ {tr(locale, "Бичих")}
+                  </Link>
+                ) : teacherSetId ? (
+                  <Link
+                    href={`/sets/${teacherSetId}`}
+                    className="mt-3 inline-flex rounded-full bg-emerald-500 px-4 py-2 text-sm font-semibold text-white"
+                  >
+                    {completed ? "Дасгалыг дахин хийх" : "🧩 Дасгалыг эхлүүлэх"}
                   </Link>
                 ) : custom ? null : (
                   <Link

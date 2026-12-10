@@ -19,6 +19,7 @@ type NavItem = { href: string; label: string; icon: string; match: (p: string) =
 const MY_WORK: NavItem[] = [
   { href: "/teacher/today", label: "Өнөөдөр", icon: "🏠", match: (p) => p === "/teacher/today" },
   { href: "/teacher/classes", label: "Миний ангиуд", icon: "👥", match: (p) => p.startsWith("/teacher/classes") },
+  { href: "/teacher/sets", label: "Миний дасгал", icon: "🧩", match: (p) => p.startsWith("/teacher/sets") },
   { href: "/teacher/assignments", label: "Даалгавар", icon: "📝", match: (p) => p.startsWith("/teacher/assignments") },
   {
     href: "/teacher/reports",
