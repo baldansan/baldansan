@@ -19,8 +19,11 @@ import {
   seededShuffle,
   setLessonId,
   setPoints,
+  typedMatches,
   type ChoiceItem,
   type FillItem,
+  type InputItem,
+  type MatchItem,
   type OrderItem,
   type SetItem,
   type TeacherSet,
@@ -412,12 +415,20 @@ function OrderStep({
 function WriteStep({
   item,
   preview,
+  record,
   onDone,
 }: {
   item: WriteItem;
   preview: boolean;
+  record: Recorder;
   onDone: (r: ItemResult) => void;
 }) {
+  const logged = useRef(new Set<number>());
+  const log = (i: number, ok: boolean, selected: string) => {
+    if (logged.current.has(i)) return;
+    logged.current.add(i);
+    record({ itemId: item.id, sub: i, type: "fill", isCorrect: ok, selected, correct: item.words[i]! });
+  };
   const [index, setIndex] = useState(0);
   const [correct, setCorrect] = useState(0);
   const [finished, setFinished] = useState(false);
@@ -436,7 +447,9 @@ function WriteStep({
           mode="write"
           onResult={(result) => {
             if (!preview) recordWordWrite(word, "book", result);
-            if (recallSucceeded(result)) setCorrect((n) => n + 1);
+            const ok = recallSucceeded(result);
+            if (ok) setCorrect((n) => n + 1);
+            log(index, ok, ok ? word : "санаж бичиж чадаагүй");
             setFinished(true);
           }}
         />
@@ -446,7 +459,10 @@ function WriteStep({
           <button
             type="button"
             className="min-h-[44px] flex-1 rounded-full border border-[var(--app-border)] bg-[var(--app-card)] px-4 text-sm font-semibold text-[var(--app-muted)]"
-            onClick={() => setFinished(true)}
+            onClick={() => {
+              log(index, false, "алгассан");
+              setFinished(true);
+            }}
           >
             Алгасах
           </button>
@@ -464,6 +480,205 @@ function WriteStep({
             }}
           >
             {last ? "Дараах" : "Дараагийн ханз"}
+          </button>
+        )}
+      </div>
+    </>
+  );
+}
+
+/* --------------------------- Хос тааруулах --------------------------- */
+
+function MatchStep({
+  item,
+  seed,
+  record,
+  onDone,
+}: {
+  item: MatchItem;
+  seed: string;
+  record: Recorder;
+  onDone: (r: ItemResult) => void;
+}) {
+  const rights = useMemo(
+    () => seededShuffle(item.pairs.map((p) => p.right), seed + item.id),
+    [item, seed]
+  );
+  // chosen[i] = i-р зүүн үгэнд сонгосон баруун утга
+  const [chosen, setChosen] = useState<(string | null)[]>(() => item.pairs.map(() => null));
+  const [active, setActive] = useState(0);
+  const [checked, setChecked] = useState(false);
+  const allPlaced = chosen.every((c) => c !== null);
+  const correct = item.pairs.filter((p, i) => chosen[i] === p.right).length;
+
+  const pick = (right: string) => {
+    if (checked) return;
+    setChosen((prev) => {
+      const next = prev.map((c) => (c === right ? null : c));
+      next[active] = right;
+      const nextEmpty = next.findIndex((c, i) => c === null && i !== active);
+      if (nextEmpty >= 0) setActive(nextEmpty);
+      return next;
+    });
+  };
+
+  const check = () => {
+    setChecked(true);
+    item.pairs.forEach((p, i) => {
+      record({
+        itemId: item.id,
+        sub: i,
+        type: "choice",
+        isCorrect: chosen[i] === p.right,
+        selected: chosen[i] ?? "",
+        correct: p.right,
+      });
+    });
+  };
+
+  return (
+    <>
+      <p className="text-sm font-bold text-[var(--app-muted)]">
+        Үгээ дараад, тохирох утгыг нь доороос сонго.
+      </p>
+      <ul className="mt-3 flex flex-col gap-2">
+        {item.pairs.map((p, i) => {
+          const ok = chosen[i] === p.right;
+          return (
+            <li key={i}>
+              <button
+                type="button"
+                onClick={() => !checked && setActive(i)}
+                className={`flex min-h-[48px] w-full items-center gap-3 rounded-xl border px-3 py-2 text-left ${
+                  checked
+                    ? ok
+                      ? "border-emerald-400 bg-emerald-100"
+                      : "border-red-300 bg-red-50"
+                    : i === active
+                      ? "border-[var(--app-primary)] bg-[var(--app-card)] ring-2 ring-[var(--app-primary)]"
+                      : "border-[var(--app-border)] bg-[var(--app-card)]"
+                }`}
+              >
+                <span className="text-lg font-bold text-[var(--app-text)]" translate="no">
+                  {p.left}
+                </span>
+                <span className="ml-auto text-right text-sm text-[var(--app-text)]">
+                  {chosen[i] ?? <span className="text-[var(--app-muted)]">—</span>}
+                  {checked && !ok ? (
+                    <span className="block text-xs font-bold text-emerald-800">Зөв: {p.right}</span>
+                  ) : null}
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+      {!checked ? (
+        <div className="mt-4 flex flex-wrap gap-2">
+          {rights.map((r) => {
+            const used = chosen.includes(r);
+            return (
+              <button
+                key={r}
+                type="button"
+                onClick={() => pick(r)}
+                className={`min-h-[44px] rounded-full border px-4 text-sm font-semibold ${
+                  used
+                    ? "border-[var(--app-border)] bg-transparent text-[var(--app-muted)] line-through"
+                    : "border-[var(--app-primary)] bg-[var(--app-card)] text-[var(--app-text)]"
+                }`}
+              >
+                {r}
+              </button>
+            );
+          })}
+        </div>
+      ) : null}
+      <div className="mt-4">
+        {!checked ? (
+          <button type="button" className={primaryBtn} disabled={!allPlaced} onClick={check}>
+            Шалгах
+          </button>
+        ) : (
+          <button
+            type="button"
+            className={primaryBtn}
+            onClick={() => onDone({ correct, total: item.pairs.length })}
+          >
+            Дараах · {correct} / {item.pairs.length}
+          </button>
+        )}
+      </div>
+    </>
+  );
+}
+
+/* --------------------------- Бичиж хариулах --------------------------- */
+
+function InputStep({
+  item,
+  record,
+  onDone,
+}: {
+  item: InputItem;
+  record: Recorder;
+  onDone: (r: ItemResult) => void;
+}) {
+  const [text, setText] = useState("");
+  const [checked, setChecked] = useState(false);
+  const ok = typedMatches(item, text);
+
+  const check = () => {
+    if (!text.trim() || checked) return;
+    setChecked(true);
+    record({
+      itemId: item.id,
+      type: "fill",
+      isCorrect: ok,
+      selected: text.trim(),
+      correct: item.answers.join(" / "),
+    });
+  };
+
+  return (
+    <>
+      <p className="whitespace-pre-line text-lg font-bold leading-7 text-[var(--app-text)]">
+        {item.prompt}
+      </p>
+      <input
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === "Enter") check();
+        }}
+        readOnly={checked}
+        autoCapitalize="none"
+        autoCorrect="off"
+        spellCheck={false}
+        placeholder="Хариултаа энд бич"
+        className={`mt-3 min-h-[48px] w-full rounded-xl border px-4 text-base ${
+          checked
+            ? ok
+              ? "border-emerald-400 bg-emerald-100 text-emerald-900"
+              : "border-red-300 bg-red-50 text-red-800"
+            : "border-[var(--app-border)] bg-[var(--app-card)] text-[var(--app-text)]"
+        }`}
+      />
+      {checked && !ok ? (
+        <p className="mt-2 text-sm font-bold text-emerald-800">Зөв хариулт: {item.answers[0]}</p>
+      ) : null}
+      <div className="mt-4">
+        {!checked ? (
+          <button type="button" className={primaryBtn} disabled={!text.trim()} onClick={check}>
+            Шалгах
+          </button>
+        ) : (
+          <button
+            type="button"
+            className={primaryBtn}
+            onClick={() => onDone({ correct: ok ? 1 : 0, total: 1 })}
+          >
+            Дараах
           </button>
         )}
       </div>
@@ -673,8 +888,18 @@ export function SetPlayer({
               <FillStep key={item.id + step} item={item} seed={seed} record={record} onDone={next} />
             ) : item.kind === "order" ? (
               <OrderStep key={item.id + step} item={item} seed={seed} record={record} onDone={next} />
+            ) : item.kind === "write" ? (
+              <WriteStep
+                key={item.id + step}
+                item={item}
+                preview={dryRun}
+                record={record}
+                onDone={next}
+              />
+            ) : item.kind === "match" ? (
+              <MatchStep key={item.id + step} item={item} seed={seed} record={record} onDone={next} />
             ) : (
-              <WriteStep key={item.id + step} item={item} preview={dryRun} onDone={next} />
+              <InputStep key={item.id + step} item={item} record={record} onDone={next} />
             )}
           </MobileCard>
         </>

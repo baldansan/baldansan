@@ -70,7 +70,32 @@ export type WriteItem = {
   words: string[];
 };
 
-export type SetItem = ChoiceItem | TfItem | FillItem | OrderItem | WriteItem;
+export type MatchPair = { left: string; right: string };
+
+export type MatchItem = {
+  id: string;
+  kind: "match";
+  /** Зүүн тал (жишээ: ханз) ↔ баруун тал (жишээ: орчуулга). */
+  pairs: MatchPair[];
+};
+
+export type InputItem = {
+  id: string;
+  kind: "input";
+  /** Сурагчид харагдах даалгавар: «你好 — пиньинь бич», «Орчуул: Би сурагч». */
+  prompt: string;
+  /** Зөвд тооцох хариултууд (аль нэгтэй таарвал зөв). */
+  answers: string[];
+};
+
+export type SetItem =
+  | ChoiceItem
+  | TfItem
+  | FillItem
+  | OrderItem
+  | WriteItem
+  | MatchItem
+  | InputItem;
 export type SetItemKind = SetItem["kind"];
 
 export type TeacherSet = {
@@ -79,6 +104,8 @@ export type TeacherSet = {
   title: string;
   note: string | null;
   items: SetItem[];
+  /** Бусад батлагдсан багш нарт нээлттэй (хуулж авч болно). */
+  shared: boolean;
   createdAt: string;
   updatedAt: string;
 };
@@ -89,6 +116,8 @@ export const KIND_META: Record<SetItemKind, { label: string; icon: string; hint:
   fill: { label: "Үг нөхөх", icon: "🧩", hint: "Үгийн сангаас сонгож өгүүлбэрт нөхнө" },
   order: { label: "Өгүүлбэр эвлүүлэх", icon: "🔀", hint: "Холилдсон үгсийг зөв дараалалд оруулна" },
   write: { label: "Ханз бичих", icon: "✍️", hint: "Ханзыг гараар, санаж бичнэ" },
+  match: { label: "Хос тааруулах", icon: "🔗", hint: "Үг ба утгыг хооронд нь холбоно" },
+  input: { label: "Бичиж хариулах", icon: "⌨️", hint: "Пиньинь, ханз эсвэл орчуулгыг шивнэ" },
 };
 
 export function newItemId(): string {
@@ -113,6 +142,10 @@ export function blankItem(kind: SetItemKind): SetItem {
       return { id, kind, tokens: [], hint: "" };
     case "write":
       return { id, kind, words: [] };
+    case "match":
+      return { id, kind, pairs: Array.from({ length: 5 }, () => ({ left: "", right: "" })) };
+    case "input":
+      return { id, kind, prompt: "", answers: [] };
   }
 }
 
@@ -161,10 +194,21 @@ export function cleanItems(items: SetItem[]): SetItem[] {
       const tokens = it.tokens.map((t) => t.trim()).filter(Boolean);
       if (tokens.length === 0) continue;
       out.push({ ...it, tokens, hint: it.hint.trim() });
-    } else {
+    } else if (it.kind === "write") {
       const words = [...new Set(it.words.map((w) => w.trim()).filter(Boolean))];
       if (words.length === 0) continue;
       out.push({ ...it, words });
+    } else if (it.kind === "match") {
+      const pairs = it.pairs
+        .map((p) => ({ left: p.left.trim(), right: p.right.trim() }))
+        .filter((p) => p.left || p.right);
+      if (pairs.length === 0) continue;
+      out.push({ ...it, pairs });
+    } else {
+      const prompt = it.prompt.trim();
+      const answers = [...new Set(it.answers.map((a) => a.trim()).filter(Boolean))];
+      if (!prompt && answers.length === 0) continue;
+      out.push({ ...it, prompt, answers });
     }
   }
   return out;
@@ -181,7 +225,7 @@ export function validateItem(it: SetItem): string | null {
     case "tf":
       return it.statement ? null : "Өгүүлбэрээ бичнэ үү.";
     case "fill": {
-      if (it.sentences.length < 2) return "Дор хаяж 2 өгүүлбэр бичнэ үү.";
+      if (it.sentences.length < 1) return "Дор хаяж 1 өгүүлбэр бичнэ үү.";
       for (const [i, s] of it.sentences.entries()) {
         if (!s.answer) return `${i + 1}-р өгүүлбэрийн нөхөх үгийг бичнэ үү.`;
         if (!s.text.includes(BLANK)) return `${i + 1}-р өгүүлбэрт хоосон зай (${BLANK}) алга.`;
@@ -193,6 +237,19 @@ export function validateItem(it: SetItem): string | null {
     case "write":
       if (it.words.length === 0) return "Бичих ханзаа оруулна уу.";
       if (it.words.some((w) => !HAN_RE.test(w))) return "Зөвхөн ханз оруулна уу.";
+      return null;
+    case "match": {
+      if (it.pairs.length < 2) return "Дор хаяж 2 хос бичнэ үү.";
+      if (it.pairs.some((p) => !p.left || !p.right)) return "Хос бүрийн хоёр талыг бөглөнө үү.";
+      if (new Set(it.pairs.map((p) => p.left)).size !== it.pairs.length)
+        return "Зүүн талд ижил үг давхардсан байна.";
+      if (new Set(it.pairs.map((p) => p.right)).size !== it.pairs.length)
+        return "Баруун талд ижил утга давхардсан байна.";
+      return null;
+    }
+    case "input":
+      if (!it.prompt) return "Даалгавраа бичнэ үү.";
+      if (it.answers.length === 0) return "Зөв хариултаа бичнэ үү.";
       return null;
   }
 }
@@ -216,6 +273,7 @@ export function fillBank(it: FillItem): string[] {
 export function itemPoints(it: SetItem): number {
   if (it.kind === "fill") return it.sentences.length;
   if (it.kind === "write") return it.words.length;
+  if (it.kind === "match") return it.pairs.length;
   return 1;
 }
 
@@ -266,5 +324,106 @@ export function questionTextFor(set: Pick<TeacherSet, "items">, questionId: stri
       return `Эвлүүл: ${it.tokens.join(" / ")}`;
     case "write":
       return sub != null && it.words[sub] ? `Ханз бич: ${it.words[sub]}` : "Ханз бичих";
+    case "match":
+      return sub != null && it.pairs[sub] ? `Хос: ${it.pairs[sub]!.left}` : "Хос тааруулах";
+    case "input":
+      return it.prompt;
   }
+}
+
+/** Бичиж хариулах: том жижиг үсэг, зай, цэг таслалыг үл тооно (өнгө аяс тооно). */
+export function normalizeTyped(text: string): string {
+  return text
+    .normalize("NFKC")
+    .toLowerCase()
+    .replace(/[\s.,!?;:，。！？；：、'"“”‘’·-]+/gu, "");
+}
+
+export function typedMatches(item: InputItem, typed: string): boolean {
+  const t = normalizeTyped(typed);
+  return t.length > 0 && item.answers.some((a) => normalizeTyped(a) === t);
+}
+
+/** Нэг асуулт (оноо) — дүнгийн хуудас, хэвлэх, давтлага үүсгэхэд. */
+export type SetQuestion = {
+  questionId: string;
+  itemId: string;
+  sub: number | null;
+  kind: SetItemKind;
+  text: string;
+  answer: string;
+};
+
+export function listQuestions(items: SetItem[]): SetQuestion[] {
+  const out: SetQuestion[] = [];
+  const push = (it: SetItem, sub: number | null, answer: string) => {
+    const questionId = attemptQuestionId(it.id, sub ?? undefined);
+    out.push({
+      questionId,
+      itemId: it.id,
+      sub,
+      kind: it.kind,
+      text: questionTextFor({ items }, questionId) ?? "",
+      answer,
+    });
+  };
+  for (const it of items) {
+    if (it.kind === "choice") push(it, null, it.answer);
+    else if (it.kind === "tf") push(it, null, it.answer ? "Зөв" : "Буруу");
+    else if (it.kind === "fill") it.sentences.forEach((s, i) => push(it, i, s.answer));
+    else if (it.kind === "order") push(it, null, it.tokens.join(" "));
+    else if (it.kind === "write") it.words.forEach((w, i) => push(it, i, w));
+    else if (it.kind === "match") it.pairs.forEach((p, i) => push(it, i, p.right));
+    else push(it, null, it.answers.join(" / "));
+  }
+  return out;
+}
+
+/** Зөвхөн өгөгдсөн асуултуудыг үлдээсэн шинэ багцын дасгалууд (давтлага). */
+export function itemsForQuestions(items: SetItem[], questionIds: Set<string>): SetItem[] {
+  const out: SetItem[] = [];
+  for (const it of items) {
+    const has = (sub?: number) => questionIds.has(attemptQuestionId(it.id, sub));
+    const id = newItemId();
+    if (it.kind === "fill") {
+      const sentences = it.sentences.filter((_, i) => has(i));
+      if (sentences.length === 0) continue;
+      // Үгийн сан хэт амархан болохгүйн тулд хасагдсан өгүүлбэрийн үгсийг нэмэлт үг болгоно.
+      const dropped = it.sentences.filter((_, i) => !has(i)).map((s) => s.answer);
+      out.push({ ...it, id, sentences, extraWords: [...new Set([...it.extraWords, ...dropped])] });
+    } else if (it.kind === "write") {
+      const words = it.words.filter((_, i) => has(i));
+      if (words.length) out.push({ ...it, id, words });
+    } else if (it.kind === "match") {
+      // Нэг хос алдсан ч бүтнээр нь давтуулна (ганц хос тааруулах утгагүй).
+      if (it.pairs.some((_, i) => has(i))) out.push({ ...it, id });
+    } else if (has()) out.push({ ...it, id });
+  }
+  return out;
+}
+
+/* ---------------- Excel / хүснэгтээс буулгах ---------------- */
+
+const TF_TRUE = /^(зөв|тийм|对|對|true|t|✓|✔|\+)$/iu;
+const TF_FALSE = /^(буруу|үгүй|错|錯|false|f|✗|✕|x|-)$/iu;
+
+/**
+ * Хүснэгтээс хуулсан мөрүүд (багана = таб):
+ *   асуулт ⇥ зөв хариулт ⇥ буруу 1 ⇥ буруу 2 …  → сонгох тест
+ *   өгүүлбэр ⇥ зөв/буруу                         → зөв / буруу
+ */
+export function parseSheetRows(text: string): { items: SetItem[]; skipped: number } {
+  const items: SetItem[] = [];
+  let skipped = 0;
+  for (const line of text.split(/\r?\n/)) {
+    if (!line.trim()) continue;
+    const cols = line.split("\t").map((c) => c.trim()).filter(Boolean);
+    if (cols.length === 2 && (TF_TRUE.test(cols[1]!) || TF_FALSE.test(cols[1]!))) {
+      items.push({ id: newItemId(), kind: "tf", statement: cols[0]!, answer: TF_TRUE.test(cols[1]!) });
+    } else if (cols.length >= 3) {
+      const options = [...new Set(cols.slice(1))];
+      items.push({ id: newItemId(), kind: "choice", question: cols[0]!, options, answer: cols[1]! });
+    } else skipped += 1;
+  }
+  return { items, skipped };
 }

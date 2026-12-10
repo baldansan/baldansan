@@ -10,6 +10,7 @@ import {
   getLessonWords,
   getSet,
   listLessonsForPicker,
+  listSharedSets,
   saveSet,
   type LessonOption,
   type LessonWord,
@@ -19,6 +20,7 @@ import {
   KIND_META,
   blankItem,
   cleanItems,
+  parseSheetRows,
   parseWordList,
   setLessonId,
   setPoints,
@@ -27,6 +29,8 @@ import {
   validateSet,
   type ChoiceItem,
   type FillItem,
+  type InputItem,
+  type MatchItem,
   type OrderItem,
   type SetItem,
   type SetItemKind,
@@ -35,7 +39,7 @@ import {
 } from "@/lib/teacher-sets/types";
 import type { Classroom } from "@/lib/classroom/types";
 
-const KINDS: SetItemKind[] = ["choice", "tf", "fill", "order", "write"];
+const KINDS: SetItemKind[] = ["choice", "tf", "fill", "order", "write", "match", "input"];
 
 const input =
   "w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400";
@@ -465,6 +469,153 @@ function WriteEditor({ item, onChange }: { item: WriteItem; onChange: (i: WriteI
   );
 }
 
+function MatchEditor({ item, onChange }: { item: MatchItem; onChange: (i: MatchItem) => void }) {
+  const [bulk, setBulk] = useState("");
+  const setPair = (i: number, patch: Partial<MatchItem["pairs"][number]>) =>
+    onChange({ ...item, pairs: item.pairs.map((p, j) => (j === i ? { ...p, ...patch } : p)) });
+  const addBulk = () => {
+    const pairs = bulk
+      .split(/\r?\n/)
+      .map((line) => line.split(/\t|\s[-–—=:]\s|[=:：]/u).map((c) => c.trim()).filter(Boolean))
+      .filter((c) => c.length >= 2)
+      .map((c) => ({ left: c[0]!, right: c.slice(1).join(" ") }));
+    if (pairs.length === 0) return;
+    onChange({ ...item, pairs: [...item.pairs.filter((p) => p.left || p.right), ...pairs] });
+    setBulk("");
+  };
+  return (
+    <div className="flex flex-col gap-2">
+      <p className="text-xs leading-5 text-slate-500">
+        Зүүн талд үг (жишээ нь ханз), баруун талд утга нь. Сурагчид баруун тал холилдож харагдана.
+      </p>
+      {item.pairs.map((p, i) => (
+        <div key={i} className="flex items-center gap-2">
+          <input
+            value={p.left}
+            onChange={(e) => setPair(i, { left: e.target.value })}
+            placeholder="Үг. Жишээ: 逐渐"
+            className={input}
+          />
+          <span className="text-slate-400" aria-hidden>
+            ↔
+          </span>
+          <input
+            value={p.right}
+            onChange={(e) => setPair(i, { right: e.target.value })}
+            placeholder="Утга. Жишээ: аажмаар"
+            className={input}
+          />
+          <button
+            type="button"
+            className={ghostBtn}
+            aria-label={`${i + 1}-р хосыг хасах`}
+            onClick={() => onChange({ ...item, pairs: item.pairs.filter((_, j) => j !== i) })}
+          >
+            ✕
+          </button>
+        </div>
+      ))}
+      <button
+        type="button"
+        className={`${ghostBtn} self-start`}
+        onClick={() => onChange({ ...item, pairs: [...item.pairs, { left: "", right: "" }] })}
+      >
+        ＋ Хос нэмэх
+      </button>
+      <div className="flex items-start gap-2">
+        <textarea
+          value={bulk}
+          onChange={(e) => setBulk(e.target.value)}
+          rows={2}
+          placeholder={"Олноор буулгах (мөр бүрт нэг хос):\n逐渐 - аажмаар"}
+          className={input}
+        />
+        <button type="button" className={ghostBtn} disabled={!bulk.trim()} onClick={addBulk}>
+          Нэмэх
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function InputEditor({ item, onChange }: { item: InputItem; onChange: (i: InputItem) => void }) {
+  return (
+    <div className="flex flex-col gap-2">
+      <textarea
+        value={item.prompt}
+        onChange={(e) => onChange({ ...item, prompt: e.target.value })}
+        rows={2}
+        placeholder="Даалгавар. Жишээ: «逐渐» — пиньинийг бич.  /  Хятадаар орчуул: Би аажмаар дассан."
+        className={input}
+      />
+      <input
+        value={item.answers.join(" / ")}
+        onChange={(e) =>
+          onChange({ ...item, answers: e.target.value.split(/\s*[/／]\s*/u) })
+        }
+        placeholder="Зөв хариулт. Хэд хэдэн хувилбар бол « / »-ээр тусгаарлана: zhújiàn / zhu2jian4"
+        className={input}
+      />
+      <p className="text-xs leading-5 text-slate-500">
+        Том жижиг үсэг, зай, цэг таслалыг тоохгүй шалгана. Өнгө аясын тэмдгийг тооно — тэмдэггүй
+        бичсэнийг ч зөвд тооцох бол хувилбар болгож нэмнэ.
+      </p>
+    </div>
+  );
+}
+
+/** Excel / Google Sheets-ээс хуулсан мөрүүдийг сонгох тест, зөв/буруу болгоно. */
+function SheetPaste({ onAdd }: { onAdd: (items: SetItem[]) => void }) {
+  const [open, setOpen] = useState(false);
+  const [text, setText] = useState("");
+  const parsed = useMemo(() => parseSheetRows(text), [text]);
+  if (!open) {
+    return (
+      <button type="button" className={`${ghostBtn} mt-3`} onClick={() => setOpen(true)}>
+        📋 Excel-ээс олон асуулт буулгах
+      </button>
+    );
+  }
+  return (
+    <div className="mt-3 flex flex-col gap-2 rounded-xl bg-slate-50 p-3 ring-1 ring-slate-200">
+      <p className="text-xs leading-5 text-slate-600">
+        Excel дээрээ мөрүүдээ сонгоод хуулж, энд буулгана. Багана:{" "}
+        <b>асуулт · зөв хариулт · буруу хариулт 1 · буруу 2 …</b> (сонгох тест) эсвэл{" "}
+        <b>өгүүлбэр · зөв/буруу</b>.
+      </p>
+      <textarea
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        rows={5}
+        placeholder="Энд буулгана (Ctrl+V)"
+        className={`${input} font-mono`}
+      />
+      <div className="flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          disabled={parsed.items.length === 0}
+          onClick={() => {
+            onAdd(parsed.items);
+            setText("");
+            setOpen(false);
+          }}
+          className="rounded-full bg-emerald-600 px-4 py-2 text-xs font-bold text-white disabled:opacity-50"
+        >
+          {parsed.items.length} асуулт нэмэх
+        </button>
+        <button type="button" className={ghostBtn} onClick={() => setOpen(false)}>
+          Болих
+        </button>
+        {parsed.skipped > 0 ? (
+          <span className="text-xs text-amber-700">
+            {parsed.skipped} мөр танигдсангүй (багана дутуу).
+          </span>
+        ) : null}
+      </div>
+    </div>
+  );
+}
+
 /* ------------------------------------------------------------------ */
 /* Ангид өгөх                                                          */
 /* ------------------------------------------------------------------ */
@@ -580,6 +731,19 @@ export function SetBuilder({ setId }: { setId: string | null }) {
   const [savedAt, setSavedAt] = useState<string | null>(null);
   const [dirty, setDirty] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [shared, setShared] = useState(false);
+  // 132 ажиллаагүй бол «shared» багана байхгүй — тэр үед сонголтыг нууна.
+  const [shareable, setShareable] = useState(false);
+
+  useEffect(() => {
+    let alive = true;
+    void listSharedSets().then((res) => {
+      if (alive) setShareable(!res.missing && !res.error);
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
 
   useEffect(() => {
     if (!setId) return;
@@ -591,6 +755,7 @@ export function SetBuilder({ setId }: { setId: string | null }) {
         setTitle(res.data.title);
         setNote(res.data.note ?? "");
         setItems(res.data.items);
+        setShared(res.data.shared);
       } else setError(res.error ?? "Багц олдсонгүй.");
       setLoading(false);
     });
@@ -626,7 +791,13 @@ export function SetBuilder({ setId }: { setId: string | null }) {
     }
     setSaving(true);
     setError(null);
-    const res = await saveSet({ id: savedId ?? undefined, title, note, items: cleaned });
+    const res = await saveSet({
+      id: savedId ?? undefined,
+      title,
+      note,
+      items: cleaned,
+      shared: shareable ? shared : undefined,
+    });
     setSaving(false);
     if (res.missing) {
       setMissing(true);
@@ -767,8 +938,12 @@ export function SetBuilder({ setId }: { setId: string | null }) {
                   <FillEditor item={it} onChange={(n) => update(it.id, n)} />
                 ) : it.kind === "order" ? (
                   <OrderEditor item={it} onChange={(n) => update(it.id, n)} />
-                ) : (
+                ) : it.kind === "write" ? (
                   <WriteEditor item={it} onChange={(n) => update(it.id, n)} />
+                ) : it.kind === "match" ? (
+                  <MatchEditor item={it} onChange={(n) => update(it.id, n)} />
+                ) : (
+                  <InputEditor item={it} onChange={(n) => update(it.id, n)} />
                 )}
                 {cleaned && problem ? (
                   <p className="mt-2 text-xs text-amber-700">Дутуу: {problem}</p>
@@ -781,7 +956,7 @@ export function SetBuilder({ setId }: { setId: string | null }) {
 
       <section className="rounded-2xl bg-white p-5 ring-1 ring-slate-200">
         <h2 className="text-sm font-bold text-slate-900">Дасгал нэмэх</h2>
-        <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
           {KINDS.map((k) => (
             <button
               key={k}
@@ -800,7 +975,34 @@ export function SetBuilder({ setId }: { setId: string | null }) {
             </button>
           ))}
         </div>
+        <SheetPaste
+          onAdd={(added) => {
+            setItems((prev) => [...prev, ...added]);
+            setDirty(true);
+          }}
+        />
       </section>
+
+      {shareable ? (
+        <label className="flex items-start gap-3 rounded-2xl bg-white p-5 ring-1 ring-slate-200">
+          <input
+            type="checkbox"
+            checked={shared}
+            onChange={(e) => {
+              setShared(e.target.checked);
+              setDirty(true);
+            }}
+            className="mt-0.5 h-5 w-5 accent-emerald-600"
+          />
+          <span>
+            <span className="block text-sm font-bold text-slate-900">Бусад багш нартай хуваалцах</span>
+            <span className="block text-xs leading-5 text-slate-500">
+              «Багш нарын сан»-д гарна. Бусад багш хуулж аваад өөрийнхөөрөө засна — таны эх хувь
+              өөрчлөгдөхгүй. Сурагчдад харагдахгүй.
+            </span>
+          </span>
+        </label>
+      ) : null}
 
       <section className="sticky bottom-0 z-10 -mx-1 flex flex-wrap items-center gap-3 rounded-2xl bg-white/95 p-4 ring-1 ring-slate-200 backdrop-blur">
         <button
@@ -823,6 +1025,23 @@ export function SetBuilder({ setId }: { setId: string | null }) {
           >
             Сурагчийн нүдээр үзэх ↗
           </Link>
+        ) : null}
+        {savedId && !dirty ? (
+          <>
+            <Link
+              href={`/teacher/sets/${savedId}/results`}
+              className="rounded-full px-4 py-2 text-sm font-semibold text-emerald-700 ring-1 ring-emerald-300 hover:bg-emerald-50"
+            >
+              📊 Дүн
+            </Link>
+            <Link
+              href={`/teacher/sets/${savedId}/print`}
+              target="_blank"
+              className="rounded-full px-4 py-2 text-sm font-semibold text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50"
+            >
+              🖨 Хэвлэх
+            </Link>
+          </>
         ) : null}
         {savedId ? (
           confirmDelete ? (

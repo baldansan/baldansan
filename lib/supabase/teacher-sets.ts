@@ -12,6 +12,7 @@ function mapSet(r: Record<string, unknown>): TeacherSet {
     title: String(r.title ?? ""),
     note: r.note ? String(r.note) : null,
     items: Array.isArray(r.items) ? (r.items as SetItem[]) : [],
+    shared: r.shared === true,
     createdAt: String(r.created_at ?? ""),
     updatedAt: String(r.updated_at ?? ""),
   };
@@ -58,14 +59,17 @@ export async function saveSet(input: {
   title: string;
   note?: string | null;
   items: SetItem[];
+  /** undefined бол хөндөхгүй (132 ажиллаагүй үед багана байхгүй байж болно). */
+  shared?: boolean;
 }): Promise<Result<TeacherSet>> {
   if (!supabase) return { data: null, error: "Тохиргоо алга." };
-  const payload = {
+  const payload: Record<string, unknown> = {
     title: input.title.trim(),
     note: input.note?.trim() || null,
     items: input.items,
     updated_at: new Date().toISOString(),
   };
+  if (input.shared !== undefined) payload.shared = input.shared;
   const q = input.id
     ? supabase.from("teacher_sets").update(payload).eq("id", input.id).select("*").single()
     : supabase.from("teacher_sets").insert(payload).select("*").single();
@@ -116,4 +120,56 @@ export async function getLessonWords(lessonId: string): Promise<LessonWord[]> {
       mongolian: r.mongolian ? String(r.mongolian) : null,
     }))
     .filter((w) => w.chinese);
+}
+
+/* ---------------- Багш нарын сан (хуваалцсан дасгал) ---------------- */
+
+export type SharedSet = TeacherSet & { teacherName: string };
+
+/** Бусад багшийн хуваалцсан дасгалууд. 132 ажиллаагүй бол missing. */
+export async function listSharedSets(): Promise<Result<SharedSet[]>> {
+  if (!supabase) return { data: [], error: null };
+  const { data, error } = await supabase.rpc("shared_teacher_sets");
+  if (error) return fail(error);
+  return {
+    data: ((data ?? []) as Record<string, unknown>[]).map((r) => ({
+      ...mapSet({ ...r, shared: true }),
+      teacherName: String(r.teacher_name ?? "Багш"),
+    })),
+    error: null,
+  };
+}
+
+/** Бусдын дасгалыг өөрийн болгож хуулна (эх хувь хэвээр). */
+export async function copySet(source: TeacherSet): Promise<Result<TeacherSet>> {
+  return saveSet({ title: `${source.title} (хуулбар)`, note: source.note, items: source.items });
+}
+
+/* ---------------- Дүн ---------------- */
+
+export type SetAttemptRow = {
+  user_id: string;
+  question_id: string;
+  is_correct: boolean;
+  selected_answer: string | null;
+  created_at: string;
+};
+
+/** Энэ дасгалын хариултууд — зөвхөн өгөгдсөн сурагчдынх (багшийн RLS-ээр хязгаарлагдана). */
+export async function getSetAttempts(setId: string, userIds: string[]): Promise<SetAttemptRow[]> {
+  if (!supabase || userIds.length === 0) return [];
+  const out: SetAttemptRow[] = [];
+  for (let from = 0; from < 20000; from += 1000) {
+    const { data, error } = await supabase
+      .from("question_attempts")
+      .select("user_id, question_id, is_correct, selected_answer, created_at")
+      .eq("lesson_id", `set:${setId}`)
+      .in("user_id", userIds)
+      .order("created_at", { ascending: true })
+      .range(from, from + 999);
+    if (error || !data) break;
+    out.push(...(data as SetAttemptRow[]));
+    if (data.length < 1000) break;
+  }
+  return out;
 }
