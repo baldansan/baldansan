@@ -19,7 +19,7 @@ import { lessonPreviewPath } from "@/lib/lesson-publish";
 import { quizStepSummary, getStudiedWordsCount } from "@/lib/lesson/bs-step-progress";
 import type { LessonContent } from "@/types/lesson-content";
 import { courseSeriesLabel } from "@/lib/lesson/course-series-label";
-import { standardLessonPathStages } from "@/lib/lesson/build-lesson-path";
+import { standardLessonPathMinutes, standardLessonPathStages } from "@/lib/lesson/build-lesson-path";
 import { loadLessonPathProgress } from "@/lib/lesson/lesson-path-progress";
 import type { TemeeLessonMeta } from "@/types/temee-lesson";
 import "./lesson-fresh.css";
@@ -42,7 +42,7 @@ export function HskLessonDetailView({ lesson, adminPreview = false, temeeMeta = 
     courseSeriesLabel(lesson.courseId) ??
     (content.hskLevel ? `HSK${content.hskLevel}` : "HSK");
   const duration = temeeMeta
-    ? "~40 мин"
+    ? `~${standardLessonPathMinutes(temeeMeta)} мин`
     : lesson.duration?.trim() || "5–10 мин";
   const isPrelesson = isPrelessonPackage(lesson);
   const isKorean = inferLessonLanguage(lesson) === "ko";

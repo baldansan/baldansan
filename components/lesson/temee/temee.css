@@ -48,7 +48,8 @@
 .tm-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .tm-cell{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:92px;
   padding:12px 6px;border-radius:16px;border:1px solid var(--bs-line);background:var(--bs-bg);text-align:center;font-family:var(--bs-ui)}
-.tm-cell b{font-family:var(--bs-zh),var(--bs-ui);font-size:30px;font-weight:900;line-height:1.1;color:var(--bs-ink)}
+/* Латин (пиньинь) нь Nunito-оор, ханз нь ханзны фонтоор: Noto Sans SC-ийн тод жинд ā, ǎ-ийн хөгийн тэмдэг үсгээсээ баруун тийш хазайдаг. */
+.tm-cell b{font-family:var(--bs-ui),var(--bs-zh);font-size:30px;font-weight:900;line-height:1.1;color:var(--bs-ink)}
 .tm-cell span{font-size:12.5px;font-weight:700;line-height:1.25;color:var(--bs-ink-2)}
 .tm-cell small{font-size:11px;font-weight:600;line-height:1.25;color:var(--bs-muted)}
 .tm-cell--btn{cursor:pointer}

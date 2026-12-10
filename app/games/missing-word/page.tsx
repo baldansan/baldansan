@@ -1,4 +1,6 @@
 import { MissingWordGameClient } from "@/components/games/missing-word-game-client";
+import { GameShell } from "@/components/games/game-shell";
+import { ClientOnly } from "@/components/ui/client-only";
 import { LevelGameHost } from "@/components/games/level-game-host";
 import { getLessonGameContext } from "@/lib/games/game-data";
 import { clampLevel } from "@/lib/games/level-core";
@@ -25,14 +27,24 @@ export default async function MissingWordGamePage({ searchParams }: PageProps) {
     }
   }
   const context = await getLessonGameContext(lessonId);
+  // Асуултын дараалал, хариултын байрлал санамсаргүй холигддог тул зөвхөн утсан дээр зурна
+  // (сервер, утас хоёр өөр дараалал гаргаж далд алдаа — React #418 — өгдөг байсан).
   return (
-    <MissingWordGameClient
-      lessonId={lessonId}
-      courseId={context.courseId}
-      vocabulary={context.vocabulary}
-      isKorean={context.isKorean}
-      isPrelesson={context.isPrelesson}
-      labels={context.labels}
-    />
+    <ClientOnly
+      fallback={
+        <GameShell>
+          <div style={{ minHeight: "60vh" }} aria-busy="true" />
+        </GameShell>
+      }
+    >
+      <MissingWordGameClient
+        lessonId={lessonId}
+        courseId={context.courseId}
+        vocabulary={context.vocabulary}
+        isKorean={context.isKorean}
+        isPrelesson={context.isPrelesson}
+        labels={context.labels}
+      />
+    </ClientOnly>
   );
 }

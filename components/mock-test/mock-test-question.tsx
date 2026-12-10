@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { getPracticeAudio, pauseOtherPracticeAudio } from "@/lib/mock-test/practice-audio-store";
 import { useQuestionTimer } from "@/lib/analytics/attempt-metrics";
 import { MockTestSentenceOrder } from "@/components/mock-test/mock-test-sentence-order";
 import { QuestionFeedbackButtons } from "@/components/feedback/question-feedback-buttons";
@@ -112,21 +113,89 @@ function QuestionHeader({
   );
 }
 
-function QuestionAudio({ url }: { url: string }) {
-  const ref = useRef<HTMLAudioElement>(null);
+/**
+ * Асуултын «▶ Сонсох» товч. Хэсгийн бүтэн бичлэгийг олон асуулт хуваалцдаг тул
+ * асуулт бүр ЗӨВХӨН өөрийн хэсгийг (эхлэх–дуусах секунд) тоглуулна; тоглож
+ * байх үед товч «⏸» болж, дахин дарвал зогсоно. Секунд нь мэдэгдээгүй
+ * (хуучин зарим шалгалт) бол файлыг эхнээс нь тоглуулна.
+ */
+/** Одоо тоглож буй асуултын товчийг зогсоох функц (нэг зэрэг нэг л асуулт тоглоно). */
+let stopActiveQuestionAudio: (() => void) | null = null;
+
+function QuestionAudio({
+  url,
+  startSec = null,
+  endSec = null,
+}: {
+  url: string;
+  startSec?: number | null;
+  endSec?: number | null;
+}) {
+  const [playing, setPlaying] = useState(false);
+  const stopRef = useRef<(() => void) | null>(null);
+
+  useEffect(() => () => stopRef.current?.(), []);
+
+  const toggle = () => {
+    if (playing) {
+      stopRef.current?.();
+      return;
+    }
+    // Өөр асуулт тоглож байвал эхлээд түүнийг зогсооно (ижил файл байсан ч).
+    stopActiveQuestionAudio?.();
+    const el = getPracticeAudio(url);
+    pauseOtherPracticeAudio(el);
+
+    let stopped = false;
+    const onTime = () => {
+      if (endSec != null && el.currentTime >= endSec) stop();
+    };
+    const stop = () => {
+      if (stopped) return;
+      stopped = true;
+      el.removeEventListener("timeupdate", onTime);
+      el.removeEventListener("pause", stop);
+      el.removeEventListener("ended", stop);
+      el.removeEventListener("loadedmetadata", begin);
+      if (!el.paused) el.pause();
+      if (stopActiveQuestionAudio === stop) stopActiveQuestionAudio = null;
+      stopRef.current = null;
+      setPlaying(false);
+    };
+    function begin() {
+      if (stopped) return;
+      try {
+        el.currentTime = startSec ?? 0;
+      } catch {
+        // seek дэмжигдэхгүй бол байгаагаас нь
+      }
+      el.addEventListener("timeupdate", onTime);
+      el.addEventListener("ended", stop);
+      el.play().then(
+        () => {
+          // «pause»-ийг тоглож эхэлсний дараа л сонсоно — өмнөх асуултын хоцорсон pause-д хууртахгүй.
+          if (!stopped) el.addEventListener("pause", stop);
+        },
+        () => stop()
+      );
+    }
+
+    stopRef.current = stop;
+    stopActiveQuestionAudio = stop;
+    setPlaying(true);
+    if (el.readyState >= 1) begin();
+    else el.addEventListener("loadedmetadata", begin, { once: true });
+  };
+
   return (
     <button
       type="button"
-      className="bs-mt-q-audio-btn"
-      onClick={() => {
-        const el = ref.current;
-        if (!el) return;
-        void el.play();
-      }}
-      aria-label="Сонсох"
+      className={`bs-mt-q-audio-btn${playing ? " is-playing" : ""}`}
+      onClick={toggle}
+      aria-label={playing ? "Зогсоох" : "Сонсох"}
+      aria-pressed={playing}
     >
-      ▶
-      <audio ref={ref} src={url} preload="none" />
+      {playing ? "⏸" : "▶"}
     </button>
   );
 }
@@ -221,7 +290,11 @@ export function MockTestQuestion({
           resultCorrect={resultCorrect}
         />
         {!hideQuestionAudio && question.audio_url ? (
-          <QuestionAudio url={question.audio_url} />
+          <QuestionAudio
+            url={question.audio_url}
+            startSec={question.audio_start_sec}
+            endSec={question.audio_end_sec}
+          />
         ) : null}
         <StemBlock question={question} />
         <div className="bs-mt-option-grid bs-mt-option-grid--judge">
@@ -411,6 +484,13 @@ export function MockTestQuestion({
           showResults={showResults}
           resultCorrect={resultCorrect}
         />
+        {!hideQuestionAudio && question.audio_url ? (
+          <QuestionAudio
+            url={question.audio_url}
+            startSec={question.audio_start_sec}
+            endSec={question.audio_end_sec}
+          />
+        ) : null}
         <StemBlock question={question} />
         {hasImageOptions ? (
           <div className="bs-mt-image-option-grid">
@@ -474,7 +554,11 @@ export function MockTestQuestion({
         resultCorrect={resultCorrect}
       />
       {!hideQuestionAudio && question.audio_url ? (
-        <QuestionAudio url={question.audio_url} />
+        <QuestionAudio
+            url={question.audio_url}
+            startSec={question.audio_start_sec}
+            endSec={question.audio_end_sec}
+          />
       ) : null}
       <StemBlock question={question} />
       <TextOptions

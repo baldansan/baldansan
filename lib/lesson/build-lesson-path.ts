@@ -172,6 +172,19 @@ export function standardLessonPathStages(
   }));
 }
 
+/**
+ * Хичээлийн нүүрэнд харуулах нийт хугацаа — хичээл доторх замын («~N минут»)
+ * тооцоотой ижил дүрмээр, стандарт үеүүдийн минутыг нэмнэ. Өмнө нь нүүрэнд
+ * «~40 мин» гэж хатуу бичсэн байсан тул дотор талын тоотой зөрдөг байв.
+ */
+export function standardLessonPathMinutes(temee: TemeeLessonMeta | null = null): number {
+  return standardLessonPathStages(temee).reduce((sum, s) => {
+    if (s.id === "temee" && temee?.teachMinutes) return sum + temee.teachMinutes;
+    if (s.id === "sounds" && temee?.soundsMinutes) return sum + temee.soundsMinutes;
+    return sum + MINUTES_BY_STAGE[s.id];
+  }, 0);
+}
+
 export type LessonPathPlan = {
   stages: LessonPathStage[];
   totalMinutes: number;
