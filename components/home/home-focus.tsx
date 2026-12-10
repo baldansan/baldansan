@@ -3,6 +3,12 @@
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 import { ClassHomeCard } from "@/components/home/class-home-card";
+import {
+  checkCscaOnServerOnce,
+  cscaDaysLeft,
+  resolveCscaContinue,
+  type CscaContinue,
+} from "@/components/csca/csca-last";
 import { PrefetchLink } from "@/components/navigation/prefetch-link";
 import { tr } from "@/lib/i18n/translate";
 import { useUiLocale } from "@/lib/i18n/ui-locale";
@@ -12,7 +18,7 @@ import type { StudyGroup, StudyGroupMember } from "@/lib/supabase/classrooms";
 const FOCUS_KEY = "bs:homeFocus";
 const GROUP_SNAPSHOT_KEY = "bs:homeGroup.v1";
 
-type Focus = "group" | "own";
+type Focus = "group" | "own" | "csca";
 
 /** Өөрийн номын «одоо хийх зүйл». */
 export type OwnBookFocus = {
@@ -34,6 +40,8 @@ type Props = {
   fazhanCatalog: MobileCourseCatalogEntry[];
   /** Өдрийн бүтэн төлөвлөгөө — «Өөрийн ном» талд хураалттай гарна. */
   todayPlan: ReactNode;
+  /** CSCA шалгалтын өдрүүд (YYYY-MM-DD) — «шалгалт хүртэл N хоног». */
+  cscaExamDates?: string[];
 };
 
 type GoalLine = {
@@ -101,11 +109,43 @@ function Bar({ done, target }: { done: number; target: number }) {
  * Нүүрийн төвлөрөл: «Бүлэг / Өөрийн ном» сэлгэгч. Сонгосон тал нь нэг том «одоо хийх зүйл»-тэй
  * гарч, нөгөө тал нь нэг мөр болж хураагдана. Бүлэггүй хүнд сэлгэгч харагдахгүй.
  */
-export function HomeFocus({ loggedIn, own, onChangeBook, catalog, fazhanCatalog, todayPlan }: Props) {
+export function HomeFocus({ loggedIn, own, onChangeBook, catalog, fazhanCatalog, todayPlan, cscaExamDates = [] }: Props) {
   const locale = useUiLocale();
   const t = (text: string) => tr(locale, text);
   const [group, setGroup] = useState<StudyGroup | null>(null);
   const [focus, setFocus] = useState<Focus>("group");
+  const [csca, setCsca] = useState<CscaContinue | null>(null);
+  const [cscaDays, setCscaDays] = useState<number | null>(null);
+  const examKey = cscaExamDates.join(",");
+
+  // CSCA үзэж байгаа хүнд л «CSCA» тал гарна (нэвтрээгүй хүнд ч ажиллана — утсан дээрх тэмдэглэлээс).
+  useEffect(() => {
+    let alive = true;
+    const load = () => {
+      try {
+        const stored = window.localStorage.getItem(FOCUS_KEY);
+        if (stored === "csca" || stored === "own" || stored === "group") setFocus(stored);
+      } catch {
+        // ignore
+      }
+      setCsca(resolveCscaContinue());
+      setCscaDays(cscaDaysLeft(examKey ? examKey.split(",") : [], Date.now()));
+    };
+    load();
+    const onShow = () => load();
+    window.addEventListener("pageshow", onShow);
+    window.addEventListener("focus", onShow);
+    if (loggedIn && !resolveCscaContinue()) {
+      void checkCscaOnServerOnce().then((found) => {
+        if (alive && found) setCsca(found);
+      });
+    }
+    return () => {
+      alive = false;
+      window.removeEventListener("pageshow", onShow);
+      window.removeEventListener("focus", onShow);
+    };
+  }, [loggedIn, examKey]);
 
   // Сүүлийн харагдацыг шууд үзүүлээд (анивчихгүй), дараа нь серверээс шинэчилнэ.
   useEffect(() => {
@@ -114,7 +154,6 @@ export function HomeFocus({ loggedIn, own, onChangeBook, catalog, fazhanCatalog,
       return;
     }
     try {
-      if (window.localStorage.getItem(FOCUS_KEY) === "own") setFocus("own");
       const raw = window.localStorage.getItem(GROUP_SNAPSHOT_KEY);
       if (raw) setGroup(JSON.parse(raw) as StudyGroup);
     } catch {
@@ -214,33 +253,16 @@ export function HomeFocus({ loggedIn, own, onChangeBook, catalog, fazhanCatalog,
     </section>
   );
 
-  // --- Бүлэггүй хүн: зөвхөн өөрийн ном + нэг мөр ---
-  if (!group) {
-    return (
-      <div className="mb-5">
-        {ownHero}
-        <Link href="/join" className={rowLink}>
-          <span aria-hidden>👥</span>
-          <span className="min-w-0 flex-1">
-            <span className="block font-bold">{t("Хамт сурах бүлэг")}</span>
-            <span className="block text-xs font-normal text-[var(--app-muted)]">
-              {t("Найзуудтайгаа зорилго тавиад хамт сур")}
-            </span>
-          </span>
-          <span className="text-[var(--app-muted)]" aria-hidden>›</span>
-        </Link>
-      </div>
-    );
-  }
-
-  const me = group.members.find((m) => m.isMe) ?? null;
-  const lines = goalLines(group, me, t);
+  const me = group?.members.find((m) => m.isMe) ?? null;
+  const lines = group ? goalLines(group, me, t) : [];
   const hasGoals = lines.length > 0;
   const pending = lines.find((line) => line.done < line.target) ?? null;
   const primary = lines[0] ?? null;
 
   let action: { href: string; label: string } | null = null;
-  if (!group.isStudyDay) {
+  if (!group) {
+    action = null;
+  } else if (!group.isStudyDay) {
     action = { href: own.nextHref ?? "/nom", label: t("Хүсвэл хичээлээ үзэх") };
   } else if (pending?.key === "words") {
     action = {
@@ -269,7 +291,7 @@ export function HomeFocus({ loggedIn, own, onChangeBook, catalog, fazhanCatalog,
     return value >= primary.target;
   };
 
-  const groupHero = hasGoals ? (
+  const groupHero = !group ? null : hasGoals ? (
     <section className="bs-page-in">
       <div className={heroCard}>
         <p className={kicker}>
@@ -378,35 +400,119 @@ export function HomeFocus({ loggedIn, own, onChangeBook, catalog, fazhanCatalog,
     </section>
   );
 
+  const joinRow = (
+    <Link href="/join" className={rowLink}>
+      <span aria-hidden>👥</span>
+      <span className="min-w-0 flex-1">
+        <span className="block font-bold">{t("Хамт сурах бүлэг")}</span>
+        <span className="block text-xs font-normal text-[var(--app-muted)]">
+          {t("Найзуудтайгаа зорилго тавиад хамт сур")}
+        </span>
+      </span>
+      <span className="text-[var(--app-muted)]" aria-hidden>›</span>
+    </Link>
+  );
+
+  const groupRow = group ? (
+    <button type="button" onClick={() => pick("group")} className={rowLink}>
+      <span aria-hidden>👥</span>
+      <span className="min-w-0 flex-1 truncate">
+        {group.kind === "class" ? t("Миний анги") : t("Миний бүлэг")}: <span translate="no">{group.name}</span>
+        {pending ? ` · ${pending.done}/${pending.target}` : hasGoals ? " · ✓" : ""}
+      </span>
+      <span className="text-[var(--app-muted)]" aria-hidden>›</span>
+    </button>
+  ) : null;
+
+  // CSCA тал: нэг товшилтоор сүүлд байсан хичээлдээ.
+  const cscaRow = csca ? (
+    <PrefetchLink href={csca.href} className={rowLink}>
+      <span aria-hidden>🎓</span>
+      <span className="min-w-0 flex-1 truncate">
+        CSCA: {csca.subjectTitle} · {csca.title}
+      </span>
+      <span className="text-[var(--app-muted)]" aria-hidden>›</span>
+    </PrefetchLink>
+  ) : null;
+
+  const ownRowBody = (
+    <>
+      <span aria-hidden>📖</span>
+      <span className="min-w-0 flex-1 truncate" translate="no">
+        {own.label ? `${own.label}: ` : `${t("Өөрийн ном")}: `}
+        {own.nextHref ? own.nextTitle : t("Ном сонгох")}
+      </span>
+      <span className="text-[var(--app-muted)]" aria-hidden>›</span>
+    </>
+  );
+
+  const cscaHero = csca ? (
+    <section className="bs-page-in">
+      <div className={heroCard}>
+        <p className={kicker}>
+          {t("CSCA бэлтгэл")}
+          {cscaDays != null
+            ? cscaDays === 0
+              ? ` · ${t("Шалгалт өнөөдөр")}`
+              : ` · ${t("Шалгалт хүртэл")} ${cscaDays} ${t("хоног")}`
+            : ""}
+        </p>
+        <p className="mt-3 text-sm font-semibold text-[var(--app-muted)]">
+          {t("Одоо хийх зүйл")} · {csca.subjectTitle}
+        </p>
+        <p className={heroTitle}>{csca.title}</p>
+        <PrefetchLink href={csca.href} eager className={bigButton}>
+          {t("Үргэлжлүүлэх")} <span aria-hidden>→</span>
+        </PrefetchLink>
+      </div>
+      <div className="mt-3 grid grid-cols-2 gap-2">
+        <Link href="/csca/daily" className={smallButton}>
+          <span aria-hidden>🎯</span> {t("Өдрийн 5 томьёо")}
+        </Link>
+        <Link href="/csca" className={smallButton}>
+          <span aria-hidden>📚</span> {t("Бүх хичээл")}
+        </Link>
+      </div>
+    </section>
+  ) : null;
+
+  const tabs: Focus[] = [...(group ? (["group"] as const) : []), "own", ...(csca ? (["csca"] as const) : [])];
+  const active: Focus = tabs.includes(focus) ? focus : tabs[0];
+  const tabLabel = (key: Focus) => (key === "group" ? groupLabel : key === "own" ? t("Өөрийн ном") : "CSCA");
+
   return (
     <div className="mb-5">
-      <div
-        role="tablist"
-        aria-label={t("Нүүрийн төвлөрөл")}
-        className="mb-3 grid grid-cols-2 gap-1 rounded-2xl bg-[color-mix(in_srgb,var(--app-primary)_10%,transparent)] p-1"
-      >
-        {(["group", "own"] as const).map((key) => {
-          const on = focus === key;
-          return (
-            <button
-              key={key}
-              type="button"
-              role="tab"
-              aria-selected={on}
-              onClick={() => pick(key)}
-              className={`min-h-[44px] rounded-xl text-sm font-extrabold transition-colors ${
-                on
-                  ? "bg-[var(--app-card)] text-[var(--app-primary-dark)] shadow-sm"
-                  : "text-[var(--app-muted)]"
-              }`}
-            >
-              {key === "group" ? groupLabel : t("Өөрийн ном")}
-            </button>
-          );
-        })}
-      </div>
+      {tabs.length > 1 ? (
+        <div
+          role="tablist"
+          aria-label={t("Нүүрийн төвлөрөл")}
+          className={`mb-3 grid gap-1 rounded-2xl bg-[color-mix(in_srgb,var(--app-primary)_10%,transparent)] p-1 ${
+            tabs.length === 3 ? "grid-cols-3" : "grid-cols-2"
+          }`}
+        >
+          {tabs.map((key) => {
+            const on = active === key;
+            return (
+              <button
+                key={key}
+                type="button"
+                role="tab"
+                aria-selected={on}
+                onClick={() => pick(key)}
+                className={`min-h-[44px] rounded-xl px-1 text-sm font-extrabold transition-colors ${
+                  on
+                    ? "bg-[var(--app-card)] text-[var(--app-primary-dark)] shadow-sm"
+                    : "text-[var(--app-muted)]"
+                }`}
+              >
+                {tabLabel(key)}
+              </button>
+            );
+          })}
+        </div>
+      ) : null}
 
-      {focus === "group" ? (
+      {active === "group" && group ? (
         <>
           {groupHero}
           <button type="button" onClick={() => pick("own")} className={rowLink}>
@@ -425,17 +531,25 @@ export function HomeFocus({ loggedIn, own, onChangeBook, catalog, fazhanCatalog,
             {group.kind === "class" ? t("Ангийн тохиргоо, гарах") : t("Бүлгийн тохиргоо, урих код, гарах")}
           </Link>
         </>
+      ) : active === "csca" && csca ? (
+        <>
+          {cscaHero}
+          {own.nextHref ? (
+            <PrefetchLink href={own.nextHref} eager={own.resolved} className={rowLink}>
+              {ownRowBody}
+            </PrefetchLink>
+          ) : (
+            <button type="button" onClick={() => pick("own")} className={rowLink}>
+              {ownRowBody}
+            </button>
+          )}
+          {groupRow}
+        </>
       ) : (
         <>
           {ownHero}
-          <button type="button" onClick={() => pick("group")} className={rowLink}>
-            <span aria-hidden>👥</span>
-            <span className="min-w-0 flex-1 truncate">
-              {group.kind === "class" ? t("Миний анги") : t("Миний бүлэг")}: <span translate="no">{group.name}</span>
-              {pending ? ` · ${pending.done}/${pending.target}` : hasGoals ? " · ✓" : ""}
-            </span>
-            <span className="text-[var(--app-muted)]" aria-hidden>›</span>
-          </button>
+          {cscaRow}
+          {group ? groupRow : joinRow}
         </>
       )}
     </div>

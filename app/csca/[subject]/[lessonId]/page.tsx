@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { CscaLessonPlayer } from "@/components/csca/csca-lesson-player";
+import { CscaVisit } from "@/components/csca/csca-visit";
 import { MobileAppShell } from "@/components/mobile/mobile-app-shell";
 import { SHELL_MAIN_NARROW } from "@/lib/app-shell-classes";
 import { cscaConceptIndex, cscaSubject, loadCscaLesson } from "@/lib/csca/load";
@@ -36,6 +37,7 @@ export default async function CscaLessonPage({ params, searchParams }: Props) {
   const conceptIndex = await cscaConceptIndex(subject);
   return (
     <MobileAppShell activeTab="books" mainClassName={SHELL_MAIN_NARROW}>
+      {includeDraft ? null : <CscaVisit subject={subject} href={`/csca/${subject}/${lessonId}`} title={lesson.title_mn} />}
       <CscaLessonPlayer lesson={lesson} backHref={`/csca/${subject}${q}`} nextHref={nextHref} conceptIndex={conceptIndex} />
     </MobileAppShell>
   );

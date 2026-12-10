@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { CscaConceptPlayer } from "@/components/csca/csca-concept-player";
+import { CscaVisit } from "@/components/csca/csca-visit";
 import { MobileAppShell } from "@/components/mobile/mobile-app-shell";
 import { SHELL_MAIN_NARROW } from "@/lib/app-shell-classes";
 import { cscaAllTerms, cscaSubject, loadCscaConcepts } from "@/lib/csca/load";
@@ -39,6 +40,14 @@ export default async function CscaConceptPage({ params }: Props) {
   const terms = [...termMap.values()];
   return (
     <MobileAppShell activeTab="books" mainClassName={SHELL_MAIN_NARROW}>
+      <CscaVisit
+        subject={subject}
+        href={`/csca/${subject}/c/${concept.id}`}
+        title={concept.title_mn}
+        conceptId={concept.id}
+        nextHref={next ? `/csca/${subject}/c/${next.id}` : null}
+        nextTitle={next?.title_mn ?? null}
+      />
       <CscaConceptPlayer concept={concept} terms={terms} prereqs={prereqs} nextHref={next ? `/csca/${subject}/c/${next.id}` : null} mapHref={`/csca/${subject}/map`} />
     </MobileAppShell>
   );

@@ -43,6 +43,7 @@ import {
   type MyRank,
 } from "@/lib/points/rank";
 import { HomeFocus } from "@/components/home/home-focus";
+import { resolveCscaContinue } from "@/components/csca/csca-last";
 import { HomeTopRank } from "@/components/home/home-top-rank";
 import { HomeTodayPath } from "@/components/home/home-today-path";
 import { StartWizard, type StartWizardResult } from "@/components/start/start-wizard";
@@ -78,6 +79,7 @@ type Props = {
   libraryPreview: LibraryPreviewItem[];
   helzuiSummary: HelzuiHomeSummary;
   bichlegSuggestion: BichlegSuggestion | null;
+  cscaExamDates?: string[];
 };
 
 type BookSeries = "standard" | "fazhan" | "yct";
@@ -112,6 +114,7 @@ export function HomeAppView({
   libraryPreview,
   helzuiSummary,
   bichlegSuggestion,
+  cscaExamDates = [],
 }: Props) {
   const locale = useUiLocale();
   const {
@@ -134,6 +137,12 @@ export function HomeAppView({
   const [continueLessonId, setContinueLessonId] = useState<string | null>(null);
   /** Шинэ хэрэглэгчийн эхлэл (түвшин → ном → хичээл). "new" = анх удаа, "redo" = дахин тохируулах. */
   const [startMode, setStartMode] = useState<"new" | "redo" | null>(null);
+  // CSCA үзэж байгаа хүн «явцтай» хүнд тооцогдоно — том танилцуулга биш, богино мэндчилгээ.
+  const [cscaUser, setCscaUser] = useState(false);
+  useEffect(() => {
+    const id = window.setTimeout(() => setCscaUser(resolveCscaContinue() !== null), 0);
+    return () => window.clearTimeout(id);
+  }, []);
   /** «N-р хичээл дээр явна» сонголт өөрчлөгдөхөд үргэлжлүүлэх хичээлийг дахин тооцно. */
   const [bookStartVersion, setBookStartVersion] = useState(0);
   /** Үргэлжлүүлэх холбоос бодит утгаа авсны дараа л бүтэн prefetch (eager) хийнэ. */
@@ -456,6 +465,8 @@ export function HomeAppView({
     } catch {
       return;
     }
+    // CSCA-д бэлдэж байгаа хүнийг HSK түвшний асуултаар хаахгүй — Нүүрт CSCA нь шууд гарна.
+    if (resolveCscaContinue()) return;
     if (Object.values(freshStatusByLesson).some((st) => st !== "not_started")) return;
     setStartMode("new");
   }, [continueResolved, startMode, freshStatusByLesson]);
@@ -578,7 +589,7 @@ export function HomeAppView({
       rightRail={rightRail}
     >
       {/* Том танилцуулга — зөвхөн шинэ / нэвтрээгүй хүнд. Явцтай хүнд богино мэндчилгээ. */}
-      {!loggedIn || !(totals.completed > 0 || streak > 0) ? (
+      {!loggedIn || !(totals.completed > 0 || streak > 0 || cscaUser) ? (
         <section className="bs-page-in relative mb-4 overflow-hidden rounded-[24px] bg-gradient-to-br from-[var(--bs-green)] via-emerald-500 to-emerald-700 p-5 text-white shadow-[0_10px_30px_rgba(124,77,219,0.28)]">
           <div
             aria-hidden
@@ -684,6 +695,7 @@ export function HomeAppView({
         catalog={catalog}
         fazhanCatalog={fazhanCatalog}
         onChangeBook={() => setStartMode("redo")}
+        cscaExamDates={cscaExamDates}
         own={{
           label: activeCourse?.chipLabel ?? "",
           nextHref: activeCourse?.available && lessonIds.length > 0 ? continueHref : null,
