@@ -34,7 +34,8 @@ export function DesktopTopNav({ active }: Props) {
     >
       <Link href="/home" className="bs-desknav-brand">
         <span className="bs-desknav-logo" aria-hidden>
-          学
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand/baldan-logo.webp" alt="" width={40} height={40} className="bs-brand-img" />
         </span>
         <span className="bs-desknav-title">Бөөндөө Сурцгаая</span>
       </Link>

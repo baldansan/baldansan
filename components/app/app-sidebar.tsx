@@ -36,7 +36,8 @@ export function AppSidebar({ active }: Props) {
     <aside className="bs-app-sidebar" aria-label="Үндсэн цэс">
       <div className="bs-app-sidebar-brand">
         <span className="bs-app-sidebar-logo" aria-hidden>
-          学
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand/baldan-logo.webp" alt="" width={40} height={40} className="bs-brand-img" />
         </span>
         <div className="min-w-0">
           <p className="bs-app-sidebar-title">Бөөндөө Сурцгаая</p>

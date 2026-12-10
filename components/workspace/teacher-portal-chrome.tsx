@@ -187,9 +187,10 @@ export function TeacherPortalChrome({ children }: { children: React.ReactNode })
         <div className="flex items-center gap-3 border-b border-emerald-100 px-5 py-4">
           <span
             aria-hidden
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-lg"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-lg overflow-hidden"
           >
-            🧑‍🏫
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/brand/baldan-logo.webp" alt="" width={40} height={40} className="bs-brand-img" />
           </span>
           <div className="min-w-0">
             <p className="truncate text-sm font-bold text-slate-900" translate="no">

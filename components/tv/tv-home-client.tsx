@@ -73,7 +73,7 @@ export function TvHomeClient({ seriesList, seriesProgress, loggedIn }: Props) {
   return (
     <div className="tv tv-home">
       <header className="tv-top">
-        <span className="tv-logo" aria-hidden>学</span>
+        <span className="tv-logo" aria-hidden>{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/brand/baldan-logo.webp" alt="" width={40} height={40} className="bs-brand-img" /></span>
         <b>Бөөндөө Сурцгаая</b>
         <span className="tv-top-tag">📺 Зурагтын горим</span>
         <Link href="/bichleg" className="tv-top-exit" data-tv>

@@ -2419,3 +2419,7 @@ html[data-theme="dark"] .bs-guide-btn--ghost{color:var(--g-pri)}
 .bz-bar-row em{font-style:normal;font-size:11px;color:var(--bs-muted);text-align:right}
 .bz-end{margin-top:22px;text-align:center}
 @media print{.bz .bs-guide-toc,.bz .bz-end a{display:none}.bz-step{break-inside:avoid}.bz-screen{box-shadow:none}.bz details>p{display:block}}
+
+/* Брэндийн дүрс: Тэмээ багш */
+.bs-brand-img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.bs-desknav-logo,.bs-app-sidebar-logo,.tv-logo{overflow:hidden;padding:0}
