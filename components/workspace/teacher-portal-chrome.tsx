@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { LocaleToggle } from "@/components/i18n/locale-toggle";
+import { setTeacherPreview, useTeacherPreview } from "@/components/workspace/workspace-context";
 import { resolveAdminPageTitle } from "@/lib/admin/admin-nav";
 import type { MyOrganization } from "@/lib/b2b/types";
 import { getCurrentUser, signOut } from "@/lib/supabase/auth";
@@ -84,6 +85,7 @@ function NavList({
  * зүйлсийг харуулна — админы хуудас руу нэг ч холбоос байхгүй.
  */
 export function TeacherPortalChrome({ children }: { children: React.ReactNode }) {
+  const { previewing } = useTeacherPreview();
   const pathname = usePathname();
   const router = useRouter();
   const [email, setEmail] = useState<string | null>(null);
@@ -241,9 +243,20 @@ export function TeacherPortalChrome({ children }: { children: React.ReactNode })
             </div>
             <div className="flex shrink-0 items-center gap-2">
               <LocaleToggle />
-              <span className="hidden rounded-full bg-emerald-600 px-3 py-1 text-xs font-semibold text-white sm:inline">
-                {org ? getOrganizationRoleLabel(org.memberRole) : "Багш"}
-              </span>
+              {previewing ? (
+                <button
+                  type="button"
+                  onClick={() => setTeacherPreview(false)}
+                  title="Та одоо батлагдсан багшид харагдах дэлгэцийг үзэж байна"
+                  className="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-900 ring-1 ring-amber-300 hover:bg-amber-200"
+                >
+                  👁 Багшийн харагдац · админ руу буцах
+                </button>
+              ) : (
+                <span className="hidden rounded-full bg-emerald-600 px-3 py-1 text-xs font-semibold text-white sm:inline">
+                  {org ? getOrganizationRoleLabel(org.memberRole) : "Багш"}
+                </span>
+              )}
             </div>
           </div>
           {menuOpen ? (
