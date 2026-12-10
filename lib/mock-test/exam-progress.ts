@@ -1,6 +1,7 @@
 import type { MockTestSkill } from "@/lib/mock-test/section-timing";
 import { parseMockTestSkill } from "@/lib/mock-test/section-timing";
 import type { MockTestAnswers, MockTestExamMode } from "@/lib/mock-test/types";
+import { mirrorLocalState } from "@/lib/resume/local-state-sync";
 
 const STORAGE_PREFIX = "bs:mock-exam:";
 
@@ -43,10 +44,9 @@ export function saveMockExamProgress(
 ): void {
   if (!isBrowser()) return;
   try {
-    window.localStorage.setItem(
-      storageKey(data.testId),
-      JSON.stringify({ ...data, updatedAt: new Date().toISOString() })
-    );
+    const value = JSON.stringify({ ...data, updatedAt: new Date().toISOString() });
+    window.localStorage.setItem(storageKey(data.testId), value);
+    mirrorLocalState(storageKey(data.testId), value);
   } catch {
     // quota
   }
@@ -54,7 +54,10 @@ export function saveMockExamProgress(
 
 export function clearMockExamProgress(testId: string): void {
   if (!isBrowser()) return;
+  const had = window.localStorage.getItem(storageKey(testId)) !== null;
   window.localStorage.removeItem(storageKey(testId));
+  // Хадгалсан зүйл байгаагүй бол серверт «устгасан» тэмдэг илгээх шаардлагагүй.
+  if (had) mirrorLocalState(storageKey(testId), null);
 }
 
 export function countMockExamAnswered(answers: MockTestAnswers): number {

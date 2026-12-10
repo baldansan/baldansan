@@ -3,6 +3,8 @@
  * Key: `bs:progress:{lessonId}:{step}` (e.g. bs:progress:hsk4-l01:quiz).
  */
 
+import { mirrorLocalState } from "@/lib/resume/local-state-sync";
+
 const STORAGE_PREFIX = "bs:progress:";
 
 export type BsStepId =
@@ -80,10 +82,10 @@ function readRaw<T>(lessonId: string, step: BsStepId): T | null {
 function writeRaw<T extends object>(lessonId: string, step: BsStepId, data: T): void {
   if (!isBrowser()) return;
   try {
-    window.localStorage.setItem(
-      bsProgressStorageKey(lessonId, step),
-      JSON.stringify({ ...data, updatedAt: new Date().toISOString() })
-    );
+    const key = bsProgressStorageKey(lessonId, step);
+    const value = JSON.stringify({ ...data, updatedAt: new Date().toISOString() });
+    window.localStorage.setItem(key, value);
+    mirrorLocalState(key, value);
   } catch {
     // quota
   }
@@ -92,6 +94,7 @@ function writeRaw<T extends object>(lessonId: string, step: BsStepId, data: T): 
 export function clearBsStepProgress(lessonId: string, step: BsStepId): void {
   if (!isBrowser()) return;
   window.localStorage.removeItem(bsProgressStorageKey(lessonId, step));
+  mirrorLocalState(bsProgressStorageKey(lessonId, step), null);
 }
 
 /* ---------- Quiz ---------- */

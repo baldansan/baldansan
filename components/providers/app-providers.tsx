@@ -13,6 +13,7 @@ import { HanziFontLoader } from "@/components/theme/hanzi-font-loader";
 import { FirstVisitIntro } from "@/components/intro/first-visit-intro";
 import { CelebrationLayer } from "@/components/celebrate/celebration-layer";
 import { DeviceLimitGuard } from "@/components/auth/device-limit-guard";
+import { LocalStateSync } from "@/components/resume/local-state-sync";
 
 export function AppProviders({ children }: { children: ReactNode }) {
   return (
@@ -29,6 +30,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
         <FirstVisitIntro />
         <FloatingDictionary />
         <DeviceLimitGuard />
+        <LocalStateSync />
       </GlobalAudioProvider>
     </ActiveHskLevelProvider>
   );
