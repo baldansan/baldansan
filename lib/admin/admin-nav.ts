@@ -235,6 +235,7 @@ export const ADMIN_NAV_TEACHER: AdminNavItem[] = [
     icon: "🔔",
     hint: "Сурагчдын утас руу мэдэгдэл явуулах, нэг хүнтэй чатлах.",
     match: (p) => p.startsWith("/admin/messages"),
+    adminOnly: true,
   },
   {
     href: "/teacher/reports",
@@ -256,6 +257,7 @@ export const ADMIN_NAV_LIBRARY: AdminNavItem[] = [
     icon: "📖",
     hint: "Үг бүрийн утга, синоним, жишээг хянаж батлах — ерөнхий редакторын самбар.",
     match: (p) => p.startsWith("/admin/dictionary"),
+    adminOnly: true,
   },
   {
     href: "/teacher/library",
