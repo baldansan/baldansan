@@ -498,7 +498,7 @@ export function TeacherTodayView() {
     );
   }
 
-  const classList = useMemo(() => [...(classes ?? []), ...demoClasses], [classes, demoClasses]);
+  const classList = [...(classes ?? []), ...demoClasses];
   const selected = classList.find((c) => c.id === selectedId) ?? null;
   /** Жишээ анги: зөвхөн харагдац — даалгавар, сануулга зэрэг бүх үйлдэл нуугдана. */
   const demo = isDemoClassroomId(selectedId);
