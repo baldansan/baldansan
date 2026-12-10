@@ -34,6 +34,7 @@ import { exitKidMode } from "@/lib/kids/client";
 import { isKidEmail } from "@/lib/kids/types";
 import { useKidMode } from "@/lib/kids/use-kid-mode";
 import { ChatProfileSettings } from "@/components/social/chat-profile-settings";
+import { SchoolStudentCard } from "@/components/student/school-student-card";
 import { HomeChatBadge } from "@/components/social/home-chat-badge";
 import { ts } from "@/lib/social/i18n";
 import { getOwnProfile } from "@/lib/social/profile";
@@ -462,6 +463,7 @@ export function ProfileAppView() {
         title={tr(locale, "Хамт сурах бүлэг")}
         sub={tr(locale, "Орох, гарах, шинэ бүлэг үүсгэх")}
       />
+      <SchoolStudentCard />
       {features.kidsYct ? (
         <LinkRow href="/family" icon="👨‍👩‍👧" title={tr(locale, "Хүүхдийн бүртгэл")} />
       ) : null}

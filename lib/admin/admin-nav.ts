@@ -313,6 +313,14 @@ export const ADMIN_NAV_OTHER: AdminNavItem[] = [
     adminOnly: true,
   },
   {
+    href: "/admin/school-students",
+    label: "Оюутны дугаар",
+    icon: "🎓",
+    hint: "МУИС-ийн оюутны үнэмлэхийн дугаарын жагсаалт, хэн баталгаажсан.",
+    match: (p) => p.startsWith("/admin/school-students"),
+    adminOnly: true,
+  },
+  {
     href: "/admin/b2b",
     label: "Сургууль, байгууллага",
     icon: "🏫",
