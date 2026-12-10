@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { ClassMistakesSummary } from "@/components/teacher/class-mistakes-summary";
+import { fetchClassHanziSummary, type HanziSummary } from "@/lib/teacher/hanzi-summary";
 import { PendingTeacherRequestsBanner } from "@/components/admin/pending-teacher-requests-banner";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { TeacherShell } from "@/components/teacher/teacher-shell";
@@ -300,6 +302,7 @@ export function TeacherTodayView() {
   const [analytics, setAnalytics] = useState<ClassroomProgressAnalytics | null>(null);
   const [progress, setProgress] = useState<StudentProgressRow[]>([]);
   const [insights, setInsights] = useState<ClassInsights | null>(null);
+  const [hanzi, setHanzi] = useState<Map<string, HanziSummary> | null>(null);
   const [classLoading, setClassLoading] = useState(false);
 
   const [filter, setFilter] = useState<StudentStatus | "all">("all");
@@ -348,8 +351,12 @@ export function TeacherTodayView() {
     setAnalytics(a.data);
     setProgress(p.data ?? []);
     setClassLoading(false);
-    const ins = await fetchClassInsights(classroomId, p.data ?? []);
+    const [ins, hz] = await Promise.all([
+      fetchClassInsights(classroomId, p.data ?? []),
+      fetchClassHanziSummary(classroomId),
+    ]);
     setInsights(ins.data);
+    setHanzi(hz.available ? hz.byUser : null);
   }, []);
 
   useEffect(() => {
@@ -586,6 +593,10 @@ export function TeacherTodayView() {
             </div>
           </section>
 
+          {insights && selected ? (
+            <ClassMistakesSummary classroomId={selected.id} insights={insights} hanzi={hanzi} />
+          ) : null}
+
           <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
             {/* Сурагчдын хүснэгт */}
             <section className="min-w-0">
@@ -660,6 +671,11 @@ export function TeacherTodayView() {
                           <span>
                             ✔ <Pct value={s.accuracy} />
                           </span>
+                          {hanzi?.get(s.userId)?.charsWritten ? (
+                            <span title="Цээжилсэн / бичсэн ханз">
+                              ✍️ {hanzi.get(s.userId)!.memorized}/{hanzi.get(s.userId)!.charsWritten}
+                            </span>
+                          ) : null}
                           <span>
                             📝{" "}
                             {s.assignmentsAssigned > 0
