@@ -75,6 +75,9 @@ type ShellOptions = {
 };
 
 /** Асуултын төрлөөр хугацааг хуваарилах жин (1 = дундаж). */
+/** Сонсголын аудио дууссаны дараа хариултаа шалгах хугацаа (секунд). */
+const LISTENING_REVIEW_SECONDS = 120;
+
 const PACE_WEIGHT: Record<string, number> = {
   judge: 0.6,
   match: 0.7,
@@ -330,6 +333,19 @@ export function MockTestExamClient({
     const timer = setTimeout(() => setSecondsLeft((value) => value - 1), 1000);
     return () => clearTimeout(timer);
   }, [phase, secondsLeft]);
+
+  // Жинхэнэ горимын сонсгол: цаг нь аудиогоо дагана (аудио дуусахаас өмнө хэсэг хаагдахгүй,
+  // сүлжээ удааширч аудио гацсан үед цаг урагшлахгүй). Аудио дууссаны дараа шалгах хугацаа үлдээнэ.
+  const syncListeningClock = useCallback((remainingSec: number, durationSec: number) => {
+    const total = Math.ceil(durationSec) + LISTENING_REVIEW_SECONDS;
+    const target = Math.ceil(remainingSec) + LISTENING_REVIEW_SECONDS;
+    setSectionTotalSeconds((prev) => (prev === total ? prev : total));
+    setSecondsLeft((prev) => {
+      // Аудио дууссаны дараа (remaining≈0) шалгах хугацааг дахин эхлүүлэхгүй.
+      if (remainingSec < 0.5) return Math.min(prev, LISTENING_REVIEW_SECONDS);
+      return Math.abs(prev - target) > 1 ? target : prev;
+    });
+  }, []);
 
   function setAnswer(qNo: number, value: string) {
     setAnswers((prev) => ({ ...prev, [String(qNo)]: value }));
@@ -840,6 +856,7 @@ export function MockTestExamClient({
             playKey={listeningAudioKey}
             cues={listeningCues}
             onQuestionChange={setCurrentQNo}
+            onClock={syncListeningClock}
           />
         </div>
       ) : null}

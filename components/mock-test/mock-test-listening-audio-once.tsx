@@ -11,6 +11,8 @@ type Props = {
   cues?: ListeningCue[];
   /** Аудио шинэ асуулт руу шилжих бүрд дуудагдана. */
   onQuestionChange?: (qNo: number) => void;
+  /** Аудионы үлдсэн секунд ба нийт урт — хэсгийн цагийг аудиотой нь уяхад. */
+  onClock?: (remainingSec: number, durationSec: number) => void;
 };
 
 function fmt(sec: number) {
@@ -18,18 +20,23 @@ function fmt(sec: number) {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 }
 
-export function MockTestListeningAudioOnce({ url, playKey, cues, onQuestionChange }: Props) {
+export function MockTestListeningAudioOnce({ url, playKey, cues, onQuestionChange, onClock }: Props) {
   const [cueQNo, setCueQNo] = useState<number | null>(null);
   const [toNext, setToNext] = useState<number | null>(null);
   const cuesRef = useRef(cues);
   const onChangeRef = useRef(onQuestionChange);
+  const onClockRef = useRef(onClock);
   const lastQRef = useRef<number | null>(null);
   useEffect(() => {
     cuesRef.current = cues;
     onChangeRef.current = onQuestionChange;
+    onClockRef.current = onClock;
   });
 
   function handleTime(t: number, duration: number) {
+    if (Number.isFinite(duration) && duration > 0) {
+      onClockRef.current?.(Math.max(0, duration - t), duration);
+    }
     const list = cuesRef.current;
     if (!list?.length) return;
     let idx = -1;
@@ -99,6 +106,7 @@ export function MockTestListeningAudioOnce({ url, playKey, cues, onQuestionChang
         preload="auto"
         onEnded={() => setStatus("done")}
         onPlay={() => setStatus("playing")}
+        onLoadedMetadata={(e) => handleTime(e.currentTarget.currentTime, e.currentTarget.duration)}
         onTimeUpdate={(e) => handleTime(e.currentTarget.currentTime, e.currentTarget.duration)}
       />
       {status === "playing" && cues?.length ? (
@@ -118,7 +126,7 @@ export function MockTestListeningAudioOnce({ url, playKey, cues, onQuestionChang
       ) : null}
       {status === "done" ? (
         <p className="bs-mt-audio-once-msg bs-mt-audio-once-msg--done">
-          Аудио дууслаа — дахин сонсох боломжгүй
+          Аудио дууслаа. Хариултаа нэг шалгаад дараагийн хэсэг рүү ор
         </p>
       ) : null}
       {status === "blocked" ? (
