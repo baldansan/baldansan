@@ -211,7 +211,7 @@ export function MockTestListClient({
 
                 {open ? (
                   <div className="bs-mt-rows">
-                    {lvl <= 3 && typeof lessonsDone[lvl] === "number" && (lessonsDone[lvl] as number) < READY_LESSONS ? (
+                    {lvl <= 3 && active?.level === lvl && typeof lessonsDone[lvl] === "number" && (lessonsDone[lvl] as number) < READY_LESSONS ? (
                       <div className="bs-mt-ready">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src={temeePoseSrc("teach", "sm")} alt="" className="bs-mt-ready-img" />
