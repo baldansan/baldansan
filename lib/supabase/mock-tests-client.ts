@@ -118,3 +118,23 @@ export async function fetchCompletedLessonIdsClient(
   if (error || !data) return new Set();
   return new Set(data.map((row) => String(row.lesson_id)));
 }
+
+/**
+ * Тухайн HSK түвшний номноос (HSK标准教程 + 新HSK教程) дуусгасан хичээлийн тоо.
+ * Нэвтрээгүй эсвэл алдаа гарвал null — зөвлөмж харуулахгүй.
+ */
+export async function fetchCompletedLessonCountForLevelClient(level: number): Promise<number | null> {
+  if (!supabase || !hasSupabaseConfig) return null;
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return null;
+  const { data, error } = await supabase
+    .from("user_lesson_progress")
+    .select("lesson_id")
+    .eq("user_id", user.id)
+    .eq("status", "completed")
+    .or(`lesson_id.like.hsk${level}-l%,lesson_id.like.xinhsk${level}-l%`);
+  if (error || !data) return null;
+  return new Set(data.map((row) => String(row.lesson_id))).size;
+}

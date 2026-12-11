@@ -1,0 +1,6509 @@
+{
+ "test_id": "H31333",
+ "hsk_level": 3,
+ "title": "HSK 3 · Жинхэнэ шалгалт №1333",
+ "total_questions": 80,
+ "time_limit_min": 90,
+ "has_writing": true,
+ "sections": [
+  {
+   "skill": "listening",
+   "time_min": 35,
+   "audio_url": "/mock-tests/h31333/listening.mp3",
+   "parts": [
+    {
+     "part": 1,
+     "q_type": "match",
+     "range": [
+      1,
+      10
+     ],
+     "desc": "Яриа ↔ зураг"
+    },
+    {
+     "part": 2,
+     "q_type": "judge",
+     "range": [
+      11,
+      20
+     ],
+     "desc": "★ өгүүлбэр зөв/буруу"
+    },
+    {
+     "part": 3,
+     "q_type": "choice",
+     "range": [
+      21,
+      30
+     ],
+     "desc": "2 хүний яриа → хариу"
+    },
+    {
+     "part": 4,
+     "q_type": "choice",
+     "range": [
+      31,
+      40
+     ],
+     "desc": "4-5 өгүүлбэрт яриа → хариу"
+    }
+   ]
+  },
+  {
+   "skill": "reading",
+   "time_min": 30,
+   "audio_url": null,
+   "parts": [
+    {
+     "part": 1,
+     "q_type": "match",
+     "range": [
+      41,
+      50
+     ],
+     "desc": "Өгүүлбэр ↔ хариу тааруулах"
+    },
+    {
+     "part": 2,
+     "q_type": "fill_word",
+     "range": [
+      51,
+      60
+     ],
+     "desc": "选词填空 — өгөгдсөн үгнээс нөхөх"
+    },
+    {
+     "part": 3,
+     "q_type": "choice",
+     "range": [
+      61,
+      70
+     ],
+     "desc": "Унших → асуултын хариу"
+    }
+   ]
+  },
+  {
+   "skill": "writing",
+   "time_min": 15,
+   "audio_url": null,
+   "parts": [
+    {
+     "part": 1,
+     "q_type": "complete",
+     "range": [
+      71,
+      75
+     ],
+     "desc": "Үг эрэмбэлж өгүүлбэр зохиох"
+    },
+    {
+     "part": 2,
+     "q_type": "fill_char",
+     "range": [
+      76,
+      80
+     ],
+     "desc": "Дутуу ханз бичих (пиньинээр)"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "skill": "listening",
+   "part": 1,
+   "q_no": 1,
+   "q_type": "match",
+   "stem": "Сонсоод тохирох зургийг сонго:",
+   "options": [
+    {
+     "key": "A",
+     "text": "",
+     "image_url": "/mock-tests/h31333/img/g1A.webp"
+    },
+    {
+     "key": "B",
+     "text": "",
+     "image_url": "/mock-tests/h31333/img/g1B.webp"
+    },
+    {
+     "key": "C",
+     "text": "",
+     "image_url": "/mock-tests/h31333/img/g1C.webp"
+    },
+    {
+     "key": "E",
+     "text": "",
+     "image_url": "/mock-tests/h31333/img/g1E.webp"
+    },
+    {
+     "key": "F",
+     "text": "",
+     "image_url": "/mock-tests/h31333/img/g1F.webp"
+    }
+   ],
+   "correct_answer": "E",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": "/mock-tests/h31333/listening.mp3",
+   "image_url": null,
+   "needs_image": true,
+   "tags": [
+    "sk.listening.picture_match"
+   ],
+   "explanation_mn": "Эмэгтэй «дундах нь би» гэж, эрэгтэй «та гурав маш адилхан» гэж байна. Гурван адилхан хүн зэрэгцэн зогсож байгаа зураг E.",
+   "audio_start_sec": 102.42,
+   "audio_end_sec": 129.04,
+   "audio_transcript": "女：中间这个是我。\n男：你们三个太像了，要认出来还真有点儿难。",
+   "tutor_note": {
+    "transcript": [
+     {
+      "zh": "女：中间这个是我。",
+      "pinyin": "Nǚ: Zhōngjiān zhège shì wǒ.",
+      "mn": "Эм: Дундах нь би."
+     },
+     {
+      "zh": "男：你们三个太像了，要认出来还真有点儿难。",
+      "pinyin": "Nán: Nǐmen sān gè tài xiàng le, yào rèn chūlái hái zhēn yǒudiǎnr nán.",
+      "mn": "Эр: Та гурав маш адилхан юм, таних нь үнэхээр жаахан хэцүү."
+     }
+    ],
+    "key": "你们三个太像了",
+    "keyMn": "та гурав маш адилхан",
+    "why": "Яриа «гурван хүн, бие биедээ маш төстэй» гэж хэлж байна. Зураг E дээр гурван адилхан охин зэрэгцэн зогсож байна.",
+    "wrong": {
+     "A": "Зөөгч захиалга авч байна, хүмүүсийн төстэй байдлын тухай яриа алга.",
+     "B": "Тоть шувуу, ярианд амьтан гараагүй.",
+     "C": "Хүн гутлынхаа үдээсийг уяж байна, ярианд гутал гараагүй.",
+     "F": "Гар боосон зураг, ярианд гар, эмчилгээ гараагүй."
+    },
+    "tip": "Зурагт хүн олон байвал тоо, «адилхан/өөр» гэсэн үгийг анхаарч сонс.",
+    "words": [
+     {
+      "zh": "中间",
+      "pinyin": "zhōngjiān",
+      "mn": "дунд"
+     },
+     {
+      "zh": "像",
+      "pinyin": "xiàng",
+      "mn": "төстэй"
+     },
+     {
+      "zh": "认出来",
+      "pinyin": "rènchūlái",
+      "mn": "таних"
+     },
+     {
+      "zh": "难",
+      "pinyin": "nán",
+      "mn": "хэцүү"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "listening",
+   "part": 1,
+   "q_no": 2,
+   "q_type": "match",
+   "stem": "Сонсоод тохирох зургийг сонго:",
+   "options": [
+    {
+     "key": "A",
+     "text": "",
+     "image_url": "/mock-tests/h31333/img/g1A.webp"
+    },
+    {
+     "key": "B",
+     "text": "",
+     "image_url": "/mock-tests/h31333/img/g1B.webp"
+    },
+    {
+     "key": "C",
+     "text": "",
+     "image_url": "/mock-tests/h31333/img/g1C.webp"
+    },
+    {
+     "key": "E",
+     "text": "",
+     "image_url": "/mock-tests/h31333/img/g1E.webp"
+    },
+    {
+     "key": "F",
+     "text": "",
+     "image_url": "/mock-tests/h31333/img/g1F.webp"
+    }
+   ],
+   "correct_answer": "B",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": "/mock-tests/h31333/listening.mp3",
+   "image_url": null,
+   "needs_image": true,
+   "tags": [
+    "sk.listening.picture_match"
+   ],
+   "explanation_mn": "Эрэгтэй «тэр шувуу ямар хөөрхөн юм бэ» гэхэд эмэгтэй «хүний хэлснийг дуурайж чаддаг» гэж хариулав. Тоть шувуутай зураг B.",
+   "audio_start_sec": 129.34,
+   "audio_end_sec": 158.87,
+   "audio_transcript": "男：你看，那只鸟多可爱啊。\n女：是，听说它还很聪明呢，会学人说话。",
+   "tutor_note": {
+    "transcript": [
+     {
+      "zh": "男：你看，那只鸟多可爱啊。",
+      "pinyin": "Nán: Nǐ kàn, nà zhī niǎo duō kě'ài a.",
+      "mn": "Эр: Хар даа, тэр шувуу ямар хөөрхөн юм бэ."
+     },
+     {
+      "zh": "女：是，听说它还很聪明呢，会学人说话。",
+      "pinyin": "Nǚ: Shì, tīngshuō tā hái hěn cōngmíng ne, huì xué rén shuōhuà.",
+      "mn": "Эм: Тийм ээ, бас их ухаалаг гэсэн, хүний хэлснийг дуурайж чаддаг юм гэсэн."
+     }
+    ],
+    "key": "会学人说话",
+    "keyMn": "хүний хэлснийг дуурайж чаддаг",
+    "why": "«鸟» (шувуу) гарсан бөгөөд «学人说话» (хүний хэлснийг дуурайх) гэдэг нь тоть шувууг заана. Зураг B дээр тод өнгөтэй тоть байна.",
+    "wrong": {
+     "A": "Зөөгч, үйлчлүүлэгчийн зураг. Ярианд хоол, цэс гараагүй.",
+     "C": "Гутал уяж байгаа зураг, амьтантай холбоогүй.",
+     "E": "Гурван охины зураг, ярианд хүүхэд гараагүй.",
+     "F": "Гар боосон зураг, шувуутай холбоогүй."
+    },
+    "tip": "Амьтан гарвал нэрийг нь барьж ав, «可爱», «聪明» шиг шинж чанарын үг нэмэлт баталгаа болно.",
+    "words": [
+     {
+      "zh": "鸟",
+      "pinyin": "niǎo",
+      "mn": "шувуу"
+     },
+     {
+      "zh": "可爱",
+      "pinyin": "kě'ài",
+      "mn": "хөөрхөн"
+     },
+     {
+      "zh": "聪明",
+      "pinyin": "cōngmíng",
+      "mn": "ухаалаг"
+     },
+     {
+      "zh": "学",
+      "pinyin": "xué",
+      "mn": "дуурайх, сурах"
+     },
+     {
+      "zh": "说话",
+      "pinyin": "shuōhuà",
+      "mn": "ярих"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "listening",
+   "part": 1,
+   "q_no": 3,
+   "q_type": "match",
+   "stem": "Сонсоод тохирох зургийг сонго:",
+   "options": [
+    {
+     "key": "A",
+     "text": "",
+     "image_url": "/mock-tests/h31333/img/g1A.webp"
+    },
+    {
+     "key": "B",
+     "text": "",
+     "image_url": "/mock-tests/h31333/img/g1B.webp"
+    },
+    {
+     "key": "C",
+     "text": "",
+     "image_url": "/mock-tests/h31333/img/g1C.webp"
+    },
+    {
+     "key": "E",
+     "text": "",
+     "image_url": "/mock-tests/h31333/img/g1E.webp"
+    },
+    {
+     "key": "F",
+     "text": "",
+     "image_url": "/mock-tests/h31333/img/g1F.webp"
+    }
+   ],
+   "correct_answer": "C",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": "/mock-tests/h31333/listening.mp3",
+   "image_url": null,
+   "needs_image": true,
+   "tags": [
+    "sk.listening.picture_match"
+   ],
+   "explanation_mn": "Эмэгтэй цэцэрлэгт хүрээлэнд гүйхээр явна гэхэд эрэгтэй «спорт гутлаа солино» гэж хариулав. Гутлынхаа үдээсийг уяж байгаа зураг C.",
+   "audio_start_sec": 159.17,
+   "audio_end_sec": 187.06,
+   "audio_transcript": "女：我打算去公园跑会儿步，你去不去？\n男：去，你等我一下，我换双运动鞋。",
+   "tutor_note": {
+    "transcript": [
+     {
+      "zh": "女：我打算去公园跑会儿步，你去不去？",
+      "pinyin": "Nǚ: Wǒ dǎsuàn qù gōngyuán pǎo huìr bù, nǐ qù bu qù?",
+      "mn": "Эм: Би цэцэрлэгт хүрээлэнд очиж жаахан гүйхээр төлөвлөж байна, чи явах уу?"
+     },
+     {
+      "zh": "男：去，你等我一下，我换双运动鞋。",
+      "pinyin": "Nán: Qù, nǐ děng wǒ yíxià, wǒ huàn shuāng yùndòngxié.",
+      "mn": "Эр: Явна, чи намайг түр хүлээ, би спорт гутлаа солино."
+     }
+    ],
+    "key": "我换双运动鞋",
+    "keyMn": "би спорт гутлаа солино",
+    "why": "«换双运动鞋» (спорт гутал солих) гэдэг нь гутал өмсөх үйлдлийг хэлнэ. Зураг C дээр хүн спорт гутлынхаа үдээсийг уяж байна.",
+    "wrong": {
+     "A": "Зөөгч захиалга авч байна, цэцэрлэгт хүрээлэн, гутал хоёулаа гараагүй.",
+     "B": "Тоть шувуу, ярианд амьтан байхгүй.",
+     "E": "Гурван охин зогсож байна, гүйх, гутлын тухай биш.",
+     "F": "Гар боосон зураг, эмчийн яриа биш."
+    },
+    "tip": "Хоёр хүн ярьж байвал хариулсан хүний сүүлийн үйлдэл дээр анхаар.",
+    "words": [
+     {
+      "zh": "公园",
+      "pinyin": "gōngyuán",
+      "mn": "цэцэрлэгт хүрээлэн"
+     },
+     {
+      "zh": "跑步",
+      "pinyin": "pǎobù",
+      "mn": "гүйх"
+     },
+     {
+      "zh": "等",
+      "pinyin": "děng",
+      "mn": "хүлээх"
+     },
+     {
+      "zh": "换",
+      "pinyin": "huàn",
+      "mn": "солих"
+     },
+     {
+      "zh": "运动鞋",
+      "pinyin": "yùndòngxié",
+      "mn": "спорт гутал"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "listening",
+   "part": 1,
+   "q_no": 4,
+   "q_type": "match",
+   "stem": "Сонсоод тохирох зургийг сонго:",
+   "options": [
+    {
+     "key": "A",
+     "text": "",
+     "image_url": "/mock-tests/h31333/img/g1A.webp"
+    },
+    {
+     "key": "B",
+     "text": "",
+     "image_url": "/mock-tests/h31333/img/g1B.webp"
+    },
+    {
+     "key": "C",
+     "text": "",
+     "image_url": "/mock-tests/h31333/img/g1C.webp"
+    },
+    {
+     "key": "E",
+     "text": "",
+     "image_url": "/mock-tests/h31333/img/g1E.webp"
+    },
+    {
+     "key": "F",
+     "text": "",
+     "image_url": "/mock-tests/h31333/img/g1F.webp"
+    }
+   ],
+   "correct_answer": "A",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": "/mock-tests/h31333/listening.mp3",
+   "image_url": null,
+   "needs_image": true,
+   "tags": [
+    "sk.listening.picture_match"
+   ],
+   "explanation_mn": "Эрэгтэй «зөөгч ээ» гэж дуудаад хоолыг нь асууж байна. Зөөгч захиалга авч, үйлчлүүлэгч цэс барьж байгаа зураг A.",
+   "audio_start_sec": 187.36,
+   "audio_end_sec": 211.28,
+   "audio_transcript": "男：服务员，这个菜是甜的吗？\n女：这个吗？是有点儿甜。",
+   "tutor_note": {
+    "transcript": [
+     {
+      "zh": "男：服务员，这个菜是甜的吗？",
+      "pinyin": "Nán: Fúwùyuán, zhège cài shì tián de ma?",
+      "mn": "Эр: Зөөгч ээ, энэ хоол чихэрлэг үү?"
+     },
+     {
+      "zh": "女：这个吗？是有点儿甜。",
+      "pinyin": "Nǚ: Zhège ma? Shì yǒudiǎnr tián.",
+      "mn": "Эм: Энэ үү? Жаахан чихэрлэг байгаа."
+     }
+    ],
+    "key": "服务员，这个菜是甜的吗？",
+    "keyMn": "зөөгч ээ, энэ хоол чихэрлэг үү?",
+    "why": "«服务员» (зөөгч) гэж дуудаж, «这个菜» (энэ хоол) гэж асууж байгаа нь ресторан. Зураг A дээр зөөгч дэвтэрт тэмдэглэж, үйлчлүүлэгч цэс барьж байна.",
+    "wrong": {
+     "B": "Тоть шувуу, хоолны газартай холбоогүй.",
+     "C": "Гутал уяж байна, ресторан биш.",
+     "E": "Гурван охин зогсож байна, ярианд хоол, зөөгч гараагүй.",
+     "F": "Гар боосон зураг, эмнэлгийн орчин."
+    },
+    "tip": "Хүнийг дуудах үг («服务员», «医生», «老师») нь хаана байгааг шууд хэлдэг.",
+    "words": [
+     {
+      "zh": "服务员",
+      "pinyin": "fúwùyuán",
+      "mn": "зөөгч"
+     },
+     {
+      "zh": "菜",
+      "pinyin": "cài",
+      "mn": "хоол"
+     },
+     {
+      "zh": "甜",
+      "pinyin": "tián",
+      "mn": "чихэрлэг"
+     },
+     {
+      "zh": "有点儿",
+      "pinyin": "yǒudiǎnr",
+      "mn": "жаахан"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "listening",
+   "part": 1,
+   "q_no": 5,
+   "q_type": "match",
+   "stem": "Сонсоод тохирох зургийг сонго:",
+   "options": [
+    {
+     "key": "A",
+     "text": "",
+     "image_url": "/mock-tests/h31333/img/g1A.webp"
+    },
+    {
+     "key": "B",
+     "text": "",
+     "image_url": "/mock-tests/h31333/img/g1B.webp"
+    },
+    {
+     "key": "C",
+     "text": "",
+     "image_url": "/mock-tests/h31333/img/g1C.webp"
+    },
+    {
+     "key": "E",
+     "text": "",
+     "image_url": "/mock-tests/h31333/img/g1E.webp"
+    },
+    {
+     "key": "F",
+     "text": "",
+     "image_url": "/mock-tests/h31333/img/g1F.webp"
+    }
+   ],
+   "correct_answer": "F",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": "/mock-tests/h31333/listening.mp3",
+   "image_url": null,
+   "needs_image": true,
+   "tags": [
+    "sk.listening.picture_match"
+   ],
+   "explanation_mn": "Эмэгтэй эмчээс «миний гар зүгээр биз дээ» гэж асууж, эмч «их ноцтой биш, гэхдээ нүүр, биеэ угаахдаа болгоомжил» гэв. Гар боосон зураг F.",
+   "audio_start_sec": 211.58,
+   "audio_end_sec": 248.27,
+   "audio_transcript": "女：医生，我的手没事吧？\n男：问题不大，但你洗脸洗澡的时候要多注意点儿。",
+   "tutor_note": {
+    "transcript": [
+     {
+      "zh": "女：医生，我的手没事吧？",
+      "pinyin": "Nǚ: Yīshēng, wǒ de shǒu méishì ba?",
+      "mn": "Эм: Эмч ээ, миний гар зүгээр биз дээ?"
+     },
+     {
+      "zh": "男：问题不大，但你洗脸洗澡的时候要多注意点儿。",
+      "pinyin": "Nán: Wèntí bú dà, dàn nǐ xǐ liǎn xǐzǎo de shíhou yào duō zhùyì diǎnr.",
+      "mn": "Эр: Асуудал том биш, гэхдээ нүүр, биеэ угаахдаа арай их болгоомжил."
+     }
+    ],
+    "key": "医生，我的手没事吧？",
+    "keyMn": "эмч ээ, миний гар зүгээр биз дээ?",
+    "why": "«医生» (эмч), «我的手» (миний гар) гэсэн үгс гарсан. Зураг F дээр цагаан халаадтай эмч хүний гарыг боож байна.",
+    "wrong": {
+     "A": "Зөөгч, үйлчлүүлэгч, эмч гараагүй.",
+     "B": "Тоть шувуу, ярианд амьтан гараагүй.",
+     "C": "Гутал уяж байна, гутлын тухай яриагүй.",
+     "E": "Гурван охин, эмч, гар хоёр байхгүй."
+    },
+    "tip": "Биеийн хэсэг (手, 脚, 头) ба «医生» гарвал эмчилгээтэй зургийг хайна.",
+    "words": [
+     {
+      "zh": "医生",
+      "pinyin": "yīshēng",
+      "mn": "эмч"
+     },
+     {
+      "zh": "手",
+      "pinyin": "shǒu",
+      "mn": "гар"
+     },
+     {
+      "zh": "没事",
+      "pinyin": "méishì",
+      "mn": "зүгээр, асуудалгүй"
+     },
+     {
+      "zh": "洗澡",
+      "pinyin": "xǐzǎo",
+      "mn": "биеээ угаах"
+     },
+     {
+      "zh": "注意",
+      "pinyin": "zhùyì",
+      "mn": "анхаарах"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "listening",
+   "part": 1,
+   "q_no": 6,
+   "q_type": "match",
+   "stem": "Сонсоод тохирох зургийг сонго:",
+   "options": [
+    {
+     "key": "A",
+     "text": "",
+     "image_url": "/mock-tests/h31333/img/g2A.webp"
+    },
+    {
+     "key": "B",
+     "text": "",
+     "image_url": "/mock-tests/h31333/img/g2B.webp"
+    },
+    {
+     "key": "C",
+     "text": "",
+     "image_url": "/mock-tests/h31333/img/g2C.webp"
+    },
+    {
+     "key": "D",
+     "text": "",
+     "image_url": "/mock-tests/h31333/img/g2D.webp"
+    },
+    {
+     "key": "E",
+     "text": "",
+     "image_url": "/mock-tests/h31333/img/g2E.webp"
+    }
+   ],
+   "correct_answer": "D",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": "/mock-tests/h31333/listening.mp3",
+   "image_url": null,
+   "needs_image": true,
+   "tags": [
+    "sk.listening.picture_match"
+   ],
+   "explanation_mn": "Хүү хоцрох гэж байна, өглөөний цайгаа идэхгүй гэхэд ээж нь талх, алимаа авч яваад хичээлийн дараа идэх хэрэгтэй гэв. Хоолны хайрцагт талх, алим байгаа зураг D.",
+   "audio_start_sec": 248.57,
+   "audio_end_sec": 277.05,
+   "audio_transcript": "男：妈，我快迟到了，早饭我不吃了。\n女：那你把面包和苹果带上，下了课吃。",
+   "tutor_note": {
+    "transcript": [
+     {
+      "zh": "男：妈，我快迟到了，早饭我不吃了。",
+      "pinyin": "Nán: Mā, wǒ kuài chídào le, zǎofàn wǒ bù chī le.",
+      "mn": "Эр: Ээж ээ, би хоцрох нь ээ, өглөөний цайгаа идэхгүй."
+     },
+     {
+      "zh": "女：那你把面包和苹果带上，下了课吃。",
+      "pinyin": "Nǚ: Nà nǐ bǎ miànbāo hé píngguǒ dàishàng, xià le kè chī.",
+      "mn": "Эм: Тэгвэл талх, алимаа аваад яв, хичээл тараад идээрэй."
+     }
+    ],
+    "key": "把面包和苹果带上",
+    "keyMn": "талх, алимаа аваад яв",
+    "why": "«面包和苹果» (талх, алим) гэж тодорхой нэрлэсэн. Зураг D дээр улаан хайрцагт талх, алим байна.",
+    "wrong": {
+     "A": "Хоёр хүн хайрцаг үүрч байна, ярианд хайрцаг гараагүй.",
+     "B": "Картаар төлөх зураг, ярианд төлбөр гараагүй.",
+     "C": "Дугуй унаж сурч байна, ярианд дугуй гараагүй.",
+     "E": "Компьютерийн өмнө хүн сууж байна, ярианд интернет гараагүй."
+    },
+    "trap": "Эхний өгүүлбэрт «不吃了» (идэхгүй) гэсэн ч ээж нь хоол өгч байна, жинхэнэ хариу ээжийн хэлсэн хоол.",
+    "words": [
+     {
+      "zh": "迟到",
+      "pinyin": "chídào",
+      "mn": "хоцрох"
+     },
+     {
+      "zh": "早饭",
+      "pinyin": "zǎofàn",
+      "mn": "өглөөний цай"
+     },
+     {
+      "zh": "面包",
+      "pinyin": "miànbāo",
+      "mn": "талх"
+     },
+     {
+      "zh": "苹果",
+      "pinyin": "píngguǒ",
+      "mn": "алим"
+     },
+     {
+      "zh": "带",
+      "pinyin": "dài",
+      "mn": "авч явах"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "listening",
+   "part": 1,
+   "q_no": 7,
+   "q_type": "match",
+   "stem": "Сонсоод тохирох зургийг сонго:",
+   "options": [
+    {
+     "key": "A",
+     "text": "",
+     "image_url": "/mock-tests/h31333/img/g2A.webp"
+    },
+    {
+     "key": "B",
+     "text": "",
+     "image_url": "/mock-tests/h31333/img/g2B.webp"
+    },
+    {
+     "key": "C",
+     "text": "",
+     "image_url": "/mock-tests/h31333/img/g2C.webp"
+    },
+    {
+     "key": "D",
+     "text": "",
+     "image_url": "/mock-tests/h31333/img/g2D.webp"
+    },
+    {
+     "key": "E",
+     "text": "",
+     "image_url": "/mock-tests/h31333/img/g2E.webp"
+    }
+   ],
+   "correct_answer": "E",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": "/mock-tests/h31333/listening.mp3",
+   "image_url": null,
+   "needs_image": true,
+   "tags": [
+    "sk.listening.picture_match"
+   ],
+   "explanation_mn": "Эмэгтэй «чи яагаад интернетэд сууж байгаа юм, Сяо Ванаар сагсан бөмбөг тоглох байсан биш үү» гэхэд эрэгтэй «тэр ханиадтай болсон, явахгүй» гэв. Компьютерийн өмнө сууж байгаа зураг E.",
+   "audio_start_sec": 277.35,
+   "audio_end_sec": 302.46,
+   "audio_transcript": "女：奇怪，你怎么还在上网？不是要和小王去打篮球吗？\n男：他感冒了，不去了。",
+   "tutor_note": {
+    "transcript": [
+     {
+      "zh": "女：奇怪，你怎么还在上网？不是要和小王去打篮球吗？",
+      "pinyin": "Nǚ: Qíguài, nǐ zěnme hái zài shàngwǎng? Bú shì yào hé Xiǎo Wáng qù dǎ lánqiú ma?",
+      "mn": "Эм: Хачирхалтай юм, чи яагаад одоо хүртэл интернетэд байгаа юм? Сяо Ванаар сагсан бөмбөг тоглох гэж байсан биш үү?"
+     },
+     {
+      "zh": "男：他感冒了，不去了。",
+      "pinyin": "Nán: Tā gǎnmào le, bú qù le.",
+      "mn": "Эр: Тэр ханиад хүрсэн, явахгүй болсон."
+     }
+    ],
+    "key": "你怎么还在上网",
+    "keyMn": "чи яагаад одоо хүртэл интернетэд байгаа юм",
+    "why": "«还在上网» (одоо хүртэл интернетэд байна) гэж эмэгтэй хэлсэн, эрэгтэй төлөвлөгөөгөө цуцалсан. Зураг E дээр залуу компьютер дээр ажиллаж байна.",
+    "wrong": {
+     "A": "Хайрцаг үүрсэн хүн, ярианд хайрцаг гараагүй.",
+     "B": "Картаар төлж байна, ярианд худалдан авалт гараагүй.",
+     "C": "Аавтайгаа дугуй унаж байна. Сагсан бөмбөг ярианд гарсан ч дугуйн тухай биш.",
+     "D": "Хоолны хайрцаг, ярианд хоол гараагүй."
+    },
+    "trap": "«打篮球» (сагсан бөмбөг тоглох) гарсан ч энэ нь цуцлагдсан төлөвлөгөө. Бодит байдал нь интернетэд сууж байгаа явдал.",
+    "words": [
+     {
+      "zh": "上网",
+      "pinyin": "shàngwǎng",
+      "mn": "интернетэд орох"
+     },
+     {
+      "zh": "篮球",
+      "pinyin": "lánqiú",
+      "mn": "сагсан бөмбөг"
+     },
+     {
+      "zh": "感冒",
+      "pinyin": "gǎnmào",
+      "mn": "ханиад хүрэх"
+     },
+     {
+      "zh": "奇怪",
+      "pinyin": "qíguài",
+      "mn": "сонин, хачирхалтай"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "listening",
+   "part": 1,
+   "q_no": 8,
+   "q_type": "match",
+   "stem": "Сонсоод тохирох зургийг сонго:",
+   "options": [
+    {
+     "key": "A",
+     "text": "",
+     "image_url": "/mock-tests/h31333/img/g2A.webp"
+    },
+    {
+     "key": "B",
+     "text": "",
+     "image_url": "/mock-tests/h31333/img/g2B.webp"
+    },
+    {
+     "key": "C",
+     "text": "",
+     "image_url": "/mock-tests/h31333/img/g2C.webp"
+    },
+    {
+     "key": "D",
+     "text": "",
+     "image_url": "/mock-tests/h31333/img/g2D.webp"
+    },
+    {
+     "key": "E",
+     "text": "",
+     "image_url": "/mock-tests/h31333/img/g2E.webp"
+    }
+   ],
+   "correct_answer": "A",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": "/mock-tests/h31333/listening.mp3",
+   "image_url": null,
+   "needs_image": true,
+   "tags": [
+    "sk.listening.picture_match"
+   ],
+   "explanation_mn": "Эрэгтэй хайрцгийг дээш нь гаргасан гэж хэлээд хаана тавихыг асуув. Эмэгтэй хүүгийнхээ өрөөнд тавь, энэ хоёр хайрцагт хүүгийн юмс байгаа гэв. Хайрцаг үүрсэн хүний зураг A.",
+   "audio_start_sec": 302.76,
+   "audio_end_sec": 339.54,
+   "audio_transcript": "男：箱子我搬上来了，放哪儿啊？\n女：放儿子房间，这两个箱子里都是他的东西。",
+   "tutor_note": {
+    "transcript": [
+     {
+      "zh": "男：箱子我搬上来了，放哪儿啊？",
+      "pinyin": "Nán: Xiāngzi wǒ bān shànglái le, fàng nǎr a?",
+      "mn": "Эр: Хайрцгийг би дээш зөөчихлөө, хаана тавих вэ?"
+     },
+     {
+      "zh": "女：放儿子房间，这两个箱子里都是他的东西。",
+      "pinyin": "Nǚ: Fàng érzi fángjiān, zhè liǎng ge xiāngzi lǐ dōu shì tā de dōngxi.",
+      "mn": "Эм: Хүүгийн өрөөнд тавь, энэ хоёр хайрцагт бүгд түүний юмс байгаа."
+     }
+    ],
+    "key": "箱子我搬上来了",
+    "keyMn": "хайрцгийг би дээш зөөчихлөө",
+    "why": "«箱子我搬上来了» (хайрцгийг би дээш зөөсөн) гэсэн. Зураг A дээр залуу хоёр том хайрцаг үүрч байна.",
+    "wrong": {
+     "B": "Картаар төлж байна, ярианд мөнгө гараагүй.",
+     "C": "Аав охиндоо дугуй унахад тусалж байна, ярианд дугуй гараагүй.",
+     "D": "Хоолны хайрцаг, ярианд хоол гараагүй.",
+     "E": "Компьютер ашиглаж байна, ярианд интернет гараагүй."
+    },
+    "tip": "Эд зүйлийн нэр «箱子» шиг тод үг сонсвол зурагт яг тэр эд байгааг хайна.",
+    "words": [
+     {
+      "zh": "箱子",
+      "pinyin": "xiāngzi",
+      "mn": "хайрцаг"
+     },
+     {
+      "zh": "搬",
+      "pinyin": "bān",
+      "mn": "зөөх"
+     },
+     {
+      "zh": "放",
+      "pinyin": "fàng",
+      "mn": "тавих"
+     },
+     {
+      "zh": "儿子",
+      "pinyin": "érzi",
+      "mn": "хүү"
+     },
+     {
+      "zh": "东西",
+      "pinyin": "dōngxi",
+      "mn": "юмс, эд зүйл"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "listening",
+   "part": 1,
+   "q_no": 9,
+   "q_type": "match",
+   "stem": "Сонсоод тохирох зургийг сонго:",
+   "options": [
+    {
+     "key": "A",
+     "text": "",
+     "image_url": "/mock-tests/h31333/img/g2A.webp"
+    },
+    {
+     "key": "B",
+     "text": "",
+     "image_url": "/mock-tests/h31333/img/g2B.webp"
+    },
+    {
+     "key": "C",
+     "text": "",
+     "image_url": "/mock-tests/h31333/img/g2C.webp"
+    },
+    {
+     "key": "D",
+     "text": "",
+     "image_url": "/mock-tests/h31333/img/g2D.webp"
+    },
+    {
+     "key": "E",
+     "text": "",
+     "image_url": "/mock-tests/h31333/img/g2E.webp"
+    }
+   ],
+   "correct_answer": "C",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": "/mock-tests/h31333/listening.mp3",
+   "image_url": null,
+   "needs_image": true,
+   "tags": [
+    "sk.listening.picture_match"
+   ],
+   "explanation_mn": "Охин айж байна, дугуй унасны дараа аав нь явахгүй байхыг гуйв. Аав «тайвширч бай, би хажууд чинь байна, урагшаа хар, аажуухан мөлд» гэв. Аав дугуй унаж буй охиныг дагаж байгаа зураг C.",
+   "audio_start_sec": 339.84,
+   "audio_end_sec": 377.56,
+   "audio_transcript": "女：爸爸，我有点儿害怕，我骑上车以后你也别走啊。\n男：放心，我就在你旁边。眼睛看着前面，慢慢地骑。",
+   "tutor_note": {
+    "transcript": [
+     {
+      "zh": "女：爸爸，我有点儿害怕，我骑上车以后你也别走啊。",
+      "pinyin": "Nǚ: Bàba, wǒ yǒudiǎnr hàipà, wǒ qí shàng chē yǐhòu nǐ yě bié zǒu a.",
+      "mn": "Эм: Аав аа, би жаахан айж байна, дугуйн дээр суусны дараа чи бас явчихаад байхгүй шүү."
+     },
+     {
+      "zh": "男：放心，我就在你旁边。眼睛看着前面，慢慢地骑。",
+      "pinyin": "Nán: Fàngxīn, wǒ jiù zài nǐ pángbiān. Yǎnjing kànzhe qiánmiàn, mànmān de qí.",
+      "mn": "Эр: Тайвширч бай, би яг хажууд чинь байна. Урагшаа хараад аажуухан мөлд."
+     }
+    ],
+    "key": "我骑上车以后你也别走啊",
+    "keyMn": "дугуйнд суусны дараа чи явчихаад байхгүй шүү",
+    "why": "«骑上车» (дугуйнд мордох), «慢慢地骑» (аажуухан мөлдөх) гэсэн үгс байна. Зураг C дээр аав хажууд нь, охин дуулга зүүж дугуй унаж байна.",
+    "wrong": {
+     "A": "Хайрцаг үүрсэн хүн, ярианд хайрцаг гараагүй.",
+     "B": "Картаар төлж байна, ярианд төлбөр гараагүй.",
+     "D": "Хоолны хайрцаг, ярианд хоол гараагүй.",
+     "E": "Компьютерийн өмнө хүн сууж байна, ярианд интернет гараагүй."
+    },
+    "tip": "Унаа (车, 自行车) ба «骑» гарвал хоёр дахь хүн хажууд нь байгаа эсэхийг зурагтай тулга.",
+    "words": [
+     {
+      "zh": "害怕",
+      "pinyin": "hàipà",
+      "mn": "айх"
+     },
+     {
+      "zh": "骑",
+      "pinyin": "qí",
+      "mn": "(дугуй, морь) унах"
+     },
+     {
+      "zh": "放心",
+      "pinyin": "fàngxīn",
+      "mn": "тайвширах"
+     },
+     {
+      "zh": "旁边",
+      "pinyin": "pángbiān",
+      "mn": "хажуу"
+     },
+     {
+      "zh": "慢慢地",
+      "pinyin": "mànmān de",
+      "mn": "аажуухан"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "listening",
+   "part": 1,
+   "q_no": 10,
+   "q_type": "match",
+   "stem": "Сонсоод тохирох зургийг сонго:",
+   "options": [
+    {
+     "key": "A",
+     "text": "",
+     "image_url": "/mock-tests/h31333/img/g2A.webp"
+    },
+    {
+     "key": "B",
+     "text": "",
+     "image_url": "/mock-tests/h31333/img/g2B.webp"
+    },
+    {
+     "key": "C",
+     "text": "",
+     "image_url": "/mock-tests/h31333/img/g2C.webp"
+    },
+    {
+     "key": "D",
+     "text": "",
+     "image_url": "/mock-tests/h31333/img/g2D.webp"
+    },
+    {
+     "key": "E",
+     "text": "",
+     "image_url": "/mock-tests/h31333/img/g2E.webp"
+    }
+   ],
+   "correct_answer": "B",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": "/mock-tests/h31333/listening.mp3",
+   "image_url": null,
+   "needs_image": true,
+   "tags": [
+    "sk.listening.picture_match"
+   ],
+   "explanation_mn": "Эрэгтэй хоёр лонх шар айраг, нэг дэвтэр, нийт гучин юань найман мао таван фэнь гэж тооцоо хэлэв. Эмэгтэй «картаар төлнө» гэв. Карт машинд хүрч байгаа зураг B.",
+   "audio_start_sec": 377.86,
+   "audio_end_sec": 400.06,
+   "audio_transcript": "男：两瓶啤酒，一个笔记本，一共三十块八角五分。\n女：好的，我刷卡。",
+   "tutor_note": {
+    "transcript": [
+     {
+      "zh": "男：两瓶啤酒，一个笔记本，一共三十块八角五分。",
+      "pinyin": "Nán: Liǎng píng píjiǔ, yí gè bǐjìběn, yígòng sānshí kuài bā jiǎo wǔ fēn.",
+      "mn": "Эр: Хоёр лонх шар айраг, нэг дэвтэр, нийт гучин юань найман мао таван фэнь."
+     },
+     {
+      "zh": "女：好的，我刷卡。",
+      "pinyin": "Nǚ: Hǎo de, wǒ shuā kǎ.",
+      "mn": "Эм: За, би картаар төлнө."
+     }
+    ],
+    "key": "我刷卡",
+    "keyMn": "би картаар төлнө",
+    "why": "«我刷卡» (би картаар төлнө) гэсэн нь төлбөрийн картыг төлбөрийн машинд хүргэх үйлдэл. Зураг B дээр карт машинаар гүйлгэж байна.",
+    "wrong": {
+     "A": "Хайрцаг үүрсэн хүн, ярианд хайрцаг гараагүй.",
+     "C": "Дугуй унаж байна, ярианд дугуй гараагүй.",
+     "D": "Хоолны хайрцаг, шар айраг, дэвтэр хоёулаа тэнд алга.",
+     "E": "Компьютерийн өмнө хүн сууж байна, ярианд интернет гараагүй."
+    },
+    "trap": "Эхэнд бараануудын нэр (шар айраг, дэвтэр) гарсан ч зурагт бараа алга. Асуудал нь яаж төлөхөд байна.",
+    "words": [
+     {
+      "zh": "啤酒",
+      "pinyin": "píjiǔ",
+      "mn": "шар айраг"
+     },
+     {
+      "zh": "笔记本",
+      "pinyin": "bǐjìběn",
+      "mn": "дэвтэр"
+     },
+     {
+      "zh": "一共",
+      "pinyin": "yígòng",
+      "mn": "нийт"
+     },
+     {
+      "zh": "刷卡",
+      "pinyin": "shuā kǎ",
+      "mn": "картаар төлөх"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "listening",
+   "part": 2,
+   "q_no": 11,
+   "q_type": "judge",
+   "stem": "★ 他以前就认识李医生。",
+   "options": null,
+   "correct_answer": "√",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": "/mock-tests/h31333/listening.mp3",
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.listening.judge"
+   ],
+   "explanation_mn": "Яриа «эмч Ли урьд нь энд амьдарч байсан хуучин хөрш» гэж байна. Тиймээс эмч Лиг урьд нь мэддэг байсан гэдэг үнэн (√).",
+   "audio_start_sec": 498.67,
+   "audio_end_sec": 538.56,
+   "audio_transcript": "李医生过去也住这儿，是我们的老邻居，后来为了工作方便才搬走的。",
+   "tutor_note": {
+    "transcript": [
+     {
+      "zh": "李医生过去也住这儿，是我们的老邻居，后来为了工作方便才搬走的。",
+      "pinyin": "Lǐ yīshēng guòqù yě zhù zhèr, shì wǒmen de lǎo línjū, hòulái wèile gōngzuò fāngbiàn cái bānzǒu de.",
+      "mn": "Эмч Ли урьд нь энд амьдарч байсан, бидний хуучин хөрш, дараа нь ажилдаа тохиромжтой болгохын тулд нүүсэн юм."
+     }
+    ],
+    "key": "李医生过去也住这儿，是我们的老邻居",
+    "keyMn": "эмч Ли урьд нь энд амьдарч байсан, хуучин хөрш",
+    "why": "«老邻居» (хуучин хөрш) гэсэн нь аль хэдийн мэддэг хүн гэсэн үг. Одоо нүүчихсэн нь мэдэх эсэхэд нөлөөлөхгүй.",
+    "trap": "«搬走» (нүүсэн) гэдэг үгээс «одоо мэдэхгүй» гэж төөрч болно. Асуулт нь «өмнө нь мэддэг байсан уу» гэдэг тул хөрш байсан нь хангалттай.",
+    "words": [
+     {
+      "zh": "邻居",
+      "pinyin": "línjū",
+      "mn": "хөрш"
+     },
+     {
+      "zh": "过去",
+      "pinyin": "guòqù",
+      "mn": "урьд"
+     },
+     {
+      "zh": "搬走",
+      "pinyin": "bānzǒu",
+      "mn": "нүүх"
+     },
+     {
+      "zh": "为了",
+      "pinyin": "wèile",
+      "mn": "-ын тулд"
+     },
+     {
+      "zh": "方便",
+      "pinyin": "fāngbiàn",
+      "mn": "тохиромжтой"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "listening",
+   "part": 2,
+   "q_no": 12,
+   "q_type": "judge",
+   "stem": "★ 那家店面条儿一般。",
+   "options": null,
+   "correct_answer": "×",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": "/mock-tests/h31333/listening.mp3",
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.listening.judge"
+   ],
+   "explanation_mn": "Яриа «энэ газрын гоймон их сайн, ялангуяа өндөгтэй гоймон алдартай» гэж байна. ★ мөрөнд «дундаж» гэсэн тул буруу (×).",
+   "audio_start_sec": 538.86,
+   "audio_end_sec": 577.64,
+   "audio_transcript": "这家店的面条儿做得很不错，特别是鸡蛋面，非常有名。你要不要来一碗？",
+   "tutor_note": {
+    "transcript": [
+     {
+      "zh": "这家店的面条儿做得很不错，特别是鸡蛋面，非常有名。你要不要来一碗？",
+      "pinyin": "Zhè jiā diàn de miàntiáor zuò de hěn búcuò, tèbié shì jīdàn miàn, fēicháng yǒumíng. Nǐ yào bu yào lái yì wǎn?",
+      "mn": "Энэ дэлгүүрийн гоймон их сайн хийгддэг, ялангуяа өндөгтэй гоймон маш алдартай. Чи нэг аяга авах уу?"
+     }
+    ],
+    "key": "面条儿做得很不错",
+    "keyMn": "гоймон их сайн хийдэг",
+    "why": "«做得很不错» гэдэг нь сайн хийдэг гэсэн утга. «一般» (дундаж, онцгүй) гэдэг нь эсрэг утгатай.",
+    "trap": "«不错» дотор «不» орсон ч «муугүй, сайн» гэсэн утгатай. Үгэнд «не» орсон гэж муу гэж ойлгож болохгүй.",
+    "words": [
+     {
+      "zh": "面条儿",
+      "pinyin": "miàntiáor",
+      "mn": "гоймон"
+     },
+     {
+      "zh": "不错",
+      "pinyin": "búcuò",
+      "mn": "сайн, муугүй"
+     },
+     {
+      "zh": "特别",
+      "pinyin": "tèbié",
+      "mn": "ялангуяа"
+     },
+     {
+      "zh": "有名",
+      "pinyin": "yǒumíng",
+      "mn": "алдартай"
+     },
+     {
+      "zh": "一般",
+      "pinyin": "yìbān",
+      "mn": "дундаж, ердийн"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "listening",
+   "part": 2,
+   "q_no": 13,
+   "q_type": "judge",
+   "stem": "★ 越着急越容易出错。",
+   "options": null,
+   "correct_answer": "√",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": "/mock-tests/h31333/listening.mp3",
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.listening.judge"
+   ],
+   "explanation_mn": "Яриа «яарах тусам алдаа гаргах нь амархан» гэж хэлж байна. ★ мөр яг ийм санаатай тул үнэн (√).",
+   "audio_start_sec": 577.94,
+   "audio_end_sec": 617.13,
+   "audio_transcript": "遇到问题不要着急，因为越着急越容易出错，这样问题就更不好解决了。",
+   "tutor_note": {
+    "transcript": [
+     {
+      "zh": "遇到问题不要着急，因为越着急越容易出错，这样问题就更不好解决了。",
+      "pinyin": "Yùdào wèntí bú yào zháojí, yīnwèi yuè zháojí yuè róngyì chūcuò, zhèyàng wèntí jiù gèng bù hǎo jiějué le.",
+      "mn": "Асуудалтай тулгарвал бүү яар, яагаад гэвэл яарах тусам алдаа гаргах нь амархан болж, тэгвэл асуудлыг шийдэх улам хэцүү болно."
+     }
+    ],
+    "key": "越着急越容易出错",
+    "keyMn": "яарах тусам алдаа амархан гардаг",
+    "why": "«越着急越容易出错» гэдэг нь яриан доторх өгүүлбэр шууд давтагдаж байна. Яарвал алдаа ихэснэ.",
+    "tip": "«越A越B» бүтэц: A их болох тусам B ч их болно. Сонсогдвол ★ мөртэй яг тулга.",
+    "words": [
+     {
+      "zh": "着急",
+      "pinyin": "zháojí",
+      "mn": "яарах, түгшэх"
+     },
+     {
+      "zh": "越…越…",
+      "pinyin": "yuè…yuè…",
+      "mn": "-х тусам улам"
+     },
+     {
+      "zh": "容易",
+      "pinyin": "róngyì",
+      "mn": "амархан"
+     },
+     {
+      "zh": "出错",
+      "pinyin": "chūcuò",
+      "mn": "алдаа гаргах"
+     },
+     {
+      "zh": "解决",
+      "pinyin": "jiějué",
+      "mn": "шийдэх"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "listening",
+   "part": 2,
+   "q_no": 14,
+   "q_type": "judge",
+   "stem": "★ 那些灯晚上不开。",
+   "options": null,
+   "correct_answer": "×",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": "/mock-tests/h31333/listening.mp3",
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.listening.judge"
+   ],
+   "explanation_mn": "Яриа «шөнө чийдэнг асаахаар маш гоё» гэж хэлж байна. ★ мөрөнд «орой асаадаггүй» гэсэн тул буруу (×).",
+   "audio_start_sec": 617.43,
+   "audio_end_sec": 657.06,
+   "audio_transcript": "街道两边的花灯都是为节日准备的，到了晚上，灯打开后，漂亮极了。",
+   "tutor_note": {
+    "transcript": [
+     {
+      "zh": "街道两边的花灯都是为节日准备的，到了晚上，灯打开后，漂亮极了。",
+      "pinyin": "Jiēdào liǎngbiān de huādēng dōu shì wèi jiérì zhǔnbèi de, dào le wǎnshang, dēng dǎkāi hòu, piàoliang jí le.",
+      "mn": "Гудамжны хоёр талын цэцэгт чийдэнгүүд бүгд баярт зориулж бэлдсэн, орой болоход чийдэн асахаар маш үзэсгэлэнтэй."
+     }
+    ],
+    "key": "到了晚上，灯打开后，漂亮极了",
+    "keyMn": "орой болоход чийдэн асахаар маш үзэсгэлэнтэй",
+    "why": "«灯打开后，漂亮极了» (чийдэнг асаавал маш гоё) гэдэг нь орой асдаг гэсэн үг. «不开» гэдэг нь эсрэг утга.",
+    "trap": "«打开» (асаах) гэдгийг сонсоогүй бол ★ мөрийн «不开» (асаахгүй) гэсэн үгтэй хутгаж болно. «Орой» ба «асаах» хоёр хамт гарсан.",
+    "words": [
+     {
+      "zh": "花灯",
+      "pinyin": "huādēng",
+      "mn": "цэцэгт чийдэн"
+     },
+     {
+      "zh": "节日",
+      "pinyin": "jiérì",
+      "mn": "баяр"
+     },
+     {
+      "zh": "打开",
+      "pinyin": "dǎkāi",
+      "mn": "асаах, нээх"
+     },
+     {
+      "zh": "漂亮",
+      "pinyin": "piàoliang",
+      "mn": "үзэсгэлэнтэй"
+     },
+     {
+      "zh": "极了",
+      "pinyin": "jí le",
+      "mn": "маш"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "listening",
+   "part": 2,
+   "q_no": 15,
+   "q_type": "judge",
+   "stem": "★ 张晴还没开始上班。",
+   "options": null,
+   "correct_answer": "×",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": "/mock-tests/h31333/listening.mp3",
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.listening.judge"
+   ],
+   "explanation_mn": "Яриа «энэ намар ажилд орсон, одоо гуравдугаар ангид математик заадаг» гэж хэлж байна. Аль хэдийн ажиллаж байгаа тул «ажилд орж амжаагүй» гэдэг буруу (×).",
+   "audio_start_sec": 657.36,
+   "audio_end_sec": 707.58,
+   "audio_transcript": "她叫张晴，是今年秋天参加工作的，现在教三年级的数学。她工作认真努力，对人也很热情，大家都喜欢她。",
+   "tutor_note": {
+    "transcript": [
+     {
+      "zh": "她叫张晴，是今年秋天参加工作的，现在教三年级的数学。她工作认真努力，对人也很热情，大家都喜欢她。",
+      "pinyin": "Tā jiào Zhāng Qíng, shì jīnnián qiūtiān cānjiā gōngzuò de, xiànzài jiāo sān niánjí de shùxué. Tā gōngzuò rènzhēn nǔlì, duì rén yě hěn rèqíng, dàjiā dōu xǐhuan tā.",
+      "mn": "Түүнийг Жан Чин гэдэг, энэ намар ажилд орсон, одоо гуравдугаар ангийн математик заадаг. Тэр ажилдаа ухамсартай, хичээнгүй, хүнд ч дулаахан ханддаг тул бүгд түүнд дуртай."
+     }
+    ],
+    "key": "现在教三年级的数学",
+    "keyMn": "одоо гуравдугаар ангид математик заадаг",
+    "why": "«现在教三年级的数学» (одоо гуравдугаар ангид математик заадаг) гэдэг нь одоо ажиллаж байгааг батална. «参加工作» нь ажилд орох гэсэн үг.",
+    "trap": "«今年秋天参加工作» нь саяхан ажилд орсныг хэлнэ, гэхдээ «одоо» ажиллаж байгаа. Саяхан орсон гэдгийг «эхлээгүй» гэж ойлгож болохгүй.",
+    "words": [
+     {
+      "zh": "参加工作",
+      "pinyin": "cānjiā gōngzuò",
+      "mn": "ажилд орох"
+     },
+     {
+      "zh": "年级",
+      "pinyin": "niánjí",
+      "mn": "анги, түвшин"
+     },
+     {
+      "zh": "数学",
+      "pinyin": "shùxué",
+      "mn": "математик"
+     },
+     {
+      "zh": "认真",
+      "pinyin": "rènzhēn",
+      "mn": "ухамсартай, чин сэтгэлээр"
+     },
+     {
+      "zh": "热情",
+      "pinyin": "rèqíng",
+      "mn": "дулаахан"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "listening",
+   "part": 2,
+   "q_no": 16,
+   "q_type": "judge",
+   "stem": "★ 他想去医院。",
+   "options": null,
+   "correct_answer": "√",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": "/mock-tests/h31333/listening.mp3",
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.listening.judge"
+   ],
+   "explanation_mn": "Ярьж буй хүн «хүү минь эмнэлэгт хүргэгдсэн, чөлөө авч очиж үзье» гэж байна. Тэгэхээр тэр эмнэлэгт очихыг хүсэж байгаа нь үнэн (√).",
+   "audio_start_sec": 707.88,
+   "audio_end_sec": 749.21,
+   "audio_transcript": "经理，刚才学校给我打电话，说我儿子突然身体不舒服，被送到医院去了，我想请假去看看。",
+   "tutor_note": {
+    "transcript": [
+     {
+      "zh": "经理，刚才学校给我打电话，说我儿子突然身体不舒服，被送到医院去了，我想请假去看看。",
+      "pinyin": "Jīnglǐ, gāngcái xuéxiào gěi wǒ dǎ diànhuà, shuō wǒ érzi tūrán shēntǐ bù shūfu, bèi sòng dào yīyuàn qù le, wǒ xiǎng qǐngjià qù kànkan.",
+      "mn": "Захирал аа, дөнгөж сая сургуулиас над залгаад хүү минь гэнэт бие нь муудаж эмнэлэгт хүргэгдсэн гэж хэлсэн, би чөлөө аваад очиж үзмээр байна."
+     }
+    ],
+    "key": "我想请假去看看",
+    "keyMn": "би чөлөө аваад очиж үзмээр байна",
+    "why": "«我想请假去看看» (чөлөө авч очиж үзмээр байна) гэдэг нь хүү эмнэлэгт байгаа тул тийшээ очихыг хүсэж байгааг хэлнэ.",
+    "trap": "Бие муудсан хүн нь хүү, ярьж буй хүн биш. Гэхдээ ★ мөр «тэр эмнэлэгт очихыг хүсэж байна» гэж асууж байгаа тул үнэн.",
+    "words": [
+     {
+      "zh": "经理",
+      "pinyin": "jīnglǐ",
+      "mn": "захирал, менежер"
+     },
+     {
+      "zh": "突然",
+      "pinyin": "tūrán",
+      "mn": "гэнэт"
+     },
+     {
+      "zh": "不舒服",
+      "pinyin": "bù shūfu",
+      "mn": "бие муу"
+     },
+     {
+      "zh": "请假",
+      "pinyin": "qǐngjià",
+      "mn": "чөлөө авах"
+     },
+     {
+      "zh": "医院",
+      "pinyin": "yīyuàn",
+      "mn": "эмнэлэг"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "listening",
+   "part": 2,
+   "q_no": 17,
+   "q_type": "judge",
+   "stem": "★ 他选择去北京读书。",
+   "options": null,
+   "correct_answer": "×",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": "/mock-tests/h31333/listening.mp3",
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.listening.judge"
+   ],
+   "explanation_mn": "Яриа «Бээжинд ажил хайхаар шийдсэн» гэж хэлж байна. ★ мөрөнд «Бээжинд сурахаар сонгосон» гэсэн тул буруу (×).",
+   "audio_start_sec": 749.51,
+   "audio_end_sec": 787.82,
+   "audio_transcript": "我最后还是决定去北京找工作，那儿机会多，而且我爸妈也同意了。",
+   "tutor_note": {
+    "transcript": [
+     {
+      "zh": "我最后还是决定去北京找工作，那儿机会多，而且我爸妈也同意了。",
+      "pinyin": "Wǒ zuìhòu háishi juédìng qù Běijīng zhǎo gōngzuò, nàr jīhuì duō, érqiě wǒ bà mā yě tóngyì le.",
+      "mn": "Би эцэст нь Бээжинд ажил хайхаар шийдсэн, тэнд боломж их, бас аав ээж маань ч зөвшөөрсөн."
+     }
+    ],
+    "key": "去北京找工作",
+    "keyMn": "Бээжинд ажил хайхаар явна",
+    "why": "Ярьж буй хүн «找工作» (ажил хайх) гэж хэлсэн. «读书» (сурах) гэдэг нь өөр зорилго.",
+    "trap": "«北京» нь сонсгол ба ★ мөрт хоёуланд нь байгаа ч, зорилго нь «ажил хайх», «сурах» биш.",
+    "words": [
+     {
+      "zh": "决定",
+      "pinyin": "juédìng",
+      "mn": "шийдэх"
+     },
+     {
+      "zh": "找工作",
+      "pinyin": "zhǎo gōngzuò",
+      "mn": "ажил хайх"
+     },
+     {
+      "zh": "机会",
+      "pinyin": "jīhuì",
+      "mn": "боломж"
+     },
+     {
+      "zh": "同意",
+      "pinyin": "tóngyì",
+      "mn": "зөвшөөрөх"
+     },
+     {
+      "zh": "读书",
+      "pinyin": "dúshū",
+      "mn": "сурах"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "listening",
+   "part": 2,
+   "q_no": 18,
+   "q_type": "judge",
+   "stem": "★ 客人都来了。（）",
+   "options": null,
+   "correct_answer": "×",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": "/mock-tests/h31333/listening.mp3",
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.listening.judge"
+   ],
+   "explanation_mn": "Яриа «дахиад хоёр зочин ирээгүй байна» гэж хэлж байна. ★ мөрөнд «зочид бүгд ирсэн» гэсэн тул буруу (×).",
+   "audio_start_sec": 788.12,
+   "audio_end_sec": 828.36,
+   "audio_transcript": "小谢，还有两位客人没到，他们是三号中午的飞机，到时候你找司机过去接一下他们。",
+   "tutor_note": {
+    "transcript": [
+     {
+      "zh": "小谢，还有两位客人没到，他们是三号中午的飞机，到时候你找司机过去接一下他们。",
+      "pinyin": "Xiǎo Xiè, hái yǒu liǎng wèi kèrén méi dào, tāmen shì sān hào zhōngwǔ de fēijī, dào shíhou nǐ zhǎo sījī guòqù jiē yíxià tāmen.",
+      "mn": "Сяо Се, дахиад хоёр зочин ирээгүй байна, тэд гуравны өдрийн үдийн онгоцоор ирнэ, тэр үед чи жолооч олж очоод тэднийг тосоорой."
+     }
+    ],
+    "key": "还有两位客人没到",
+    "keyMn": "дахиад хоёр зочин ирээгүй",
+    "why": "«还有两位客人没到» (дахиад хоёр зочин ирээгүй) гэдэг нь бүгд ирээгүй гэсэн үг. «都» (бүгд) гэсэн нь хэт бүрэн хэлбэр.",
+    "trap": "★ мөрийн «都» (бүгд) нь хэт бүрэн дүгнэлт. Нэг ч зочин дутуу байвал буруу болно.",
+    "words": [
+     {
+      "zh": "客人",
+      "pinyin": "kèrén",
+      "mn": "зочин"
+     },
+     {
+      "zh": "没到",
+      "pinyin": "méi dào",
+      "mn": "ирээгүй"
+     },
+     {
+      "zh": "飞机",
+      "pinyin": "fēijī",
+      "mn": "онгоц"
+     },
+     {
+      "zh": "司机",
+      "pinyin": "sījī",
+      "mn": "жолооч"
+     },
+     {
+      "zh": "接",
+      "pinyin": "jiē",
+      "mn": "тосох"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "listening",
+   "part": 2,
+   "q_no": 19,
+   "q_type": "judge",
+   "stem": "★ 月亮离我们更近。（）",
+   "options": null,
+   "correct_answer": "√",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": "/mock-tests/h31333/listening.mp3",
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.listening.judge"
+   ],
+   "explanation_mn": "Яриа «сар бидэнд ойр, нар хол» гэж тайлбарласан. ★ мөр «сар бидэнд илүү ойр» гэсэн тул үнэн (√).",
+   "audio_start_sec": 828.66,
+   "audio_end_sec": 874.86,
+   "audio_transcript": "虽然太阳比月亮大得多，但是在我们看来，它们几乎一样大，这是因为月亮离我们近，太阳离我们远。",
+   "tutor_note": {
+    "transcript": [
+     {
+      "zh": "虽然太阳比月亮大得多，但是在我们看来，它们几乎一样大，这是因为月亮离我们近，太阳离我们远。",
+      "pinyin": "Suīrán tàiyáng bǐ yuèliang dà de duō, dànshì zài wǒmen kànlái, tāmen jīhū yíyàng dà, zhè shì yīnwèi yuèliang lí wǒmen jìn, tàiyáng lí wǒmen yuǎn.",
+      "mn": "Нар сараас хамаагүй том ч бидний харахад хоёр бараг адилхан том харагддаг, учир нь сар бидэнд ойр, нар бидэнээс хол."
+     }
+    ],
+    "key": "月亮离我们近",
+    "keyMn": "сар бидэнд ойр",
+    "why": "«月亮离我们近，太阳离我们远» гэдэг нь сар нарнаас ойр гэсэн үг. Нар илүү том ч бидэнд ойр биш.",
+    "tip": "Хоёр зүйлийг харьцуулсан яриаг сонсохдоо «аль нь яагаад» гэдгийг тус тусад нь бод.",
+    "words": [
+     {
+      "zh": "太阳",
+      "pinyin": "tàiyáng",
+      "mn": "нар"
+     },
+     {
+      "zh": "月亮",
+      "pinyin": "yuèliang",
+      "mn": "сар"
+     },
+     {
+      "zh": "几乎",
+      "pinyin": "jīhū",
+      "mn": "бараг"
+     },
+     {
+      "zh": "离",
+      "pinyin": "lí",
+      "mn": "-аас, зайтай"
+     },
+     {
+      "zh": "远",
+      "pinyin": "yuǎn",
+      "mn": "хол"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "listening",
+   "part": 2,
+   "q_no": 20,
+   "q_type": "judge",
+   "stem": "★ 他觉得国家图书馆很安静。（）",
+   "options": null,
+   "correct_answer": "√",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": "/mock-tests/h31333/listening.mp3",
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.listening.judge"
+   ],
+   "explanation_mn": "Яриа «номын сан маш чимээгүй» гэж байна. ★ мөр «Үндэсний номын санг чимээгүй гэж боддог» гэсэн тул үнэн (√).",
+   "audio_start_sec": 875.16,
+   "audio_end_sec": 926.12,
+   "audio_transcript": "上大学时，我喜欢去国家图书馆看书学习。那儿书多，环境也好，非常安静，我常常在那儿一坐就是一下午。",
+   "tutor_note": {
+    "transcript": [
+     {
+      "zh": "上大学时，我喜欢去国家图书馆看书学习。那儿书多，环境也好，非常安静，我常常在那儿一坐就是一下午。",
+      "pinyin": "Shàng dàxué shí, wǒ xǐhuan qù Guójiā Túshūguǎn kàn shū xuéxí. Nàr shū duō, huánjìng yě hǎo, fēicháng ānjìng, wǒ chángcháng zài nàr yí zuò jiùshì yí xiàwǔ.",
+      "mn": "Их сургуульд байхдаа би Үндэсний номын санд очиж ном уншиж хичээллэх дуртай байсан. Тэнд ном олон, орчин ч сайн, маш чимээгүй, би ихэвчлэн тэнд нэг суувал үдээс хойш бүхэлдээ болдог байсан."
+     }
+    ],
+    "key": "非常安静",
+    "keyMn": "маш чимээгүй",
+    "why": "«非常安静» (маш чимээгүй) гэдэг нь ★ мөрийн «很安静» гэсэнтэй шууд таарна. Тэр орчинд тэр өдөржин суудаг байсан.",
+    "tip": "★ мөрийн үг сонсголд өөр үгээр, ойролцоо утгатай гарч болно («很安静» ба «非常安静»).",
+    "words": [
+     {
+      "zh": "图书馆",
+      "pinyin": "túshūguǎn",
+      "mn": "номын сан"
+     },
+     {
+      "zh": "环境",
+      "pinyin": "huánjìng",
+      "mn": "орчин"
+     },
+     {
+      "zh": "安静",
+      "pinyin": "ānjìng",
+      "mn": "чимээгүй"
+     },
+     {
+      "zh": "一下午",
+      "pinyin": "yí xiàwǔ",
+      "mn": "үдээс хойш бүхэлдээ"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "listening",
+   "part": 3,
+   "q_no": 21,
+   "q_type": "choice",
+   "stem": "",
+   "options": [
+    {
+     "key": "A",
+     "text": "写邮件",
+     "image_url": null
+    },
+    {
+     "key": "B",
+     "text": "帮她照相",
+     "image_url": null
+    },
+    {
+     "key": "C",
+     "text": "给她发照片",
+     "image_url": null
+    }
+   ],
+   "correct_answer": "C",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": "/mock-tests/h31333/listening.mp3",
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.listening.dialogue"
+   ],
+   "explanation_mn": "Эмэгтэй «Бээжинд тоглосон зургуудаа надад явуулаач» гэж гуйсан. Тэгэхээр хариу нь «түүнд зураг явуулах» (C).",
+   "audio_start_sec": 980.86,
+   "audio_end_sec": 1021.88,
+   "audio_transcript": "女：你把我们在北京玩儿的照片发给我吧？\n男：好的，发你电子邮箱里吗？\n问：女的想让男的做什么？",
+   "tutor_note": {
+    "transcript": [
+     {
+      "zh": "女：你把我们在北京玩儿的照片发给我吧？",
+      "pinyin": "Nǚ: Nǐ bǎ wǒmen zài Běijīng wánr de zhàopiàn fā gěi wǒ ba?",
+      "mn": "Эм: Чи бидний Бээжинд зугаалсан зургуудыг надад явуулаач?"
+     },
+     {
+      "zh": "男：好的，发你电子邮箱里吗？",
+      "pinyin": "Nán: Hǎo de, fā nǐ diànzǐ yóuxiāng lǐ ma?",
+      "mn": "Эр: За, цахим шуудангийн хаяг руу чинь явуулах уу?"
+     },
+     {
+      "zh": "问：女的想让男的做什么？",
+      "pinyin": "Wèn: Nǚ de xiǎng ràng nán de zuò shénme?",
+      "mn": "Асуулт: Эмэгтэй эрэгтэйг юу хийлгэхийг хүсэж байна вэ?"
+     }
+    ],
+    "key": "把照片发给我",
+    "keyMn": "зургийг надад явуулаач",
+    "why": "«把照片发给我» (зургийг надад явуулаач) гэдэг нь хүсэлт. Эрэгтэй «имэйл рүү чинь явуулах уу» гэж зөвхөн яаж явуулахыг лавлаж байна.",
+    "wrong": {
+     "A": "Имэйл бичих тухай яриагүй, зөвхөн зургийг имэйл хаягаар явуулахыг лавласан.",
+     "B": "«照相» (зураг авах) гэж ярьсангүй, зураг аль хэдийн байгаа."
+    },
+    "trap": "«照片» болон «邮箱» гэсэн үгсийг сонголтын «帮她照相», «写邮件» дотор хуулсан ч хүсэлт нь зургийг явуулах.",
+    "words": [
+     {
+      "zh": "照片",
+      "pinyin": "zhàopiàn",
+      "mn": "зураг"
+     },
+     {
+      "zh": "发",
+      "pinyin": "fā",
+      "mn": "явуулах"
+     },
+     {
+      "zh": "电子邮箱",
+      "pinyin": "diànzǐ yóuxiāng",
+      "mn": "цахим шуудан"
+     },
+     {
+      "zh": "玩儿",
+      "pinyin": "wánr",
+      "mn": "тоглох, зугаалах"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "listening",
+   "part": 3,
+   "q_no": 22,
+   "q_type": "choice",
+   "stem": "",
+   "options": [
+    {
+     "key": "A",
+     "text": "同学",
+     "image_url": null
+    },
+    {
+     "key": "B",
+     "text": "弟弟",
+     "image_url": null
+    },
+    {
+     "key": "C",
+     "text": "男朋友",
+     "image_url": null
+    }
+   ],
+   "correct_answer": "C",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": "/mock-tests/h31333/listening.mp3",
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.listening.dialogue"
+   ],
+   "explanation_mn": "Эрэгтэй хүргэж өгөхийг санал болгосон ч эмэгтэй «найз залуу минь намайг авахаар ирнэ» гэж татгалзсан. Хариу нь «найз залуу» (C).",
+   "audio_start_sec": 1022.18,
+   "audio_end_sec": 1065.14,
+   "audio_transcript": "男：你没带伞？你去哪儿？我送你。\n女：不用了，谢谢。我男朋友一会儿来接我。\n问：谁一会儿来接女的？",
+   "tutor_note": {
+    "transcript": [
+     {
+      "zh": "男：你没带伞？你去哪儿？我送你。",
+      "pinyin": "Nán: Nǐ méi dài sǎn? Nǐ qù nǎr? Wǒ sòng nǐ.",
+      "mn": "Эр: Чи шүхэргүй юу? Хаашаа явах вэ? Би хүргэж өгье."
+     },
+     {
+      "zh": "女：不用了，谢谢。我男朋友一会儿来接我。",
+      "pinyin": "Nǚ: Bú yòng le, xièxie. Wǒ nánpéngyou yíhuìr lái jiē wǒ.",
+      "mn": "Эм: Хэрэггүй, баярлалаа. Найз залуу маань жаахан хойно намайг авахаар ирнэ."
+     },
+     {
+      "zh": "问：谁一会儿来接女的？",
+      "pinyin": "Wèn: Shéi yíhuìr lái jiē nǚ de?",
+      "mn": "Асуулт: Хэн жаахан хойно эмэгтэйг авахаар ирэх вэ?"
+     }
+    ],
+    "key": "我男朋友一会儿来接我",
+    "keyMn": "найз залуу маань намайг авахаар ирнэ",
+    "why": "«我男朋友一会儿来接我» гэдэг нь найз залуу нь авахаар ирнэ гэсэн шууд хариу.",
+    "wrong": {
+     "A": "Ярианд «同学» (ангийн хүн) гараагүй.",
+     "B": "Ярианд «弟弟» (дүү) гараагүй."
+    },
+    "trap": "Эрэгтэй өөрөө «我送你» гэж санал болгосон ч эмэгтэй татгалзсан. Хүргэж өгөх хүн ба авах хүн өөр.",
+    "words": [
+     {
+      "zh": "伞",
+      "pinyin": "sǎn",
+      "mn": "шүхэр"
+     },
+     {
+      "zh": "送",
+      "pinyin": "sòng",
+      "mn": "хүргэж өгөх"
+     },
+     {
+      "zh": "接",
+      "pinyin": "jiē",
+      "mn": "тосох, авах"
+     },
+     {
+      "zh": "男朋友",
+      "pinyin": "nánpéngyou",
+      "mn": "найз залуу"
+     },
+     {
+      "zh": "一会儿",
+      "pinyin": "yíhuìr",
+      "mn": "жаахан хойно"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "listening",
+   "part": 3,
+   "q_no": 23,
+   "q_type": "choice",
+   "stem": "",
+   "options": [
+    {
+     "key": "A",
+     "text": "21：15",
+     "image_url": null
+    },
+    {
+     "key": "B",
+     "text": "21：45",
+     "image_url": null
+    },
+    {
+     "key": "C",
+     "text": "22：00",
+     "image_url": null
+    }
+   ],
+   "correct_answer": "A",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": "/mock-tests/h31333/listening.mp3",
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.listening.dialogue"
+   ],
+   "explanation_mn": "Эрэгтэй «арав цагт хаагдана, одоо есөн цаг нэг дөрөвний нэг болж байна» гэсэн. Тиймээс одоо 21:15 (A).",
+   "audio_start_sec": 1065.44,
+   "audio_end_sec": 1110.61,
+   "audio_transcript": "女：那家药店晚上几点关门？\n男：十点。现在已经九点一刻了，你要去的话就快点儿。\n问：现在几点了？",
+   "tutor_note": {
+    "transcript": [
+     {
+      "zh": "女：那家药店晚上几点关门？",
+      "pinyin": "Nǚ: Nà jiā yàodiàn wǎnshang jǐ diǎn guānmén?",
+      "mn": "Эм: Тэр эмийн сан орой хэдэд хаагддаг вэ?"
+     },
+     {
+      "zh": "男：十点。现在已经九点一刻了，你要去的话就快点儿。",
+      "pinyin": "Nán: Shí diǎn. Xiànzài yǐjīng jiǔ diǎn yí kè le, nǐ yào qù dehuà jiù kuài diǎnr.",
+      "mn": "Эр: Арав цагт. Одоо есөн цаг арван тав болж байна, очих бол түргэн хий."
+     },
+     {
+      "zh": "问：现在几点了？",
+      "pinyin": "Wèn: Xiànzài jǐ diǎn le?",
+      "mn": "Асуулт: Одоо хэд болж байна вэ?"
+     }
+    ],
+    "key": "现在已经九点一刻了",
+    "keyMn": "одоо 9 цаг 15 минут болж байна",
+    "why": "«九点一刻» нь 9:15, 21:15 гэсэн үг. 22:00 нь эмийн сангийн хаах цаг.",
+    "wrong": {
+     "B": "21:45 бол «九点三刻» гэх байсан, «一刻» биш.",
+     "C": "22:00 бол эмийн сангийн хаах цаг, одоогийн цаг биш."
+    },
+    "trap": "Эхний хариунд «十点» (хаах цаг) сонсогдоно. Асуулт «одоо» хэд болж байгааг асуусан.",
+    "words": [
+     {
+      "zh": "药店",
+      "pinyin": "yàodiàn",
+      "mn": "эмийн сан"
+     },
+     {
+      "zh": "关门",
+      "pinyin": "guānmén",
+      "mn": "хаагдах"
+     },
+     {
+      "zh": "一刻",
+      "pinyin": "yí kè",
+      "mn": "15 минут"
+     },
+     {
+      "zh": "已经",
+      "pinyin": "yǐjīng",
+      "mn": "аль хэдийн"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "listening",
+   "part": 3,
+   "q_no": 24,
+   "q_type": "choice",
+   "stem": "",
+   "options": [
+    {
+     "key": "A",
+     "text": "红色",
+     "image_url": null
+    },
+    {
+     "key": "B",
+     "text": "蓝色",
+     "image_url": null
+    },
+    {
+     "key": "C",
+     "text": "黑色",
+     "image_url": null
+    }
+   ],
+   "correct_answer": "B",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": "/mock-tests/h31333/listening.mp3",
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.listening.dialogue"
+   ],
+   "explanation_mn": "Эмэгтэй «цэнхэр өнгийхийг нь үзүүлээч» гэсэн. Хариу нь цэнхэр (B).",
+   "audio_start_sec": 1110.91,
+   "audio_end_sec": 1157.84,
+   "audio_transcript": "男：这个包是今年冬天新出的，卖得非常好。\n女：看着不错，你拿个蓝色的给我看看。\n问：女的想看哪个颜色的包？",
+   "tutor_note": {
+    "transcript": [
+     {
+      "zh": "男：这个包是今年冬天新出的，卖得非常好。",
+      "pinyin": "Nán: Zhège bāo shì jīnnián dōngtiān xīn chū de, mài de fēicháng hǎo.",
+      "mn": "Эр: Энэ цүнх энэ өвөл шинээр гарсан, маш сайн борлогддог."
+     },
+     {
+      "zh": "女：看着不错，你拿个蓝色的给我看看。",
+      "pinyin": "Nǚ: Kànzhe búcuò, nǐ ná ge lánsè de gěi wǒ kànkan.",
+      "mn": "Эм: Сайхан харагдаж байна, цэнхэр өнгийхийг нь надад үзүүлээч."
+     },
+     {
+      "zh": "问：女的想看哪个颜色的包？",
+      "pinyin": "Wèn: Nǚ de xiǎng kàn nǎge yánsè de bāo?",
+      "mn": "Асуулт: Эмэгтэй ямар өнгийн цүнх үзэхийг хүсэж байна вэ?"
+     }
+    ],
+    "key": "拿个蓝色的给我看看",
+    "keyMn": "цэнхэр өнгийхийг нь үзүүлээч",
+    "why": "«你拿个蓝色的给我看看» гэдэг нь цэнхэр өнгийн цүнхийг үзэхийг хүссэн. «蓝色» бол цэнхэр.",
+    "wrong": {
+     "A": "Улаан өнгө ярианд гараагүй.",
+     "C": "Хар өнгө ярианд гараагүй."
+    },
+    "tip": "Өнгө асуувал сонголтын өнгөнүүдийн нэрийг урьдчилж мэдээд, сонсогдсон өнгийг шууд тэмдэглэ.",
+    "words": [
+     {
+      "zh": "包",
+      "pinyin": "bāo",
+      "mn": "цүнх"
+     },
+     {
+      "zh": "新出",
+      "pinyin": "xīn chū",
+      "mn": "шинээр гарсан"
+     },
+     {
+      "zh": "卖",
+      "pinyin": "mài",
+      "mn": "зарах"
+     },
+     {
+      "zh": "蓝色",
+      "pinyin": "lánsè",
+      "mn": "цэнхэр өнгө"
+     },
+     {
+      "zh": "拿",
+      "pinyin": "ná",
+      "mn": "авах, барих"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "listening",
+   "part": 3,
+   "q_no": 25,
+   "q_type": "choice",
+   "stem": "",
+   "options": [
+    {
+     "key": "A",
+     "text": "别客气",
+     "image_url": null
+    },
+    {
+     "key": "B",
+     "text": "欢迎再来",
+     "image_url": null
+    },
+    {
+     "key": "C",
+     "text": "相信自己",
+     "image_url": null
+    }
+   ],
+   "correct_answer": "C",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": "/mock-tests/h31333/listening.mp3",
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.listening.dialogue"
+   ],
+   "explanation_mn": "Эмэгтэй самбар дээрх өгүүлбэрийн утгыг асуухад эрэгтэй «өөртөө итгэ гэсэн үг» гэв. Хариу нь «相信自己» (C).",
+   "audio_start_sec": 1158.14,
+   "audio_end_sec": 1195.14,
+   "audio_transcript": "女：黑板上的那句话是什么意思？\n男：就是说要相信自己。\n问：那句话是什么意思？",
+   "tutor_note": {
+    "transcript": [
+     {
+      "zh": "女：黑板上的那句话是什么意思？",
+      "pinyin": "Nǚ: Hēibǎn shàng de nà jù huà shì shénme yìsi?",
+      "mn": "Эм: Самбар дээрх тэр өгүүлбэр ямар утгатай вэ?"
+     },
+     {
+      "zh": "男：就是说要相信自己。",
+      "pinyin": "Nán: Jiùshì shuō yào xiāngxìn zìjǐ.",
+      "mn": "Эр: Өөртөө итгэх хэрэгтэй гэсэн үг."
+     },
+     {
+      "zh": "问：那句话是什么意思？",
+      "pinyin": "Wèn: Nà jù huà shì shénme yìsi?",
+      "mn": "Асуулт: Тэр өгүүлбэр ямар утгатай вэ?"
+     }
+    ],
+    "key": "要相信自己",
+    "keyMn": "өөртөө итгэх хэрэгтэй",
+    "why": "«就是说要相信自己» гэдэг нь «өөртөө итгэх ёстой гэсэн үг» гэсэн шууд тайлбар.",
+    "wrong": {
+     "A": "«别客气» (битгий эвгүйцээ) гэдэг нь талархлын хариу хэллэг, ярианд гараагүй.",
+     "B": "«欢迎再来» (дахин ирээрэй) гэдэг нь дэлгүүр, ресторан дахь угтан авах үг, ярианд гараагүй."
+    },
+    "trap": "Сонголтууд бүгд хэрэглээний өгүүлбэр шиг сонсогддог ч, зөвхөн сонсголд хэлсэн утга нь хариу болно.",
+    "words": [
+     {
+      "zh": "黑板",
+      "pinyin": "hēibǎn",
+      "mn": "самбар"
+     },
+     {
+      "zh": "句",
+      "pinyin": "jù",
+      "mn": "өгүүлбэр (тоон нэр)"
+     },
+     {
+      "zh": "意思",
+      "pinyin": "yìsi",
+      "mn": "утга"
+     },
+     {
+      "zh": "相信",
+      "pinyin": "xiāngxìn",
+      "mn": "итгэх"
+     },
+     {
+      "zh": "自己",
+      "pinyin": "zìjǐ",
+      "mn": "өөрөө"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "listening",
+   "part": 3,
+   "q_no": 26,
+   "q_type": "choice",
+   "stem": "",
+   "options": [
+    {
+     "key": "A",
+     "text": "有比赛",
+     "image_url": null
+    },
+    {
+     "key": "B",
+     "text": "要复习",
+     "image_url": null
+    },
+    {
+     "key": "C",
+     "text": "没完成作业",
+     "image_url": null
+    }
+   ],
+   "correct_answer": "A",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": "/mock-tests/h31333/listening.mp3",
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.listening.dialogue"
+   ],
+   "explanation_mn": "Эрэгтэй кино үзэхийг санал болгоход эмэгтэй «маргааш орой тэмцээнд оролцоно» гэж татгалзсан. Хариу нь «тэмцээнтэй» (A).",
+   "audio_start_sec": 1195.44,
+   "audio_end_sec": 1248.01,
+   "audio_transcript": "男：我有两张明天晚上的电影票，一起去看吧？\n女：对不起，我明晚要参加一个比赛，没办法和你去了。\n问：女的为什么不去看电影？",
+   "tutor_note": {
+    "transcript": [
+     {
+      "zh": "男：我有两张明天晚上的电影票，一起去看吧？",
+      "pinyin": "Nán: Wǒ yǒu liǎng zhāng míngtiān wǎnshang de diànyǐng piào, yìqǐ qù kàn ba?",
+      "mn": "Эр: Надад маргааш орой үзэх хоёр киноны тасалбар байна, хамт үзье?"
+     },
+     {
+      "zh": "女：对不起，我明晚要参加一个比赛，没办法和你去了。",
+      "pinyin": "Nǚ: Duìbuqǐ, wǒ míngwǎn yào cānjiā yí gè bǐsài, méi bànfǎ hé nǐ qù le.",
+      "mn": "Эм: Уучлаарай, би маргааш орой нэг тэмцээнд оролцох тул чамтай явах аргагүй боллоо."
+     },
+     {
+      "zh": "问：女的为什么不去看电影？",
+      "pinyin": "Wèn: Nǚ de wèishénme bú qù kàn diànyǐng?",
+      "mn": "Асуулт: Эмэгтэй яагаад кино үзэхгүй байна вэ?"
+     }
+    ],
+    "key": "我明晚要参加一个比赛",
+    "keyMn": "би маргааш орой тэмцээнд оролцоно",
+    "why": "«我明晚要参加一个比赛» гэдэг нь татгалзсан шалтгаан нь тэмцээн гэсэн үг.",
+    "wrong": {
+     "B": "«复习» (давтлага хийх) ярианд гараагүй.",
+     "C": "«没完成作业» (даалгавраа хийгээгүй) ярианд гараагүй."
+    },
+    "tip": "Татгалзсан хариуны дараа шалтгаан тод хэлэгддэг тул эхлээд «对不起»-г ол.",
+    "words": [
+     {
+      "zh": "电影票",
+      "pinyin": "diànyǐng piào",
+      "mn": "киноны тасалбар"
+     },
+     {
+      "zh": "参加",
+      "pinyin": "cānjiā",
+      "mn": "оролцох"
+     },
+     {
+      "zh": "比赛",
+      "pinyin": "bǐsài",
+      "mn": "тэмцээн"
+     },
+     {
+      "zh": "没办法",
+      "pinyin": "méi bànfǎ",
+      "mn": "аргагүй"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "listening",
+   "part": 3,
+   "q_no": 27,
+   "q_type": "choice",
+   "stem": "",
+   "options": [
+    {
+     "key": "A",
+     "text": "汉语好",
+     "image_url": null
+    },
+    {
+     "key": "B",
+     "text": "了解西方",
+     "image_url": null
+    },
+    {
+     "key": "C",
+     "text": "学过新闻",
+     "image_url": null
+    }
+   ],
+   "correct_answer": "A",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": "/mock-tests/h31333/listening.mp3",
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.listening.dialogue"
+   ],
+   "explanation_mn": "Эрэгтэй «хятад хэл заавал сайн байх ёстой, бас Хятадын соёлыг ойлгодог байх хэрэгтэй» гэв. Хариу нь «хятад хэл сайн» (A).",
+   "audio_start_sec": 1248.31,
+   "audio_end_sec": 1300.44,
+   "audio_transcript": "女：我对那个工作很感兴趣，不知道他们想找什么样的人？\n男：汉语必须要好，而且要了解中国文化。\n问：那个工作有什么要求？",
+   "tutor_note": {
+    "transcript": [
+     {
+      "zh": "女：我对那个工作很感兴趣，不知道他们想找什么样的人？",
+      "pinyin": "Nǚ: Wǒ duì nàge gōngzuò hěn gǎn xìngqù, bù zhīdào tāmen xiǎng zhǎo shénme yàng de rén?",
+      "mn": "Эм: Би тэр ажилд их сонирхолтой байна, тэд ямар хүн хайж байгааг мэдэхгүй юм?"
+     },
+     {
+      "zh": "男：汉语必须要好，而且要了解中国文化。",
+      "pinyin": "Nán: Hànyǔ bìxū yào hǎo, érqiě yào liǎojiě Zhōngguó wénhuà.",
+      "mn": "Эр: Хятад хэл заавал сайн байх ёстой, бас Хятадын соёлыг ойлгодог байх хэрэгтэй."
+     },
+     {
+      "zh": "问：那个工作有什么要求？",
+      "pinyin": "Wèn: Nàge gōngzuò yǒu shénme yāoqiú?",
+      "mn": "Асуулт: Тэр ажилд ямар шаардлага байна вэ?"
+     }
+    ],
+    "key": "汉语必须要好",
+    "keyMn": "хятад хэл заавал сайн байх ёстой",
+    "why": "«汉语必须要好» гэдэг нь хятад хэл сайн байх шаардлага. «了解» гарсан ч ойлгох зүйл нь «中国文化», «西方» биш.",
+    "wrong": {
+     "B": "«了解» гарсан ч ойлгох зүйл нь Хятадын соёл, барууныг ярьсангүй.",
+     "C": "«新闻» (мэдээ, сэтгүүл зүй) ярианд гараагүй."
+    },
+    "trap": "Сонголт B-д «了解» гэсэн үг сонссон үгтэй адил ч «西方» (барууны орон) биш «中国文化» гэж хэлсэн.",
+    "words": [
+     {
+      "zh": "工作",
+      "pinyin": "gōngzuò",
+      "mn": "ажил"
+     },
+     {
+      "zh": "感兴趣",
+      "pinyin": "gǎn xìngqù",
+      "mn": "сонирхох"
+     },
+     {
+      "zh": "必须",
+      "pinyin": "bìxū",
+      "mn": "заавал"
+     },
+     {
+      "zh": "了解",
+      "pinyin": "liǎojiě",
+      "mn": "ойлгох, мэдэх"
+     },
+     {
+      "zh": "要求",
+      "pinyin": "yāoqiú",
+      "mn": "шаардлага"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "listening",
+   "part": 3,
+   "q_no": 28,
+   "q_type": "choice",
+   "stem": "",
+   "options": [
+    {
+     "key": "A",
+     "text": "胖了",
+     "image_url": null
+    },
+    {
+     "key": "B",
+     "text": "发烧了",
+     "image_url": null
+    },
+    {
+     "key": "C",
+     "text": "想吃鱼",
+     "image_url": null
+    }
+   ],
+   "correct_answer": "A",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": "/mock-tests/h31333/listening.mp3",
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.listening.dialogue"
+   ],
+   "explanation_mn": "Эрэгтэй «хурганы мах дургүй юм уу» гэж асуухад эмэгтэй «үгүй, сүүлийн үед таргалсан тул мах бага идмээр байна» гэв. Хариу нь «таргалсан» (A).",
+   "audio_start_sec": 1300.74,
+   "audio_end_sec": 1346.08,
+   "audio_transcript": "男：我看你都没怎么动筷子，是不是不爱吃羊肉？\n女：不是，我最近胖了好几斤，想少吃点儿肉。\n问：女的最近怎么了？",
+   "tutor_note": {
+    "transcript": [
+     {
+      "zh": "男：我看你都没怎么动筷子，是不是不爱吃羊肉？",
+      "pinyin": "Nán: Wǒ kàn nǐ dōu méi zěnme dòng kuàizi, shì bu shì bú ài chī yángròu?",
+      "mn": "Эр: Чи савхаа бараг хөдөлгөсөнгүй байна, хурганы мах дургүй юм уу?"
+     },
+     {
+      "zh": "女：不是，我最近胖了好几斤，想少吃点儿肉。",
+      "pinyin": "Nǚ: Bú shì, wǒ zuìjìn pàng le hǎo jǐ jīn, xiǎng shǎo chī diǎnr ròu.",
+      "mn": "Эм: Үгүй ээ, би сүүлийн үед хэдэн жин таргалсан, мах бага идмээр байна."
+     },
+     {
+      "zh": "问：女的最近怎么了？",
+      "pinyin": "Wèn: Nǚ de zuìjìn zěnme le?",
+      "mn": "Асуулт: Эмэгтэй сүүлийн үед юу болсон бэ?"
+     }
+    ],
+    "key": "我最近胖了好几斤",
+    "keyMn": "би сүүлийн үед хэдэн жин таргалсан",
+    "why": "«不是» гэж эхэлсэн нь эрэгтэйн таамаглалыг үгүйсгэсэн. Дараа нь «我最近胖了好几斤» гэж жинхэнэ шалтгааныг хэлсэн.",
+    "wrong": {
+     "B": "«发烧» (халуурах) ярианд гараагүй.",
+     "C": "«想吃鱼» гэж ярьсангүй, мах бага идмээр байна гэсэн."
+    },
+    "trap": "Эхний асуултад «不爱吃羊肉» (хурганы мах дургүй) гэж таамагласан ч эмэгтэй «不是» гэж үгүйсгэсэн.",
+    "words": [
+     {
+      "zh": "筷子",
+      "pinyin": "kuàizi",
+      "mn": "савх"
+     },
+     {
+      "zh": "羊肉",
+      "pinyin": "yángròu",
+      "mn": "хурганы мах"
+     },
+     {
+      "zh": "胖",
+      "pinyin": "pàng",
+      "mn": "таргалах"
+     },
+     {
+      "zh": "斤",
+      "pinyin": "jīn",
+      "mn": "жин (500 г)"
+     },
+     {
+      "zh": "少",
+      "pinyin": "shǎo",
+      "mn": "бага"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "listening",
+   "part": 3,
+   "q_no": 29,
+   "q_type": "choice",
+   "stem": "",
+   "options": [
+    {
+     "key": "A",
+     "text": "没起床",
+     "image_url": null
+    },
+    {
+     "key": "B",
+     "text": "刷了两次牙",
+     "image_url": null
+    },
+    {
+     "key": "C",
+     "text": "不爱吃米饭",
+     "image_url": null
+    }
+   ],
+   "correct_answer": "B",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": "/mock-tests/h31333/listening.mp3",
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.listening.dialogue"
+   ],
+   "explanation_mn": "Эмэгтэй «чи шүдээ угаачихсан биш үү, яагаад дахиад угааж байна» гэхэд эрэгтэй «сая сүү уусан» гэв. Тэгэхээр эрэгтэй хоёр удаа шүд угаасан (B).",
+   "audio_start_sec": 1346.38,
+   "audio_end_sec": 1387.06,
+   "audio_transcript": "女：你不是刷过牙了吗？怎么又在刷？\n男：我刚才喝了杯牛奶。\n问：关于男的，可以知道什么？",
+   "tutor_note": {
+    "transcript": [
+     {
+      "zh": "女：你不是刷过牙了吗？怎么又在刷？",
+      "pinyin": "Nǚ: Nǐ bú shì shuā guo yá le ma? Zěnme yòu zài shuā?",
+      "mn": "Эм: Чи шүдээ угаачихсан биш үү? Яагаад дахиад угааж байна?"
+     },
+     {
+      "zh": "男：我刚才喝了杯牛奶。",
+      "pinyin": "Nán: Wǒ gāngcái hē le bēi niúnǎi.",
+      "mn": "Эр: Би дөнгөж сая нэг аяга сүү уусан."
+     },
+     {
+      "zh": "问：关于男的，可以知道什么？",
+      "pinyin": "Wèn: Guānyú nán de, kěyǐ zhīdào shénme?",
+      "mn": "Асуулт: Эрэгтэйн тухай юу мэдэж болох вэ?"
+     }
+    ],
+    "key": "你不是刷过牙了吗？怎么又在刷？",
+    "keyMn": "чи шүдээ угаачихсан биш үү, яагаад дахиад угааж байна",
+    "why": "«又在刷» (дахиад угааж байна) нь аль хэдийн нэг удаа угаасныг заана. Сүү уусны дараа дахин угааж байна.",
+    "wrong": {
+     "A": "«没起床» (босоогүй) гэсэн үг ярианд байхгүй.",
+     "C": "«米饭» (будаа) ярианд гараагүй."
+    },
+    "tip": "Асуулт «…-ийн тухай юу мэдэж болох вэ» бол яриан доторх үйлийн давталт, үр дүнд анхаар.",
+    "words": [
+     {
+      "zh": "刷牙",
+      "pinyin": "shuāyá",
+      "mn": "шүд угаах"
+     },
+     {
+      "zh": "又",
+      "pinyin": "yòu",
+      "mn": "дахин"
+     },
+     {
+      "zh": "刚才",
+      "pinyin": "gāngcái",
+      "mn": "дөнгөж сая"
+     },
+     {
+      "zh": "牛奶",
+      "pinyin": "niúnǎi",
+      "mn": "сүү"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "listening",
+   "part": 3,
+   "q_no": 30,
+   "q_type": "choice",
+   "stem": "",
+   "options": [
+    {
+     "key": "A",
+     "text": "教室",
+     "image_url": null
+    },
+    {
+     "key": "B",
+     "text": "动物园",
+     "image_url": null
+    },
+    {
+     "key": "C",
+     "text": "火车站",
+     "image_url": null
+    }
+   ],
+   "correct_answer": "B",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": "/mock-tests/h31333/listening.mp3",
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.listening.dialogue"
+   ],
+   "explanation_mn": "Эмэгтэй «өнгөрсөн жил ирж байсан, тэр үед панда ордон нээгдээгүй байсан» гэв. Тэд «амьтны хүрээлэн» (B) дотор байна.",
+   "audio_start_sec": 1387.36,
+   "audio_end_sec": 1432.79,
+   "audio_transcript": "男：你以前来过这个动物园？\n女：对，去年来过一次，那时熊猫馆还没开呢。\n问：他们最可能在哪儿？",
+   "tutor_note": {
+    "transcript": [
+     {
+      "zh": "男：你以前来过这个动物园？",
+      "pinyin": "Nán: Nǐ yǐqián lái guo zhège dòngwùyuán?",
+      "mn": "Эр: Чи өмнө нь энэ амьтны хүрээлэнд ирж байсан уу?"
+     },
+     {
+      "zh": "女：对，去年来过一次，那时熊猫馆还没开呢。",
+      "pinyin": "Nǚ: Duì, qùnián lái guo yí cì, nàshí xióngmāoguǎn hái méi kāi ne.",
+      "mn": "Эм: Тийм, өнгөрсөн жил нэг удаа ирсэн, тэр үед панда ордон нээгдээгүй байсан."
+     },
+     {
+      "zh": "问：他们最可能在哪儿？",
+      "pinyin": "Wèn: Tāmen zuì kěnéng zài nǎr?",
+      "mn": "Асуулт: Тэд хаана байх магадлалтай вэ?"
+     }
+    ],
+    "key": "你以前来过这个动物园",
+    "keyMn": "чи өмнө нь энэ амьтны хүрээлэнд ирж байсан уу",
+    "why": "«这个动物园» (энэ амьтны хүрээлэн) гэж шууд нэрлэсэн. Тэгэхээр одоо тэнд байна.",
+    "wrong": {
+     "A": "«教室» (анги) ярианд гараагүй.",
+     "C": "«火车站» (галт тэрэгний буудал) ярианд гараагүй."
+    },
+    "trap": "«去年» (өнгөрсөн жил) гэж өнгөрсөн цагийн тухай хэлсэн ч, «这个动物园» гэсэн нь одоо байгаа газар.",
+    "words": [
+     {
+      "zh": "以前",
+      "pinyin": "yǐqián",
+      "mn": "өмнө"
+     },
+     {
+      "zh": "动物园",
+      "pinyin": "dòngwùyuán",
+      "mn": "амьтны хүрээлэн"
+     },
+     {
+      "zh": "熊猫馆",
+      "pinyin": "xióngmāoguǎn",
+      "mn": "панда ордон"
+     },
+     {
+      "zh": "开",
+      "pinyin": "kāi",
+      "mn": "нээгдэх"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "listening",
+   "part": 4,
+   "q_no": 31,
+   "q_type": "choice",
+   "stem": "",
+   "options": [
+    {
+     "key": "A",
+     "text": "很快乐",
+     "image_url": null
+    },
+    {
+     "key": "B",
+     "text": "没带护照",
+     "image_url": null
+    },
+    {
+     "key": "C",
+     "text": "信用卡不见了",
+     "image_url": null
+    }
+   ],
+   "correct_answer": "B",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": "/mock-tests/h31333/listening.mp3",
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.listening.dialogue"
+   ],
+   "explanation_mn": "Эмэгтэй «паспорт авчирсан уу» гэхэд эрэгтэй «үгүй» гэж хариулсан. Тэгэхээр эрэгтэй паспортоо авчраагүй (B).",
+   "audio_start_sec": 1503.41,
+   "audio_end_sec": 1560.78,
+   "audio_transcript": "男：您好，我想办一张银行卡。\n女：外国人办银行卡需要护照。您带了吗？\n男：没有。除了护照，还需要别的吗？\n女：不用，护照就可以了。\n问：关于男的，可以知道什么？",
+   "tutor_note": {
+    "transcript": [
+     {
+      "zh": "男：您好，我想办一张银行卡。",
+      "pinyin": "Nán: Nín hǎo, wǒ xiǎng bàn yì zhāng yínhángkǎ.",
+      "mn": "Эр: Сайн байна уу, би банкны карт хийлгэхийг хүсэж байна."
+     },
+     {
+      "zh": "女：外国人办银行卡需要护照。您带了吗？",
+      "pinyin": "Nǚ: Wàiguórén bàn yínhángkǎ xūyào hùzhào. Nín dài le ma?",
+      "mn": "Эм: Гадаадын иргэн банкны карт хийлгэхэд паспорт хэрэгтэй. Та авчирсан уу?"
+     },
+     {
+      "zh": "男：没有。除了护照，还需要别的吗？",
+      "pinyin": "Nán: Méiyǒu. Chúle hùzhào, hái xūyào bié de ma?",
+      "mn": "Эр: Үгүй. Паспортоос гадна өөр юм хэрэгтэй юу?"
+     },
+     {
+      "zh": "女：不用，护照就可以了。",
+      "pinyin": "Nǚ: Bú yòng, hùzhào jiù kěyǐ le.",
+      "mn": "Эм: Хэрэггүй, паспорт хангалттай."
+     },
+     {
+      "zh": "问：关于男的，可以知道什么？",
+      "pinyin": "Wèn: Guānyú nán de, kěyǐ zhīdào shénme?",
+      "mn": "Асуулт: Эрэгтэйн тухай юу мэдэж болох вэ?"
+     }
+    ],
+    "key": "您带了吗？没有。",
+    "keyMn": "та авчирсан уу? үгүй.",
+    "why": "«没有» гэдэг нь «带了吗» (авсан уу) гэсэн асуултын хариулт. Тиймээс паспорт авчраагүй.",
+    "wrong": {
+     "A": "«快乐» (баяртай, жаргалтай) ярианд гараагүй.",
+     "C": "Карт хийлгэх гэж байгаа, аль хэдийн байгаа картаа гээгээгүй."
+    },
+    "trap": "«没有» гэсэн хариулт нь дараагийн «除了护照» (паспортоос гадна) гэсэн асуулттай хутгагдаж болно. «没有» нь «паспорт авсан уу» гэсэн асуултын хариу.",
+    "words": [
+     {
+      "zh": "银行卡",
+      "pinyin": "yínhángkǎ",
+      "mn": "банкны карт"
+     },
+     {
+      "zh": "外国人",
+      "pinyin": "wàiguórén",
+      "mn": "гадаад хүн"
+     },
+     {
+      "zh": "护照",
+      "pinyin": "hùzhào",
+      "mn": "паспорт"
+     },
+     {
+      "zh": "带",
+      "pinyin": "dài",
+      "mn": "авч явах"
+     },
+     {
+      "zh": "除了",
+      "pinyin": "chúle",
+      "mn": "-аас гадна"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "listening",
+   "part": 4,
+   "q_no": 32,
+   "q_type": "choice",
+   "stem": "",
+   "options": [
+    {
+     "key": "A",
+     "text": "明天生日",
+     "image_url": null
+    },
+    {
+     "key": "B",
+     "text": "爱吃香蕉",
+     "image_url": null
+    },
+    {
+     "key": "C",
+     "text": "想买蛋糕",
+     "image_url": null
+    }
+   ],
+   "correct_answer": "C",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": "/mock-tests/h31333/listening.mp3",
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.listening.dialogue"
+   ],
+   "explanation_mn": "Эмэгтэй «хоёр хоногийн дараа нөхрийн минь төрсөн өдөр» гэж бялуу авах гэж байгаагаа хэлсэн. Хариу нь «бялуу авмаар байна» (C).",
+   "audio_start_sec": 1561.08,
+   "audio_end_sec": 1622.67,
+   "audio_transcript": "女：公司旁边新开的那家蛋糕店怎么样？\n男：还不错，你要买蛋糕吗？\n女：对，过两天是我丈夫的生日。\n男：那家店的水果蛋糕很好吃，你可以试试。\n问：关于女的，可以知道什么？",
+   "tutor_note": {
+    "transcript": [
+     {
+      "zh": "女：公司旁边新开的那家蛋糕店怎么样？",
+      "pinyin": "Nǚ: Gōngsī pángbiān xīn kāi de nà jiā dàngāo diàn zěnmeyàng?",
+      "mn": "Эм: Компанийн хажууд шинээр нээгдсэн бялууны дэлгүүр ямар вэ?"
+     },
+     {
+      "zh": "男：还不错，你要买蛋糕吗？",
+      "pinyin": "Nán: Hái búcuò, nǐ yào mǎi dàngāo ma?",
+      "mn": "Эр: Муугүй, чи бялуу авах уу?"
+     },
+     {
+      "zh": "女：对，过两天是我丈夫的生日。",
+      "pinyin": "Nǚ: Duì, guò liǎng tiān shì wǒ zhàngfu de shēngrì.",
+      "mn": "Эм: Тийм, хоёр хоногийн дараа нөхрийн минь төрсөн өдөр."
+     },
+     {
+      "zh": "男：那家店的水果蛋糕很好吃，你可以试试。",
+      "pinyin": "Nán: Nà jiā diàn de shuǐguǒ dàngāo hěn hǎochī, nǐ kěyǐ shìshi.",
+      "mn": "Эр: Тэр дэлгүүрийн жимсний бялуу их амттай, туршаад үз."
+     },
+     {
+      "zh": "问：关于女的，可以知道什么？",
+      "pinyin": "Wèn: Guānyú nǚ de, kěyǐ zhīdào shénme?",
+      "mn": "Асуулт: Эмэгтэйн тухай юу мэдэж болох вэ?"
+     }
+    ],
+    "key": "你要买蛋糕吗？对",
+    "keyMn": "чи бялуу авах уу? тийм",
+    "why": "Эрэгтэй «你要买蛋糕吗» (бялуу авах уу) гэж асуухад эмэгтэй «对» (тийм) гэж хариулсан. Тэгэхээр бялуу авахыг хүсэж байна.",
+    "wrong": {
+     "A": "Төрсөн өдөр нь «过两天» (хоёр хоногийн дараа), маргааш биш. Бас нөхрийнх нь төрсөн өдөр.",
+     "B": "«香蕉» (гадил) ярианд гараагүй, жимсний бялууны тухай л гарсан."
+    },
+    "trap": "«生日» гарсан тул «明天生日» гэж тааж болох ч «过两天» гэдэг нь хоёр хоногийн дараа, мөн нөхрийнх нь төрсөн өдөр.",
+    "words": [
+     {
+      "zh": "蛋糕店",
+      "pinyin": "dàngāo diàn",
+      "mn": "бялууны дэлгүүр"
+     },
+     {
+      "zh": "丈夫",
+      "pinyin": "zhàngfu",
+      "mn": "нөхөр"
+     },
+     {
+      "zh": "生日",
+      "pinyin": "shēngrì",
+      "mn": "төрсөн өдөр"
+     },
+     {
+      "zh": "水果",
+      "pinyin": "shuǐguǒ",
+      "mn": "жимс"
+     },
+     {
+      "zh": "试",
+      "pinyin": "shì",
+      "mn": "турших"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "listening",
+   "part": 4,
+   "q_no": 33,
+   "q_type": "choice",
+   "stem": "",
+   "options": [
+    {
+     "key": "A",
+     "text": "机场",
+     "image_url": null
+    },
+    {
+     "key": "B",
+     "text": "商店",
+     "image_url": null
+    },
+    {
+     "key": "C",
+     "text": "宾馆",
+     "image_url": null
+    }
+   ],
+   "correct_answer": "A",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": "/mock-tests/h31333/listening.mp3",
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.listening.dialogue"
+   ],
+   "explanation_mn": "Эрэгтэй чемодан нээлгэж, «онгоцонд ус авч явж болохгүй» гэсэн. Тэд нисэх онгоцны буудал дээр байна (A).",
+   "audio_start_sec": 1622.97,
+   "audio_end_sec": 1676.61,
+   "audio_transcript": "男：小姐，请把您的行李箱打开一下。\n女：有什么问题吗？\n男：您的箱子里有一瓶水，这是不能带上飞机的。\n女：对不起，我忘了拿出来了。\n问：他们最可能在哪儿？",
+   "tutor_note": {
+    "transcript": [
+     {
+      "zh": "男：小姐，请把您的行李箱打开一下。",
+      "pinyin": "Nán: Xiǎojiě, qǐng bǎ nín de xínglixiāng dǎkāi yíxià.",
+      "mn": "Эр: Хатагтай, чемоданаа нээгээч."
+     },
+     {
+      "zh": "女：有什么问题吗？",
+      "pinyin": "Nǚ: Yǒu shénme wèntí ma?",
+      "mn": "Эм: Ямар нэг асуудал байна уу?"
+     },
+     {
+      "zh": "男：您的箱子里有一瓶水，这是不能带上飞机的。",
+      "pinyin": "Nán: Nín de xiāngzi lǐ yǒu yì píng shuǐ, zhè shì bù néng dàishàng fēijī de.",
+      "mn": "Эр: Таны чемодан дотор нэг лонх ус байна, үүнийг онгоцонд авч явж болохгүй."
+     },
+     {
+      "zh": "女：对不起，我忘了拿出来了。",
+      "pinyin": "Nǚ: Duìbuqǐ, wǒ wàng le ná chūlái le.",
+      "mn": "Эм: Уучлаарай, би гаргахаа мартчихжээ."
+     },
+     {
+      "zh": "问：他们最可能在哪儿？",
+      "pinyin": "Wèn: Tāmen zuì kěnéng zài nǎr?",
+      "mn": "Асуулт: Тэд хаана байх магадлалтай вэ?"
+     }
+    ],
+    "key": "这是不能带上飞机的",
+    "keyMn": "үүнийг онгоцонд авч явж болохгүй",
+    "why": "«不能带上飞机» (онгоцонд авч явж болохгүй), «行李箱» (чемодан) гэж байгаа нь нисэх онгоцны буудлын үзлэг.",
+    "wrong": {
+     "B": "Дэлгүүрт чемодан нээлгэхгүй, онгоцны тухай ч гарахгүй.",
+     "C": "Зочид буудалд чемодан байдаг ч «онгоцонд авч явж болохгүй» гэх нь буудлын яриа биш."
+    },
+    "trap": "«行李箱» (чемодан) гэхээр зочид буудал санагдаж болох ч «飞机» (онгоц) гэдэг үг газрыг тодорхой заасан.",
+    "words": [
+     {
+      "zh": "行李箱",
+      "pinyin": "xínglixiāng",
+      "mn": "чемодан"
+     },
+     {
+      "zh": "打开",
+      "pinyin": "dǎkāi",
+      "mn": "нээх"
+     },
+     {
+      "zh": "瓶",
+      "pinyin": "píng",
+      "mn": "лонх"
+     },
+     {
+      "zh": "飞机",
+      "pinyin": "fēijī",
+      "mn": "онгоц"
+     },
+     {
+      "zh": "忘",
+      "pinyin": "wàng",
+      "mn": "мартах"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "listening",
+   "part": 4,
+   "q_no": 34,
+   "q_type": "choice",
+   "stem": "",
+   "options": [
+    {
+     "key": "A",
+     "text": "很贵",
+     "image_url": null
+    },
+    {
+     "key": "B",
+     "text": "楼层高",
+     "image_url": null
+    },
+    {
+     "key": "C",
+     "text": "太旧了",
+     "image_url": null
+    }
+   ],
+   "correct_answer": "B",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": "/mock-tests/h31333/listening.mp3",
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.listening.dialogue"
+   ],
+   "explanation_mn": "Эрэгтэй «цахилгаан шат байхгүй, зургаа дахь давхар жаахан өндөр» гэж гомдолсон. Хариу нь «давхар өндөр» (B).",
+   "audio_start_sec": 1676.91,
+   "audio_end_sec": 1743.15,
+   "audio_transcript": "女：您对这个房子还满意吗？\n男：别的都不错，就是没电梯，六层高了点儿。\n女：三楼还有一个这样的房子，但要贵十几万块钱。\n男：没关系。我们去看看三层那个吧。\n问：男的觉得那个房子怎么样？",
+   "tutor_note": {
+    "transcript": [
+     {
+      "zh": "女：您对这个房子还满意吗？",
+      "pinyin": "Nǚ: Nín duì zhège fángzi hái mǎnyì ma?",
+      "mn": "Эм: Та энэ байранд сэтгэл хангалуун байна уу?"
+     },
+     {
+      "zh": "男：别的都不错，就是没电梯，六层高了点儿。",
+      "pinyin": "Nán: Bié de dōu búcuò, jiùshì méi diàntī, liù céng gāo le diǎnr.",
+      "mn": "Эр: Бусад нь бүгд сайн, зөвхөн цахилгаан шат байхгүй, зургаан давхар жаахан өндөр байна."
+     },
+     {
+      "zh": "女：三楼还有一个这样的房子，但要贵十几万块钱。",
+      "pinyin": "Nǚ: Sānlóu hái yǒu yí gè zhèyàng de fángzi, dàn yào guì shí jǐ wàn kuài qián.",
+      "mn": "Эм: Гуравдугаар давхарт ийм байр бас бий, гэхдээ арав гаруй түм юаниар илүү үнэтэй."
+     },
+     {
+      "zh": "男：没关系。我们去看看三层那个吧。",
+      "pinyin": "Nán: Méi guānxi. Wǒmen qù kànkan sān céng nàge ba.",
+      "mn": "Эр: Зүгээр. Гуравдугаар давхрынхыг нь үзье."
+     },
+     {
+      "zh": "问：男的觉得那个房子怎么样？",
+      "pinyin": "Wèn: Nán de juéde nàge fángzi zěnmeyàng?",
+      "mn": "Асуулт: Эрэгтэй тэр байрыг ямар гэж бодож байна вэ?"
+     }
+    ],
+    "key": "没电梯，六层高了点儿",
+    "keyMn": "цахилгаан шатгүй, зургаан давхар жаахан өндөр",
+    "why": "«没电梯，六层高了点儿» гэдэг нь цахилгаан шатгүй байр өндөр давхарт байгааг хэлсэн. Дараа нь гуравдугаар давхрынхыг үзэхээр болсон.",
+    "wrong": {
+     "A": "«贵» (үнэтэй) гэж хэлсэн нь гуравдугаар давхрын өөр байрны тухай, түүнд эрэгтэй «没关系» гэсэн.",
+     "C": "«旧» (хуучин) ярианд гараагүй, бусад нь сайн гэж хэлсэн."
+    },
+    "trap": "«贵» үг сонсогдох ч энэ нь эрэгтэй үзэж байсан байрных биш, гуравдугаар давхрын өөр байрных.",
+    "words": [
+     {
+      "zh": "房子",
+      "pinyin": "fángzi",
+      "mn": "байр, байшин"
+     },
+     {
+      "zh": "满意",
+      "pinyin": "mǎnyì",
+      "mn": "сэтгэл хангалуун"
+     },
+     {
+      "zh": "电梯",
+      "pinyin": "diàntī",
+      "mn": "цахилгаан шат"
+     },
+     {
+      "zh": "层",
+      "pinyin": "céng",
+      "mn": "давхар"
+     },
+     {
+      "zh": "贵",
+      "pinyin": "guì",
+      "mn": "үнэтэй"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "listening",
+   "part": 4,
+   "q_no": 35,
+   "q_type": "choice",
+   "stem": "",
+   "options": [
+    {
+     "key": "A",
+     "text": "渴了",
+     "image_url": null
+    },
+    {
+     "key": "B",
+     "text": "很饿",
+     "image_url": null
+    },
+    {
+     "key": "C",
+     "text": "没听懂",
+     "image_url": null
+    }
+   ],
+   "correct_answer": "A",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": "/mock-tests/h31333/listening.mp3",
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.listening.dialogue"
+   ],
+   "explanation_mn": "Эмэгтэй «ядраагүй, зүгээр л жаахан цангаж байна» гэсэн. Хариу нь «цангасан» (A).",
+   "audio_start_sec": 1743.45,
+   "audio_end_sec": 1790.2,
+   "audio_transcript": "男：走了这么久，累了吧？\n女：不累，就是有点儿渴。\n男：前面那条街上有个咖啡馆儿，我们去喝点儿东西吧。\n女：好的。\n问：女的怎么了？",
+   "tutor_note": {
+    "transcript": [
+     {
+      "zh": "男：走了这么久，累了吧？",
+      "pinyin": "Nán: Zǒu le zhème jiǔ, lèi le ba?",
+      "mn": "Эр: Ийм удаан алхлаа, ядарсан биз дээ?"
+     },
+     {
+      "zh": "女：不累，就是有点儿渴。",
+      "pinyin": "Nǚ: Bú lèi, jiùshì yǒudiǎnr kě.",
+      "mn": "Эм: Ядраагүй, зүгээр л жаахан цангаж байна."
+     },
+     {
+      "zh": "男：前面那条街上有个咖啡馆儿，我们去喝点儿东西吧。",
+      "pinyin": "Nán: Qiánmiàn nà tiáo jiē shang yǒu ge kāfēiguǎnr, wǒmen qù hē diǎnr dōngxi ba.",
+      "mn": "Эр: Урд талын тэр гудамжинд кофены газар байна, очиж юм уух уу."
+     },
+     {
+      "zh": "女：好的。",
+      "pinyin": "Nǚ: Hǎo de.",
+      "mn": "Эм: За."
+     },
+     {
+      "zh": "问：女的怎么了？",
+      "pinyin": "Wèn: Nǚ de zěnme le?",
+      "mn": "Асуулт: Эмэгтэй яасан бэ?"
+     }
+    ],
+    "key": "不累，就是有点儿渴",
+    "keyMn": "ядраагүй, зүгээр л жаахан цангаж байна",
+    "why": "«有点儿渴» (жаахан цангаж байна) гэж шууд хэлсэн. «不累» гэдэг нь ядраагүй гэсэн үг.",
+    "wrong": {
+     "B": "Хоол идэх тухай яриагүй, зөвхөн «юм уух» гэсэн.",
+     "C": "«没听懂» (ойлгоогүй) ярианд гараагүй."
+    },
+    "trap": "Кофены газар очно гэхээр «өлссөн» гэж төөрч болох ч эмэгтэй «渴» (цангасан) гэж хэлсэн, «饿» гэж хэлээгүй.",
+    "words": [
+     {
+      "zh": "累",
+      "pinyin": "lèi",
+      "mn": "ядрах"
+     },
+     {
+      "zh": "渴",
+      "pinyin": "kě",
+      "mn": "цангах"
+     },
+     {
+      "zh": "咖啡馆儿",
+      "pinyin": "kāfēiguǎnr",
+      "mn": "кофены газар"
+     },
+     {
+      "zh": "街",
+      "pinyin": "jiē",
+      "mn": "гудамж"
+     },
+     {
+      "zh": "东西",
+      "pinyin": "dōngxi",
+      "mn": "юм"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "listening",
+   "part": 4,
+   "q_no": 36,
+   "q_type": "choice",
+   "stem": "",
+   "options": [
+    {
+     "key": "A",
+     "text": "下周末",
+     "image_url": null
+    },
+    {
+     "key": "B",
+     "text": "今天下午",
+     "image_url": null
+    },
+    {
+     "key": "C",
+     "text": "半个月后",
+     "image_url": null
+    }
+   ],
+   "correct_answer": "A",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": "/mock-tests/h31333/listening.mp3",
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.listening.dialogue"
+   ],
+   "explanation_mn": "Эрэгтэй «下个周末» (ирэх амралтын өдрүүдэд) гэж хэлсэн. Нэг долоо хоног явах нь хугацаа. Хариу нь «ирэх амралтын өдөр» (A).",
+   "audio_start_sec": 1790.5,
+   "audio_end_sec": 1837.74,
+   "audio_transcript": "女：你要去南京旅游？什么时候？\n男：下个周末。\n女：要去多长时间？\n男：一个星期吧。\n问：男的打算什么时候去旅游？",
+   "tutor_note": {
+    "transcript": [
+     {
+      "zh": "女：你要去南京旅游？什么时候？",
+      "pinyin": "Nǚ: Nǐ yào qù Nánjīng lǚyóu? Shénme shíhou?",
+      "mn": "Эм: Чи Нанжин руу аялахаар явах уу? Хэзээ?"
+     },
+     {
+      "zh": "男：下个周末。",
+      "pinyin": "Nán: Xià ge zhōumò.",
+      "mn": "Эр: Ирэх амралтын өдрүүдэд."
+     },
+     {
+      "zh": "女：要去多长时间？",
+      "pinyin": "Nǚ: Yào qù duō cháng shíjiān?",
+      "mn": "Эм: Хэр удаан явах вэ?"
+     },
+     {
+      "zh": "男：一个星期吧。",
+      "pinyin": "Nán: Yí ge xīngqī ba.",
+      "mn": "Эр: Нэг долоо хоног байх."
+     },
+     {
+      "zh": "问：男的打算什么时候去旅游？",
+      "pinyin": "Wèn: Nán de dǎsuàn shénme shíhou qù lǚyóu?",
+      "mn": "Асуулт: Эрэгтэй хэзээ аялахаар төлөвлөж байна вэ?"
+     }
+    ],
+    "key": "什么时候？下个周末",
+    "keyMn": "хэзээ? ирэх амралтын өдрүүдэд",
+    "why": "«什么时候» (хэзээ) гэсэн асуултад «下个周末» гэж хариулсан. «一个星期» бол хэр удаан явах хугацаа.",
+    "wrong": {
+     "B": "«今天下午» ярианд гараагүй.",
+     "C": "«半个月后» гэсэн үг байхгүй, «нэг долоо хоног» нь явах хугацаа."
+    },
+    "trap": "«一个星期» (нэг долоо хоног) нь аялал хэр удахыг хэлсэн, хэзээ явахыг биш. Хугацаа ба цагийг андуурч болно.",
+    "words": [
+     {
+      "zh": "南京",
+      "pinyin": "Nánjīng",
+      "mn": "Нанжин"
+     },
+     {
+      "zh": "旅游",
+      "pinyin": "lǚyóu",
+      "mn": "аялах"
+     },
+     {
+      "zh": "下个周末",
+      "pinyin": "xià ge zhōumò",
+      "mn": "ирэх амралтын өдрүүд"
+     },
+     {
+      "zh": "多长时间",
+      "pinyin": "duō cháng shíjiān",
+      "mn": "хэр удаан"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "listening",
+   "part": 4,
+   "q_no": 37,
+   "q_type": "choice",
+   "stem": "",
+   "options": [
+    {
+     "key": "A",
+     "text": "走右边",
+     "image_url": null
+    },
+    {
+     "key": "B",
+     "text": "写名字",
+     "image_url": null
+    },
+    {
+     "key": "C",
+     "text": "给他介绍花",
+     "image_url": null
+    }
+   ],
+   "correct_answer": "C",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": "/mock-tests/h31333/listening.mp3",
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.listening.dialogue"
+   ],
+   "explanation_mn": "Эрэгтэй «би мэдэхгүй, танилцуулж өгч болох уу» гэж гуйсан. Хариу нь «цэцгийг танилцуулах» (C).",
+   "audio_start_sec": 1838.04,
+   "audio_end_sec": 1892.34,
+   "audio_transcript": "男：你好，我想买些花送给妈妈。\n女：您想要哪一种呢？\n男：我也不知道，能给我介绍一下吗？\n女：当然可以，您先来左边这儿看看。\n问：男的希望女的做什么？",
+   "tutor_note": {
+    "transcript": [
+     {
+      "zh": "男：你好，我想买些花送给妈妈。",
+      "pinyin": "Nán: Nǐ hǎo, wǒ xiǎng mǎi xiē huā sòng gěi māma.",
+      "mn": "Эр: Сайн байна уу, би ээждээ бэлэглэх цэцэг авмаар байна."
+     },
+     {
+      "zh": "女：您想要哪一种呢？",
+      "pinyin": "Nǚ: Nín xiǎng yào nǎ yì zhǒng ne?",
+      "mn": "Эм: Та ямар төрлийг авмаар байна вэ?"
+     },
+     {
+      "zh": "男：我也不知道，能给我介绍一下吗？",
+      "pinyin": "Nán: Wǒ yě bù zhīdào, néng gěi wǒ jièshào yíxià ma?",
+      "mn": "Эр: Би ч мэдэхгүй байна, надад танилцуулж өгч болох уу?"
+     },
+     {
+      "zh": "女：当然可以，您先来左边这儿看看。",
+      "pinyin": "Nǚ: Dāngrán kěyǐ, nín xiān lái zuǒbian zhèr kànkan.",
+      "mn": "Эм: Мэдээж болно, эхлээд зүүн талд энд ирж харна уу."
+     },
+     {
+      "zh": "问：男的希望女的做什么？",
+      "pinyin": "Wèn: Nán de xīwàng nǚ de zuò shénme?",
+      "mn": "Асуулт: Эрэгтэй эмэгтэйг юу хийхийг хүсэж байна вэ?"
+     }
+    ],
+    "key": "能给我介绍一下吗？",
+    "keyMn": "надад танилцуулж өгч болох уу?",
+    "why": "«能给我介绍一下吗？» (надад танилцуулж өгч болох уу?) гэж шууд гуйсан. Худалдагч «当然可以» гэж зөвшөөрсөн.",
+    "wrong": {
+     "A": "«左边» (зүүн тал) гэж хэлсэн, «右边» (баруун тал) биш.",
+     "B": "«名字» бичих тухай яриагүй."
+    },
+    "trap": "Худалдагч «зүүн тал» гэж чиглүүлсэн, сонголт A «баруун» гэж эсрэгээр бичсэн. Мөн чиглүүлэх нь эрэгтэйн хүссэн зүйл биш.",
+    "words": [
+     {
+      "zh": "买",
+      "pinyin": "mǎi",
+      "mn": "худалдаж авах"
+     },
+     {
+      "zh": "花",
+      "pinyin": "huā",
+      "mn": "цэцэг"
+     },
+     {
+      "zh": "介绍",
+      "pinyin": "jièshào",
+      "mn": "танилцуулах"
+     },
+     {
+      "zh": "当然",
+      "pinyin": "dāngrán",
+      "mn": "мэдээж"
+     },
+     {
+      "zh": "左边",
+      "pinyin": "zuǒbian",
+      "mn": "зүүн тал"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "listening",
+   "part": 4,
+   "q_no": 38,
+   "q_type": "choice",
+   "stem": "",
+   "options": [
+    {
+     "key": "A",
+     "text": "上网买",
+     "image_url": null
+    },
+    {
+     "key": "B",
+     "text": "找老王借",
+     "image_url": null
+    },
+    {
+     "key": "C",
+     "text": "先去还书",
+     "image_url": null
+    }
+   ],
+   "correct_answer": "B",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": "/mock-tests/h31333/listening.mp3",
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.listening.dialogue"
+   ],
+   "explanation_mn": "Эрэгтэй «Лао Вангаас асууж үз, тэр энэ номтой гэж санаж байна» гэсэн. Хариу нь «Лао Вангаас зээлэх» (B).",
+   "audio_start_sec": 1892.64,
+   "audio_end_sec": 1953.4,
+   "audio_transcript": "女：你有《历史和文化》这本书吗？\n男：没有，你去图书馆看看，那儿应该有。\n女：我去过了，已经被借走了。\n男：那你问问老王，我记得他有这本书。\n问：男的让女的怎么做？",
+   "tutor_note": {
+    "transcript": [
+     {
+      "zh": "女：你有《历史和文化》这本书吗？",
+      "pinyin": "Nǚ: Nǐ yǒu 《Lìshǐ hé Wénhuà》 zhè běn shū ma?",
+      "mn": "Эм: Чамд «Түүх ба соёл» ном байна уу?"
+     },
+     {
+      "zh": "男：没有，你去图书馆看看，那儿应该有。",
+      "pinyin": "Nán: Méiyǒu, nǐ qù túshūguǎn kànkan, nàr yīnggāi yǒu.",
+      "mn": "Эр: Байхгүй, номын санд очоод үз, тэнд байх ёстой."
+     },
+     {
+      "zh": "女：我去过了，已经被借走了。",
+      "pinyin": "Nǚ: Wǒ qù guo le, yǐjīng bèi jiè zǒu le.",
+      "mn": "Эм: Би очсон, аль хэдийн зээлэгдчихсэн."
+     },
+     {
+      "zh": "男：那你问问老王，我记得他有这本书。",
+      "pinyin": "Nán: Nà nǐ wènwen Lǎo Wáng, wǒ jìde tā yǒu zhè běn shū.",
+      "mn": "Эр: Тэгвэл Лао Вангаас асуу, тэр энэ номтой гэж санаж байна."
+     },
+     {
+      "zh": "问：男的让女的怎么做？",
+      "pinyin": "Wèn: Nán de ràng nǚ de zěnme zuò?",
+      "mn": "Асуулт: Эрэгтэй эмэгтэйг яах ёстой гэж хэлсэн бэ?"
+     }
+    ],
+    "key": "你问问老王",
+    "keyMn": "чи Лао Вангаас асуу",
+    "why": "Номын санд очсон боловч ном аль хэдийн зээлэгдчихсэн. Тиймээс эрэгтэй сүүлд «问问老王» (Лао Вангаас асуу) гэж зөвлөсөн.",
+    "wrong": {
+     "A": "«上网买» (интернетээр худалдан авах) ярианд гараагүй.",
+     "C": "«还书» (ном буцаах) гэж ярьсангүй, ном аль хэдийн өөр хүнд зээлэгдсэн."
+    },
+    "trap": "Эхлээд «номын санд очоорой» гэсэн зөвлөгөө гарсан ч эмэгтэй аль хэдийн очсон. Эцсийн зөвлөгөө нь сүүлд гарсан.",
+    "words": [
+     {
+      "zh": "历史",
+      "pinyin": "lìshǐ",
+      "mn": "түүх"
+     },
+     {
+      "zh": "文化",
+      "pinyin": "wénhuà",
+      "mn": "соёл"
+     },
+     {
+      "zh": "图书馆",
+      "pinyin": "túshūguǎn",
+      "mn": "номын сан"
+     },
+     {
+      "zh": "借",
+      "pinyin": "jiè",
+      "mn": "зээлэх"
+     },
+     {
+      "zh": "问",
+      "pinyin": "wèn",
+      "mn": "асуух"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "listening",
+   "part": 4,
+   "q_no": 39,
+   "q_type": "choice",
+   "stem": "",
+   "options": [
+    {
+     "key": "A",
+     "text": "很瘦",
+     "image_url": null
+    },
+    {
+     "key": "B",
+     "text": "很老",
+     "image_url": null
+    },
+    {
+     "key": "C",
+     "text": "跑得快",
+     "image_url": null
+    }
+   ],
+   "correct_answer": "C",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": "/mock-tests/h31333/listening.mp3",
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.listening.dialogue"
+   ],
+   "explanation_mn": "Эмэгтэй «бие нь намхан гэж битгий хар, гүйхээрээ бусад бүх мориноос хурдан» гэсэн. Хариу нь «хурдан гүйдэг» (C).",
+   "audio_start_sec": 1953.7,
+   "audio_end_sec": 2007.96,
+   "audio_transcript": "男：小李，这是你选的马？也太矮了吧。\n女：你别看它个子不高，但跑起来比其他马都快。\n男：真的吗？\n女：不信你骑上去试试。\n问：小李选的马怎么样？",
+   "tutor_note": {
+    "transcript": [
+     {
+      "zh": "男：小李，这是你选的马？也太矮了吧。",
+      "pinyin": "Nán: Xiǎo Lǐ, zhè shì nǐ xuǎn de mǎ? Yě tài ǎi le ba.",
+      "mn": "Эр: Сяо Ли, чиний сонгосон морь энэ юм уу? Хэтэрхий намхан байна."
+     },
+     {
+      "zh": "女：你别看它个子不高，但跑起来比其他马都快。",
+      "pinyin": "Nǚ: Nǐ bié kàn tā gèzi bù gāo, dàn pǎo qǐlái bǐ qítā mǎ dōu kuài.",
+      "mn": "Эм: Бие нь намхан гэж битгий хар, гэхдээ гүйхээрээ бусад бүх мориноос хурдан."
+     },
+     {
+      "zh": "男：真的吗？",
+      "pinyin": "Nán: Zhēn de ma?",
+      "mn": "Эр: Үнэн үү?"
+     },
+     {
+      "zh": "女：不信你骑上去试试。",
+      "pinyin": "Nǚ: Bú xìn nǐ qí shàngqù shìshi.",
+      "mn": "Эм: Итгэхгүй бол унаж үз."
+     },
+     {
+      "zh": "问：小李选的马怎么样？",
+      "pinyin": "Wèn: Xiǎo Lǐ xuǎn de mǎ zěnmeyàng?",
+      "mn": "Асуулт: Сяо Лигийн сонгосон морь ямар вэ?"
+     }
+    ],
+    "key": "但跑起来比其他马都快",
+    "keyMn": "гэхдээ гүйхээрээ бусад бүх мориноос хурдан",
+    "why": "«跑起来比其他马都快» гэдэг нь бусад бүх мориноос хурдан гэсэн үг. Намхан гэдэг нь эрэгтэйн анхны сэтгэгдэл.",
+    "wrong": {
+     "A": "«瘦» (туранхай) гэж яриагүй, «矮» (намхан) гэж хэлсэн.",
+     "B": "«老» (хөгшин) гэж яриагүй."
+    },
+    "trap": "Эрэгтэй «太矮了» (хэтэрхий намхан) гэж муу үнэлсэн ч асуулт Сяо Лигийн санаа, морины жинхэнэ чанарын тухай.",
+    "words": [
+     {
+      "zh": "马",
+      "pinyin": "mǎ",
+      "mn": "морь"
+     },
+     {
+      "zh": "矮",
+      "pinyin": "ǎi",
+      "mn": "намхан"
+     },
+     {
+      "zh": "个子",
+      "pinyin": "gèzi",
+      "mn": "биеийн өндөр"
+     },
+     {
+      "zh": "其他",
+      "pinyin": "qítā",
+      "mn": "бусад"
+     },
+     {
+      "zh": "骑",
+      "pinyin": "qí",
+      "mn": "унах"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "listening",
+   "part": 4,
+   "q_no": 40,
+   "q_type": "choice",
+   "stem": "",
+   "options": [
+    {
+     "key": "A",
+     "text": "离得近",
+     "image_url": null
+    },
+    {
+     "key": "B",
+     "text": "没钱坐车",
+     "image_url": null
+    },
+    {
+     "key": "C",
+     "text": "出租车坏了",
+     "image_url": null
+    }
+   ],
+   "correct_answer": "A",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": "/mock-tests/h31333/listening.mp3",
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.listening.dialogue"
+   ],
+   "explanation_mn": "Эмэгтэй «эндээс тэр зоогийн газар хүртэл ердөө хоёр буудал, алхаад очъё» гэсэн. Хариу нь «ойрхон» (A).",
+   "audio_start_sec": 2008.26,
+   "audio_end_sec": 2072.28,
+   "audio_transcript": "女：都等了快二十分钟了，一辆车也没来。\n男：别着急，应该快来了。\n女：从这儿到那家饭店其实就两站地，我们走过去吧。\n男：也好，这样还能锻炼身体呢。\n问：女的为什么想走路过去？",
+   "tutor_note": {
+    "transcript": [
+     {
+      "zh": "女：都等了快二十分钟了，一辆车也没来。",
+      "pinyin": "Nǚ: Dōu děng le kuài èrshí fēnzhōng le, yí liàng chē yě méi lái.",
+      "mn": "Эм: Бараг хорин минут хүлээчихлээ, нэг ч машин ирсэнгүй."
+     },
+     {
+      "zh": "男：别着急，应该快来了。",
+      "pinyin": "Nán: Bié zháojí, yīnggāi kuài lái le.",
+      "mn": "Эр: Бүү яар, удахгүй ирэх байх."
+     },
+     {
+      "zh": "女：从这儿到那家饭店其实就两站地，我们走过去吧。",
+      "pinyin": "Nǚ: Cóng zhèr dào nà jiā fàndiàn qíshí jiù liǎng zhàn dì, wǒmen zǒu guòqù ba.",
+      "mn": "Эм: Эндээс тэр зоогийн газар хүртэл үнэндээ ердөө хоёр буудал, алхаад очъё."
+     },
+     {
+      "zh": "男：也好，这样还能锻炼身体呢。",
+      "pinyin": "Nán: Yě hǎo, zhèyàng hái néng duànliàn shēntǐ ne.",
+      "mn": "Эр: Тийм ч сайн, ингэвэл бие бялдраа ч хөгжүүлнэ."
+     },
+     {
+      "zh": "问：女的为什么想走路过去？",
+      "pinyin": "Wèn: Nǚ de wèishénme xiǎng zǒulù guòqù?",
+      "mn": "Асуулт: Эмэгтэй яагаад алхаж очихыг хүсэж байна вэ?"
+     }
+    ],
+    "key": "其实就两站地，我们走过去吧",
+    "keyMn": "үнэндээ ердөө хоёр буудал, алхаад очъё",
+    "why": "«其实就两站地» (үнэндээ ердөө хоёр буудал) гэдэг нь ойрхон гэсэн үг. Машин ирэхгүй байсан нь шалтгааны эхлэл ч, жинхэнэ шалтгаан нь ойрхон байгаа явдал.",
+    "wrong": {
+     "B": "«没钱» (мөнгөгүй) ярианд гараагүй.",
+     "C": "«出租车» (такси) гараагүй, машин ирээгүй гэсэн л байна."
+    },
+    "trap": "Машин ирээгүй тул «машин эвдэрсэн» гэж таамаглаж болох ч ярианд ийм зүйл алга. Алхах шалтгаан нь «ойрхон» гэсэн.",
+    "words": [
+     {
+      "zh": "等",
+      "pinyin": "děng",
+      "mn": "хүлээх"
+     },
+     {
+      "zh": "站",
+      "pinyin": "zhàn",
+      "mn": "буудал"
+     },
+     {
+      "zh": "饭店",
+      "pinyin": "fàndiàn",
+      "mn": "зоогийн газар"
+     },
+     {
+      "zh": "锻炼",
+      "pinyin": "duànliàn",
+      "mn": "хөгжүүлэх, дасгал хийх"
+     },
+     {
+      "zh": "走过去",
+      "pinyin": "zǒu guòqù",
+      "mn": "алхаж очих"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "reading",
+   "part": 1,
+   "q_no": 41,
+   "q_type": "match",
+   "stem": "哥哥正在学习，你关小点儿。",
+   "options": [
+    {
+     "key": "A",
+     "text": "妹妹爱唱歌，也喜欢跳舞。",
+     "image_url": null
+    },
+    {
+     "key": "B",
+     "text": "校长，外面有位姓夏的先生找您。",
+     "image_url": null
+    },
+    {
+     "key": "C",
+     "text": "现在用电脑和手机上网很方便，年轻人都喜欢在网上聊天儿。",
+     "image_url": null
+    },
+    {
+     "key": "D",
+     "text": "看什么节目呢？声音这么大！",
+     "image_url": null
+    },
+    {
+     "key": "F",
+     "text": "你想吃什么水果？我一会儿去超市。",
+     "image_url": null
+    }
+   ],
+   "correct_answer": "D",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": null,
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.reading.match"
+   ],
+   "explanation_mn": "«Ах сурч байна, дууг жаахан багасга» гэдэг нь хэн нэгэн чанга чимээ гаргаж байгааг хэлнэ. «Ямар нэвтрүүлэг үзэж байна, дуу ингэж чанга!» (D) гэдэг яг тохирно.",
+   "audio_start_sec": null,
+   "audio_end_sec": null,
+   "audio_transcript": null,
+   "tutor_note": {
+    "key": "关小点儿 ↔ 声音这么大",
+    "keyMn": "багасга ↔ дуу ингэж чанга",
+    "why": "«关小点儿» (багасга) гэдэг нь чимээг багасгах гэсэн үг. D дахь «声音这么大» (дуу ингэж чанга) нь тэр шалтгаан.",
+    "wrong": {
+     "A": "Дуулах, бүжиглэх дуртай тухай, чимээний асуудал биш.",
+     "F": "Жимс идэх тухай, ахтай холбоогүй."
+    },
+    "tip": "Гол үйл үг («关小») юуны тухай болохыг ол, дараа нь хоёр өгүүлбэрийн нийтлэг сэдвийг тулга.",
+    "words": [
+     {
+      "zh": "哥哥",
+      "pinyin": "gēge",
+      "mn": "ах"
+     },
+     {
+      "zh": "正在",
+      "pinyin": "zhèngzài",
+      "mn": "яг одоо"
+     },
+     {
+      "zh": "关小",
+      "pinyin": "guān xiǎo",
+      "mn": "багасгах"
+     },
+     {
+      "zh": "节目",
+      "pinyin": "jiémù",
+      "mn": "нэвтрүүлэг"
+     },
+     {
+      "zh": "声音",
+      "pinyin": "shēngyīn",
+      "mn": "дуу чимээ"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "reading",
+   "part": 1,
+   "q_no": 42,
+   "q_type": "match",
+   "stem": "冰箱里还有西瓜，先别买了。",
+   "options": [
+    {
+     "key": "A",
+     "text": "妹妹爱唱歌，也喜欢跳舞。",
+     "image_url": null
+    },
+    {
+     "key": "B",
+     "text": "校长，外面有位姓夏的先生找您。",
+     "image_url": null
+    },
+    {
+     "key": "C",
+     "text": "现在用电脑和手机上网很方便，年轻人都喜欢在网上聊天儿。",
+     "image_url": null
+    },
+    {
+     "key": "D",
+     "text": "看什么节目呢？声音这么大！",
+     "image_url": null
+    },
+    {
+     "key": "F",
+     "text": "你想吃什么水果？我一会儿去超市。",
+     "image_url": null
+    }
+   ],
+   "correct_answer": "F",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": null,
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.reading.match"
+   ],
+   "explanation_mn": "«Хөргөгчинд тарвас байна, одоохондоо битгий ав» гэдэгт «Чи ямар жимс идмээр байна, би одоо дэлгүүр явна» (F) гэсэн нь тохирно.",
+   "audio_start_sec": null,
+   "audio_end_sec": null,
+   "audio_transcript": null,
+   "tutor_note": {
+    "key": "西瓜 ↔ 水果，买 ↔ 超市",
+    "keyMn": "тарвас ↔ жимс, авах ↔ супермаркет",
+    "why": "«西瓜» (тарвас) нь «水果» (жимс) бөгөөд «买» (худалдаж авах) нь «去超市» (супермаркет явах) гэсэнтэй холбогдоно.",
+    "wrong": {
+     "A": "Дуулах, бүжиглэх тухай, хоолтой холбоогүй.",
+     "D": "Нэвтрүүлэг, дуу чимээ, хоолтой холбоогүй."
+    },
+    "tip": "Тусгай нэр (西瓜) гарвал түүнийг агуулсан ерөнхий ангилал (水果) сонголтод байгаа эсэхийг хай.",
+    "words": [
+     {
+      "zh": "冰箱",
+      "pinyin": "bīngxiāng",
+      "mn": "хөргөгч"
+     },
+     {
+      "zh": "西瓜",
+      "pinyin": "xīguā",
+      "mn": "тарвас"
+     },
+     {
+      "zh": "水果",
+      "pinyin": "shuǐguǒ",
+      "mn": "жимс"
+     },
+     {
+      "zh": "超市",
+      "pinyin": "chāoshì",
+      "mn": "супермаркет"
+     },
+     {
+      "zh": "买",
+      "pinyin": "mǎi",
+      "mn": "худалдаж авах"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "reading",
+   "part": 1,
+   "q_no": 43,
+   "q_type": "match",
+   "stem": "看报纸的人也少了，大家更愿意看电子书。",
+   "options": [
+    {
+     "key": "A",
+     "text": "妹妹爱唱歌，也喜欢跳舞。",
+     "image_url": null
+    },
+    {
+     "key": "B",
+     "text": "校长，外面有位姓夏的先生找您。",
+     "image_url": null
+    },
+    {
+     "key": "C",
+     "text": "现在用电脑和手机上网很方便，年轻人都喜欢在网上聊天儿。",
+     "image_url": null
+    },
+    {
+     "key": "D",
+     "text": "看什么节目呢？声音这么大！",
+     "image_url": null
+    },
+    {
+     "key": "F",
+     "text": "你想吃什么水果？我一会儿去超市。",
+     "image_url": null
+    }
+   ],
+   "correct_answer": "C",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": null,
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.reading.match"
+   ],
+   "explanation_mn": "«Сонин уншигчид цөөрсөн, бүгд цахим ном илүү үздэг» гэдэг нь «интернет сайхан тохиромжтой болсон» гэсэн C-тэй холбогдоно.",
+   "audio_start_sec": null,
+   "audio_end_sec": null,
+   "audio_transcript": null,
+   "tutor_note": {
+    "key": "电子书 ↔ 电脑和手机上网",
+    "keyMn": "цахим ном ↔ компьютер, утсаар интернет",
+    "why": "«电子书» (цахим ном) нь компьютер, утсаар интернетэд орох сэдэв, C-ийн «电脑和手机上网» (компьютер, утсаар интернетэд орох) тэй нэг сэдэв.",
+    "wrong": {
+     "D": "Нэвтрүүлэг үзэх тухай, сонин ба ном биш.",
+     "F": "Жимс авах тухай, интернеттэй холбоогүй."
+    },
+    "tip": "Сэдэв нэг өгүүлбэр дэх нийтлэг ойлголтоор холбогддог: энд технологи.",
+    "words": [
+     {
+      "zh": "报纸",
+      "pinyin": "bàozhǐ",
+      "mn": "сонин"
+     },
+     {
+      "zh": "愿意",
+      "pinyin": "yuànyì",
+      "mn": "дуртай, хүсэх"
+     },
+     {
+      "zh": "电子书",
+      "pinyin": "diànzǐshū",
+      "mn": "цахим ном"
+     },
+     {
+      "zh": "电脑",
+      "pinyin": "diànnǎo",
+      "mn": "компьютер"
+     },
+     {
+      "zh": "上网",
+      "pinyin": "shàngwǎng",
+      "mn": "интернетэд орох"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "reading",
+   "part": 1,
+   "q_no": 44,
+   "q_type": "match",
+   "stem": "她说长大了要做个音乐老师。（）",
+   "options": [
+    {
+     "key": "A",
+     "text": "妹妹爱唱歌，也喜欢跳舞。",
+     "image_url": null
+    },
+    {
+     "key": "B",
+     "text": "校长，外面有位姓夏的先生找您。",
+     "image_url": null
+    },
+    {
+     "key": "C",
+     "text": "现在用电脑和手机上网很方便，年轻人都喜欢在网上聊天儿。",
+     "image_url": null
+    },
+    {
+     "key": "D",
+     "text": "看什么节目呢？声音这么大！",
+     "image_url": null
+    },
+    {
+     "key": "F",
+     "text": "你想吃什么水果？我一会儿去超市。",
+     "image_url": null
+    }
+   ],
+   "correct_answer": "A",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": null,
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.reading.match"
+   ],
+   "explanation_mn": "«Тэр том болоод хөгжмийн багш болно гэж хэлсэн» гэдэгт «Дүү дуулах дуртай, бүжиглэх дуртай» (A) тохирно.",
+   "audio_start_sec": null,
+   "audio_end_sec": null,
+   "audio_transcript": null,
+   "tutor_note": {
+    "key": "音乐老师 ↔ 爱唱歌，喜欢跳舞",
+    "keyMn": "хөгжмийн багш ↔ дуулах, бүжиглэх дуртай",
+    "why": "Хөгжмийн багш болно гэдэг нь дуулах, бүжиглэх дуртай хүний мөрөөдөл. «她» нь A-ийн «妹妹» (дүү охин).",
+    "wrong": {
+     "B": "Эрэгтэй зочин, захирал, өөр зүйлийн тухай.",
+     "D": "Нэвтрүүлэг, дуу чимээний тухай, хүүхдийн мөрөөдөл биш."
+    },
+    "tip": "«她/他» гэсэн төлөөний үг гарвал өмнөх өгүүлбэрээс тэр хүнийг (妹妹 шиг) хайна.",
+    "words": [
+     {
+      "zh": "长大",
+      "pinyin": "zhǎngdà",
+      "mn": "том болох"
+     },
+     {
+      "zh": "音乐",
+      "pinyin": "yīnyuè",
+      "mn": "хөгжим"
+     },
+     {
+      "zh": "老师",
+      "pinyin": "lǎoshī",
+      "mn": "багш"
+     },
+     {
+      "zh": "唱歌",
+      "pinyin": "chànggē",
+      "mn": "дуулах"
+     },
+     {
+      "zh": "跳舞",
+      "pinyin": "tiàowǔ",
+      "mn": "бүжиглэх"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "reading",
+   "part": 1,
+   "q_no": 45,
+   "q_type": "match",
+   "stem": "你先带他去会议室，我马上过去。（）",
+   "options": [
+    {
+     "key": "A",
+     "text": "妹妹爱唱歌，也喜欢跳舞。",
+     "image_url": null
+    },
+    {
+     "key": "B",
+     "text": "校长，外面有位姓夏的先生找您。",
+     "image_url": null
+    },
+    {
+     "key": "C",
+     "text": "现在用电脑和手机上网很方便，年轻人都喜欢在网上聊天儿。",
+     "image_url": null
+    },
+    {
+     "key": "D",
+     "text": "看什么节目呢？声音这么大！",
+     "image_url": null
+    },
+    {
+     "key": "F",
+     "text": "你想吃什么水果？我一会儿去超市。",
+     "image_url": null
+    }
+   ],
+   "correct_answer": "B",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": null,
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.reading.match"
+   ],
+   "explanation_mn": "«Чи түүнийг эхлээд хурлын өрөөнд хүргэж өг, би одоохон очно» гэдэгт «Захирал аа, гадаа Ся гэдэг ноён таныг хайж байна» (B) тохирно.",
+   "audio_start_sec": null,
+   "audio_end_sec": null,
+   "audio_transcript": null,
+   "tutor_note": {
+    "key": "有位先生找您 ↔ 先带他去会议室",
+    "keyMn": "нэг ноён таныг хайж байна ↔ түүнийг хурлын өрөөнд хүргэ",
+    "why": "«带他去会议室» (түүнийг хурлын өрөөнд хүргэх) гэдэг нь зочин ирсэн гэсэн мэдээнд хариу. B дээр «先生» (ноён) тэр зочин.",
+    "wrong": {
+     "A": "Дуулах, бүжиглэх тухай, зочин ирсэн тухай биш.",
+     "C": "Интернет, чатын тухай, хурал, зочинтой холбоогүй."
+    },
+    "tip": "«他» (тэр) гэж заасан хүн өмнөх өгүүлбэрт орсон байх ёстой, тэр сонголтыг хай.",
+    "words": [
+     {
+      "zh": "带",
+      "pinyin": "dài",
+      "mn": "дагуулах, хөтлөх"
+     },
+     {
+      "zh": "会议室",
+      "pinyin": "huìyìshì",
+      "mn": "хурлын өрөө"
+     },
+     {
+      "zh": "马上",
+      "pinyin": "mǎshàng",
+      "mn": "одоохон"
+     },
+     {
+      "zh": "校长",
+      "pinyin": "xiàozhǎng",
+      "mn": "захирал (сургуулийн)"
+     },
+     {
+      "zh": "先生",
+      "pinyin": "xiānsheng",
+      "mn": "ноён"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "reading",
+   "part": 1,
+   "q_no": 46,
+   "q_type": "match",
+   "stem": "你好，这附近有银行吗？",
+   "options": [
+    {
+     "key": "A",
+     "text": "外面又刮风又下雨的，不会影响飞机起飞吧？",
+     "image_url": null
+    },
+    {
+     "key": "B",
+     "text": "我的中文以前很一般。",
+     "image_url": null
+    },
+    {
+     "key": "C",
+     "text": "不好意思，我也不太清楚，你问问别人吧。",
+     "image_url": null
+    },
+    {
+     "key": "D",
+     "text": "谢谢你的关心，我的脚已经好多了，能站起来了。",
+     "image_url": null
+    },
+    {
+     "key": "E",
+     "text": "词典太多了，一共有50本呢。",
+     "image_url": null
+    }
+   ],
+   "correct_answer": "C",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": null,
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.reading.match"
+   ],
+   "explanation_mn": "«Сайн байна уу, энэ хавьд банк байна уу?» гэж асуухад «Уучлаарай, би ч сайн мэдэхгүй, өөр хүнээс асуугаарай» (C) гэж хариулдаг.",
+   "audio_start_sec": null,
+   "audio_end_sec": null,
+   "audio_transcript": null,
+   "tutor_note": {
+    "key": "这附近有银行吗？↔ 我也不太清楚",
+    "keyMn": "энэ хавьд банк байна уу? ↔ би ч сайн мэдэхгүй",
+    "why": "Асуулт ба хариулт хоорондоо тохирно. «不太清楚» (сайн мэдэхгүй) нь «有银行吗» (банк байна уу) гэсэн асуултад өгсөн хариулт.",
+    "wrong": {
+     "A": "Хар шуурга, нисэх онгоцны тухай, банкны асуултад хариу биш.",
+     "D": "Гэмтэл, мэдээний талаарх талархал, байршлын тухай биш."
+    },
+    "tip": "Асуулт ба хариултын хос: байршил асуувал «мэдэхгүй» эсвэл заасан хариу ирдэг.",
+    "words": [
+     {
+      "zh": "附近",
+      "pinyin": "fùjìn",
+      "mn": "ойр хавь"
+     },
+     {
+      "zh": "银行",
+      "pinyin": "yínháng",
+      "mn": "банк"
+     },
+     {
+      "zh": "不好意思",
+      "pinyin": "bù hǎo yìsi",
+      "mn": "уучлаарай"
+     },
+     {
+      "zh": "清楚",
+      "pinyin": "qīngchu",
+      "mn": "тодорхой мэдэх"
+     },
+     {
+      "zh": "别人",
+      "pinyin": "biérén",
+      "mn": "бусад хүн"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "reading",
+   "part": 1,
+   "q_no": 47,
+   "q_type": "match",
+   "stem": "后来在马老师的帮助下，水平才有了很大提高。",
+   "options": [
+    {
+     "key": "A",
+     "text": "外面又刮风又下雨的，不会影响飞机起飞吧？",
+     "image_url": null
+    },
+    {
+     "key": "B",
+     "text": "我的中文以前很一般。",
+     "image_url": null
+    },
+    {
+     "key": "C",
+     "text": "不好意思，我也不太清楚，你问问别人吧。",
+     "image_url": null
+    },
+    {
+     "key": "D",
+     "text": "谢谢你的关心，我的脚已经好多了，能站起来了。",
+     "image_url": null
+    },
+    {
+     "key": "E",
+     "text": "词典太多了，一共有50本呢。",
+     "image_url": null
+    }
+   ],
+   "correct_answer": "B",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": null,
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.reading.match"
+   ],
+   "explanation_mn": "«Дараа нь Ма багшийн тусламжтайгаар түвшин нь их дээшилсэн» гэхээр өмнө нь түвшин нь доогуур байсан. «Миний хятад хэл өмнө нь дунд зэрэг байсан» (B) тохирно.",
+   "audio_start_sec": null,
+   "audio_end_sec": null,
+   "audio_transcript": null,
+   "tutor_note": {
+    "key": "以前很一般 → 后来有了很大提高",
+    "keyMn": "өмнө нь дунд зэрэг → дараа нь их дээшилсэн",
+    "why": "«后来» (дараа нь) гэж эхэлсэн өгүүлбэр өмнө нь юу байсныг хэлсэн өгүүлбэрийн ард ордог. B дээр «以前很一般» (өмнө нь дунд зэрэг) гэж байна.",
+    "wrong": {
+     "C": "Банкны асуултад хариу, түвшний тухай биш.",
+     "E": "Толь бичгийн тоо, хэмжээний тухай, суралцах түвшин биш."
+    },
+    "tip": "Өмнө нь ямар байсан, одоо ямар болсныг харьцуулсан өгүүлбэр хоёр хосолдог.",
+    "words": [
+     {
+      "zh": "后来",
+      "pinyin": "hòulái",
+      "mn": "дараа нь"
+     },
+     {
+      "zh": "帮助",
+      "pinyin": "bāngzhù",
+      "mn": "тусламж"
+     },
+     {
+      "zh": "水平",
+      "pinyin": "shuǐpíng",
+      "mn": "түвшин"
+     },
+     {
+      "zh": "提高",
+      "pinyin": "tígāo",
+      "mn": "дээшлэх"
+     },
+     {
+      "zh": "一般",
+      "pinyin": "yìbān",
+      "mn": "дунд зэрэг"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "reading",
+   "part": 1,
+   "q_no": 48,
+   "q_type": "match",
+   "stem": "但医生说还不能走路，要多休息。",
+   "options": [
+    {
+     "key": "A",
+     "text": "外面又刮风又下雨的，不会影响飞机起飞吧？",
+     "image_url": null
+    },
+    {
+     "key": "B",
+     "text": "我的中文以前很一般。",
+     "image_url": null
+    },
+    {
+     "key": "C",
+     "text": "不好意思，我也不太清楚，你问问别人吧。",
+     "image_url": null
+    },
+    {
+     "key": "D",
+     "text": "谢谢你的关心，我的脚已经好多了，能站起来了。",
+     "image_url": null
+    },
+    {
+     "key": "E",
+     "text": "词典太多了，一共有50本呢。",
+     "image_url": null
+    }
+   ],
+   "correct_answer": "D",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": null,
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.reading.match"
+   ],
+   "explanation_mn": "«Гэвч эмч одоохондоо алхаж болохгүй, их амар гэсэн» гэдэг нь «Анхаарсанд баярлалаа, миний хөл аль хэдийн нэлээд дээрдсэн, босч зогсож чаддаг болсон» (D) гэсэн хариуны араас гарна.",
+   "audio_start_sec": null,
+   "audio_end_sec": null,
+   "audio_transcript": null,
+   "tutor_note": {
+    "key": "脚已经好多了 → 但医生说还不能走路",
+    "keyMn": "хөл нэлээд дээрдсэн → гэвч эмч хараахан алхаж болохгүй гэсэн",
+    "why": "«但» (гэвч) гэдэг нь өмнөх өгүүлбэртэй эсрэг санааг нэмнэ. «脚好多了» (хөл дээрдсэн) гэсэн ч эмч «хараахан алхаж болохгүй» гэж хэлсэн.",
+    "wrong": {
+     "A": "Цаг агаар, нисэх онгоцны тухай, эрүүл мэндийн тухай биш.",
+     "C": "Банкны асуултад хариулсан үг."
+    },
+    "trap": "«能站起来了» (босч зогсож чадна) гэдэг нь сайн мэдээ ч, «但» дараа нь «алхаж болохгүй» гэдгийг нэмж байна.",
+    "words": [
+     {
+      "zh": "但",
+      "pinyin": "dàn",
+      "mn": "гэвч"
+     },
+     {
+      "zh": "医生",
+      "pinyin": "yīshēng",
+      "mn": "эмч"
+     },
+     {
+      "zh": "走路",
+      "pinyin": "zǒulù",
+      "mn": "алхах"
+     },
+     {
+      "zh": "休息",
+      "pinyin": "xiūxi",
+      "mn": "амрах"
+     },
+     {
+      "zh": "脚",
+      "pinyin": "jiǎo",
+      "mn": "хөл"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "reading",
+   "part": 1,
+   "q_no": 49,
+   "q_type": "match",
+   "stem": "我也担心呢，希望不要晚点。",
+   "options": [
+    {
+     "key": "A",
+     "text": "外面又刮风又下雨的，不会影响飞机起飞吧？",
+     "image_url": null
+    },
+    {
+     "key": "B",
+     "text": "我的中文以前很一般。",
+     "image_url": null
+    },
+    {
+     "key": "C",
+     "text": "不好意思，我也不太清楚，你问问别人吧。",
+     "image_url": null
+    },
+    {
+     "key": "D",
+     "text": "谢谢你的关心，我的脚已经好多了，能站起来了。",
+     "image_url": null
+    },
+    {
+     "key": "E",
+     "text": "词典太多了，一共有50本呢。",
+     "image_url": null
+    }
+   ],
+   "correct_answer": "A",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": null,
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.reading.match"
+   ],
+   "explanation_mn": "«Би ч санаа зовж байна, хоцрохгүй байгаасай» гэдэг нь «Гадаа салхи шуурч бороо орж байна, онгоцны ниснэ нөлөөлөхгүй биз дээ?» (A) гэсэн санаа зовнилын хариу.",
+   "audio_start_sec": null,
+   "audio_end_sec": null,
+   "audio_transcript": null,
+   "tutor_note": {
+    "key": "不会影响飞机起飞吧？↔ 希望不要晚点",
+    "keyMn": "онгоцны нисэлтэд нөлөөлөхгүй биз дээ? ↔ хоцрохгүй байгаасай",
+    "why": "«我也担心» (би ч санаа зовж байна) гэдэг нь өмнө нь хэн нэгэн санаа зовсон. A дээр «不会影响飞机起飞吧？» (онгоц ниснэд нөлөөлөхгүй биз дээ) гэж санаа зовж байна. «晚点» (хоцрох) нь онгоцны тухай.",
+    "wrong": {
+     "C": "Банкны асуултад хариулсан, онгоцтой холбоогүй.",
+     "D": "Хөл, эмчийн тухай, санаа зовох тухай биш."
+    },
+    "tip": "«也» гэсэн үг: өмнөх өгүүлбэрийн хүн ч бас ижил зүйлийг мэдэрсэн гэсэн үг.",
+    "words": [
+     {
+      "zh": "担心",
+      "pinyin": "dānxīn",
+      "mn": "санаа зовох"
+     },
+     {
+      "zh": "希望",
+      "pinyin": "xīwàng",
+      "mn": "найдах"
+     },
+     {
+      "zh": "晚点",
+      "pinyin": "wǎndiǎn",
+      "mn": "хоцрох"
+     },
+     {
+      "zh": "影响",
+      "pinyin": "yǐngxiǎng",
+      "mn": "нөлөөлөх"
+     },
+     {
+      "zh": "起飞",
+      "pinyin": "qǐfēi",
+      "mn": "ниснэ"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "reading",
+   "part": 1,
+   "q_no": 50,
+   "q_type": "match",
+   "stem": "你回班里找几个学生帮忙拿一下。（）",
+   "options": [
+    {
+     "key": "A",
+     "text": "外面又刮风又下雨的，不会影响飞机起飞吧？",
+     "image_url": null
+    },
+    {
+     "key": "B",
+     "text": "我的中文以前很一般。",
+     "image_url": null
+    },
+    {
+     "key": "C",
+     "text": "不好意思，我也不太清楚，你问问别人吧。",
+     "image_url": null
+    },
+    {
+     "key": "D",
+     "text": "谢谢你的关心，我的脚已经好多了，能站起来了。",
+     "image_url": null
+    },
+    {
+     "key": "E",
+     "text": "词典太多了，一共有50本呢。",
+     "image_url": null
+    }
+   ],
+   "correct_answer": "E",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": null,
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.reading.match"
+   ],
+   "explanation_mn": "«Чи ангид очоод хэдэн сурагч олж авчирч тусл» гэдэг нь юм хэтэрхий их тул тусламж хэрэгтэй гэсэн санаа. «Толь бичиг хэтэрхий олон, нийт 50 ширхэг» (E) тохирно.",
+   "audio_start_sec": null,
+   "audio_end_sec": null,
+   "audio_transcript": null,
+   "tutor_note": {
+    "key": "帮忙拿 ↔ 词典太多了",
+    "keyMn": "тусалж зөөх ↔ толь бичиг хэтэрхий олон",
+    "why": "«找几个学生帮忙拿» (хэдэн сурагч олж тусалж авах) гэдэг нь юм их, ганцаараа авч чадахгүй гэсэн үг. E дээр «一共有50本» (нийт 50 ширхэг).",
+    "wrong": {
+     "B": "Хятад хэлний түвшний тухай, тусламж хүсэх шалтгаан биш.",
+     "C": "Байршил асуусан хүнд өгсөн хариу."
+    },
+    "tip": "Тусламж гуйх өгүүлбэрийн шалтгаан нь ихэвчлэн «хэтэрхий их, хүнд» гэсэн өгүүлбэр байдаг.",
+    "words": [
+     {
+      "zh": "回",
+      "pinyin": "huí",
+      "mn": "буцах"
+     },
+     {
+      "zh": "班",
+      "pinyin": "bān",
+      "mn": "анги"
+     },
+     {
+      "zh": "帮忙",
+      "pinyin": "bāngmáng",
+      "mn": "тусалах"
+     },
+     {
+      "zh": "拿",
+      "pinyin": "ná",
+      "mn": "авах, зөөх"
+     },
+     {
+      "zh": "词典",
+      "pinyin": "cídiǎn",
+      "mn": "толь бичиг"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "reading",
+   "part": 2,
+   "q_no": 51,
+   "q_type": "fill_word",
+   "stem": "上课时,我（     ）边听老师讲边做笔记。",
+   "options": [
+    {
+     "key": "A",
+     "text": "习惯",
+     "image_url": null
+    },
+    {
+     "key": "B",
+     "text": "成绩",
+     "image_url": null
+    },
+    {
+     "key": "C",
+     "text": "小心",
+     "image_url": null
+    },
+    {
+     "key": "D",
+     "text": "终于",
+     "image_url": null
+    },
+    {
+     "key": "F",
+     "text": "难过",
+     "image_url": null
+    }
+   ],
+   "correct_answer": "A",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": null,
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.reading.cloze",
+    "voc.hsk3"
+   ],
+   "explanation_mn": "«Хичээлийн үед би багшийн яриаг сонсохын зэрэгцээ тэмдэглэл хийх зуршилтай» гэхэд «习惯» (зуршилтай) тохирно.",
+   "audio_start_sec": null,
+   "audio_end_sec": null,
+   "audio_transcript": null,
+   "tutor_note": {
+    "key": "我习惯边听边做笔记",
+    "keyMn": "би сонсохын зэрэгцээ тэмдэглэл хийх зуршилтай",
+    "why": "«习惯» нь «зуршилтай байх» гэсэн үйл үг, дараа нь «边听边做» гэсэн үйлдлийг дагана. «终于» (эцэст нь) ба «小心» (болгоомжтой) нь утга, бүтцээрээ таарахгүй.",
+    "wrong": {
+     "C": "«小心» (болгоомжтой) нь үйл үгийн өмнө ордог ч «边听边做» гэсэн зуршлыг илэрхийлэхгүй.",
+     "D": "«终于» (эцэст нь) нь нэг удаагийн үр дүн, байнгын зуршил биш."
+    },
+    "trap": "«小心» нь өгүүлбэрт орчихоор сонсогдож болох ч «хичээлийн үед байнга» гэсэн зуршлын санааг дамжуулахгүй.",
+    "words": [
+     {
+      "zh": "习惯",
+      "pinyin": "xíguàn",
+      "mn": "зуршилтай, дассан"
+     },
+     {
+      "zh": "边…边…",
+      "pinyin": "biān…biān…",
+      "mn": "…ын зэрэгцээ…"
+     },
+     {
+      "zh": "笔记",
+      "pinyin": "bǐjì",
+      "mn": "тэмдэглэл"
+     },
+     {
+      "zh": "上课",
+      "pinyin": "shàngkè",
+      "mn": "хичээл орох"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "reading",
+   "part": 2,
+   "q_no": 52,
+   "q_type": "fill_word",
+   "stem": "别（     ）了，奶奶一定会好起来的。",
+   "options": [
+    {
+     "key": "A",
+     "text": "习惯",
+     "image_url": null
+    },
+    {
+     "key": "B",
+     "text": "成绩",
+     "image_url": null
+    },
+    {
+     "key": "C",
+     "text": "小心",
+     "image_url": null
+    },
+    {
+     "key": "D",
+     "text": "终于",
+     "image_url": null
+    },
+    {
+     "key": "F",
+     "text": "难过",
+     "image_url": null
+    }
+   ],
+   "correct_answer": "F",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": null,
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.reading.cloze",
+    "voc.hsk3"
+   ],
+   "explanation_mn": "«Бүү гуниглаарай, эмээ заавал эдгэнэ» гэхэд «难过» (гунигтай) тохирно.",
+   "audio_start_sec": null,
+   "audio_end_sec": null,
+   "audio_transcript": null,
+   "tutor_note": {
+    "key": "别难过了，奶奶一定会好起来的",
+    "keyMn": "бүү гуниглаарай, эмээ заавал эдгэнэ",
+    "why": "«别…了» гэдэг бүтцийн дунд сэтгэлийн байдлыг заасан үг орно. Эмээ өвчтэй байгаа тул «难过» (гуних) гэх нь утгаараа нийцнэ.",
+    "wrong": {
+     "C": "«别小心了» гэж хэлж болох ч «эмээ эдгэнэ» гэсэн эерэг үгээр тайвшруулж байгаа утгатай нийцэхгүй.",
+     "D": "«终于» (эцэст нь) нь «别…了» бүтэцтэй нийцэхгүй."
+    },
+    "tip": "Дараагийн өгүүлбэр тайвшруулж байвал өмнөх үг сэтгэлийн байдлыг заасан үг байна.",
+    "words": [
+     {
+      "zh": "难过",
+      "pinyin": "nánguò",
+      "mn": "гунигтай"
+     },
+     {
+      "zh": "奶奶",
+      "pinyin": "nǎinai",
+      "mn": "эмээ"
+     },
+     {
+      "zh": "一定",
+      "pinyin": "yídìng",
+      "mn": "заавал"
+     },
+     {
+      "zh": "好起来",
+      "pinyin": "hǎo qǐlái",
+      "mn": "эдгэх, сайжрах"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "reading",
+   "part": 2,
+   "q_no": 53,
+   "q_type": "fill_word",
+   "stem": "这个练习题我（     ）做出来了。",
+   "options": [
+    {
+     "key": "A",
+     "text": "习惯",
+     "image_url": null
+    },
+    {
+     "key": "B",
+     "text": "成绩",
+     "image_url": null
+    },
+    {
+     "key": "C",
+     "text": "小心",
+     "image_url": null
+    },
+    {
+     "key": "D",
+     "text": "终于",
+     "image_url": null
+    },
+    {
+     "key": "F",
+     "text": "难过",
+     "image_url": null
+    }
+   ],
+   "correct_answer": "D",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": null,
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.reading.cloze",
+    "voc.hsk3"
+   ],
+   "explanation_mn": "«Энэ дасгалыг би эцэст нь бодож гаргалаа» гэхэд «终于» (эцэст нь) тохирно.",
+   "audio_start_sec": null,
+   "audio_end_sec": null,
+   "audio_transcript": null,
+   "tutor_note": {
+    "key": "我终于做出来了",
+    "keyMn": "би эцэст нь хийж гаргалаа",
+    "why": "«终于» нь удаан хүлээсэн, хичээсний дараа үр дүн гарсныг заана. «做出来了» (хийж гаргалаа) нь тийм үр дүн.",
+    "wrong": {
+     "A": "«习惯» нь «зуршилтай» гэсэн утгатай, «做出来了» гэсэн үр дүнтэй нийцэхгүй.",
+     "C": "«小心» (болгоомжтой) нь «做出来了» гэсэн нэг удаагийн үр дүнг заадаггүй."
+    },
+    "tip": "«…了» үр дүн гарсан гэсэн өгүүлбэрт «终于» гэсэн цагийн үг сайн таарна.",
+    "words": [
+     {
+      "zh": "终于",
+      "pinyin": "zhōngyú",
+      "mn": "эцэст нь"
+     },
+     {
+      "zh": "练习题",
+      "pinyin": "liànxí tí",
+      "mn": "дасгал"
+     },
+     {
+      "zh": "做出来",
+      "pinyin": "zuò chūlái",
+      "mn": "гүйцэтгэж гаргах"
+     },
+     {
+      "zh": "小心",
+      "pinyin": "xiǎoxīn",
+      "mn": "болгоомжтой"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "reading",
+   "part": 2,
+   "q_no": 54,
+   "q_type": "fill_word",
+   "stem": "游泳时，要（     ）别让鼻子和耳朵进水。",
+   "options": [
+    {
+     "key": "A",
+     "text": "习惯",
+     "image_url": null
+    },
+    {
+     "key": "B",
+     "text": "成绩",
+     "image_url": null
+    },
+    {
+     "key": "C",
+     "text": "小心",
+     "image_url": null
+    },
+    {
+     "key": "D",
+     "text": "终于",
+     "image_url": null
+    },
+    {
+     "key": "F",
+     "text": "难过",
+     "image_url": null
+    }
+   ],
+   "correct_answer": "C",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": null,
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.reading.cloze",
+    "voc.hsk3"
+   ],
+   "explanation_mn": "«Усанд сэлэхдээ хамар, чихэндээ ус оруулахгүй болгоомжтой бай» гэхэд «小心» (болгоомжтой) тохирно.",
+   "audio_start_sec": null,
+   "audio_end_sec": null,
+   "audio_transcript": null,
+   "tutor_note": {
+    "key": "要小心别让鼻子和耳朵进水",
+    "keyMn": "хамар, чихэндээ ус оруулахгүйг анхаар",
+    "why": "«要小心别…» нь «болгоомжтой бай, … битгий хий» гэсэн бүтэц. Усанд сэлэхэд хамар, чихэнд ус орохгүй байхыг анхаарах нь утгаараа таарна.",
+    "wrong": {
+     "A": "«要习惯别让…» гэх нь утгаараа нийцэхгүй, анхааруулга биш.",
+     "F": "«难过» (гунигтай) нь сэлэх анхааруулгатай холбоогүй."
+    },
+    "trap": "«习惯» эсвэл «难过» нь «要…» (хэрэгтэй) гэсэн үгийн ард тохирох мэт санагдах ч, «别让…» гэсэн анхааруулгатай хамт зөвхөн «小心» таарна.",
+    "words": [
+     {
+      "zh": "游泳",
+      "pinyin": "yóuyǒng",
+      "mn": "усанд сэлэх"
+     },
+     {
+      "zh": "小心",
+      "pinyin": "xiǎoxīn",
+      "mn": "болгоомжлох"
+     },
+     {
+      "zh": "鼻子",
+      "pinyin": "bízi",
+      "mn": "хамар"
+     },
+     {
+      "zh": "耳朵",
+      "pinyin": "ěrduo",
+      "mn": "чих"
+     },
+     {
+      "zh": "进水",
+      "pinyin": "jìn shuǐ",
+      "mn": "ус орох"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "reading",
+   "part": 2,
+   "q_no": 55,
+   "q_type": "fill_word",
+   "stem": "考试结束两周后就能在网上查（     ）了。",
+   "options": [
+    {
+     "key": "A",
+     "text": "习惯",
+     "image_url": null
+    },
+    {
+     "key": "B",
+     "text": "成绩",
+     "image_url": null
+    },
+    {
+     "key": "C",
+     "text": "小心",
+     "image_url": null
+    },
+    {
+     "key": "D",
+     "text": "终于",
+     "image_url": null
+    },
+    {
+     "key": "F",
+     "text": "难过",
+     "image_url": null
+    }
+   ],
+   "correct_answer": "B",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": null,
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.reading.cloze",
+    "voc.hsk3"
+   ],
+   "explanation_mn": "«Шалгалт дууссанаас хойш хоёр долоо хоногийн дараа интернетээр дүнгээ харж болно» гэхэд «成绩» (дүн) тохирно.",
+   "audio_start_sec": null,
+   "audio_end_sec": null,
+   "audio_transcript": null,
+   "tutor_note": {
+    "key": "在网上查成绩",
+    "keyMn": "интернетээр дүн шалгах",
+    "why": "«查成绩» (дүн шалгах) нь тогтсон хослол. Энд нэр үг хэрэгтэй, «成绩» бол нэр үг.",
+    "wrong": {
+     "A": "«习惯» нь «查» -ын ард нэр үг болж орж болох ч «шалгалтын дараах үр дүн» гэсэн утгатай нийцэхгүй.",
+     "D": "«终于» нь дайвар үг, «查» (шалгах)-ын ард нэр үг оронгүй."
+    },
+    "tip": "Үйл үгийн ард нэр үг хэрэгтэй бол сонголтуудаас нэр үгтэйг нь ялга.",
+    "words": [
+     {
+      "zh": "考试",
+      "pinyin": "kǎoshì",
+      "mn": "шалгалт"
+     },
+     {
+      "zh": "结束",
+      "pinyin": "jiéshù",
+      "mn": "дуусах"
+     },
+     {
+      "zh": "两周",
+      "pinyin": "liǎng zhōu",
+      "mn": "хоёр долоо хоног"
+     },
+     {
+      "zh": "查",
+      "pinyin": "chá",
+      "mn": "шалгах, хайх"
+     },
+     {
+      "zh": "成绩",
+      "pinyin": "chéngjì",
+      "mn": "дүн, амжилт"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "reading",
+   "part": 2,
+   "q_no": 56,
+   "q_type": "fill_word",
+   "stem": "A：先生，这是菜单，请问您（     ）什么？\nB：先来一杯红茶，谢谢。",
+   "options": [
+    {
+     "key": "A",
+     "text": "只",
+     "image_url": null
+    },
+    {
+     "key": "B",
+     "text": "绿",
+     "image_url": null
+    },
+    {
+     "key": "C",
+     "text": "需要",
+     "image_url": null
+    },
+    {
+     "key": "E",
+     "text": "自己",
+     "image_url": null
+    },
+    {
+     "key": "F",
+     "text": "简单",
+     "image_url": null
+    }
+   ],
+   "correct_answer": "C",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": null,
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.reading.cloze",
+    "voc.hsk3"
+   ],
+   "explanation_mn": "«Ноён, энэ цэс байна, та юу авмаар байна?» гэхэд «需要» (хэрэгтэй, авах) тохирно.",
+   "audio_start_sec": null,
+   "audio_end_sec": null,
+   "audio_transcript": null,
+   "tutor_note": {
+    "key": "您需要什么？",
+    "keyMn": "та юу авмаар байна?",
+    "why": "«您需要什么？» нь үйлчлэгч «та юу авмаар байна» гэж асуух тогтсон хэллэг. Хариу нь «先来一杯红茶» гэж байгаа.",
+    "wrong": {
+     "E": "«自己» (өөрөө) нь «您自己什么» гэх мэт нийцэхгүй.",
+     "F": "«简单» (энгийн) нь «您简单什么» гэж асуух утгагүй."
+    },
+    "tip": "Эелдэг асуултад B-ийн хариуг хар: юу авахыг нэрлэж байвал асуулт «юу хэрэгтэй» байна.",
+    "words": [
+     {
+      "zh": "菜单",
+      "pinyin": "càidān",
+      "mn": "цэс"
+     },
+     {
+      "zh": "请问",
+      "pinyin": "qǐngwèn",
+      "mn": "та хэлээч (эелдэг асуух)"
+     },
+     {
+      "zh": "需要",
+      "pinyin": "xūyào",
+      "mn": "хэрэгтэй"
+     },
+     {
+      "zh": "红茶",
+      "pinyin": "hóngchá",
+      "mn": "хар цай"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "reading",
+   "part": 2,
+   "q_no": 57,
+   "q_type": "fill_word",
+   "stem": "A：这个花瓶是你（     ）做的？\nB：对，是我用饮料瓶子做的，漂亮吧？",
+   "options": [
+    {
+     "key": "A",
+     "text": "只",
+     "image_url": null
+    },
+    {
+     "key": "B",
+     "text": "绿",
+     "image_url": null
+    },
+    {
+     "key": "C",
+     "text": "需要",
+     "image_url": null
+    },
+    {
+     "key": "E",
+     "text": "自己",
+     "image_url": null
+    },
+    {
+     "key": "F",
+     "text": "简单",
+     "image_url": null
+    }
+   ],
+   "correct_answer": "E",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": null,
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.reading.cloze",
+    "voc.hsk3"
+   ],
+   "explanation_mn": "«Энэ цэцгийн ваарыг чи өөрөө хийсэн юм уу?» гэхэд «自己» (өөрөө) тохирно.",
+   "audio_start_sec": null,
+   "audio_end_sec": null,
+   "audio_transcript": null,
+   "tutor_note": {
+    "key": "是你自己做的",
+    "keyMn": "чи өөрөө хийсэн юм",
+    "why": "«是你自己做的？» гэдэг нь «чи өөрөө хийсэн үү» гэсэн хэлбэр. Хариу нь «对，是我用…做的» гэж байгаа.",
+    "wrong": {
+     "A": "«只» нь «зөвхөн, ганцхан» гэсэн утгатай, «你只做的» гэж нийцэхгүй.",
+     "F": "«简单» (энгийн) нь «是你简单做的» гэж хэлэхгүй."
+    },
+    "tip": "«是…的» бүтцэд хэн хийсэн гэдгийг онцлох «自己» сайн таарна.",
+    "words": [
+     {
+      "zh": "花瓶",
+      "pinyin": "huāpíng",
+      "mn": "цэцгийн ваар"
+     },
+     {
+      "zh": "饮料",
+      "pinyin": "yǐnliào",
+      "mn": "ундаа"
+     },
+     {
+      "zh": "瓶子",
+      "pinyin": "píngzi",
+      "mn": "лонх"
+     },
+     {
+      "zh": "自己",
+      "pinyin": "zìjǐ",
+      "mn": "өөрөө"
+     },
+     {
+      "zh": "漂亮",
+      "pinyin": "piàoliang",
+      "mn": "үзэсгэлэнтэй"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "reading",
+   "part": 2,
+   "q_no": 58,
+   "q_type": "fill_word",
+   "stem": "A：今天天气真好，我们去爬山吧？\nB：好啊，春天到了，山上的树应该都（     ）了。",
+   "options": [
+    {
+     "key": "A",
+     "text": "只",
+     "image_url": null
+    },
+    {
+     "key": "B",
+     "text": "绿",
+     "image_url": null
+    },
+    {
+     "key": "C",
+     "text": "需要",
+     "image_url": null
+    },
+    {
+     "key": "E",
+     "text": "自己",
+     "image_url": null
+    },
+    {
+     "key": "F",
+     "text": "简单",
+     "image_url": null
+    }
+   ],
+   "correct_answer": "B",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": null,
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.reading.cloze",
+    "voc.hsk3"
+   ],
+   "explanation_mn": "«Хавар болсон, уул дээрх мод бүгд ногоорсон байх» гэхэд «绿» (ногоон) тохирно.",
+   "audio_start_sec": null,
+   "audio_end_sec": null,
+   "audio_transcript": null,
+   "tutor_note": {
+    "key": "树都绿了",
+    "keyMn": "мод бүгд ногоорлоо",
+    "why": "«树都绿了» (мод бүгд ногоорлоо) нь хавар болсон үеийн байдал. «…了» нь өөрчлөлт гарсныг заана.",
+    "wrong": {
+     "C": "«需要» (хэрэгтэй) нь «树都需要了» гэж утгагүй.",
+     "F": "«简单» нь модны өнгө, байдлыг илэрхийлэхгүй."
+    },
+    "tip": "Улирлын талаар яривал тухайн улиралд тохирох өнгө, байдлыг заасан үг сонго.",
+    "words": [
+     {
+      "zh": "爬山",
+      "pinyin": "páshān",
+      "mn": "уул авирах"
+     },
+     {
+      "zh": "春天",
+      "pinyin": "chūntiān",
+      "mn": "хавар"
+     },
+     {
+      "zh": "树",
+      "pinyin": "shù",
+      "mn": "мод"
+     },
+     {
+      "zh": "应该",
+      "pinyin": "yīnggāi",
+      "mn": "байх ёстой, байх"
+     },
+     {
+      "zh": "绿",
+      "pinyin": "lǜ",
+      "mn": "ногоон"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "reading",
+   "part": 2,
+   "q_no": 59,
+   "q_type": "fill_word",
+   "stem": "A：我的皮鞋怎么少了一（     ）？\nB：看看是不是在椅子下面。",
+   "options": [
+    {
+     "key": "A",
+     "text": "只",
+     "image_url": null
+    },
+    {
+     "key": "B",
+     "text": "绿",
+     "image_url": null
+    },
+    {
+     "key": "C",
+     "text": "需要",
+     "image_url": null
+    },
+    {
+     "key": "E",
+     "text": "自己",
+     "image_url": null
+    },
+    {
+     "key": "F",
+     "text": "简单",
+     "image_url": null
+    }
+   ],
+   "correct_answer": "A",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": null,
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.reading.cloze",
+    "voc.hsk3"
+   ],
+   "explanation_mn": "«Миний савхин гутал яагаад нэг нь дутаад байна вэ?» гэхэд «只» (ширхэг, гутлын нэг талд хэрэглэх тоон нэр) тохирно.",
+   "audio_start_sec": null,
+   "audio_end_sec": null,
+   "audio_transcript": null,
+   "tutor_note": {
+    "key": "少了一只",
+    "keyMn": "нэг ширхэг дутсан",
+    "why": "«一只» гэх мэт нэр үгийн өмнөх тоон нэр хэрэгтэй. Гутлыг хос биш нэгийг нь заахад «只» хэрэглэдэг.",
+    "wrong": {
+     "C": "«需要» нь тоон нэрийн ард орохгүй.",
+     "E": "«自己» нь «一» -ийн ард орох үг биш."
+    },
+    "trap": "«一» (нэг)-ийн ард нэгж үг орно гэдгийг мэдэхгүй бол «一自己» гэх мэт нийцэхгүй үг сонгож болно.",
+    "words": [
+     {
+      "zh": "皮鞋",
+      "pinyin": "píxié",
+      "mn": "савхин гутал"
+     },
+     {
+      "zh": "少",
+      "pinyin": "shǎo",
+      "mn": "дутах"
+     },
+     {
+      "zh": "椅子",
+      "pinyin": "yǐzi",
+      "mn": "сандал"
+     },
+     {
+      "zh": "下面",
+      "pinyin": "xiàmiàn",
+      "mn": "доор"
+     },
+     {
+      "zh": "只",
+      "pinyin": "zhī",
+      "mn": "ширхэг (амьтан, гутал)"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "reading",
+   "part": 2,
+   "q_no": 60,
+   "q_type": "fill_word",
+   "stem": "A：“大嘴吃小嘴”，是什么字？\nB：太（     ）了，嘴就是口，所以是“回家”的“回”，对不对？",
+   "options": [
+    {
+     "key": "A",
+     "text": "只",
+     "image_url": null
+    },
+    {
+     "key": "B",
+     "text": "绿",
+     "image_url": null
+    },
+    {
+     "key": "C",
+     "text": "需要",
+     "image_url": null
+    },
+    {
+     "key": "E",
+     "text": "自己",
+     "image_url": null
+    },
+    {
+     "key": "F",
+     "text": "简单",
+     "image_url": null
+    }
+   ],
+   "correct_answer": "F",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": null,
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.reading.cloze",
+    "voc.hsk3"
+   ],
+   "explanation_mn": "«Том ам жижиг амыг иднэ» гэсэн ханзны таавар. «Ам нь口, тэгэхээр «回» ханз» гэж хариулж байна. «Хэтэрхий энгийн» гэхэд «简单» (энгийн) тохирно.",
+   "audio_start_sec": null,
+   "audio_end_sec": null,
+   "audio_transcript": null,
+   "tutor_note": {
+    "key": "太简单了",
+    "keyMn": "хэтэрхий энгийн",
+    "why": "«太…了» гэдэг бүтцийн дунд тэмдэг нэр орно. «简单» (энгийн, амархан) нь таавар амархан байгааг хэлж байна.",
+    "wrong": {
+     "C": "«需要» нь «太…了» бүтцэд сайн нийцэхгүй.",
+     "A": "«只» (ширхэг, зөвхөн) нь «太…了» бүтцэд орохгүй."
+    },
+    "tip": "«太…了» бүтцэд тэмдэг нэр орно: таавар таасан хүн «амархан» гэх нь зүйтэй.",
+    "words": [
+     {
+      "zh": "嘴",
+      "pinyin": "zuǐ",
+      "mn": "ам"
+     },
+     {
+      "zh": "口",
+      "pinyin": "kǒu",
+      "mn": "ам (ханзны хэсэг)"
+     },
+     {
+      "zh": "回家",
+      "pinyin": "huíjiā",
+      "mn": "гэртээ харих"
+     },
+     {
+      "zh": "简单",
+      "pinyin": "jiǎndān",
+      "mn": "энгийн, амархан"
+     },
+     {
+      "zh": "字",
+      "pinyin": "zì",
+      "mn": "ханз"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "reading",
+   "part": 3,
+   "q_no": 61,
+   "q_type": "choice",
+   "stem": "昨天是中秋节，我下班回到家发现丈夫把房间打扫得干干净净，还做了一桌子我爱吃的菜。\n★ 她丈夫：",
+   "options": [
+    {
+     "key": "A",
+     "text": "吃饱了",
+     "image_url": null
+    },
+    {
+     "key": "B",
+     "text": "做了很多菜",
+     "image_url": null
+    },
+    {
+     "key": "C",
+     "text": "准备了礼物",
+     "image_url": null
+    }
+   ],
+   "correct_answer": "B",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": null,
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.reading.comprehension"
+   ],
+   "explanation_mn": "Эмэгтэй гэртээ ирэхэд нөхөр нь өрөөг цэвэрлээд, түүний дуртай хоолоор ширээ дүүрэн хоол хийсэн байжээ. Хариу нь «олон хоол хийсэн» (B).",
+   "audio_start_sec": null,
+   "audio_end_sec": null,
+   "audio_transcript": null,
+   "tutor_note": {
+    "key": "还做了一桌子我爱吃的菜",
+    "keyMn": "бас ширээ дүүрэн миний дуртай хоолыг хийсэн",
+    "why": "«做了一桌子我爱吃的菜» гэдэг нь ширээ дүүрэн, олон хоол хийсэн гэсэн үг.",
+    "wrong": {
+     "A": "«吃饱» (цатгалан идсэн) гэж өгүүлбэрт байхгүй.",
+     "C": "«礼物» (бэлэг) гэж өгүүлбэрт байхгүй."
+    },
+    "trap": "Баярын өдөр тул «бэлэг бэлдсэн» гэж таамаглаж болох ч өгүүлбэрт бэлгийн тухай огт байхгүй.",
+    "words": [
+     {
+      "zh": "中秋节",
+      "pinyin": "Zhōngqiū Jié",
+      "mn": "Дунд намрын баяр"
+     },
+     {
+      "zh": "打扫",
+      "pinyin": "dǎsǎo",
+      "mn": "цэвэрлэх"
+     },
+     {
+      "zh": "干干净净",
+      "pinyin": "gāngān jìngjìng",
+      "mn": "цэвэр цэмцгэр"
+     },
+     {
+      "zh": "一桌子",
+      "pinyin": "yì zhuōzi",
+      "mn": "ширээ дүүрэн"
+     },
+     {
+      "zh": "菜",
+      "pinyin": "cài",
+      "mn": "хоол"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "reading",
+   "part": 3,
+   "q_no": 62,
+   "q_type": "choice",
+   "stem": "我跟小高不但长得有点儿像，名字也只差一个字，所以很多新来的同事都认为我们是姐妹。\n★ 她和小高：",
+   "options": [
+    {
+     "key": "A",
+     "text": "名字一样",
+     "image_url": null
+    },
+    {
+     "key": "B",
+     "text": "都生气了",
+     "image_url": null
+    },
+    {
+     "key": "C",
+     "text": "长得比较像",
+     "image_url": null
+    }
+   ],
+   "correct_answer": "C",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": null,
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.reading.comprehension"
+   ],
+   "explanation_mn": "Тэр, Сяо Гао хоёр бие нь жаахан төстэй, нэр нь ганцхан үсгээр ялгаатай тул шинээр ирсэн хамт олон тэднийг эгч дүү гэж боддог. Хариу нь «бие нь төстэй» (C).",
+   "audio_start_sec": null,
+   "audio_end_sec": null,
+   "audio_transcript": null,
+   "tutor_note": {
+    "key": "长得有点儿像",
+    "keyMn": "төрх нь жаахан төстэй",
+    "why": "«长得有点儿像» (төрх нь жаахан төстэй) гэдэг нь C-тэй таарна. «名字也只差一个字» гэдэг нь нэр нь адил биш гэсэн үг.",
+    "wrong": {
+     "A": "Нэр нь «只差一个字» (ганц үсгээр ялгаатай), адилхан биш.",
+     "B": "«生气» (уурлах) гэж өгүүлбэрт байхгүй."
+    },
+    "trap": "«名字» гарсан тул A-г сонгож болох ч «只差一个字» нь нэр нь нэг ижил биш гэсэн үг.",
+    "words": [
+     {
+      "zh": "不但…也…",
+      "pinyin": "búdàn…yě…",
+      "mn": "зөвхөн … ч биш, бас …"
+     },
+     {
+      "zh": "长得",
+      "pinyin": "zhǎng de",
+      "mn": "төрхтэй"
+     },
+     {
+      "zh": "像",
+      "pinyin": "xiàng",
+      "mn": "төстэй"
+     },
+     {
+      "zh": "差",
+      "pinyin": "chà",
+      "mn": "ялгагдах"
+     },
+     {
+      "zh": "姐妹",
+      "pinyin": "jiěmèi",
+      "mn": "эгч дүү"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "reading",
+   "part": 3,
+   "q_no": 63,
+   "q_type": "choice",
+   "stem": "我从小就喜欢运动，这可能和爸爸是体育老师有关系。他常说：只有经常运动，才能有个健康的身体。从8岁起，我每天早上都去跑步，到现在都20年了。\n★ 他爸爸认为：",
+   "options": [
+    {
+     "key": "A",
+     "text": "运动很重要",
+     "image_url": null
+    },
+    {
+     "key": "B",
+     "text": "慢跑对腿好",
+     "image_url": null
+    },
+    {
+     "key": "C",
+     "text": "要常检查身体",
+     "image_url": null
+    }
+   ],
+   "correct_answer": "A",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": null,
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.reading.comprehension"
+   ],
+   "explanation_mn": "Аав нь «байнга дасгал хийж байж л эрүүл бие тогтоно» гэж хэлдэг. Хариу нь «спорт чухал» (A).",
+   "audio_start_sec": null,
+   "audio_end_sec": null,
+   "audio_transcript": null,
+   "tutor_note": {
+    "key": "只有经常运动，才能有个健康的身体",
+    "keyMn": "байнга спортоор хичээллэж байж л эрүүл бие тогтоно",
+    "why": "«只有经常运动，才能有个健康的身体» гэдэг нь спорт эрүүл мэндэд чухал гэсэн аавын үзэл. «跑步» нь өгүүлбэрлэгчийн зуршил.",
+    "wrong": {
+     "B": "«慢跑对腿好» (гүйлт хөлд сайн) гэж аав хэлээгүй, гүйх нь өгүүлбэрлэгчийн зуршил.",
+     "C": "«检查身体» (бие шалгуулах) гэж өгүүлбэрт байхгүй."
+    },
+    "trap": "«每天早上都去跑步» нь зохиолчийн өөрийн зуршил, аавын үзэл биш. Хэн юу гэж боддогийг ялга.",
+    "words": [
+     {
+      "zh": "体育老师",
+      "pinyin": "tǐyù lǎoshī",
+      "mn": "биеийн тамирын багш"
+     },
+     {
+      "zh": "运动",
+      "pinyin": "yùndòng",
+      "mn": "спорт"
+     },
+     {
+      "zh": "只有…才…",
+      "pinyin": "zhǐyǒu…cái…",
+      "mn": "зөвхөн … байж л …"
+     },
+     {
+      "zh": "健康",
+      "pinyin": "jiànkāng",
+      "mn": "эрүүл"
+     },
+     {
+      "zh": "跑步",
+      "pinyin": "pǎobù",
+      "mn": "гүйх"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "reading",
+   "part": 3,
+   "q_no": 64,
+   "q_type": "choice",
+   "stem": "不要让你的孩子爱上电视。你想想，如果不在电视机前，他会做什么呢？他可能在读书、画画儿或者和其他孩子玩儿，这些都比长时间坐在电视前好得多。\n★ 这段话主要想告诉我们，不应让孩子：",
+   "options": [
+    {
+     "key": "A",
+     "text": "太忙",
+     "image_url": null
+    },
+    {
+     "key": "B",
+     "text": "长时间看电视",
+     "image_url": null
+    },
+    {
+     "key": "C",
+     "text": "总是玩儿游戏",
+     "image_url": null
+    }
+   ],
+   "correct_answer": "B",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": null,
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.reading.comprehension"
+   ],
+   "explanation_mn": "Эцэг эх хүүхдээ телевизэд дурлуулахгүй байх хэрэгтэй, телевизийн өмнө удаан суухаас ном унших, зураг зурах нь хавьгүй дээр гэж байна. Хариу нь «удаан хугацаагаар зурагт үзэх» (B).",
+   "audio_start_sec": null,
+   "audio_end_sec": null,
+   "audio_transcript": null,
+   "tutor_note": {
+    "key": "不要让你的孩子爱上电视",
+    "keyMn": "хүүхдээ зурагтад дурлуулж болохгүй",
+    "why": "Эхний өгүүлбэр «不要让你的孩子爱上电视» гэж гол санааг хэлж, сүүлийн өгүүлбэр «长时间坐在电视前» гэж давтсан.",
+    "wrong": {
+     "A": "«太忙» (хэт завгүй) гэж өгүүлбэрт байхгүй.",
+     "C": "«游戏» (тоглоом) гэж байхгүй, «和其他孩子玩儿» нь телевизээс илүү гэж байсан."
+    },
+    "trap": "«玩儿» үг гарсан ч тэр нь телевизээс дээр гэж үзсэн сайн зүйл, хориглосон зүйл биш.",
+    "words": [
+     {
+      "zh": "孩子",
+      "pinyin": "háizi",
+      "mn": "хүүхэд"
+     },
+     {
+      "zh": "爱上",
+      "pinyin": "àishàng",
+      "mn": "дурлах"
+     },
+     {
+      "zh": "电视",
+      "pinyin": "diànshì",
+      "mn": "зурагт, телевиз"
+     },
+     {
+      "zh": "长时间",
+      "pinyin": "cháng shíjiān",
+      "mn": "удаан хугацаа"
+     },
+     {
+      "zh": "画画儿",
+      "pinyin": "huà huàr",
+      "mn": "зураг зурах"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "reading",
+   "part": 3,
+   "q_no": 65,
+   "q_type": "choice",
+   "stem": "我最大的爱好是旅游。这几年，我去了很多国家和城市。如果有人问我：“你觉得世界上哪儿最漂亮？”我会回答：“下一个要去的地方。”\n★ 他：",
+   "options": [
+    {
+     "key": "A",
+     "text": "最近很累",
+     "image_url": null
+    },
+    {
+     "key": "B",
+     "text": "要出国留学",
+     "image_url": null
+    },
+    {
+     "key": "C",
+     "text": "去过很多地方",
+     "image_url": null
+    }
+   ],
+   "correct_answer": "C",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": null,
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.reading.comprehension"
+   ],
+   "explanation_mn": "Тэр аялах дуртай, сүүлийн жилүүдэд олон улс, хотоор явсан. Хариу нь «олон газар очсон» (C).",
+   "audio_start_sec": null,
+   "audio_end_sec": null,
+   "audio_transcript": null,
+   "tutor_note": {
+    "key": "我去了很多国家和城市",
+    "keyMn": "би олон улс, хотоор явсан",
+    "why": "«我去了很多国家和城市» гэдэг нь олон газар очсон гэсэн үг. «下一个要去的地方» гэдэг нь ирээдүйн тухай хөгжилтэй хариулт.",
+    "wrong": {
+     "A": "«累» (ядарсан) гэж өгүүлбэрт байхгүй.",
+     "B": "«留学» (гадаадад сурах) гэж өгүүлбэрт байхгүй."
+    },
+    "trap": "«下一个要去的地方» гэдэг нь ирээдүйн тухай, нэг удаагийн хариулт. Одоо хүртэл юу хийснийг асуусан бол өнгөрсөн хэсгийг ав.",
+    "words": [
+     {
+      "zh": "爱好",
+      "pinyin": "àihào",
+      "mn": "хобби"
+     },
+     {
+      "zh": "旅游",
+      "pinyin": "lǚyóu",
+      "mn": "аялах"
+     },
+     {
+      "zh": "国家",
+      "pinyin": "guójiā",
+      "mn": "улс"
+     },
+     {
+      "zh": "城市",
+      "pinyin": "chéngshì",
+      "mn": "хот"
+     },
+     {
+      "zh": "漂亮",
+      "pinyin": "piàoliang",
+      "mn": "үзэсгэлэнтэй"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "reading",
+   "part": 3,
+   "q_no": 66,
+   "q_type": "choice",
+   "stem": "您好，我是607房间的客人，我房间的空调坏了，晚上热得没法睡觉，您找个人来看看吧。\n★ 那个房间：",
+   "options": [
+    {
+     "key": "A",
+     "text": "没热水",
+     "image_url": null
+    },
+    {
+     "key": "B",
+     "text": "门打不开",
+     "image_url": null
+    },
+    {
+     "key": "C",
+     "text": "空调不能用",
+     "image_url": null
+    }
+   ],
+   "correct_answer": "C",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": null,
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.reading.comprehension"
+   ],
+   "explanation_mn": "Зочин 607 өрөөнийхөө агааржуулагч эвдэрсэн, шөнө халуун болохоор унтаж болохгүй байна гэж мэдэгдсэн. Хариу нь «агааржуулагч ажиллахгүй» (C).",
+   "audio_start_sec": null,
+   "audio_end_sec": null,
+   "audio_transcript": null,
+   "tutor_note": {
+    "key": "我房间的空调坏了",
+    "keyMn": "миний өрөөний агааржуулагч эвдэрсэн",
+    "why": "«空调坏了» (агааржуулагч эвдэрсэн) гэдэг нь «空调不能用» (агааржуулагч ашиглаж болохгүй) гэсэн үг.",
+    "wrong": {
+     "A": "«热水» (халуун ус) гэж байхгүй, «热» нь агаарын халуун.",
+     "B": "«门» (хаалга) гэж байхгүй."
+    },
+    "trap": "«热» гарсан тул «热水» (халуун ус) гэж андуурч болох ч өгүүлбэрт «热得…» нь өрөөний агаар халуун гэсэн утгатай.",
+    "words": [
+     {
+      "zh": "房间",
+      "pinyin": "fángjiān",
+      "mn": "өрөө"
+     },
+     {
+      "zh": "空调",
+      "pinyin": "kōngtiáo",
+      "mn": "агааржуулагч"
+     },
+     {
+      "zh": "坏",
+      "pinyin": "huài",
+      "mn": "эвдэрэх"
+     },
+     {
+      "zh": "热",
+      "pinyin": "rè",
+      "mn": "халуун"
+     },
+     {
+      "zh": "睡觉",
+      "pinyin": "shuìjiào",
+      "mn": "унтах"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "reading",
+   "part": 3,
+   "q_no": 67,
+   "q_type": "choice",
+   "stem": "从地铁站出来后，先向东走1000来米，在第一个路口再往北走一点儿就到了。这样吧，我给你画个地图，你一看就明白了。\n★ 他接下来要做什么？",
+   "options": [
+    {
+     "key": "A",
+     "text": "画地图",
+     "image_url": null
+    },
+    {
+     "key": "B",
+     "text": "讲故事",
+     "image_url": null
+    },
+    {
+     "key": "C",
+     "text": "买自行车",
+     "image_url": null
+    }
+   ],
+   "correct_answer": "A",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": null,
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.reading.comprehension"
+   ],
+   "explanation_mn": "Метроны буудлаас гараад зүүн тийш, дараа нь хойд тийш явна гэж чиглүүлж дуусаад «би чамд газрын зураг зурж өгье» гэсэн. Хариу нь «газрын зураг зурах» (A).",
+   "audio_start_sec": null,
+   "audio_end_sec": null,
+   "audio_transcript": null,
+   "tutor_note": {
+    "key": "我给你画个地图",
+    "keyMn": "би чамд газрын зураг зурж өгье",
+    "why": "«我给你画个地图» (би чамд газрын зураг зурж өгье) гэдэг нь дараа нь хийх зүйл. Асуулт «接下来» (дараа нь) гэж асуусан.",
+    "wrong": {
+     "B": "«故事» (үлгэр) гэж өгүүлбэрт байхгүй.",
+     "C": "«自行车» (дугуй) гэж байхгүй."
+    },
+    "trap": "Чиглэл, зай маш олон гарсан ч асуулт «дараа нь хийх» үйлдлийг асуусан. Төлөвлөгөөний өгүүлбэр сүүлд ирнэ.",
+    "words": [
+     {
+      "zh": "地铁站",
+      "pinyin": "dìtiě zhàn",
+      "mn": "метроны буудал"
+     },
+     {
+      "zh": "往北",
+      "pinyin": "wǎng běi",
+      "mn": "хойш"
+     },
+     {
+      "zh": "路口",
+      "pinyin": "lùkǒu",
+      "mn": "уулзвар"
+     },
+     {
+      "zh": "画",
+      "pinyin": "huà",
+      "mn": "зурах"
+     },
+     {
+      "zh": "地图",
+      "pinyin": "dìtú",
+      "mn": "газрын зураг"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "reading",
+   "part": 3,
+   "q_no": 68,
+   "q_type": "choice",
+   "stem": "我下班时经过我们常去的那家店，看见那儿现在“买二送一”，买两件衣服就送一个帽子。我们周日去看看怎么样？\n★ 如果买两件衬衫，那家店会：",
+   "options": [
+    {
+     "key": "A",
+     "text": "送条裤子",
+     "image_url": null
+    },
+    {
+     "key": "B",
+     "text": "送个帽子",
+     "image_url": null
+    },
+    {
+     "key": "C",
+     "text": "便宜100元",
+     "image_url": null
+    }
+   ],
+   "correct_answer": "B",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": null,
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.reading.comprehension"
+   ],
+   "explanation_mn": "Дэлгүүр «хоёрыг авбал нэгийг үнэгүй өгнө» гэсэн урамшуулалтай, хоёр хувцас авбал нэг малгай өгдөг. Хариу нь «малгай өгнө» (B).",
+   "audio_start_sec": null,
+   "audio_end_sec": null,
+   "audio_transcript": null,
+   "tutor_note": {
+    "key": "买两件衣服就送一个帽子",
+    "keyMn": "хоёр хувцас авбал нэг малгай өгнө",
+    "why": "«买二送一» дээр «买两件衣服就送一个帽子» гэж тодорхой байна. Цамц нь хувцасны нэг төрөл.",
+    "wrong": {
+     "A": "«裤子» (өмд) гэж өгүүлбэрт байхгүй.",
+     "C": "«便宜100元» гэж байхгүй."
+    },
+    "trap": "Эхэд «衣服» (хувцас), асуултад «衬衫» (цамц) гэсэн. Ерөнхий үг ба тусгай үгийг холбож ойлгох хэрэгтэй.",
+    "words": [
+     {
+      "zh": "买二送一",
+      "pinyin": "mǎi èr sòng yī",
+      "mn": "хоёр авбал нэгийг үнэгүй өгөх"
+     },
+     {
+      "zh": "衬衫",
+      "pinyin": "chènshān",
+      "mn": "цамц"
+     },
+     {
+      "zh": "帽子",
+      "pinyin": "màozi",
+      "mn": "малгай"
+     },
+     {
+      "zh": "经过",
+      "pinyin": "jīngguò",
+      "mn": "дайран өнгөрөх"
+     },
+     {
+      "zh": "周日",
+      "pinyin": "zhōurì",
+      "mn": "ням гараг"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "reading",
+   "part": 3,
+   "q_no": 69,
+   "q_type": "choice",
+   "stem": "李阿姨是东北人，她说东北的冬天比南方冷多了，而且还经常下雪。这对从小到大都没离开过南方的我来说新鲜极了。\n★ 他：",
+   "options": [
+    {
+     "key": "A",
+     "text": "变化大",
+     "image_url": null
+    },
+    {
+     "key": "B",
+     "text": "是南方人",
+     "image_url": null
+    },
+    {
+     "key": "C",
+     "text": "害怕阴天",
+     "image_url": null
+    }
+   ],
+   "correct_answer": "B",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": null,
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.reading.comprehension"
+   ],
+   "explanation_mn": "Ли эгч Зүүн хойд хүн, тэнд өвөл өмнөдөөс илүү хүйтэн, цас ихтэй гэж ярьсан. Харин өгүүлбэрлэгч бага наснаасаа өмнөд хэсгээс гарч үзээгүй, тиймээс шинэлэг санагдсан. Хариу нь «өмнөд хүн» (B).",
+   "audio_start_sec": null,
+   "audio_end_sec": null,
+   "audio_transcript": null,
+   "tutor_note": {
+    "key": "从小到大都没离开过南方",
+    "keyMn": "бага наснаасаа өмнөд хэсгээс гарч үзээгүй",
+    "why": "«从小到大都没离开过南方» гэдэг нь бага наснаасаа өмнөд хэсгээс гарч үзээгүй гэсэн үг. Тэгэхээр өмнөд хүн.",
+    "wrong": {
+     "A": "«变化» (өөрчлөлт) гэж өгүүлбэрт байхгүй.",
+     "C": "«阴天» (үүлэрхэг өдөр) гэж байхгүй."
+    },
+    "trap": "Ли эгч Зүүн хойд хүн, харин асуулт өгүүлбэрлэгчийн тухай. Хэн нь хэн болохыг ялгахгүй бол Зүүн хойдын тухай сонголтод хуурагдана.",
+    "words": [
+     {
+      "zh": "东北",
+      "pinyin": "Dōngběi",
+      "mn": "Зүүн хойд"
+     },
+     {
+      "zh": "南方",
+      "pinyin": "nánfāng",
+      "mn": "өмнөд хэсэг"
+     },
+     {
+      "zh": "冬天",
+      "pinyin": "dōngtiān",
+      "mn": "өвөл"
+     },
+     {
+      "zh": "从小到大",
+      "pinyin": "cóngxiǎo dàodà",
+      "mn": "бага наснаасаа өдийг хүртэл"
+     },
+     {
+      "zh": "新鲜",
+      "pinyin": "xīnxiān",
+      "mn": "шинэлэг"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "reading",
+   "part": 3,
+   "q_no": 70,
+   "q_type": "choice",
+   "stem": "爷爷和奶奶结婚45年了，到现在爷爷还记得他们第一次见面时，奶奶头发长长的，穿了一条白裙子，非常漂亮。\n★ 第一次和爷爷见面时，奶奶：",
+   "options": [
+    {
+     "key": "A",
+     "text": "是短发",
+     "image_url": null
+    },
+    {
+     "key": "B",
+     "text": "很聪明",
+     "image_url": null
+    },
+    {
+     "key": "C",
+     "text": "穿着裙子",
+     "image_url": null
+    }
+   ],
+   "correct_answer": "C",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": null,
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.reading.comprehension"
+   ],
+   "explanation_mn": "Өвөө эмээ хоёр 45 жил гэрлээд байгаа ч өвөө анх уулзсан үеийг санадаг: эмээ урт үстэй, цагаан юбка өмссөн, маш үзэсгэлэнтэй байжээ. Хариу нь «юбка өмссөн» (C).",
+   "audio_start_sec": null,
+   "audio_end_sec": null,
+   "audio_transcript": null,
+   "tutor_note": {
+    "key": "穿了一条白裙子",
+    "keyMn": "цагаан юбка өмссөн",
+    "why": "«穿了一条白裙子» (цагаан юбка өмссөн) гэдэг нь C-тэй таарна.",
+    "wrong": {
+     "A": "Эмээ «头发长长的» (урт үстэй), богино үстэй биш.",
+     "B": "«聪明» (ухаалаг) гэж өгүүлбэрт байхгүй."
+    },
+    "trap": "«头发长长的» (урт үс) гэсэн ч сонголт A нь «短发» (богино үс) гэж эсрэгээр бичсэн.",
+    "words": [
+     {
+      "zh": "结婚",
+      "pinyin": "jiéhūn",
+      "mn": "гэрлэх"
+     },
+     {
+      "zh": "记得",
+      "pinyin": "jìde",
+      "mn": "санах"
+     },
+     {
+      "zh": "头发",
+      "pinyin": "tóufa",
+      "mn": "үс"
+     },
+     {
+      "zh": "裙子",
+      "pinyin": "qúnzi",
+      "mn": "юбка"
+     },
+     {
+      "zh": "第一次",
+      "pinyin": "dì yī cì",
+      "mn": "анх удаа"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "writing",
+   "part": 1,
+   "q_no": 71,
+   "q_type": "complete",
+   "stem": "Үгсийг эрэмбэлж зөв өгүүлбэр зохио: 我 / 带铅笔 / 忘了",
+   "options": null,
+   "correct_answer": "我忘了带铅笔。",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": null,
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.writing.order"
+   ],
+   "explanation_mn": "Зөв өгүүлбэр: «我忘了带铅笔。» (Би харандаагаа авчрахаа мартчихжээ.)",
+   "audio_start_sec": null,
+   "audio_end_sec": null,
+   "audio_transcript": null,
+   "tutor_note": {
+    "key": "我 + 忘了 + 带铅笔",
+    "keyMn": "Би + мартсан + харандаа авчрахыг",
+    "why": "Өгүүлэгдэхүүн «我» + хэллэг «忘了» + мартсан зүйл «带铅笔» (харандаа авчрах). «忘了» -ийн ард үйл үг + тэмдэг орно.",
+    "trap": "«带铅笔» (харандаа авчрах) нь нэг бүхэл хэсэг. «忘了»-ийг түүний өмнө тавихгүй бол утга эвдэрнэ.",
+    "words": [
+     {
+      "zh": "忘",
+      "pinyin": "wàng",
+      "mn": "мартах"
+     },
+     {
+      "zh": "带",
+      "pinyin": "dài",
+      "mn": "авч явах"
+     },
+     {
+      "zh": "铅笔",
+      "pinyin": "qiānbǐ",
+      "mn": "харандаа"
+     },
+     {
+      "zh": "我",
+      "pinyin": "wǒ",
+      "mn": "би"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "writing",
+   "part": 1,
+   "q_no": 72,
+   "q_type": "complete",
+   "stem": "Үгсийг эрэмбэлж зөв өгүүлбэр зохио: 他周末上午 / 踢足球 / 去 / 经常",
+   "options": null,
+   "correct_answer": "他周末上午经常去踢足球。",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": null,
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.writing.order"
+   ],
+   "explanation_mn": "Зөв өгүүлбэр: «他周末上午经常去踢足球。» (Тэр амралтын өдрийн өглөө ихэвчлэн хөлбөмбөг тоглохоор явдаг.)",
+   "audio_start_sec": null,
+   "audio_end_sec": null,
+   "audio_transcript": null,
+   "tutor_note": {
+    "key": "他周末上午 + 经常 + 去 + 踢足球",
+    "keyMn": "Тэр амралтын өдрийн өглөө + ихэвчлэн + очиж + хөлбөмбөг тоглодог",
+    "why": "Өгүүлэгдэхүүн + цаг («他周末上午») + давтамж («经常») + «去» + үйл («踢足球»). Давтамжийн үг үйл үгийн өмнө орно.",
+    "trap": "«经常» (ихэвчлэн) -ийг «去» -ийн ард тавихаас болгоомжил. Давтамжийн үг үйл үгийн өмнө орно.",
+    "words": [
+     {
+      "zh": "经常",
+      "pinyin": "jīngcháng",
+      "mn": "ихэвчлэн"
+     },
+     {
+      "zh": "周末",
+      "pinyin": "zhōumò",
+      "mn": "амралтын өдөр"
+     },
+     {
+      "zh": "上午",
+      "pinyin": "shàngwǔ",
+      "mn": "өглөө"
+     },
+     {
+      "zh": "踢足球",
+      "pinyin": "tī zúqiú",
+      "mn": "хөлбөмбөг тоглох"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "writing",
+   "part": 1,
+   "q_no": 73,
+   "q_type": "complete",
+   "stem": "Үгсийг эрэмбэлж зөв өгүүлбэр зохио: 一共 / 这里 / 多少只猫 / 有",
+   "options": null,
+   "correct_answer": "这里一共有多少只猫？",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": null,
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.writing.order"
+   ],
+   "explanation_mn": "Зөв өгүүлбэр: «这里一共有多少只猫？» (Энд нийтдээ хэдэн муур байна вэ?)",
+   "audio_start_sec": null,
+   "audio_end_sec": null,
+   "audio_transcript": null,
+   "tutor_note": {
+    "key": "这里 + 一共 + 有 + 多少只猫",
+    "keyMn": "энд + нийтдээ + байна + хэдэн муур",
+    "why": "Байршил «这里» + «一共» (нийт) + «有» + асуух хэсэг «多少只猫». Асуух үгтэй хэсэг төгсгөлд орно.",
+    "trap": "«一共» нь «有»-ийн өмнө орно. Асуух хэсэг «多少只猫» нь төгсгөлд байна.",
+    "words": [
+     {
+      "zh": "一共",
+      "pinyin": "yígòng",
+      "mn": "нийтдээ"
+     },
+     {
+      "zh": "有",
+      "pinyin": "yǒu",
+      "mn": "байх"
+     },
+     {
+      "zh": "多少",
+      "pinyin": "duōshao",
+      "mn": "хэд, хэдэн"
+     },
+     {
+      "zh": "只",
+      "pinyin": "zhī",
+      "mn": "ширхэг (амьтны тоон нэр)"
+     },
+     {
+      "zh": "猫",
+      "pinyin": "māo",
+      "mn": "муур"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "writing",
+   "part": 1,
+   "q_no": 74,
+   "q_type": "complete",
+   "stem": "Үгсийг эрэмбэлж зөв өгүүлбэр зохио: 很大 / 这件事情 / 对 / 影响 / 叔叔的",
+   "options": null,
+   "correct_answer": "这件事情对叔叔的影响很大。",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": null,
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.writing.order"
+   ],
+   "explanation_mn": "Зөв өгүүлбэр: «这件事情对叔叔的影响很大。» (Энэ явдал авга ахад маш их нөлөөлсөн.)",
+   "audio_start_sec": null,
+   "audio_end_sec": null,
+   "audio_transcript": null,
+   "tutor_note": {
+    "key": "这件事情 + 对叔叔的影响 + 很大",
+    "keyMn": "энэ явдал + авга ахад үзүүлэх нөлөө + маш их",
+    "why": "«A对B的影响很大» гэдэг бүтэц: энэ явдал «这件事情» + «对叔叔的影响» (авга ахад үзүүлэх нөлөө) + «很大» (маш их).",
+    "trap": "«对叔叔的影响» нь нэг бүхэл хэсэг: «对» нь «影响»-ийн өмнө, «叔叔的» нь хоёрын дунд орно.",
+    "words": [
+     {
+      "zh": "影响",
+      "pinyin": "yǐngxiǎng",
+      "mn": "нөлөө"
+     },
+     {
+      "zh": "对",
+      "pinyin": "duì",
+      "mn": "-д, -ын тухайд"
+     },
+     {
+      "zh": "叔叔",
+      "pinyin": "shūshu",
+      "mn": "авга ах"
+     },
+     {
+      "zh": "事情",
+      "pinyin": "shìqing",
+      "mn": "явдал, хэрэг"
+     },
+     {
+      "zh": "很大",
+      "pinyin": "hěn dà",
+      "mn": "маш их"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "writing",
+   "part": 1,
+   "q_no": 75,
+   "q_type": "complete",
+   "stem": "Үгсийг эрэмбэлж зөв өгүүлбэр зохио: 请帮我 / 拿 / 盘子 / 一下",
+   "options": null,
+   "correct_answer": "请帮我拿一下盘子。",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": null,
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.writing.order"
+   ],
+   "explanation_mn": "Зөв өгүүлбэр: «请帮我拿一下盘子。» (Надад тавгийг барьж өгөөч.)",
+   "audio_start_sec": null,
+   "audio_end_sec": null,
+   "audio_transcript": null,
+   "tutor_note": {
+    "key": "请帮我 + 拿 + 一下 + 盘子",
+    "keyMn": "надад туслаарай + авч + жаахан + тавгийг",
+    "why": "«请帮我» (надад тусална уу) + «拿» (авах) + «一下» (түр, жаахан) + «盘子» (таваг). «一下» нь үйл үгийн ард, тухайн зүйлийн өмнө ордог.",
+    "trap": "«一下» нь үйл үгийн ард орно, «盘子»-ийн ард биш. «拿一下盘子» гэсэн дарааллыг санаарай.",
+    "words": [
+     {
+      "zh": "请",
+      "pinyin": "qǐng",
+      "mn": "гуйх, -аарай"
+     },
+     {
+      "zh": "帮",
+      "pinyin": "bāng",
+      "mn": "тусалах"
+     },
+     {
+      "zh": "拿",
+      "pinyin": "ná",
+      "mn": "авах, барих"
+     },
+     {
+      "zh": "一下",
+      "pinyin": "yíxià",
+      "mn": "жаахан, түр"
+     },
+     {
+      "zh": "盘子",
+      "pinyin": "pánzi",
+      "mn": "таваг"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "writing",
+   "part": 2,
+   "q_no": 76,
+   "q_type": "fill_char",
+   "stem": "Пиньинь [Nǚ] — тохирох ханзыг бич: ___儿疼得哭了起来。",
+   "options": null,
+   "correct_answer": "女",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": null,
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.writing.char",
+    "voc.hsk3"
+   ],
+   "explanation_mn": "Зөв ханз «女». «女儿» (nǚ'ér) гэдэг нь охин гэсэн үг. «Охин нь өвдөж уйлж эхэллээ».",
+   "audio_start_sec": null,
+   "audio_end_sec": null,
+   "audio_transcript": null,
+   "tutor_note": {
+    "key": "女儿",
+    "keyMn": "охин",
+    "why": "Пиньинь «Nǚ» ба дараагийн «儿» -ээс «女儿» (охин) гэсэн үгийг нэмж ойлгоно. «疼得哭了起来» (өвдөөд уйлж эхэллээ) гэсэн нь хүүхдийн тухай.",
+    "tip": "Нэг ханзыг нөхөх үед пиньинь ба дараагийн ханзыг хамт уншаад бүтэн үгийг бод.",
+    "words": [
+     {
+      "zh": "女儿",
+      "pinyin": "nǚ'ér",
+      "mn": "охин"
+     },
+     {
+      "zh": "疼",
+      "pinyin": "téng",
+      "mn": "өвдөх"
+     },
+     {
+      "zh": "哭",
+      "pinyin": "kū",
+      "mn": "уйлах"
+     },
+     {
+      "zh": "起来",
+      "pinyin": "qǐlái",
+      "mn": "эхлэх (үйлийн эхлэл)"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "writing",
+   "part": 2,
+   "q_no": 77,
+   "q_type": "fill_char",
+   "stem": "Пиньинь [tiān] — тохирох ханзыг бич: 这个季节草都黄了，没有夏___那么好看了。",
+   "options": null,
+   "correct_answer": "天",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": null,
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.writing.char",
+    "voc.hsk3"
+   ],
+   "explanation_mn": "Зөв ханз «天». «夏天» (xiàtiān) гэдэг нь зун. «Энэ улиралд өвс шарласан, зун шиг гоё биш болжээ».",
+   "audio_start_sec": null,
+   "audio_end_sec": null,
+   "audio_transcript": null,
+   "tutor_note": {
+    "key": "夏天",
+    "keyMn": "зун",
+    "why": "«夏天» (зун) гэдэг нь «夏» -ийн ард «天» орсон тогтсон үг. Өгүүлбэр өвс шарласан улирлыг зунтай харьцуулж байна.",
+    "tip": "Улирлын нэр «春天, 夏天, 秋天, 冬天» гэж бүгд хоёр ханзтай, төгсгөл нь адил байдаг.",
+    "words": [
+     {
+      "zh": "夏天",
+      "pinyin": "xiàtiān",
+      "mn": "зун"
+     },
+     {
+      "zh": "草",
+      "pinyin": "cǎo",
+      "mn": "өвс"
+     },
+     {
+      "zh": "黄",
+      "pinyin": "huáng",
+      "mn": "шар, шарлах"
+     },
+     {
+      "zh": "季节",
+      "pinyin": "jìjié",
+      "mn": "улирал"
+     },
+     {
+      "zh": "好看",
+      "pinyin": "hǎokàn",
+      "mn": "гоё, сайхан"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "writing",
+   "part": 2,
+   "q_no": 78,
+   "q_type": "fill_char",
+   "stem": "Пиньинь [zài] — тохирох ханзыг бич: 儿子笑着说：“小狗，___见。”",
+   "options": null,
+   "correct_answer": "再",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": null,
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.writing.char",
+    "voc.hsk3"
+   ],
+   "explanation_mn": "Зөв ханз «再». «再见» (zàijiàn) гэдэг нь баяртай. «Хүү инээмсэглээд «Гөлөг минь, баяртай» гэжээ».",
+   "audio_start_sec": null,
+   "audio_end_sec": null,
+   "audio_transcript": null,
+   "tutor_note": {
+    "key": "再见",
+    "keyMn": "баяртай",
+    "why": "«再见» нь «баяртай» гэсэн тогтсон үг. Ижил дуудлагатай «在» ханз ч байдаг ч «在见» гэж хэлдэггүй.",
+    "trap": "«在» (zài) ханз ижил дуудлагатай боловч «在见» гэж тогтсон үг байхгүй. «再见» гэж л хэлнэ.",
+    "words": [
+     {
+      "zh": "再见",
+      "pinyin": "zàijiàn",
+      "mn": "баяртай"
+     },
+     {
+      "zh": "儿子",
+      "pinyin": "érzi",
+      "mn": "хүү"
+     },
+     {
+      "zh": "笑",
+      "pinyin": "xiào",
+      "mn": "инээх"
+     },
+     {
+      "zh": "小狗",
+      "pinyin": "xiǎogǒu",
+      "mn": "гөлөг"
+     },
+     {
+      "zh": "说",
+      "pinyin": "shuō",
+      "mn": "хэлэх"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "writing",
+   "part": 2,
+   "q_no": 79,
+   "q_type": "fill_char",
+   "stem": "Пиньинь [shēng] — тохирох ханзыг бич: 哥哥___病了，这两天妈妈一直在家里照顾他。",
+   "options": null,
+   "correct_answer": "生",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": null,
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.writing.char",
+    "voc.hsk3"
+   ],
+   "explanation_mn": "Зөв ханз «生». «生病» (shēngbìng) гэдэг нь өвдөх, өвчтэй болох. «Ах өвдсөн тул эх нь энэ хоёр өдөр гэртээ байнга харж байна».",
+   "audio_start_sec": null,
+   "audio_end_sec": null,
+   "audio_transcript": null,
+   "tutor_note": {
+    "key": "生病",
+    "keyMn": "өвдөх",
+    "why": "«生病» нь «生» + «病» гэсэн тогтсон үг, өвчин тусах гэсэн утгатай. Өгүүлбэрийн сүүлд ээж нь гэртээ харж байгаа гэсэн нь ах өвдсөнийг баталж байна.",
+    "tip": "«病» гэсэн ханзтай тогтсон үгс: «生病» (өвдөх), «看病» (эмчид үзүүлэх), «病人» (өвчтөн).",
+    "words": [
+     {
+      "zh": "生病",
+      "pinyin": "shēngbìng",
+      "mn": "өвдөх"
+     },
+     {
+      "zh": "照顾",
+      "pinyin": "zhàogù",
+      "mn": "харж, асрах"
+     },
+     {
+      "zh": "妈妈",
+      "pinyin": "māma",
+      "mn": "ээж"
+     },
+     {
+      "zh": "哥哥",
+      "pinyin": "gēge",
+      "mn": "ах"
+     },
+     {
+      "zh": "这两天",
+      "pinyin": "zhè liǎng tiān",
+      "mn": "энэ хоёр өдөр"
+     }
+    ]
+   }
+  },
+  {
+   "skill": "writing",
+   "part": 2,
+   "q_no": 80,
+   "q_type": "fill_char",
+   "stem": "Пиньинь [bǎ] — тохирох ханзыг бич: 洗手间你找过了吗？上次你就___手表忘在那儿了。",
+   "options": null,
+   "correct_answer": "把",
+   "autograde": "auto",
+   "points": 1,
+   "audio_url": null,
+   "image_url": null,
+   "needs_image": false,
+   "tags": [
+    "sk.writing.char",
+    "voc.hsk3"
+   ],
+   "explanation_mn": "Зөв ханз «把». «把手表忘在那儿了» гэдэг нь «цаг тэнд мартчихсан» гэсэн утгатай. «Угаалгын өрөөнд хайсан уу? Өнгөрсөн удаа чи тэнд цагаа мартсан шүү».",
+   "audio_start_sec": null,
+   "audio_end_sec": null,
+   "audio_transcript": null,
+   "tutor_note": {
+    "key": "把手表忘在那儿了",
+    "keyMn": "цагаа тэнд мартсан",
+    "why": "«把» бүтэц нь юуг ямар байршилд оруулахыг онцолно: «把 + эд + үйл + газар». Энд «把手表忘在那儿了» гэж «цагийг тэнд орхисон» гэсэн үг.",
+    "trap": "«把 + эд + үйл + газар» гэсэн дараалал: эд нь үйл үгийн өмнө гарна.",
+    "words": [
+     {
+      "zh": "把",
+      "pinyin": "bǎ",
+      "mn": "-ийг (эдийг үйлийн өмнө гаргах үг)"
+     },
+     {
+      "zh": "手表",
+      "pinyin": "shǒubiǎo",
+      "mn": "бугуйн цаг"
+     },
+     {
+      "zh": "忘",
+      "pinyin": "wàng",
+      "mn": "мартах"
+     },
+     {
+      "zh": "洗手间",
+      "pinyin": "xǐshǒujiān",
+      "mn": "угаалгын өрөө"
+     },
+     {
+      "zh": "上次",
+      "pinyin": "shàng cì",
+      "mn": "өнгөрсөн удаа"
+     }
+    ]
+   }
+  }
+ ]
+}

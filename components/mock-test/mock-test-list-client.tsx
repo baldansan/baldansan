@@ -1,12 +1,17 @@
 "use client";
 
 import { describeTestId, displayTestTitle, isHsk30TestId } from "@/lib/mock-test/test-id-meta";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { MobileAppShell } from "@/components/mobile/mobile-app-shell";
 import { useActiveHskLevelOptional } from "@/components/providers/active-hsk-level-provider";
 import { SKILL_LABELS_MN, type MockTestRow } from "@/lib/mock-test/types";
 import type { MockTestLatestScore } from "@/lib/supabase/mock-tests-server";
+import { fetchCompletedLessonCountForLevelClient } from "@/lib/supabase/mock-tests-client";
+import { temeePoseSrc } from "@/lib/temee/poses";
+
+/** Анхан шатныхан (HSK 1–3) шалгалтад орохоос өмнө ядаж хэдэн хичээл үзсэн байвал зохих вэ. */
+const READY_LESSONS = 5;
 
 type Props = {
   tests: MockTestRow[];
@@ -124,6 +129,20 @@ export function MockTestListClient({
   const openLevel = chosen === undefined ? defaultLevel : chosen;
   const setOpenLevel = (v: number | null) => setChosen(v);
 
+  // Анхан шатны түвшин нээгдэхэд тухайн түвшний дуусгасан хичээлийн тоог нэг удаа асууна.
+  const [lessonsDone, setLessonsDone] = useState<Record<number, number | null>>({});
+  useEffect(() => {
+    if (openLevel == null || openLevel > 3 || openLevel in lessonsDone) return;
+    let alive = true;
+    const lvl = openLevel;
+    void fetchCompletedLessonCountForLevelClient(lvl).then((n) => {
+      if (alive) setLessonsDone((prev) => ({ ...prev, [lvl]: n }));
+    });
+    return () => {
+      alive = false;
+    };
+  }, [openLevel, lessonsDone]);
+
   const listBody = (
     <>
       {!embedded ? (
@@ -192,6 +211,26 @@ export function MockTestListClient({
 
                 {open ? (
                   <div className="bs-mt-rows">
+                    {lvl <= 3 && typeof lessonsDone[lvl] === "number" && (lessonsDone[lvl] as number) < READY_LESSONS ? (
+                      <div className="bs-mt-ready">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={temeePoseSrc("teach", "sm")} alt="" className="bs-mt-ready-img" />
+                        <div className="bs-mt-ready-body">
+                          <p className="bs-mt-ready-title">Тэмээ багшийн зөвлөгөө</p>
+                          <p className="bs-mt-ready-text">
+                            {lessonsDone[lvl] === 0
+                              ? `Чи HSK ${lvl}-ийн хичээлээ хараахан эхлээгүй байна.`
+                              : `Чи HSK ${lvl}-ийн ${lessonsDone[lvl]} хичээл үзсэн байна.`}{" "}
+                            Шалгалт бол сурсан зүйлээ хэмждэг газар. Эхлээд ядаж {READY_LESSONS} хичээл үзчихвэл асуултын
+                            үгс танил болж, оноо чинь хамаагүй дээр гарна. Одоо л туршиж үзмээр байвал «Дасгал» товчоор ор,
+                            тэнд асуулт бүрийг би хамт тайлбарлаж өгнө.
+                          </p>
+                          <Link href="/library" className="bs-mt-ready-link">
+                            Хичээл рүү очих →
+                          </Link>
+                        </div>
+                      </div>
+                    ) : null}
                     {levelTests.map((test) => {
                       const meta = describeTestId(test.id);
                       const latest = latestScores[test.id];
