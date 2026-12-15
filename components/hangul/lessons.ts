@@ -52,6 +52,9 @@ export type Stage =
 
 export type Lesson = { id: string; audioDir: string; stages: Stage[] };
 
+/** Дууны файлыг сольсон бол энэ тоог ахиулна — утасны хуучин хадгалсан хувилбарыг алгасуулна. */
+export const AUDIO_V = "?v=2";
+
 export function shuffle<T>(list: T[]): T[] {
   const out = [...list];
   for (let i = out.length - 1; i > 0; i--) {
@@ -93,12 +96,12 @@ function pickRounds(spec: PickSpec, prompt: (item: Item) => Pick<Round, "audio" 
 
 /** Сонсоод сонго. */
 export function hearRounds(spec: PickSpec): Round[] {
-  return pickRounds(spec, (item) => ({ audio: `${spec.dir}/${item.id}.mp3` }));
+  return pickRounds(spec, (item) => ({ audio: `${spec.dir}/${item.id}.mp3${AUDIO_V}` }));
 }
 
 /** Хараад сонго (зөв хариулахад дууг нь сонсгоно). */
 export function showRounds(spec: PickSpec & { show: (item: Item) => string }): Round[] {
-  return pickRounds(spec, (item) => ({ show: spec.show(item), audio: `${spec.dir}/${item.id}.mp3` }));
+  return pickRounds(spec, (item) => ({ show: spec.show(item), audio: `${spec.dir}/${item.id}.mp3${AUDIO_V}` }));
 }
 
 /* ───────────── 1-р хичээл: найман эгшиг ───────────── */

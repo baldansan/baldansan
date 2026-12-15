@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { HANGUL_LESSONS, shuffle, type Item, type Round } from "./lessons";
+import { AUDIO_V, HANGUL_LESSONS, shuffle, type Item, type Round } from "./lessons";
 import { MouthArt } from "./mouth-art";
 import s from "./hangul-play.module.css";
 
@@ -99,7 +99,7 @@ export function HangulPlay({ lessonId }: { lessonId: string }) {
   };
 
   const hear = (id: string) => {
-    play(`${lesson.audioDir}/${id}.mp3`);
+    play(`${lesson.audioDir}/${id}.mp3${AUDIO_V}`);
     setHeard((h) => (h.includes(id) ? h : [...h, id]));
   };
 
@@ -116,7 +116,7 @@ export function HangulPlay({ lessonId }: { lessonId: string }) {
         return;
       }
       setChantAt(index);
-      el.src = `${lesson.audioDir}/${items[index].id}.mp3`;
+      el.src = `${lesson.audioDir}/${items[index].id}.mp3${AUDIO_V}`;
       index += 1;
       void el.play().catch(() => {});
     };
@@ -140,7 +140,7 @@ export function HangulPlay({ lessonId }: { lessonId: string }) {
       return;
     }
     setChantWrong(null);
-    play(`${lesson.audioDir}/${item.id}.mp3`);
+    play(`${lesson.audioDir}/${item.id}.mp3${AUDIO_V}`);
     setOrdered((n) => n + 1);
   };
 
