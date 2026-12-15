@@ -1,0 +1,373 @@
+.page {
+  min-height: 100dvh;
+  background: var(--app-bg);
+  color: var(--app-text);
+}
+.inner {
+  max-width: 520px;
+  margin: 0 auto;
+  /* Дээд баруун буланд аппын «Толь», «санал» товч тогтмол байдаг тул зай үлдээнэ. */
+  padding: 60px 16px 40px;
+}
+.top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.close {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--app-muted);
+  font-size: 18px;
+  text-decoration: none;
+}
+.bar {
+  flex: 1;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--app-border);
+  overflow: hidden;
+}
+.barFill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--app-primary);
+  transition: width 0.3s ease;
+}
+.count {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--app-muted);
+  min-width: 40px;
+  text-align: right;
+}
+.center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.h1 {
+  font-size: 26px;
+  line-height: 1.25;
+  font-weight: 800;
+  margin: 8px 0;
+}
+.lead {
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--app-muted);
+  margin: 0 0 18px;
+}
+.note {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--app-muted);
+  background: var(--app-primary-light);
+  border-radius: 14px;
+  padding: 10px 14px;
+  margin: 14px 0 0;
+}
+.preview {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 4px 0 24px;
+}
+.preview span {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  font-weight: 700;
+  border-radius: 14px;
+  background: var(--app-card);
+  border: 2px solid var(--app-border);
+}
+.primary {
+  display: block;
+  width: 100%;
+  margin-top: 22px;
+  padding: 16px;
+  border: 0;
+  border-radius: 18px;
+  background: var(--app-primary);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 800;
+  box-shadow: 0 4px 0 var(--app-primary-dark);
+  cursor: pointer;
+}
+.primary:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--app-primary-dark);
+}
+.primary:disabled {
+  background: var(--app-border);
+  color: var(--app-muted);
+  box-shadow: none;
+  cursor: default;
+}
+.cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 14px 10px 12px;
+  border-radius: 20px;
+  border: 2px solid var(--app-border);
+  background: var(--app-card);
+  color: var(--app-text);
+  box-shadow: 0 4px 0 var(--app-border);
+  cursor: pointer;
+  text-align: center;
+}
+.card:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--app-border);
+}
+.cardHeard {
+  border-color: var(--app-primary);
+  box-shadow: 0 4px 0 var(--app-primary);
+}
+.cardDir {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--app-primary);
+  min-height: 22px;
+}
+.cardJamo {
+  font-size: 64px;
+  line-height: 1.1;
+  font-weight: 700;
+}
+.cardHint {
+  font-size: 17px;
+  font-weight: 800;
+}
+.cardTrick {
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--app-muted);
+  min-height: 36px;
+}
+.cardPlay {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--app-primary);
+}
+.wordPic {
+  font-size: 44px;
+  line-height: 1.2;
+  font-weight: 800;
+  color: var(--app-primary);
+}
+.wordKo {
+  font-size: 40px;
+  line-height: 1.2;
+  font-weight: 700;
+}
+.gameTitle {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--app-primary);
+  margin: 0;
+}
+.speaker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin: 10px auto 22px;
+  width: 140px;
+  height: 140px;
+  justify-content: center;
+  border-radius: 50%;
+  border: 0;
+  background: var(--app-primary);
+  color: #fff;
+  font-size: 48px;
+  box-shadow: 0 6px 0 var(--app-primary-dark);
+  cursor: pointer;
+}
+.speaker span {
+  font-size: 13px;
+  font-weight: 700;
+}
+.speaker:active {
+  transform: translateY(3px);
+  box-shadow: 0 3px 0 var(--app-primary-dark);
+}
+.show {
+  margin: 10px 0 22px;
+  padding: 22px 10px;
+  text-align: center;
+  font-size: 56px;
+  line-height: 1.1;
+  font-weight: 700;
+  border-radius: 22px;
+  background: var(--app-primary-light);
+  color: var(--app-primary-dark);
+}
+.options,
+.options3 {
+  display: grid;
+  gap: 12px;
+}
+.options {
+  grid-template-columns: 1fr 1fr;
+}
+.options3 {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+.option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 104px;
+  padding: 10px 6px;
+  border-radius: 20px;
+  border: 2px solid var(--app-border);
+  background: var(--app-card);
+  color: var(--app-text);
+  box-shadow: 0 4px 0 var(--app-border);
+  cursor: pointer;
+}
+.option:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--app-border);
+}
+.optionBig {
+  font-size: 46px;
+  line-height: 1.15;
+  font-weight: 700;
+}
+.optionSmall {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--app-muted);
+}
+.right {
+  border-color: #22a55b;
+  background: #e5f8ec;
+  color: #12653a;
+  box-shadow: 0 4px 0 #22a55b;
+}
+.right .optionSmall {
+  color: #12653a;
+}
+.wrong {
+  opacity: 0.4;
+  animation: shake 0.3s;
+}
+@keyframes shake {
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+.feedback {
+  text-align: center;
+  font-size: 17px;
+  font-weight: 800;
+  margin: 16px 0 0;
+  color: var(--app-primary);
+}
+.rule {
+  padding: 16px;
+  border-radius: 20px;
+  background: var(--app-card);
+  border: 2px solid var(--app-border);
+  margin-bottom: 12px;
+}
+.rule p {
+  margin: 8px 0 12px;
+  font-size: 15px;
+  color: var(--app-muted);
+  text-align: center;
+}
+.ruleRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 36px;
+  font-weight: 700;
+}
+.ruleRow b {
+  font-size: 48px;
+  color: var(--app-primary);
+}
+.ball {
+  color: var(--app-primary);
+}
+.sylRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.syl {
+  width: 54px;
+  height: 54px;
+  font-size: 28px;
+  font-weight: 700;
+  border-radius: 14px;
+  border: 2px solid var(--app-border);
+  background: var(--app-primary-light);
+  color: var(--app-primary-dark);
+  cursor: pointer;
+}
+.twins {
+  display: grid;
+  gap: 12px;
+}
+.twin {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 20px;
+  border: 2px solid var(--app-border);
+  background: var(--app-card);
+  color: var(--app-text);
+  box-shadow: 0 4px 0 var(--app-border);
+  text-align: left;
+  cursor: pointer;
+}
+.twinPair {
+  font-size: 30px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.twinTip {
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--app-muted);
+}
+.stars {
+  font-size: 44px;
+  letter-spacing: 6px;
+}
+.starOn {
+  color: #f5b301;
+}
+.starOff {
+  color: var(--app-border);
+}
