@@ -3,140 +3,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { HANGUL_LESSONS, type Round } from "./lessons";
 import s from "./hangul-play.module.css";
 
-/**
- * Хангыл 1 — найман эгшгийг тоглож сурах хичээл.
- * Эх: «세종학당 한국어 입문» 1-р хичээл (ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ ㅔ ㅐ, 이 · 오 · 오이 · 아이).
- * Дуу: номын жинхэнэ бичлэгээс тайрсан (public/hangul/l1). Зохиомол дуу байхгүй.
- */
+/** Хангыл — тоглож сурах хичээлийн тоглуулагч. Агуулга: ./lessons.ts */
+export function HangulPlay({ lessonId }: { lessonId: string }) {
+  const lesson = HANGUL_LESSONS[lessonId];
+  const stages = lesson.stages;
 
-const A = (name: string) => `/hangul/l1/${name}.mp3`;
-
-type Vowel = { id: string; jamo: string; syl: string; hint: string; trick: string; dir: string };
-
-const SET_A: Vowel[] = [
-  { id: "a", jamo: "ㅏ", syl: "아", hint: "а", trick: "Богино зураас баруун тийш заана", dir: "→" },
-  { id: "eo", jamo: "ㅓ", syl: "어", hint: "о", trick: "Богино зураас зүүн тийш заана", dir: "←" },
-  { id: "o", jamo: "ㅗ", syl: "오", hint: "у", trick: "Богино зураас дээшээ заана", dir: "↑" },
-  { id: "u", jamo: "ㅜ", syl: "우", hint: "ү", trick: "Богино зураас доошоо заана", dir: "↓" },
-];
-
-const SET_B: Vowel[] = [
-  { id: "eu", jamo: "ㅡ", syl: "으", hint: "ы", trick: "Хэвтээ ганц зураас. Уруулаа тэнийлгээд хэл", dir: "—" },
-  { id: "i", jamo: "ㅣ", syl: "이", hint: "и", trick: "Босоо ганц зураас. Инээмсэглээд хэл", dir: "|" },
-  { id: "e", jamo: "ㅔ", syl: "에", hint: "э", trick: "ㅓ дээр ㅣ нэмсэн", dir: "ㅓ+ㅣ" },
-  { id: "ae", jamo: "ㅐ", syl: "애", hint: "э", trick: "ㅏ дээр ㅣ нэмсэн", dir: "ㅏ+ㅣ" },
-];
-
-const ALL = [...SET_A, ...SET_B];
-
-type Word = { id: string; ko: string; mn: string; pic: string };
-const WORDS: Word[] = [
-  { id: "w-i", ko: "이", mn: "хоёр", pic: "2" },
-  { id: "w-o", ko: "오", mn: "тав", pic: "5" },
-  { id: "w-oi", ko: "오이", mn: "өргөст хэмх", pic: "🥒" },
-  { id: "w-ai", ko: "아이", mn: "хүүхэд", pic: "🧒" },
-];
-
-type Option = { key: string; big: string; small?: string };
-type Round = { audio?: string; show?: string; ask: string; options: Option[]; answer: string };
-
-function shuffle<T>(list: T[]): T[] {
-  const out = [...list];
-  for (let i = out.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [out[i], out[j]] = [out[j], out[i]];
-  }
-  return out;
-}
-
-/** Сонсоод үсгээ ол. */
-function listenRounds(pool: Vowel[], count: number): Round[] {
-  const order = shuffle(pool);
-  const picks = Array.from({ length: count }, (_, i) => order[i % order.length]);
-  return picks.map((v) => {
-    // ㅔ ㅐ хоёр бараг адил дуудагддаг тул нэг асуултад хамт тавихгүй.
-    const others = shuffle(
-      pool.filter((x) => x.id !== v.id && !(["e", "ae"].includes(v.id) && ["e", "ae"].includes(x.id)))
-    ).slice(0, 3);
-    return {
-      audio: A(v.id),
-      ask: "Сонсоод үсгээ ол",
-      options: shuffle([v, ...others]).map((x) => ({ key: x.id, big: x.jamo })),
-      answer: v.id,
-    };
-  });
-}
-
-/** ㅇ + эгшиг = ? */
-function buildRounds(): Round[] {
-  return shuffle(ALL)
-    .slice(0, 6)
-    .map((v) => {
-      const others = shuffle(ALL.filter((x) => x.id !== v.id)).slice(0, 2);
-      return {
-        show: `ㅇ + ${v.jamo}`,
-        audio: A(v.id),
-        ask: "Нийлүүлбэл аль нь вэ?",
-        options: shuffle([v, ...others]).map((x) => ({ key: x.id, big: x.syl })),
-        answer: v.id,
-      };
-    });
-}
-
-/** Үгийг сонсоод зургаа ол, дараа нь уншаад утгаа ол. */
-function wordRounds(): Round[] {
-  const hear: Round[] = shuffle(WORDS).map((w) => ({
-    audio: A(w.id),
-    ask: "Сонсоод зургаа ол",
-    options: shuffle(WORDS).map((x) => ({ key: x.id, big: x.pic, small: x.mn })),
-    answer: w.id,
-  }));
-  const read: Round[] = shuffle(WORDS).map((w) => ({
-    show: w.ko,
-    audio: A(w.id),
-    ask: "Уншаад утгаа ол",
-    options: shuffle(WORDS).map((x) => ({ key: x.id, big: x.pic, small: x.mn })),
-    answer: w.id,
-  }));
-  return [...hear, ...read];
-}
-
-type Stage =
-  | { kind: "intro" }
-  | { kind: "cards"; title: string; lead: string; items: Vowel[] }
-  | { kind: "game"; title: string; make: () => Round[] }
-  | { kind: "ball" }
-  | { kind: "words" }
-  | { kind: "twins" }
-  | { kind: "done" };
-
-const STAGES: Stage[] = [
-  { kind: "intro" },
-  {
-    kind: "cards",
-    title: "Дөрвөн чиглэл",
-    lead: "Урт зураас дээр богино зураас наана. Хаашаа зааж байгаагаар нь дуу нь өөрчлөгдөнө. Үсэг дээр дарж сонс.",
-    items: SET_A,
-  },
-  { kind: "game", title: "Сонсоод ол", make: () => listenRounds(SET_A, 6) },
-  {
-    kind: "cards",
-    title: "Дахиад дөрөв",
-    lead: "Хоёр нь ганц зураас. Нөгөө хоёр нь өмнөх үсэг дээр босоо зураас нэмсэн. Дарж сонс.",
-    items: SET_B,
-  },
-  { kind: "game", title: "Наймуулаа", make: () => [...listenRounds(SET_B, 4), ...listenRounds(ALL, 6)] },
-  { kind: "ball" },
-  { kind: "game", title: "Бөмбөгөө наа", make: buildRounds },
-  { kind: "words" },
-  { kind: "game", title: "Үгээ тань", make: wordRounds },
-  { kind: "twins" },
-  { kind: "done" },
-];
-
-export function HangulPlay() {
   const [step, setStep] = useState(0);
   const [rounds, setRounds] = useState<Round[]>([]);
   const [roundIndex, setRoundIndex] = useState(0);
@@ -147,7 +21,7 @@ export function HangulPlay() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const stage = STAGES[step];
+  const stage = stages[step];
 
   const play = useCallback((src: string) => {
     if (!audioRef.current) audioRef.current = new Audio();
@@ -167,7 +41,7 @@ export function HangulPlay() {
 
   const goTo = useCallback(
     (next: number) => {
-      const target = STAGES[next];
+      const target = stages[next];
       if (!target) return;
       setHeard([]);
       setPicked(null);
@@ -181,7 +55,7 @@ export function HangulPlay() {
       setStep(next);
       if (typeof window !== "undefined") window.scrollTo({ top: 0 });
     },
-    [play]
+    [play, stages]
   );
 
   const round = stage.kind === "game" ? rounds[roundIndex] : undefined;
@@ -212,12 +86,12 @@ export function HangulPlay() {
   };
 
   const hear = (id: string) => {
-    play(A(id));
+    play(`${lesson.audioDir}/${id}.mp3`);
     setHeard((h) => (h.includes(id) ? h : [...h, id]));
   };
 
   const stars = mistakes <= 2 ? 3 : mistakes <= 6 ? 2 : 1;
-  const percent = Math.round((step / (STAGES.length - 1)) * 100);
+  const percent = Math.round((step / (stages.length - 1)) * 100);
 
   return (
     <main className={s.page}>
@@ -230,25 +104,43 @@ export function HangulPlay() {
             <div className={s.barFill} style={{ width: `${percent}%` }} />
           </div>
           <span className={s.count}>
-            {step + 1}/{STAGES.length}
+            {step + 1}/{stages.length}
           </span>
         </header>
 
         {stage.kind === "intro" && (
           <section className={s.center}>
             <Image src="/temee/v3/wave.webp" alt="Тэмээ багш даллаж байна" width={180} height={180} priority />
-            <h1 className={s.h1}>Солонгос үсэг амархан</h1>
-            <p className={s.lead}>
-              Солонгос үсгийг хангыл гэдэг. Зурааснуудаас бүтдэг болохоор хурдан сурдаг. Өнөөдөр найман эгшгийг
-              тоглож сурна.
-            </p>
+            <h1 className={s.h1}>{stage.title}</h1>
+            <p className={s.lead}>{stage.lead}</p>
             <div className={s.preview} lang="ko">
-              {ALL.map((v) => (
-                <span key={v.id}>{v.jamo}</span>
+              {stage.preview.map((g) => (
+                <span key={g}>{g}</span>
               ))}
             </div>
             <button type="button" className={s.primary} onClick={() => goTo(1)}>
               Эхлэх
+            </button>
+          </section>
+        )}
+
+        {stage.kind === "story" && (
+          <section>
+            <h1 className={s.h1}>{stage.title}</h1>
+            {stage.lead && <p className={s.lead}>{stage.lead}</p>}
+            <div className={s.panels}>
+              {stage.panels.map((panel) => (
+                <div key={panel.title} className={s.panel}>
+                  <div className={s.panelGlyph} lang="ko">
+                    {panel.glyph}
+                  </div>
+                  <h2 className={s.panelTitle}>{panel.title}</h2>
+                  <p className={s.panelText}>{panel.text}</p>
+                </div>
+              ))}
+            </div>
+            <button type="button" className={s.primary} onClick={() => goTo(step + 1)}>
+              Ойлголоо
             </button>
           </section>
         )}
@@ -258,33 +150,34 @@ export function HangulPlay() {
             <h1 className={s.h1}>{stage.title}</h1>
             <p className={s.lead}>{stage.lead}</p>
             <div className={s.cards}>
-              {stage.items.map((v) => (
+              {stage.items.map((item) => (
                 <button
-                  key={v.id}
+                  key={item.id}
                   type="button"
-                  className={`${s.card} ${heard.includes(v.id) ? s.cardHeard : ""}`}
-                  onClick={() => hear(v.id)}
+                  className={`${s.card} ${heard.includes(item.id) ? s.cardHeard : ""}`}
+                  onClick={() => hear(item.id)}
                 >
-                  <span className={s.cardDir}>{v.dir}</span>
-                  <span className={s.cardJamo} lang="ko">
-                    {v.jamo}
+                  {item.top && <span className={s.cardTop}>{item.top}</span>}
+                  {item.pic && <span className={s.wordPic}>{item.pic}</span>}
+                  <span className={item.big.length > 1 ? s.wordKo : s.cardJamo} lang="ko">
+                    {item.big}
                   </span>
-                  <span className={s.cardHint}>«{v.hint}» шиг</span>
-                  <span className={s.cardTrick}>{v.trick}</span>
-                  <span className={s.cardPlay}>🔊 Сонсох</span>
+                  <span className={s.cardHint}>{item.hint}</span>
+                  {item.trick && <span className={s.cardTrick}>{item.trick}</span>}
+                  <span className={s.cardPlay}>
+                    🔊 {item.say ? <span lang="ko">{item.say}</span> : "Сонсох"}
+                  </span>
                 </button>
               ))}
             </div>
-            {stage.items.some((v) => v.id === "e") && (
-              <p className={s.note}>ㅔ ㅐ хоёр одоо бараг адилхан дуудагддаг. Бичихдээ л ялгана.</p>
-            )}
+            {stage.note && <p className={s.note}>{stage.note}</p>}
             <button
               type="button"
               className={s.primary}
               disabled={heard.length < stage.items.length}
               onClick={() => goTo(step + 1)}
             >
-              {heard.length < stage.items.length ? "Дөрвүүлэнг нь сонс" : "Тоглоё"}
+              {heard.length < stage.items.length ? "Бүгдийг нь дарж сонс" : "Тоглоё"}
             </button>
           </section>
         )}
@@ -316,7 +209,7 @@ export function HangulPlay() {
                     disabled={isWrong}
                     onClick={() => choose(o.key)}
                   >
-                    <span className={s.optionBig} lang="ko">
+                    <span className={o.text ? s.optionText : s.optionBig} lang={o.text ? undefined : "ko"}>
                       {o.big}
                     </span>
                     {o.small && <span className={s.optionSmall}>{o.small}</span>}
@@ -330,92 +223,37 @@ export function HangulPlay() {
           </section>
         )}
 
-        {stage.kind === "ball" && (
+        {stage.kind === "rules" && (
           <section>
-            <h1 className={s.h1}>Чимээгүй бөмбөг ㅇ</h1>
-            <p className={s.lead}>
-              Эгшиг ганцаараа бичигддэггүй. Урд нь заавал ㅇ бөмбөг наана. Бөмбөг өөрөө дуугардаггүй.
-            </p>
-            <div className={s.rule}>
-              <div className={s.ruleRow} lang="ko">
-                <span className={s.ball}>ㅇ</span>+<span>ㅏ</span>=<b>아</b>
-              </div>
-              <p>Босоо эгшигт бөмбөг зүүн талд нь.</p>
-              <div className={s.sylRow} lang="ko">
-                {["a", "eo", "i", "e", "ae"].map((id) => {
-                  const v = ALL.find((x) => x.id === id)!;
-                  return (
-                    <button key={id} type="button" className={s.syl} onClick={() => hear(id)}>
-                      {v.syl}
+            <h1 className={s.h1}>{stage.title}</h1>
+            <p className={s.lead}>{stage.lead}</p>
+            {stage.rules.map((rule) => (
+              <div key={rule.result} className={s.rule}>
+                <div className={s.ruleRow} lang="ko">
+                  <span className={s.ball}>{rule.row[0]}</span>+<span>{rule.row[1]}</span>=<b>{rule.result}</b>
+                </div>
+                <p>{rule.text}</p>
+                <div className={s.sylRow} lang="ko">
+                  {rule.items.map((item) => (
+                    <button key={item.id} type="button" className={s.syl} onClick={() => hear(item.id)}>
+                      {item.say ?? item.big}
                     </button>
-                  );
-                })}
+                  ))}
+                </div>
               </div>
-            </div>
-            <div className={s.rule}>
-              <div className={s.ruleRow} lang="ko">
-                <span className={s.ball}>ㅇ</span>+<span>ㅗ</span>=<b>오</b>
-              </div>
-              <p>Хэвтээ эгшигт бөмбөг дээр нь.</p>
-              <div className={s.sylRow} lang="ko">
-                {["o", "u", "eu"].map((id) => {
-                  const v = ALL.find((x) => x.id === id)!;
-                  return (
-                    <button key={id} type="button" className={s.syl} onClick={() => hear(id)}>
-                      {v.syl}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+            ))}
             <button type="button" className={s.primary} onClick={() => goTo(step + 1)}>
               Тоглоё
             </button>
           </section>
         )}
 
-        {stage.kind === "words" && (
-          <section>
-            <h1 className={s.h1}>Чи одоо үг уншиж чадна</h1>
-            <p className={s.lead}>Сурсан үсгээрээ дөрвөн жинхэнэ үг уншина. Дарж сонс.</p>
-            <div className={s.cards}>
-              {WORDS.map((w) => (
-                <button
-                  key={w.id}
-                  type="button"
-                  className={`${s.card} ${heard.includes(w.id) ? s.cardHeard : ""}`}
-                  onClick={() => hear(w.id)}
-                >
-                  <span className={s.wordPic}>{w.pic}</span>
-                  <span className={s.wordKo} lang="ko">
-                    {w.ko}
-                  </span>
-                  <span className={s.cardHint}>{w.mn}</span>
-                  <span className={s.cardPlay}>🔊 Сонсох</span>
-                </button>
-              ))}
-            </div>
-            <button
-              type="button"
-              className={s.primary}
-              disabled={heard.length < WORDS.length}
-              onClick={() => goTo(step + 1)}
-            >
-              {heard.length < WORDS.length ? "Дөрвүүлэнг нь сонс" : "Тоглоё"}
-            </button>
-          </section>
-        )}
-
         {stage.kind === "twins" && (
           <section>
-            <h1 className={s.h1}>Андуурдаг хосууд</h1>
-            <p className={s.lead}>Эдгээр хос ойролцоо сонсогддог. Уруулаа ажиглаж сонс. Дарахад хоёуланг нь дараалж хэлнэ.</p>
+            <h1 className={s.h1}>{stage.title}</h1>
+            <p className={s.lead}>{stage.lead}</p>
             <div className={s.twins}>
-              {[
-                { id: "p-o-eo", pair: "오 · 어", tip: "오 — уруулаа дугуйл. 어 — амаа ангай." },
-                { id: "p-o-u", pair: "오 · 우", tip: "우 — уруулаа урагш цорвойлго." },
-                { id: "p-eu-u", pair: "으 · 우", tip: "으 — уруулаа хажуу тийш тэнийлгэ." },
-              ].map((t) => (
+              {stage.pairs.map((t) => (
                 <button key={t.id} type="button" className={s.twin} onClick={() => hear(t.id)}>
                   <span className={s.twinPair} lang="ko">
                     {t.pair}
@@ -441,18 +279,21 @@ export function HangulPlay() {
                 </span>
               ))}
             </div>
-            <h1 className={s.h1}>Найман эгшгийг сурлаа</h1>
-            <p className={s.lead}>
-              Чи одоо 이, 오, 오이, 아이 гэсэн үгсийг уншиж чадна. Дараагийн хичээлд гийгүүлэгч сурна.
-            </p>
+            <h1 className={s.h1}>{stage.title}</h1>
+            <p className={s.lead}>{stage.lead}</p>
             <div className={s.preview} lang="ko">
-              {ALL.map((v) => (
-                <span key={v.id}>{v.syl}</span>
+              {stage.preview.map((g) => (
+                <span key={g}>{g}</span>
               ))}
             </div>
+            {stage.next && (
+              <Link href={stage.next.href} className={s.primary}>
+                {stage.next.label}
+              </Link>
+            )}
             <button
               type="button"
-              className={s.primary}
+              className={stage.next ? s.secondary : s.primary}
               onClick={() => {
                 setMistakes(0);
                 goTo(0);

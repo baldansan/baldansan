@@ -103,6 +103,9 @@
   font-weight: 800;
   box-shadow: 0 4px 0 var(--app-primary-dark);
   cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  box-sizing: border-box;
 }
 .primary:active {
   transform: translateY(2px);
@@ -141,7 +144,7 @@
   border-color: var(--app-primary);
   box-shadow: 0 4px 0 var(--app-primary);
 }
-.cardDir {
+.cardTop {
   font-size: 15px;
   font-weight: 800;
   color: var(--app-primary);
@@ -370,4 +373,53 @@
 }
 .starOff {
   color: var(--app-border);
+}
+
+.secondary {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  padding: 14px;
+  border: 2px solid var(--app-border);
+  border-radius: 18px;
+  background: transparent;
+  color: var(--app-primary);
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.panels {
+  display: grid;
+  gap: 12px;
+}
+.panel {
+  padding: 18px 16px;
+  border-radius: 20px;
+  background: var(--app-card);
+  border: 2px solid var(--app-border);
+  text-align: center;
+}
+.panelGlyph {
+  font-size: 40px;
+  line-height: 1.2;
+  font-weight: 700;
+  color: var(--app-primary);
+  white-space: nowrap;
+}
+.panelTitle {
+  font-size: 18px;
+  font-weight: 800;
+  margin: 8px 0 4px;
+}
+.panelText {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--app-muted);
+  margin: 0;
+}
+.optionText {
+  font-size: 18px;
+  line-height: 1.3;
+  font-weight: 800;
+  text-align: center;
 }
