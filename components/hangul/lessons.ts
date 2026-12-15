@@ -751,6 +751,230 @@ const LESSON_4: Lesson = {
       title: "Чанга гийгүүлэгчийг сурлаа",
       lead: "Одоо чи солонгос хэлний бүх арван есөн гийгүүлэгчийг мэднэ. Дараагийн хичээлд нийлмэл эгшиг сурна.",
       preview: T_ALL.map((c) => c.big),
+      next: { href: "/hangul/5", label: "Дараагийн хичээл" },
+    },
+  ],
+};
+
+/* ───────────── 5-р хичээл: «й»-тэй зургаан эгшиг ───────────── */
+
+const D5 = "/hangul/l5";
+
+const Y_1: Item[] = [
+  { id: "ya", big: "ㅑ", say: "야", top: "ㅏ + зураас", hint: "«я» шиг", trick: "ㅏ дээр нэг зураас нэмсэн: й + а" },
+  { id: "yeo", big: "ㅕ", say: "여", top: "ㅓ + зураас", hint: "«ё» шиг", trick: "ㅓ дээр нэг зураас нэмсэн: й + о" },
+  { id: "yo", big: "ㅛ", say: "요", top: "ㅗ + зураас", hint: "«ю» шиг", trick: "ㅗ дээр нэг зураас нэмсэн: й + у" },
+  { id: "yu", big: "ㅠ", say: "유", top: "ㅜ + зураас", hint: "«ю» шиг", trick: "ㅜ дээр нэг зураас нэмсэн: й + ү" },
+];
+const Y_2: Item[] = [
+  { id: "ye", big: "ㅖ", say: "예", top: "ㅔ + зураас", hint: "«е» шиг", trick: "ㅔ дээр нэг зураас нэмсэн: й + э" },
+  { id: "yae", big: "ㅒ", say: "얘", top: "ㅐ + зураас", hint: "«е» шиг", trick: "ㅐ дээр нэг зураас нэмсэн: й + э" },
+];
+const Y_ALL = [...Y_1, ...Y_2];
+/** Нэг зураастай эх эгшгүүд (1-р хичээл) — ялгах тоглоомд хамт орно. */
+const Y_BASE: Item[] = [
+  { id: "a", big: "ㅏ", say: "아", hint: "«а»" },
+  { id: "eo", big: "ㅓ", say: "어", hint: "«о»" },
+  { id: "o", big: "ㅗ", say: "오", hint: "«у»" },
+  { id: "u", big: "ㅜ", say: "우", hint: "«ү»" },
+];
+
+const W5_1: Item[] = [
+  { id: "w-yagu", big: "야구", hint: "бейсбол", pic: "⚾" },
+  { id: "w-yaja", big: "야자", hint: "далдуу мод", pic: "🌴" },
+  { id: "w-yeou", big: "여우", hint: "үнэг", pic: "🦊" },
+  { id: "w-hyeo", big: "혀", hint: "хэл", pic: "👅" },
+];
+const W5_2: Item[] = [
+  { id: "w-yori", big: "요리", hint: "хоол хийх", pic: "🍳" },
+  { id: "w-pyo", big: "표", hint: "тасалбар", pic: "🎫" },
+  { id: "w-yuri", big: "유리", hint: "шил" },
+  { id: "w-hyuji", big: "휴지", hint: "цаасан алчуур", pic: "🧻" },
+];
+const W5_3: Item[] = [
+  { id: "w-syepeu", big: "셰프", hint: "тогооч", pic: "👨‍🍳" },
+  { id: "w-pye", big: "폐", hint: "уушги", pic: "🫁" },
+  { id: "w-yaegi", big: "얘기", hint: "яриа", pic: "💬" },
+  { id: "w-jyae", big: "쟤", hint: "тэр хүүхэд" },
+];
+const W5_ALL = [...W5_1, ...W5_2, ...W5_3];
+
+const wordGameIn = (dir: string, pool: Item[], count: number) => () => [
+  ...hearRounds({ dir, ask: "Сонсоод үгээ ол", pool, count, choices: Math.min(pool.length, 4), option: word }),
+  ...showRounds({
+    dir,
+    ask: "Уншаад утгаа ол",
+    pool,
+    count,
+    choices: Math.min(pool.length, 4),
+    option: meaning,
+    show: (w) => w.big,
+  }),
+];
+
+const LESSON_5: Lesson = {
+  id: "5",
+  audioDir: D5,
+  stages: [
+    {
+      kind: "intro",
+      title: "«й»-тэй зургаан эгшиг",
+      lead: "Мэддэг эгшиг дээрээ нэг богино зураас нэмэхэд урд нь «й» авиа орно. Өнөөдөр зургаан эгшиг, арван хоёр үг.",
+      preview: Y_ALL.map((v) => v.big),
+    },
+    {
+      kind: "story",
+      title: "Хоёр нар бол «й»",
+      panels: [
+        {
+          glyph: "ㅏ → ㅑ",
+          title: "Зураас нэмбэл «й» нэмэгдэнэ",
+          text: "Анх эгшгийн богино зураас нь цэг (нар) байсан. Нэг цэгтэй нь энгийн эгшиг, хоёр цэгтэй нь урдаа «й»-тэй эгшиг. 아 бол «а», 야 бол «я».",
+        },
+        {
+          glyph: "ㅏㅑ ㅓㅕ ㅗㅛ ㅜㅠ",
+          title: "Дөрвөн хос",
+          text: "Хос бүрд амны хэлбэр адилхан. Зөвхөн эхэнд нь богинохон «й» хэлээд шилжинэ.",
+        },
+      ],
+    },
+    {
+      kind: "cards",
+      title: "ㅑ ㅕ ㅛ ㅠ",
+      lead: "Нэг зураастай эхийг нь санаад, урд нь «й» нэмж хэл. Дарж сонс.",
+      items: Y_1,
+    },
+    {
+      kind: "game",
+      title: "Нэг зураас уу, хоёр уу",
+      make: () =>
+        hearRounds({ dir: D5, ask: "Сонсоод үсгээ ол", pool: [...Y_BASE, ...Y_1], count: 8, choices: 4, option: jamo }),
+    },
+    { kind: "cards", title: "Дөрвөн үг", lead: "Эхлээд өөрөө уншаад, дараа нь дарж шалга.", items: W5_1 },
+    { kind: "game", title: "Үгээ тань", make: wordGameIn(D5, W5_1, 4) },
+    { kind: "cards", title: "Дахиад дөрвөн үг", lead: "Эхлээд өөрөө уншаад, дараа нь дарж шалга.", items: W5_2 },
+    { kind: "game", title: "Үгээ тань", make: wordGameIn(D5, [...W5_1, ...W5_2], 5) },
+    {
+      kind: "cards",
+      title: "ㅖ ㅒ",
+      lead: "ㅔ ㅐ дээр зураас нэмсэн. Дарж сонс.",
+      items: Y_2,
+      note: "ㅖ ㅒ хоёр бараг адилхан дуудагддаг. Гийгүүлэгчийн ард орвол «й» нь сулардаг: 폐 нь «пэ» шиг сонсогдоно.",
+    },
+    { kind: "cards", title: "Сүүлийн дөрвөн үг", lead: "Эхлээд өөрөө уншаад, дараа нь дарж шалга.", items: W5_3 },
+    { kind: "game", title: "Бүх үг", make: wordGameIn(D5, W5_ALL, 6) },
+    {
+      kind: "done",
+      title: "«й»-тэй эгшгийг сурлаа",
+      lead: "Чи одоо 야구, 여우, 요리, 유리 гэх мэт үгийг уншиж чадна. Дараагийн хичээлд хоёр эгшиг нийлсэн долоон эгшиг сурна.",
+      preview: Y_ALL.map((v) => v.say ?? v.big),
+      next: { href: "/hangul/6", label: "Дараагийн хичээл" },
+    },
+  ],
+};
+
+/* ───────────── 6-р хичээл: хоёр эгшиг нийлсэн долоон эгшиг ───────────── */
+
+const D6 = "/hangul/l6";
+
+const O_1: Item[] = [
+  { id: "wa", big: "ㅘ", say: "과", top: "ㅗ + ㅏ", hint: "«уа» шиг", trick: "ㅗ хэлээд тэр дороо ㅏ руу шилжинэ" },
+  { id: "wo", big: "ㅝ", say: "워", top: "ㅜ + ㅓ", hint: "«үо» шиг", trick: "ㅜ хэлээд тэр дороо ㅓ руу шилжинэ" },
+  { id: "wae", big: "ㅙ", say: "왜", top: "ㅗ + ㅐ", hint: "«уэ» шиг", trick: "ㅗ хэлээд тэр дороо ㅐ руу шилжинэ" },
+  { id: "we", big: "ㅞ", say: "웨", top: "ㅜ + ㅔ", hint: "«үэ» шиг", trick: "ㅜ хэлээд тэр дороо ㅔ руу шилжинэ" },
+];
+const O_2: Item[] = [
+  { id: "oe", big: "ㅚ", say: "외", top: "ㅗ + ㅣ", hint: "«уэ» шиг", trick: "Бичихдээ ㅗ + ㅣ, хэлэхдээ 웨-тэй адил" },
+  { id: "wi", big: "ㅟ", say: "위", top: "ㅜ + ㅣ", hint: "«үй» шиг", trick: "ㅜ хэлээд тэр дороо ㅣ руу шилжинэ" },
+  { id: "ui", big: "ㅢ", say: "의", top: "ㅡ + ㅣ", hint: "«өй» шиг", trick: "ㅡ хэлээд тэр дороо ㅣ руу шилжинэ" },
+];
+const O_ALL = [...O_1, ...O_2];
+const SAME_WE = [["wae", "we", "oe"]];
+
+const W6_1: Item[] = [
+  { id: "w-gwaja", big: "과자", hint: "жигнэмэг", pic: "🍪" },
+  { id: "w-hwaga", big: "화가", hint: "зураач", pic: "🎨" },
+  { id: "w-mwo", big: "뭐", hint: "юу" },
+  { id: "w-syawo", big: "샤워", hint: "шүршүүр", pic: "🚿" },
+];
+const W6_2: Item[] = [
+  { id: "w-dwaeji", big: "돼지", hint: "гахай", pic: "🐷" },
+  { id: "w-wae", big: "왜", hint: "яагаад" },
+  { id: "w-weiteo", big: "웨이터", hint: "зөөгч" },
+  { id: "w-seuweteo", big: "스웨터", hint: "ноосон цамц", pic: "🧶" },
+];
+const W6_3: Item[] = [
+  { id: "w-noe", big: "뇌", hint: "тархи", pic: "🧠" },
+  { id: "w-hoesa", big: "회사", hint: "компани", pic: "🏢" },
+  { id: "w-gwi", big: "귀", hint: "чих", pic: "👂" },
+  { id: "w-jwi", big: "쥐", hint: "хулгана", pic: "🐭" },
+  { id: "w-uisa", big: "의사", hint: "эмч", pic: "🧑‍⚕️" },
+  { id: "w-uija", big: "의자", hint: "сандал", pic: "🪑" },
+];
+const W6_ALL = [...W6_1, ...W6_2, ...W6_3];
+
+const LESSON_6: Lesson = {
+  id: "6",
+  audioDir: D6,
+  stages: [
+    {
+      kind: "intro",
+      title: "Нийлсэн долоон эгшиг",
+      lead: "Хоёр эгшгийг зэрэгцүүлж бичээд нэг амьсгаагаар хурдан хэлнэ. Өнөөдөр долоон эгшиг, арван дөрвөн үг. Үүгээр эгшиг дуусна.",
+      preview: O_ALL.map((v) => v.big),
+    },
+    {
+      kind: "story",
+      title: "Хоёр эгшиг нийлнэ",
+      panels: [
+        {
+          glyph: "ㅗ + ㅏ → ㅘ",
+          title: "Хоёрыг хурдан хэлбэл нэг болно",
+          text: "Шинэ хэлбэр байхгүй. Хэвтээ эгшгийг зүүн талд, босоо эгшгийг баруун талд нь бичнэ. Эхнийхийг богинохон хэлээд хоёр дахь руу шилжинэ.",
+        },
+        {
+          glyph: "ㅗ+ㅏ   ㅜ+ㅓ",
+          title: "Эр эгшиг эртэйгээ, эм эгшиг эмтэйгээ",
+          text: "Монгол хэлний эр, эм эгшиг шиг солонгос эгшиг ч хоёр бүлэгтэй. ㅗ нь ㅏ-тай, ㅜ нь ㅓ-тэй л нийлнэ. Тиймээс ㅗ+ㅓ гэсэн үсэг байхгүй.",
+        },
+      ],
+    },
+    {
+      kind: "cards",
+      title: "ㅘ ㅝ ㅙ ㅞ",
+      lead: "Эхний эгшгээр уруулаа дугуйлаад шууд хоёр дахь руу шилж. Дарж сонс.",
+      items: O_1,
+      note: "ㅘ-г номын бичлэгт ㄱ-тэй нь (과) уншсан. ㅙ ㅞ хоёр бараг адилхан дуудагддаг.",
+    },
+    {
+      kind: "game",
+      title: "Сонсоод ол",
+      make: () =>
+        hearRounds({ dir: D6, ask: "Сонсоод үсгээ ол", pool: O_1, count: 6, choices: 3, option: jamo, apart: SAME_WE }),
+    },
+    { kind: "cards", title: "Дөрвөн үг", lead: "Эхлээд өөрөө уншаад, дараа нь дарж шалга.", items: W6_1 },
+    { kind: "cards", title: "Дахиад дөрвөн үг", lead: "Эхлээд өөрөө уншаад, дараа нь дарж шалга.", items: W6_2 },
+    { kind: "game", title: "Үгээ тань", make: wordGameIn(D6, [...W6_1, ...W6_2], 5) },
+    {
+      kind: "cards",
+      title: "ㅚ ㅟ ㅢ",
+      lead: "Гурвуулаа ㅣ-ээр төгсөнө. Дарж сонс.",
+      items: O_2,
+      note: "ㅚ нь ㅙ ㅞ-тэй бараг адил дуудагдана. ㅢ нь гийгүүлэгчийн ард орвол зүгээр ㅣ болно: 희 нь «хи».",
+    },
+    {
+      kind: "game",
+      title: "Долуулаа",
+      make: () =>
+        hearRounds({ dir: D6, ask: "Сонсоод үсгээ ол", pool: O_ALL, count: 8, choices: 4, option: jamo, apart: SAME_WE }),
+    },
+    { kind: "cards", title: "Сүүлийн зургаан үг", lead: "Эхлээд өөрөө уншаад, дараа нь дарж шалга.", items: W6_3 },
+    { kind: "game", title: "Бүх үг", make: wordGameIn(D6, W6_ALL, 6) },
+    {
+      kind: "done",
+      title: "Бүх эгшгийг сурлаа",
+      lead: "Солонгос хэлний хорин нэгэн эгшиг, арван есөн гийгүүлэгчийг чи бүгдийг үзлээ. Дараагийн хичээлд үеийн доор суудаг дэвсгэр үсэг сурна.",
+      preview: O_ALL.map((v) => v.say ?? v.big),
     },
   ],
 };
@@ -760,5 +984,7 @@ export const HANGUL_LESSONS: Record<string, Lesson> = {
   "2": LESSON_2,
   "3": LESSON_3,
   "4": LESSON_4,
+  "5": LESSON_5,
+  "6": LESSON_6,
 };
 export const HANGUL_LESSON_IDS = Object.keys(HANGUL_LESSONS);
