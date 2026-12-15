@@ -5,9 +5,11 @@ import s from "./hangul-play.module.css";
  * Хажуугаас харсан амны хөндий (зүүн тал нь уруул, баруун тал нь хоолой) эсвэл урдаас харсан ам, шүд.
  * Өнгөтэй бүдүүн зураас нь тухайн үсгийн хэлбэр.
  */
-export type MouthArtKind = "g" | "n" | "d" | "r" | "m" | "b" | "s" | "j" | "ng";
+export type MouthArtKind =
+  | "g" | "n" | "d" | "r" | "m" | "b" | "s" | "j" | "ng"
+  | "k" | "t" | "p" | "ch" | "h";
 
-const SIDE = new Set<MouthArtKind>(["g", "n", "d", "r"]);
+const SIDE = new Set<MouthArtKind>(["g", "n", "d", "r", "k", "t"]);
 
 const LABEL: Record<MouthArtKind, string> = {
   g: "Хэлний уг хоолойг таглаж байна",
@@ -19,6 +21,11 @@ const LABEL: Record<MouthArtKind, string> = {
   s: "Шүд",
   j: "Шүдний ард хэл хүрч байна",
   ng: "Хоолойн нүх",
+  k: "ㄱ дээр зураас нэмсэн, хий гаргана",
+  t: "ㄷ дээр зураас нэмсэн, хий гаргана",
+  p: "ㅂ-ээс гарсан, хий гаргана",
+  ch: "ㅈ дээр зураас нэмсэн, хий гаргана",
+  h: "Хоолойноос хий гарна",
 };
 
 export function MouthArt({ kind }: { kind: MouthArtKind }) {
@@ -45,6 +52,40 @@ export function MouthArt({ kind }: { kind: MouthArtKind }) {
       )}
       {kind === "r" && <path className={s.artTongue} d="M26 26 L70 26 L70 44 L26 44 L26 66 L84 66" />}
       {kind === "g" && <path className={s.artTongue} d="M34 24 L96 24 L96 74" />}
+      {kind === "k" && (
+        <>
+          <path className={s.artTongue} d="M34 24 L96 24 L96 74" />
+          <path className={s.artAdd} d="M40 48 L92 48" />
+        </>
+      )}
+      {kind === "t" && (
+        <>
+          <path className={s.artTongue} d="M78 26 L26 26 L26 66 L84 66" />
+          <path className={s.artAdd} d="M30 46 L78 46" />
+        </>
+      )}
+      {kind === "p" && (
+        <>
+          <path className={s.artLine} d="M10 42 Q60 -2 110 42 Q60 86 10 42 Z" />
+          <path className={s.artTongue} d="M46 24 L46 60 M74 24 L74 60 M36 60 L84 60" />
+          <path className={s.artAdd} d="M36 24 L84 24" />
+        </>
+      )}
+      {kind === "ch" && (
+        <>
+          <path className={s.artLine} d="M30 78 L30 40 Q60 12 90 40 L90 78" />
+          <path className={s.artTongue} d="M60 30 L40 74 M60 30 L80 74 M36 30 L84 30" />
+          <path className={s.artAdd} d="M48 12 L72 12" />
+        </>
+      )}
+      {kind === "h" && (
+        <>
+          <path className={s.artLine} d="M34 4 Q40 42 30 80 M86 4 Q80 42 90 80" />
+          <circle className={s.artTongue} cx="60" cy="56" r="15" />
+          <path className={s.artTongue} d="M40 28 L80 28" />
+          <path className={s.artAdd} d="M50 10 L70 10" />
+        </>
+      )}
 
       {(kind === "m" || kind === "b") && (
         <>

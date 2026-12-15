@@ -388,7 +388,7 @@ export function HangulPlay({ lessonId }: { lessonId: string }) {
               ))}
             </div>
             <button type="button" className={s.primary} onClick={() => goTo(step + 1)}>
-              Дуусгах
+              Цааш
             </button>
           </section>
         )}

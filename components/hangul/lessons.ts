@@ -426,9 +426,169 @@ const LESSON_2: Lesson = {
       title: "Найман гийгүүлэгчийг сурлаа",
       lead: "Чи одоо арван зургаан солонгос үг уншиж, 가나다라마바사 гэж дараалуулж хэлж чадна. Дараагийн хичээлд хийн түрэлттэй гийгүүлэгч сурна.",
       preview: C_ALL.map((c) => c.big),
+      next: { href: "/hangul/3", label: "Дараагийн хичээл" },
     },
   ],
 };
 
-export const HANGUL_LESSONS: Record<string, Lesson> = { "1": LESSON_1, "2": LESSON_2 };
+/* ───────────── 3-р хичээл: хийтэй таван гийгүүлэгч ───────────── */
+
+const D3 = "/hangul/l3";
+
+const A_1: Item[] = [
+  { id: "ka", art: "k", big: "ㅋ", say: "카", top: "ㄱ + зураас", hint: "«к»", trick: "ㄱ дээр зураас нэмсэн. Хий гаргаж хэл" },
+  { id: "ta", art: "t", big: "ㅌ", say: "타", top: "ㄷ + зураас", hint: "«т»", trick: "ㄷ дээр зураас нэмсэн. Хий гаргаж хэл" },
+  { id: "pa", art: "p", big: "ㅍ", say: "파", top: "ㅂ-ээс", hint: "«п»", trick: "ㅂ-ээс гарсан. Уруулаа хүчтэй нээж хий гарга" },
+];
+const A_2: Item[] = [
+  { id: "cha", art: "ch", big: "ㅊ", say: "차", top: "ㅈ + зураас", hint: "«ч»", trick: "ㅈ дээр зураас нэмсэн. Хий гаргаж хэл" },
+  { id: "ha", art: "h", big: "ㅎ", say: "하", top: "хоолой", hint: "«х»", trick: "ㅇ хоолойн дээр зураас нэмсэн. Хоолойноос хий гарна" },
+];
+const A_ALL = [...A_1, ...A_2];
+/** Цагаан толгойн дараалал: ㅊ ㅋ ㅌ ㅍ ㅎ. */
+const A_CHANT: Item[] = ["cha", "ka", "ta", "pa", "ha"].map((id) => A_ALL.find((c) => c.id === id)!);
+
+/** Хийгүй хосууд (2-р хичээлд сурсан) — ялгах тоглоомд хамт орно. */
+const PLAIN: Item[] = [
+  { id: "ga", big: "ㄱ", say: "가", hint: "«г»" },
+  { id: "da", big: "ㄷ", say: "다", hint: "«д»" },
+  { id: "ba", big: "ㅂ", say: "바", hint: "«б»" },
+  { id: "ja", big: "ㅈ", say: "자", hint: "«ж»" },
+];
+
+const W3_1: Item[] = [
+  { id: "w-seuki", big: "스키", hint: "цана", pic: "🎿" },
+  { id: "w-ko", big: "코", hint: "хамар", pic: "👃" },
+  { id: "w-gita", big: "기타", hint: "гитар", pic: "🎸" },
+  { id: "w-tomato", big: "토마토", hint: "улаан лооль", pic: "🍅" },
+  { id: "w-piano", big: "피아노", hint: "төгөлдөр хуур", pic: "🎹" },
+  { id: "w-podo", big: "포도", hint: "усан үзэм", pic: "🍇" },
+];
+const W3_2: Item[] = [
+  { id: "w-chima", big: "치마", hint: "банзал" },
+  { id: "w-gochu", big: "고추", hint: "чинжүү", pic: "🌶️" },
+  { id: "w-heori", big: "허리", hint: "бэлхүүс" },
+  { id: "w-hoju", big: "호주", hint: "Австрали", pic: "🦘" },
+];
+const W3_ALL = [...W3_1, ...W3_2];
+
+const letterGame3 = (pool: Item[], count: number) => () =>
+  hearRounds({ dir: D3, ask: "Сонсоод эхний үсгийг ол", pool, count, choices: 4, option: jamo });
+
+const wordGame3 = (pool: Item[]) => () => [
+  ...hearRounds({ dir: D3, ask: "Сонсоод үгээ ол", pool, count: Math.min(pool.length, 4), option: word }),
+  ...showRounds({
+    dir: D3,
+    ask: "Уншаад утгаа ол",
+    pool,
+    count: Math.min(pool.length, 4),
+    option: meaning,
+    show: (w) => w.big,
+  }),
+];
+
+const LESSON_3: Lesson = {
+  id: "3",
+  audioDir: D3,
+  stages: [
+    {
+      kind: "intro",
+      title: "Хийтэй таван гийгүүлэгч",
+      lead: "Өмнөх хичээлийн үсгүүд дээр ганц зураас нэмэхэд шинэ үсэг гарна. Дуудахдаа амнаасаа хий гаргана. Өнөөдөр таван үсэг, арван үг.",
+      preview: A_ALL.map((c) => c.big),
+    },
+    {
+      kind: "story",
+      title: "Зураас нэмбэл хий нэмэгдэнэ",
+      panels: [
+        {
+          glyph: "ㄱ → ㅋ",
+          title: "Нэг зураас, илүү хий",
+          text: "Хангылыг зохиохдоо хүчтэй, хийтэй авиаг үндсэн үсэг дээр нь зураас нэмж тэмдэглэсэн. Ягаан зураас бол нэмсэн зураас.",
+          arts: [
+            { kind: "k", label: "ㄱ → ㅋ" },
+            { kind: "t", label: "ㄷ → ㅌ" },
+            { kind: "p", label: "ㅂ → ㅍ" },
+            { kind: "ch", label: "ㅈ → ㅊ" },
+            { kind: "h", label: "ㅇ → ㅎ" },
+          ],
+        },
+        {
+          glyph: "가 · 카",
+          title: "Цаасаар шалга",
+          text: "Амныхаа өмнө нимгэн цаас барь. 가 гэхэд цаас бараг хөдлөхгүй. 카 гэхэд цаас дэрвэнэ. Дэрвэж байвал зөв хэлж байна.",
+        },
+      ],
+    },
+    {
+      kind: "cards",
+      title: "ㅋ ㅌ ㅍ",
+      lead: "Гурвуулаа өмнө сурсан ㄱ ㄷ ㅂ-тэй нэг газраас дуугарна, зөвхөн хий нэмнэ. Ижил ㅏ эгшигтэй сонс.",
+      items: A_1,
+    },
+    {
+      kind: "twins",
+      title: "Хийгүй ба хийтэй",
+      lead: "Хос бүрийг дарж сонс. Хоёр авиа дараалж хэлэгдэнэ. Аль нь хийтэй вэ?",
+      pairs: [
+        { id: "p-gi-ki", pair: "기 · 키", tip: "Эхнийх нь зөөлөн, хоёр дахь нь хийтэй." },
+        { id: "p-dae-tae", pair: "대 · 태", tip: "Эхнийх нь зөөлөн, хоёр дахь нь хийтэй." },
+        { id: "p-peu-beu", pair: "프 · 브", tip: "Энд эхнийх нь хийтэй, хоёр дахь нь зөөлөн." },
+      ],
+    },
+    { kind: "game", title: "Хийтэй юу, хийгүй юу", make: letterGame3([...PLAIN.slice(0, 3), ...A_1], 8) },
+    {
+      kind: "cards",
+      title: "Зургаан үг",
+      lead: "Ихэнх нь танил үг. Эхлээд өөрөө уншаад, дараа нь дарж шалга.",
+      items: W3_1,
+    },
+    { kind: "game", title: "Үгээ тань", make: wordGame3(W3_1) },
+    {
+      kind: "cards",
+      title: "ㅊ ㅎ",
+      lead: "ㅊ бол ㅈ дээр зураас нэмсэн. ㅎ бол хоолойн дугуй ㅇ дээр зураас нэмсэн. Дарж сонс.",
+      items: A_2,
+    },
+    {
+      kind: "twins",
+      title: "Дахиад хоёр хос",
+      lead: "Хос бүрийг дарж сонс.",
+      pairs: [
+        { id: "p-chu-ju", pair: "추 · 주", tip: "Энд эхнийх нь хийтэй, хоёр дахь нь зөөлөн." },
+        { id: "p-a-ha", pair: "아 · 하", tip: "아 чимээгүй ㅇ-тэй. 하 хоолойноос хий гаргана." },
+      ],
+    },
+    { kind: "game", title: "Бүгдээрээ", make: letterGame3([...PLAIN, ...A_ALL], 9) },
+    {
+      kind: "cards",
+      title: "Сүүлийн дөрвөн үг",
+      lead: "Эхлээд өөрөө уншаад, дараа нь дарж шалга.",
+      items: W3_2,
+    },
+    {
+      kind: "game",
+      title: "Бүх үг",
+      make: () => [
+        ...hearRounds({ dir: D3, ask: "Сонсоод үгээ ол", pool: W3_ALL, count: 5, option: word }),
+        ...showRounds({ dir: D3, ask: "Уншаад утгаа ол", pool: W3_ALL, count: 5, option: meaning, show: (w) => w.big }),
+      ],
+    },
+    {
+      kind: "chant",
+      title: "차카타파하",
+      lead: "가나다라마바사아자-ийн дараа цагаан толгой яг ингэж үргэлжилнэ. Дараалуулж сонсоод хамт хэл, дараа нь өөрөө дараалуулж дар.",
+      tip: "Бүтнээр нь: 가나다라마바사 아자차카타파하.",
+      items: A_CHANT,
+    },
+    {
+      kind: "done",
+      title: "Хийтэй гийгүүлэгчийг сурлаа",
+      lead: "Чи одоо цагаан толгойн арван дөрвөн үндсэн гийгүүлэгчийг бүгдийг мэднэ. Дараагийн хичээлд чанга гийгүүлэгч сурна.",
+      preview: A_ALL.map((c) => c.big),
+    },
+  ],
+};
+
+export const HANGUL_LESSONS: Record<string, Lesson> = { "1": LESSON_1, "2": LESSON_2, "3": LESSON_3 };
 export const HANGUL_LESSON_IDS = Object.keys(HANGUL_LESSONS);
