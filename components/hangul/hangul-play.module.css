@@ -423,3 +423,99 @@
   font-weight: 800;
   text-align: center;
 }
+
+.art {
+  width: 104px;
+  height: 73px;
+  display: block;
+  margin: 0 auto;
+}
+.artLine {
+  fill: none;
+  stroke: var(--app-muted);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.7;
+}
+.artTongue {
+  fill: none;
+  stroke: var(--app-primary);
+  stroke-width: 9;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+.artAdd {
+  fill: none;
+  stroke: #e0559a;
+  stroke-width: 9;
+  stroke-linecap: square;
+}
+.panelArts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 10px;
+  margin-top: 12px;
+}
+.panelArt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--app-muted);
+}
+.panelArt .art {
+  width: 84px;
+  height: 59px;
+}
+.chant {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.chantTile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 84px;
+  border-radius: 18px;
+  border: 2px solid var(--app-border);
+  background: var(--app-card);
+  color: var(--app-text);
+  box-shadow: 0 4px 0 var(--app-border);
+  font-size: 36px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.chantTile small {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--app-muted);
+}
+.chantOn {
+  border-color: var(--app-primary);
+  background: var(--app-primary-light);
+  color: var(--app-primary-dark);
+  box-shadow: 0 4px 0 var(--app-primary);
+}
+.chantDone {
+  border-color: #22a55b;
+  background: #e5f8ec;
+  color: #12653a;
+  box-shadow: 0 4px 0 #22a55b;
+}
+.chantLine {
+  min-height: 56px;
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: var(--app-primary-light);
+  color: var(--app-primary-dark);
+  font-size: 28px;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 4px;
+}

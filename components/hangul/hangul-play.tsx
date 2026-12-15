@@ -3,7 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { HANGUL_LESSONS, type Round } from "./lessons";
+import { HANGUL_LESSONS, shuffle, type Item, type Round } from "./lessons";
+import { MouthArt } from "./mouth-art";
 import s from "./hangul-play.module.css";
 
 /** Хангыл — тоглож сурах хичээлийн тоглуулагч. Агуулга: ./lessons.ts */
@@ -18,6 +19,11 @@ export function HangulPlay({ lessonId }: { lessonId: string }) {
   const [wrong, setWrong] = useState<string[]>([]);
   const [mistakes, setMistakes] = useState(0);
   const [heard, setHeard] = useState<string[]>([]);
+  const [tiles, setTiles] = useState<Item[]>([]);
+  const [chantAt, setChantAt] = useState(-1);
+  const [ordered, setOrdered] = useState(0);
+  const [chantWrong, setChantWrong] = useState<string | null>(null);
+  const [chantMode, setChantMode] = useState<"listen" | "order">("listen");
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -43,6 +49,7 @@ export function HangulPlay({ lessonId }: { lessonId: string }) {
     (next: number) => {
       const target = stages[next];
       if (!target) return;
+      if (audioRef.current) audioRef.current.onended = null;
       setHeard([]);
       setPicked(null);
       setWrong([]);
@@ -51,6 +58,12 @@ export function HangulPlay({ lessonId }: { lessonId: string }) {
         setRounds(made);
         setRoundIndex(0);
         if (made[0]?.audio && !made[0].show) play(made[0].audio);
+      }
+      if (target.kind === "chant") {
+        setChantMode("listen");
+        setChantAt(-1);
+        setOrdered(0);
+        setChantWrong(null);
       }
       setStep(next);
       if (typeof window !== "undefined") window.scrollTo({ top: 0 });
@@ -88,6 +101,47 @@ export function HangulPlay({ lessonId }: { lessonId: string }) {
   const hear = (id: string) => {
     play(`${lesson.audioDir}/${id}.mp3`);
     setHeard((h) => (h.includes(id) ? h : [...h, id]));
+  };
+
+  /** Бүгдийг дарааллаар нь нэг нэгээр тоглуулна. */
+  const playChant = (items: Item[]) => {
+    if (!audioRef.current) audioRef.current = new Audio();
+    const el = audioRef.current;
+    let index = 0;
+    const step1 = () => {
+      if (index >= items.length) {
+        el.onended = null;
+        setChantAt(-1);
+        setHeard(items.map((i) => i.id));
+        return;
+      }
+      setChantAt(index);
+      el.src = `${lesson.audioDir}/${items[index].id}.mp3`;
+      index += 1;
+      void el.play().catch(() => {});
+    };
+    el.onended = step1;
+    step1();
+  };
+
+  const startOrder = (items: Item[]) => {
+    if (audioRef.current) audioRef.current.onended = null;
+    setTiles(shuffle(items));
+    setOrdered(0);
+    setChantWrong(null);
+    setChantAt(-1);
+    setChantMode("order");
+  };
+
+  const tapOrder = (items: Item[], item: Item) => {
+    if (items[ordered]?.id !== item.id) {
+      setChantWrong(item.id);
+      setMistakes((m) => m + 1);
+      return;
+    }
+    setChantWrong(null);
+    play(`${lesson.audioDir}/${item.id}.mp3`);
+    setOrdered((n) => n + 1);
   };
 
   const stars = mistakes <= 2 ? 3 : mistakes <= 6 ? 2 : 1;
@@ -136,6 +190,16 @@ export function HangulPlay({ lessonId }: { lessonId: string }) {
                   </div>
                   <h2 className={s.panelTitle}>{panel.title}</h2>
                   <p className={s.panelText}>{panel.text}</p>
+                  {panel.arts && (
+                    <div className={s.panelArts}>
+                      {panel.arts.map((art) => (
+                        <div key={art.label} className={s.panelArt}>
+                          <MouthArt kind={art.kind} />
+                          <span lang="ko">{art.label}</span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
               ))}
             </div>
@@ -158,6 +222,7 @@ export function HangulPlay({ lessonId }: { lessonId: string }) {
                   onClick={() => hear(item.id)}
                 >
                   {item.top && <span className={s.cardTop}>{item.top}</span>}
+                  {item.art && <MouthArt kind={item.art} />}
                   {item.pic && <span className={s.wordPic}>{item.pic}</span>}
                   <span className={item.big.length > 1 ? s.wordKo : s.cardJamo} lang="ko">
                     {item.big}
@@ -220,6 +285,65 @@ export function HangulPlay({ lessonId }: { lessonId: string }) {
             <p className={s.feedback} aria-live="polite">
               {picked ? "Зөв!" : wrong.length > 0 ? "Дахиад оролд" : " "}
             </p>
+          </section>
+        )}
+
+        {stage.kind === "chant" && (
+          <section>
+            <h1 className={s.h1} lang="ko">
+              {stage.title}
+            </h1>
+            <p className={s.lead}>
+              {chantMode === "listen" ? stage.lead : "Одоо холилдсон байна. Эхнээс нь дараалуулж дар."}
+            </p>
+            {chantMode === "order" && (
+              <p className={s.chantLine} lang="ko">
+                {stage.items
+                  .slice(0, ordered)
+                  .map((i) => i.say ?? i.big)
+                  .join("") || "\u00a0"}
+              </p>
+            )}
+            <div className={s.chant}>
+              {(chantMode === "listen" ? stage.items : tiles).map((item, index) => {
+                const done = chantMode === "order" && stage.items.findIndex((i) => i.id === item.id) < ordered;
+                const on = chantMode === "listen" && chantAt === index;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    disabled={done}
+                    className={`${s.chantTile} ${on ? s.chantOn : ""} ${done ? s.chantDone : ""} ${
+                      chantWrong === item.id ? s.wrong : ""
+                    }`}
+                    onClick={() => (chantMode === "listen" ? hear(item.id) : tapOrder(stage.items, item))}
+                  >
+                    <span lang="ko">{item.say ?? item.big}</span>
+                    <small lang="ko">{item.big}</small>
+                  </button>
+                );
+              })}
+            </div>
+            {chantMode === "listen" && stage.tip && <p className={s.note}>{stage.tip}</p>}
+            {chantMode === "listen" ? (
+              <>
+                <button type="button" className={s.primary} onClick={() => playChant(stage.items)}>
+                  ▶ Дараалуулж сонсох
+                </button>
+                <button type="button" className={s.secondary} onClick={() => startOrder(stage.items)}>
+                  Өөрөө дараалуулъя
+                </button>
+              </>
+            ) : (
+              <button
+                type="button"
+                className={s.primary}
+                disabled={ordered < stage.items.length}
+                onClick={() => goTo(step + 1)}
+              >
+                {ordered < stage.items.length ? `${ordered}/${stage.items.length}` : "Дуусгах"}
+              </button>
+            )}
           </section>
         )}
 
