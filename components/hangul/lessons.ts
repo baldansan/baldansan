@@ -586,9 +586,179 @@ const LESSON_3: Lesson = {
       title: "Хийтэй гийгүүлэгчийг сурлаа",
       lead: "Чи одоо цагаан толгойн арван дөрвөн үндсэн гийгүүлэгчийг бүгдийг мэднэ. Дараагийн хичээлд чанга гийгүүлэгч сурна.",
       preview: A_ALL.map((c) => c.big),
+      next: { href: "/hangul/4", label: "Дараагийн хичээл" },
     },
   ],
 };
 
-export const HANGUL_LESSONS: Record<string, Lesson> = { "1": LESSON_1, "2": LESSON_2, "3": LESSON_3 };
+/* ───────────── 4-р хичээл: чанга таван гийгүүлэгч ───────────── */
+
+const D4 = "/hangul/l4";
+
+const T_1: Item[] = [
+  { id: "kka", big: "ㄲ", say: "까", top: "ㄱ + ㄱ", hint: "чанга «г»", trick: "ㄱ-г хоёр давхарласан. Хоолойгоо чангалж, хийгүй хэл" },
+  { id: "tta", big: "ㄸ", say: "따", top: "ㄷ + ㄷ", hint: "чанга «д»", trick: "ㄷ-г хоёр давхарласан. Хэлээ чанга нааж хэл" },
+  { id: "ppa", big: "ㅃ", say: "빠", top: "ㅂ + ㅂ", hint: "чанга «б»", trick: "ㅂ-г хоёр давхарласан. Уруулаа чанга жимийгээд хэл" },
+];
+const T_2: Item[] = [
+  { id: "ssa", big: "ㅆ", say: "싸", top: "ㅅ + ㅅ", hint: "чанга «с»", trick: "ㅅ-г хоёр давхарласан. Хүчтэй, шингэн «с»" },
+  { id: "jja", big: "ㅉ", say: "짜", top: "ㅈ + ㅈ", hint: "чанга «ж»", trick: "ㅈ-г хоёр давхарласан. Хийгүй, чанга хэл" },
+];
+const T_ALL = [...T_1, ...T_2];
+
+/** Нэг газраас дуугардаг ах дүүс: зөөлөн · хийтэй · чанга. */
+const FAMILIES: Item[][] = [
+  [
+    { id: "ga", big: "ㄱ", say: "가", hint: "зөөлөн" },
+    { id: "ka", big: "ㅋ", say: "카", hint: "хийтэй" },
+    { id: "kka", big: "ㄲ", say: "까", hint: "чанга" },
+  ],
+  [
+    { id: "da", big: "ㄷ", say: "다", hint: "зөөлөн" },
+    { id: "ta", big: "ㅌ", say: "타", hint: "хийтэй" },
+    { id: "tta", big: "ㄸ", say: "따", hint: "чанга" },
+  ],
+  [
+    { id: "ba", big: "ㅂ", say: "바", hint: "зөөлөн" },
+    { id: "pa", big: "ㅍ", say: "파", hint: "хийтэй" },
+    { id: "ppa", big: "ㅃ", say: "빠", hint: "чанга" },
+  ],
+  [
+    { id: "ja", big: "ㅈ", say: "자", hint: "зөөлөн" },
+    { id: "cha", big: "ㅊ", say: "차", hint: "хийтэй" },
+    { id: "jja", big: "ㅉ", say: "짜", hint: "чанга" },
+  ],
+  [
+    { id: "sa", big: "ㅅ", say: "사", hint: "зөөлөн" },
+    { id: "ssa", big: "ㅆ", say: "싸", hint: "чанга" },
+  ],
+];
+
+/** Сонсоод ах дүүсээс нь зөвийг ол: сонголт нь зөвхөн тухайн айлын үсгүүд. */
+function familyRounds(families: Item[][], count: number): Round[] {
+  const all = shuffle(families.flatMap((family) => family.map((item) => ({ item, family }))));
+  return Array.from({ length: count }, (_, i) => all[i % all.length]).map(({ item, family }) => ({
+    audio: `${D4}/${item.id}.mp3${AUDIO_V}`,
+    ask: "Сонсоод аль нь болохыг ол",
+    options: family.map((x) => ({ key: x.id, big: x.say ?? x.big, small: x.hint })),
+    answer: item.id,
+  }));
+}
+
+const W4_1: Item[] = [
+  { id: "w-kokkiri", big: "코끼리", hint: "заан", pic: "🐘" },
+  { id: "w-kkori", big: "꼬리", hint: "сүүл" },
+  { id: "w-heoritti", big: "허리띠", hint: "бүс" },
+  { id: "w-tteuda", big: "뜨다", hint: "хөвөх" },
+  { id: "w-appa", big: "아빠", hint: "аав", pic: "👨" },
+  { id: "w-ppuri", big: "뿌리", hint: "үндэс", pic: "🌱" },
+];
+const W4_2: Item[] = [
+  { id: "w-ssi", big: "씨", hint: "үр" },
+  { id: "w-sseuda", big: "쓰다", hint: "бичих", pic: "✍️" },
+  { id: "w-jjigae", big: "찌개", hint: "шөл (жигэ)", pic: "🍲" },
+];
+const W4_ALL = [...W4_1, ...W4_2];
+
+const wordGame4 = (pool: Item[], count: number) => () => [
+  ...hearRounds({ dir: D4, ask: "Сонсоод үгээ ол", pool, count, choices: Math.min(pool.length, 4), option: word }),
+  ...showRounds({
+    dir: D4,
+    ask: "Уншаад утгаа ол",
+    pool,
+    count,
+    choices: Math.min(pool.length, 4),
+    option: meaning,
+    show: (w) => w.big,
+  }),
+];
+
+const LESSON_4: Lesson = {
+  id: "4",
+  audioDir: D4,
+  stages: [
+    {
+      kind: "intro",
+      title: "Чанга таван гийгүүлэгч",
+      lead: "Шинэ хэлбэр цээжлэх хэрэггүй. Мэддэг үсгээ хоёр давхарлаж бичихэд л чанга авиа болно. Өнөөдөр таван үсэг, есөн үг.",
+      preview: T_ALL.map((c) => c.big),
+    },
+    {
+      kind: "story",
+      title: "Давхарлавал чангарна",
+      panels: [
+        {
+          glyph: "ㄱ + ㄱ → ㄲ",
+          title: "Нэг үсгийг хоёр бичнэ",
+          text: "Чанга авиаг тэмдэглэхдээ шинэ үсэг зохиолгүй, үндсэн үсгийг нь зэрэгцүүлж хоёр бичсэн. Ийм таван үсэг бий: ㄲ ㄸ ㅃ ㅆ ㅉ.",
+        },
+        {
+          glyph: "가 · 카 · 까",
+          title: "Гурван ах дүү",
+          text: "가 зөөлөн. 카 хийтэй, амны өмнөх цаас дэрвэнэ. 까 чанга: хоолойгоо чангалж, хий гаргалгүй хэлнэ, цаас хөдлөхгүй.",
+        },
+      ],
+    },
+    {
+      kind: "cards",
+      title: "ㄲ ㄸ ㅃ",
+      lead: "Хоолойгоо чангалаад, хий гаргалгүй, огцом хэл. Ижил ㅏ эгшигтэй сонс.",
+      items: T_1,
+    },
+    {
+      kind: "twins",
+      title: "Зөөлөн ба чанга",
+      lead: "Хос бүрийг дарж сонс. Эхнийх нь зөөлөн, хоёр дахь нь чанга.",
+      pairs: [
+        { id: "p-gi-kki", pair: "기 · 끼", tip: "끼 гэхэд хоолой чангарна." },
+        { id: "p-to-tto", pair: "토 · 또", tip: "토 хийтэй, 또 чанга бөгөөд хийгүй." },
+        { id: "p-beu-ppeu", pair: "브 · 쁘", tip: "쁘 гэхэд уруулаа чанга жимийнэ." },
+      ],
+    },
+    { kind: "game", title: "Гурван ах дүү", make: () => familyRounds(FAMILIES.slice(0, 3), 9) },
+    {
+      kind: "cards",
+      title: "Зургаан үг",
+      lead: "Эхлээд өөрөө уншаад, дараа нь дарж шалга.",
+      items: W4_1,
+    },
+    { kind: "game", title: "Үгээ тань", make: wordGame4(W4_1, 4) },
+    {
+      kind: "cards",
+      title: "ㅆ ㅉ",
+      lead: "ㅅ, ㅈ хоёрыг давхарласан. Дарж сонс.",
+      items: T_2,
+    },
+    {
+      kind: "twins",
+      title: "Дахиад хоёр хос",
+      lead: "Хос бүрийг дарж сонс.",
+      pairs: [
+        { id: "p-seo-sseo", pair: "서 · 써", tip: "써 гэхэд «с» хүчтэй, шингэн гарна." },
+        { id: "p-chae-jjae", pair: "채 · 째", tip: "채 хийтэй, 째 чанга бөгөөд хийгүй." },
+      ],
+    },
+    { kind: "game", title: "Бүх ах дүүс", make: () => familyRounds(FAMILIES, 10) },
+    {
+      kind: "cards",
+      title: "Сүүлийн гурван үг",
+      lead: "Эхлээд өөрөө уншаад, дараа нь дарж шалга.",
+      items: W4_2,
+    },
+    { kind: "game", title: "Бүх үг", make: wordGame4(W4_ALL, 5) },
+    {
+      kind: "done",
+      title: "Чанга гийгүүлэгчийг сурлаа",
+      lead: "Одоо чи солонгос хэлний бүх арван есөн гийгүүлэгчийг мэднэ. Дараагийн хичээлд нийлмэл эгшиг сурна.",
+      preview: T_ALL.map((c) => c.big),
+    },
+  ],
+};
+
+export const HANGUL_LESSONS: Record<string, Lesson> = {
+  "1": LESSON_1,
+  "2": LESSON_2,
+  "3": LESSON_3,
+  "4": LESSON_4,
+};
 export const HANGUL_LESSON_IDS = Object.keys(HANGUL_LESSONS);
