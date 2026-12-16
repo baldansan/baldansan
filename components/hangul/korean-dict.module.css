@@ -310,3 +310,8 @@
   font-weight: 800;
   color: var(--app-text, #1f1a3a);
 }
+.entryActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

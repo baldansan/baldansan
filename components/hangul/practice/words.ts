@@ -6,6 +6,9 @@ import { REVIEW_BOOKS } from "../review/extract";
  * Хичээл үзээгүй хүнд 1-р номын эхний 3 хичээлийн үгсээр эхлүүлнэ.
  */
 export type PracticeWord = { key: string; ko: string; mn: string; audio?: string; book: string; lesson: string };
+/** Үзсэн хичээлийн гараар бичсэн дүрмийн асуулт (яриа/уншлага ойлгох, сонсох асуулт биш). */
+export type GrammarQ = { key: string; ko: string; title: string; ask: string; options: string[]; answer: number; book: string; lesson: string };
+const NOT_GRAMMAR = /ойлгосон уу|Ойлгосноо шалга|^Хариул|Сонсоод|сонс/i;
 
 /** Номын түлхүүр → явцын түлхүүрийн угтвар (components/hangul/progress.ts). */
 const PREFIX: Record<string, string> = { hangul: "h", "1": "b" };
@@ -13,27 +16,48 @@ const prefixOf = (book: string) => PREFIX[book] ?? `k${book}-`;
 
 const isWord = (ko: string) => /^[가-힣]{2,7}$/.test(ko);
 
-async function wordsOf(book: string, keep: (lesson: string) => boolean): Promise<PracticeWord[]> {
+async function practiceOf(book: string, keep: (lesson: string) => boolean): Promise<{ words: PracticeWord[]; grammar: GrammarQ[] }> {
   const loader = REVIEW_BOOKS.find((b) => b.key === book);
-  if (!loader) return [];
+  if (!loader) return { words: [], grammar: [] };
   const data = await loader.load();
-  const out: PracticeWord[] = [];
+  const words: PracticeWord[] = [];
+  const grammar: GrammarQ[] = [];
   const seen = new Set<string>();
   for (const item of data.items) {
-    if (item.kind !== "Үг, өгүүлбэр" || !item.ko || !item.mn || !keep(item.lesson)) continue;
-    const ko = item.ko.split("  (")[0].trim();
-    const mn = item.mn.split("\n")[0].trim();
-    if (!isWord(ko) || !mn || mn.length > 40 || seen.has(ko)) continue;
-    seen.add(ko);
-    out.push({ key: `${book}:${ko}`, ko, mn, audio: item.audio, book, lesson: item.lesson });
+    if (!keep(item.lesson)) continue;
+    if (item.kind === "Үг, өгүүлбэр" && item.ko && item.mn) {
+      const ko = item.ko.split("  (")[0].trim();
+      const mn = item.mn.split("\n")[0].trim();
+      if (!isWord(ko) || !mn || mn.length > 40 || seen.has(ko)) continue;
+      seen.add(ko);
+      words.push({ key: `${book}:${ko}`, ko, mn, audio: item.audio, book, lesson: item.lesson });
+    } else if (item.kind === "Асуулт" && item.ko && !item.audio && item.options) {
+      const [title, ask = ""] = (item.mn ?? "").split(" — ");
+      if (NOT_GRAMMAR.test(title) || item.options.length < 2 || item.options.length > 5 || item.ko.length > 80) continue;
+      if (item.options.filter((o) => o.right).length !== 1) continue;
+      grammar.push({
+        key: `${book}:${item.key}`,
+        ko: item.ko,
+        title,
+        ask,
+        options: item.options.map((o) => o.text),
+        answer: item.options.findIndex((o) => o.right),
+        book,
+        lesson: item.lesson,
+      });
+    }
   }
-  return out;
+  return { words, grammar };
 }
 
-export async function loadPracticeWords(): Promise<{ words: PracticeWord[]; starter: boolean }> {
+export type Practice = { words: PracticeWord[]; grammar: GrammarQ[]; starter: boolean };
+
+/** Үзсэн хичээлүүдийн үг ба дүрмийн асуулт. Хичээл үзээгүй бол 1-р номын эхний 3 хичээлийн ҮГС (тоглоомд). */
+export async function loadPractice(): Promise<Practice> {
   const progress = readProgress();
   const keys = Object.keys(progress);
   const words: PracticeWord[] = [];
+  const grammar: GrammarQ[] = [];
   for (const b of REVIEW_BOOKS) {
     if (b.key === "strokes") continue;
     const prefix = prefixOf(b.key);
@@ -42,58 +66,33 @@ export async function loadPracticeWords(): Promise<{ words: PracticeWord[]; star
     for (const k of keys) {
       if (!k.startsWith(prefix)) continue;
       const rest = k.slice(prefix.length).split("#")[0];
-      // «b» нь «br1» (давтлага) зэрэгтэй, «k5a-» нь «k5-»-тай холилдохгүй байх ёстой.
-      if (b.key === "1" && !/^\d+$/.test(rest)) continue;
-      if (b.key === "hangul" && !/^\d+$/.test(rest)) continue;
+      // «b» нь «br1» (давтлага)-тай холилдохгүй байх ёстой.
+      if ((b.key === "1" || b.key === "hangul") && !/^\d+$/.test(rest)) continue;
       lessons.add(rest);
     }
     if (!lessons.size) continue;
-    words.push(...(await wordsOf(b.key, (lesson) => lessons.has(lesson))));
+    const got = await practiceOf(b.key, (lesson) => lessons.has(lesson));
+    words.push(...got.words);
+    grammar.push(...got.grammar);
   }
-  if (words.length >= 8) return { words, starter: false };
-  const starter = await wordsOf("1", (lesson) => ["1", "2", "3"].includes(lesson));
-  return { words: starter, starter: true };
+  if (words.length >= 8) return { words, grammar, starter: false };
+  const starter = await practiceOf("1", (lesson) => ["1", "2", "3"].includes(lesson));
+  return { words: starter.words, grammar, starter: true };
 }
 
-/* ── Давталтын хайрцаг (Лейтнер): 0 шинэ → 1 өдөр → 3 → 7 → 21 хоног ── */
-export type Box = { box: number; due: number };
-const SRS_KEY = "bs:ko:words";
-const DAYS = [0, 1, 3, 7, 21];
-const DAY = 24 * 60 * 60 * 1000;
-
-export function readBoxes(): Record<string, Box> {
-  try {
-    const v = JSON.parse(window.localStorage.getItem(SRS_KEY) ?? "{}") as Record<string, Box>;
-    return v && typeof v === "object" ? v : {};
-  } catch {
-    return {};
-  }
-}
-
-export function gradeWord(key: string, knew: boolean): void {
-  try {
-    const all = readBoxes();
-    const box = knew ? Math.min((all[key]?.box ?? 0) + 1, DAYS.length - 1) : 0;
-    all[key] = { box, due: Date.now() + DAYS[box] * DAY };
-    window.localStorage.setItem(SRS_KEY, JSON.stringify(all));
-  } catch {
-    /* хадгалж чадахгүй бол энэ удаад л */
-  }
-}
-
-/** Өнөөдөр давтах үгс: хугацаа нь болсон + хараахан давтаагүй шинэ үгс. */
-export function dueWords(words: PracticeWord[], limit = 20): PracticeWord[] {
-  const boxes = readBoxes();
-  const now = Date.now();
-  const due = words.filter((w) => boxes[w.key] && boxes[w.key].due <= now);
-  const fresh = words.filter((w) => !boxes[w.key]);
-  return [...due, ...fresh].slice(0, limit);
-}
-
-export function knownCount(words: PracticeWord[]): number {
-  const boxes = readBoxes();
-  return words.filter((w) => (boxes[w.key]?.box ?? 0) >= 2).length;
-}
+/** Номын түлхүүр → харуулах нэр. */
+export const BOOK_LABEL: Record<string, string> = {
+  hangul: "Хангыл",
+  "1": "1-р ном",
+  "2": "2-р ном",
+  "3a": "3A ном",
+  "3b": "3B ном",
+  "4a": "4A ном",
+  "4b": "4B ном",
+  "5a": "5A ном",
+  "5b": "5B ном",
+  "6": "6-р ном",
+};
 
 export function shuffle<T>(list: T[]): T[] {
   const out = [...list];

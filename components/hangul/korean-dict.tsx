@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { KoreanDrawSheet } from "./korean-draw-sheet";
 import { KoreanFontPicker, KoreanFontRoot } from "./korean-font-picker";
 import { KOREAN_DICT_QUERY_EVENT, koShard, loadDict as load, naverUrl, takePendingKoreanQuery, type KRow } from "./korean-lookup";
+import { SaveWordButton } from "./practice/save-word-button";
 import s from "./korean-dict.module.css";
 
 /**
@@ -120,9 +121,12 @@ function Entry({ hit }: { hit: Hit }) {
               </ol>
             </>
           )}
-          <a className={s.naver} href={naverUrl(hit.word)} target="_blank" rel="noopener noreferrer">
-            Naver толиос харах ↗
-          </a>
+          <div className={s.entryActions}>
+            <SaveWordButton ko={hit.word} mn={full ? full[5][0]?.[0] || hit.mn : hit.mn} />
+            <a className={s.naver} href={naverUrl(hit.word)} target="_blank" rel="noopener noreferrer">
+              Naver толиос харах ↗
+            </a>
+          </div>
         </div>
       )}
     </li>

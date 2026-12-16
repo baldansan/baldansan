@@ -3,6 +3,7 @@
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { lookupKoreanWord, naverUrl, openKoreanDictWith, type KoreanHit } from "./korean-lookup";
+import { SaveWordButton } from "./practice/save-word-button";
 import s from "./korean-word-tap.module.css";
 
 /**
@@ -90,6 +91,11 @@ function Popover({ open, context, onClose }: { open: Open; context?: string; onC
           </>
         )}
         {hit === null && <p className={s.muted}>Энэ үг толинд олдсонгүй.</p>}
+        {found && !found.approx && (
+          <p className={s.save}>
+            <SaveWordButton ko={found.head} mn={found.mn} />
+          </p>
+        )}
         <div className={s.actions}>
           {found && found.id > 0 && (
             <button

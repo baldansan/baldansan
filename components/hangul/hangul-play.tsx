@@ -19,6 +19,7 @@ import { HangulStrokeWrite } from "./hangul-stroke-write";
 import { hangulCharData } from "./hangul-strokes";
 import { KoreanFontRoot } from "./korean-font-picker";
 import { KoTap, KoreanGlossary } from "./korean-word-tap";
+import { SaveWordButton } from "./practice/save-word-button";
 import { teachStem, teachWord } from "./korean-teach";
 import s from "./hangul-play.module.css";
 
@@ -776,6 +777,9 @@ export function HangulPlay({
                 onHear={(item) =>
                   hear(item.id, item.mute, item.say ?? item.big)
                 }
+                audioOf={(item) =>
+                  item.mute ? undefined : `${lesson.audioDir}/${item.id}.mp3${AUDIO_V}`
+                }
                 onMove={(to) => {
                   const next = stage.items[to];
                   if (!next) return;
@@ -1251,7 +1255,13 @@ export function HangulPlay({
               </div>
               <ul className={s.wordRows}>
                 {wordList.map((item) => (
-                  <li key={item.id}>
+                  <li key={item.id} className={s.wordLi}>
+                    <SaveWordButton
+                      compact
+                      ko={item.big}
+                      mn={item.hint}
+                      audio={item.mute ? undefined : `${lesson.audioDir}/${item.id}.mp3${AUDIO_V}`}
+                    />
                     <button
                       type="button"
                       className={s.wordRow}
@@ -1325,10 +1335,12 @@ function WordTeach({
   examples,
   nextLabel,
   onHear,
+  audioOf,
   onMove,
   onDone,
   onGrid,
 }: {
+  audioOf: (item: Item) => string | undefined;
   title: string;
   items: Item[];
   at: number;
@@ -1384,6 +1396,9 @@ function WordTeach({
       <button type="button" className={s.sayBtn} onClick={() => onHear(item)}>
         🔊 <span lang="ko">{item.big}</span> <em>дагаж хэл</em>
       </button>
+      <p className={s.saveLine}>
+        <SaveWordButton ko={item.big} mn={item.hint} audio={audioOf(item)} />
+      </p>
       <Teach pose={tw.rules.length ? "point" : example ? "read" : "teach"}>
         <span className={s.teachLine}>
           {sylCount > 1

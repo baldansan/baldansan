@@ -313,3 +313,111 @@
   font-weight: 700;
   opacity: 0.7;
 }
+.points {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(22, 163, 74, 0.15);
+  color: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  text-align: center;
+}
+.muted a {
+  color: var(--app-primary, #7a4bdb);
+  font-weight: 800;
+}
+.ask {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.promptLong {
+  font-size: 18px;
+  text-align: left;
+  line-height: 1.5;
+}
+.saveLine {
+  margin: 0;
+  text-align: center;
+}
+.picker {
+  display: grid;
+  gap: 14px;
+  max-height: 420px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+.groupHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+.addAll {
+  min-height: 36px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 0;
+  background: rgba(122, 75, 219, 0.14);
+  color: var(--app-primary, #7a4bdb);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.pickList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.pickList li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pickText {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+.pickText b {
+  font-size: 17px;
+  font-weight: 800;
+}
+.pickText small {
+  font-size: 12px;
+  opacity: 0.7;
+  overflow-wrap: anywhere;
+}
+.seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.segBtn {
+  min-height: 44px;
+  padding: 6px 8px;
+  border-radius: 12px;
+  border: 2px solid var(--app-border, #e6defa);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.segBtn:disabled {
+  opacity: 0.45;
+}
+.segOn {
+  border-color: var(--app-primary, #7a4bdb);
+  background: rgba(122, 75, 219, 0.12);
+  color: var(--app-primary, #7a4bdb);
+}
