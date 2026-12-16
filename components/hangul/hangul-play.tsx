@@ -135,7 +135,42 @@ export function HangulPlay({
 
   const stage = stages[step];
 
-  const play = useCallback((src: string) => {
+  // Дуу хаах: сурагч хаавал ЭНЭ хичээлийн турш (алхам сольсон, гараад буцаж орсон ч) дуу автоматаар гарахгүй.
+  // Дараагийн хичээлд дахин нээлттэй эхэлнэ. Сонсголын асуултын 🔊 товчийг өөрөө дарвал л (force) тоглоно.
+  const muteKey = `bs:ko-mute:${progressKey ?? `${book}-${lessonId}`}`;
+  const [muted, setMuted] = useState(false);
+  const mutedRef = useRef(false);
+  useEffect(() => {
+    try {
+      const on = window.sessionStorage.getItem(muteKey) === "1";
+      mutedRef.current = on;
+      setMuted(on);
+    } catch {
+      /* хувийн горим */
+    }
+  }, [muteKey]);
+  const toggleMute = () => {
+    const on = !mutedRef.current;
+    mutedRef.current = on;
+    setMuted(on);
+    try {
+      if (on) window.sessionStorage.setItem(muteKey, "1");
+      else window.sessionStorage.removeItem(muteKey);
+    } catch {
+      /* хувийн горим */
+    }
+    if (on) {
+      if (audioRef.current) {
+        audioRef.current.onended = null;
+        audioRef.current.pause();
+      }
+      if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
+      setChantAt(-1);
+    }
+  };
+
+  const play = useCallback((src: string, force?: boolean) => {
+    if (mutedRef.current && !force) return;
     if (!audioRef.current) audioRef.current = new Audio();
     const el = audioRef.current;
     el.src = src;
@@ -283,6 +318,7 @@ export function HangulPlay({
 
   /** Номын бичлэггүй бичвэрийг төхөөрөмжийн солонгос уншигчаар уншуулна. */
   const speakKo = (text: string) => {
+    if (mutedRef.current) return;
     if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
     const synth = window.speechSynthesis;
     synth.cancel();
@@ -305,6 +341,11 @@ export function HangulPlay({
 
   /** Бүгдийг дарааллаар нь нэг нэгээр тоглуулна. */
   const playChant = (items: Item[]) => {
+    if (mutedRef.current) {
+      // Дуу хаалттай: тоглуулахгүй, сонссонд тооцож цааш явуулна.
+      setHeard(items.map((i) => i.id));
+      return;
+    }
     if (!audioRef.current) audioRef.current = new Audio();
     const el = audioRef.current;
     let index = 0;
@@ -485,6 +526,16 @@ export function HangulPlay({
               <span className={s.count}>{inPart ? `${Math.min(seq.length, pos + 1)}/${seq.length}` : `${step + 1}/${stages.length}`}</span>
             </>
           )}
+          <button
+            type="button"
+            className={`${s.muteBtn} ${muted ? s.muteOn : ""}`}
+            aria-pressed={muted}
+            aria-label={muted ? "Дууг нээх" : "Энэ хичээлийн дууг хаах"}
+            title={muted ? "Дуу хаалттай (энэ хичээлийн турш)" : "Дууг хаах"}
+            onClick={toggleMute}
+          >
+            {muted ? "🔇" : "🔊"}
+          </button>
               <button
                 type="button"
                 className={s.chip}
@@ -775,7 +826,7 @@ export function HangulPlay({
                   onClick={advance}
                 >
                   {heard.length < stage.items.length
-                    ? "Бүгдийг нь дарж сонс"
+                    ? (muted ? "Бүгдийг нь дарж унш" : "Бүгдийг нь дарж сонс")
                     : nextStage?.kind === "game"
                     ? "Тоглоё"
                     : "Цааш"}
@@ -848,7 +899,7 @@ export function HangulPlay({
                   onClick={advance}
                 >
                   {heard.length < stage.items.length
-                    ? "Бүгдийг нь дарж сонс"
+                    ? (muted ? "Бүгдийг нь дарж унш" : "Бүгдийг нь дарж сонс")
                     : nextStage?.kind === "game"
                     ? "Тоглоё"
                     : "Цааш"}
@@ -876,9 +927,9 @@ export function HangulPlay({
                       <button
                         type="button"
                         className={s.replay}
-                        onClick={() => round.audio && play(round.audio)}
+                        onClick={() => round.audio && play(round.audio, true)}
                       >
-                        🔊 Дахин сонсох
+                        {muted ? "🔇 Дуу хаалттай · дарж сонс" : "🔊 Дахин сонсох"}
                       </button>
                     )}
                   </>
@@ -886,9 +937,10 @@ export function HangulPlay({
                   <button
                     type="button"
                     className={s.speaker}
-                    onClick={() => round.audio && play(round.audio)}
+                    onClick={() => round.audio && play(round.audio, true)}
                   >
-                    🔊<span>Дахин сонсох</span>
+                    {muted ? "🔇" : "🔊"}
+                    <span>{muted ? "Дуу хаалттай · дарж сонс" : "Дахин сонсох"}</span>
                   </button>
                 )}
                 <div
