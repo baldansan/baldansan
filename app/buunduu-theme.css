@@ -73,7 +73,7 @@
 :root[data-korean-font="serif"]{--bs-ko:var(--font-nunito, 'Nunito'),var(--font-ko-serif, 'Noto Serif KR'),serif}
 :root[data-korean-font="hand"]{--bs-ko:var(--font-nunito, 'Nunito'),var(--font-ko-hand, 'Gaegu'),cursive}
 /* Гар бичмэл фонт хэвлэмэлээс жижиг харагддаг тул солонгос текстийг бага зэрэг томруулна */
-:root[data-korean-font="hand"] [lang="ko"]:not([lang="ko"] [lang="ko"]){font-size:1.12em;font-weight:700}
+:root[data-korean-font="hand"] [lang="ko"]:not([lang="ko"] [lang="ko"]){font-size:1.22em;font-weight:700}
 
 /* === Үндсэн стиль === */
 body{
