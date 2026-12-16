@@ -1,6 +1,7 @@
 """Номын хичээлийн JSON (components/hangul/book<key>/lNN.json)-оос бүх дууг үүсгэнэ.
   pip install supertonic ;  python scripts/korean/tts_book.py <номын key: 2, 3a, …> <хичээл…>
-Id-ийн дүрэм components/hangul/book1-build.ts-тэй адил: w<бүлэг>-<i>, s<бүлэг>-<i>, d<i>, q<i>, r<i>.
+Id-ийн дүрэм components/hangul/book1-build.ts-тэй адил: u<i>, g<дүрэм>-<i>, w<бүлэг>-<i>, s<бүлэг>-<i>, d<i>, q<i>, r<i>.
+  --new: зөвхөн байхгүй клипийг үүсгэнэ (хичээлд талбар нэмсэн үед).
 """
 import json, os, re, subprocess, sys, tempfile
 from supertonic import TTS
@@ -21,6 +22,11 @@ def make(text, style, out):
                     "-ac", "1", "-ar", "32000", "-b:a", "48k", out], check=True)
 
 def items(spec):
+    for i, u in enumerate(spec.get("warmup", [])):
+        yield f"u{i+1}", u[0], F
+    for gi, g in enumerate(spec["grammar"]):
+        for i, e in enumerate(g.get("examples", [])):
+            yield f"g{gi+1}-{i+1}", e[1], M if e[0] == "나" else F
     for gi, g in enumerate(spec["words"]):
         for i, w in enumerate(g["items"]):
             yield f"w{gi+1}-{i+1}", w[0], F
@@ -34,11 +40,15 @@ def items(spec):
     for i, r in enumerate(spec["reading"]["items"]):
         yield f"r{i+1}", r[0], F
 
-BOOK = sys.argv[1]
-for n in sys.argv[2:]:
+ARGS = [a for a in sys.argv[1:] if a != "--new"]
+ONLY_NEW = "--new" in sys.argv
+BOOK = ARGS[0]
+for n in ARGS[1:]:
     spec = json.load(open(os.path.join(ROOT, f"components/hangul/book{BOOK}", f"l{int(n):02d}.json"), encoding="utf8"))
     out = os.path.join(ROOT, f"public/korean{BOOK}", f"l{int(n)}")
     os.makedirs(out, exist_ok=True)
     for key, text, style in items(spec):
+        if ONLY_NEW and os.path.exists(os.path.join(out, key + ".mp3")):
+            continue
         make(text, style, os.path.join(out, key + ".mp3"))
         print(n, key, text, flush=True)
