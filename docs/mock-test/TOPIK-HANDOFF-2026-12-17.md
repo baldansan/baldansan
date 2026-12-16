@@ -12,13 +12,14 @@
 - TOPIK I (12): K10035, 36, 37, 41, 47, 52, 60, 64, 83, 91, 96, 102.
 - TOPIK II: K20035, 36, 37, 41, 42, 47, 52, 60, 63, 64, 66, 83, 91, 96, 102; сонсголгүй (зөвхөн 쓰기+읽기): K20048, 54, 57.
 Бүгд: хариуг ans хуудастай нэг бүрчлэн тулгасан, тусдаа агент хариуг нуугаад бодож (blind) тулгасан, validator OK, warning 0.
+Төлөв (2026-12-17 шөнө): 30 zip бүгд чатад өгсөн; live дээр зөвхөн K10102, K20102 импортлогдсон байна — үлдсэн 28-ыг эзэн `/admin/import/mock-test`-ээр оруулна (сүүлд өгсөн хувилбарыг нь: бүтэн бичлэгтэй тестүүдийг цагийн засвартай дахин өгсөн, ижил ID дээр импортлоход шинэчлэгдэнэ).
 Тэмдэглэл: K20066 q103 (읽기 49) — хятад хэвлэлийн түлхүүр ② боловч хэвлэмэл сонголтын дарааллаар ③ зөв (агуулгаар баталгаажсан) → ③. K20042 q16 — түлхүүр ③ (хоёр эх сурвалж), агуулгаар ② ч тохирох тул явцад анхаар.
 
 ## Pipeline (`scripts/topik/`)
 1. `prep.py <TID> <src-dir>` — PDF ангилах (exam/exam2/script/ans…), хуудас PNG, аудио (асуулт бүрийн mp3 → `qNN.mp3`; ганц mp3 → `full.mp3`).
 2. RUN-ONE.md агент (Sonnet): `EXTRACT-TOPIK.md` → `out/<TID>/extract.json` + `img/`; `EXPLAIN-TOPIK.md` → `explain.json`. `check_extract.py`, `check_explain.py` → OK.
 3. `blind.py <TID> make` → BLIND.md агент (хариуг нуугаад бодно) → `blind.py <TID> cmp` — зөрсөн асуулт бүрийг эзэн нь өөрөө шалгана (ихэвчлэн шалгагчийн алдаа).
-4. Бүтэн бичлэгтэй тест: `transcribe.py <TID>` (faster-whisper small, ko, ~10 мин/тест, RAM ~2GB — build-тэй зэрэг ажиллуулахгүй) → `align.py <TID>` (`N번` зарлал + script-тулгалт → `cues.json`; TOPIK I 25–30, TOPIK II 21–50 хос асуултын зарлал бичлэгийн ДАРАА дуугардаг тул script-ээр олно).
+4. Бүтэн бичлэгтэй тест: `transcribe.py <TID>` (faster-whisper small, ko, ~10 мин/тест, RAM ~2GB — build-тэй зэрэг ажиллуулахгүй; санах ой дуусвал kill хийгддэг) → `align.py <TID>` → `cues.json`. align: ffmpeg silencedetect-ээр ярианы блок (≥6с чимээгүй) → блок бүрийн эхний 4.5с-ийг whisper-ээр шошголно («N번» зарлал) → script-ийн эхний мөртэй тулгана → whisper-ийн бүтэн ASR (цаг нь заримдаа 20–30с зөрдөг!) зөвхөн нөөц. Хос асуулт (TOPIK I 25–30, TOPIK II 21–50): зарлал бичлэгийн ДАРАА дуугардаг тул «두 번 읽겠습니다/다음을 듣고» lead-in блокийн эхлэлээс.
 5. `build_topik.py <TID>` → `out/<TID>/<TID>.zip`; `npx tsx scripts/_validate-mock-package.mts out/<TID>/<TID>.json`.
 Ажлын хавтас `/home/claude/work/topik/` (src/, out/, manifest_post.json) — энэ sandbox-д л байна.
 
