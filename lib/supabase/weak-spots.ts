@@ -248,6 +248,8 @@ export async function fetchWeakSpots(
       "lesson_id, stage, question_id, question_type, is_correct, selected_answer, correct_answer, created_at"
     )
     .eq("user_id", userId)
+    // Солонгос хичээлийн мөр (ko:…) хятад хэлний «Давтах»-д орохгүй.
+    .not("lesson_id", "like", "ko:%")
     .order("created_at", { ascending: false })
     .limit(WEAK_SPOT_ATTEMPT_LIMIT);
 

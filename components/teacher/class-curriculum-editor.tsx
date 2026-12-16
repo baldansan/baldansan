@@ -6,6 +6,7 @@ import { useUiLocale } from "@/lib/i18n/ui-locale";
 import { formatMongoliaDateTimeOrFallback } from "@/lib/datetime/mongolia-time";
 import {
   CURRICULUM_COURSE_IDS,
+  KOREAN_CURRICULUM_COURSE_IDS,
   curriculumCourseLabel,
   type Assignment,
   type CurriculumLessonOption,
@@ -244,7 +245,7 @@ export function ClassCurriculumEditor({ classroomId, onSaved }: Props) {
               1. {tr(locale, "Түвшин сонгох")}
             </p>
             <div className="mt-2 flex flex-wrap gap-2">
-              {CURRICULUM_COURSE_IDS.map((id) => {
+              {[...CURRICULUM_COURSE_IDS, ...KOREAN_CURRICULUM_COURSE_IDS].map((id) => {
                 const info = levels?.find((l) => l.courseId === id);
                 const empty = info != null && info.lessonCount === 0;
                 const active = courseId === id;

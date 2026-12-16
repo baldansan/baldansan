@@ -275,6 +275,11 @@ export function HangulPlay({
     setPartStars((m) => ({ ...m, [partKey]: Math.max(m[partKey] ?? 0, partResult) }));
     if (part?.kind === "grammar") markGrammarDone(`${lessonKey}#${partKey}`);
     setView("partDone");
+    // Багш зөвхөн энэ алхмыг (жнь «Дүрэм 1») даалгавар болгож өгсөн бол «дууссан» гэж тэмдэглэнэ.
+    const partLessonId = `ko:${lessonKey}#${partKey}`;
+    void import("@/lib/classroom/assignment-completion").then(({ completeKoreanLessonAssignments }) =>
+      completeKoreanLessonAssignments(partLessonId, { stars: partResult, mistakes: partMistakes })
+    );
     if (typeof window !== "undefined") window.scrollTo({ top: 0 });
   };
   /** Дараагийн шат: алхам дотор бол алхмын дараагийн шат, алхам дуусвал дүнгийн дэлгэц. */
@@ -289,15 +294,34 @@ export function HangulPlay({
     setPartMistakes((m) => m + 1);
   };
 
+  /** Багшийн «анги юун дээр алдаж байна»-д: асуулт бүрийн эхний хариултыг бүртгэнэ (нэвтэрсэн хүнд л). */
+  const logAttempt = (correct: boolean, pickedKey: string) => {
+    if (!round || round.again) return;
+    const label = (k: string) => round.options.find((o) => o.key === k)?.big ?? k;
+    const text = [round.ask, round.show ?? round.speak ?? ""].filter(Boolean).join(" · ").slice(0, 160);
+    void import("@/lib/korean/attempts").then(({ logKoreanAttempt }) =>
+      logKoreanAttempt({
+        lessonId: `ko:${lessonKey}`,
+        stage: partKey ?? "lesson",
+        question: text,
+        correct,
+        selected: label(pickedKey),
+        answer: label(round.answer),
+      })
+    );
+  };
+
   const choose = (key: string) => {
     if (!round || picked) return;
     if (key !== round.answer) {
       if (!wrong.includes(key)) {
+        if (wrong.length === 0) logAttempt(false, key);
         setWrong((w) => [...w, key]);
         miss();
       }
       return;
     }
+    if (wrong.length === 0) logAttempt(true, key);
     setPicked(key);
     // Дүрмийг нухах: буруу хариулсан асуултыг энэ тоглоомын төгсгөлд дахин асууна (нэг удаа).
     const list = part?.kind === "grammar" && wrong.length > 0 && !round.again ? [...rounds, { ...round, again: true }] : rounds;

@@ -1,5 +1,6 @@
 "use client";
 
+import { lessonPath } from "@/lib/content";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { TeacherShell } from "@/components/teacher/teacher-shell";
@@ -42,12 +43,23 @@ export function LessonLibraryView() {
     let alive = true;
     getSupabaseAssignableLessons()
       .then((list) => {
-        if (alive) setLessons(list);
+        if (alive) setLessons((prev) => [...list, ...(prev ?? []).filter((l) => l.id.startsWith("ko:"))]);
       })
       .catch((err: unknown) => {
         if (!alive) return;
         setLessons([]);
         setError(err instanceof Error ? err.message : "Хичээлийн жагсаалтыг татаж чадсангүй.");
+      });
+    // Солонгос хэлний номууд (кодод байдаг) — тусдаа «Солонгос хэл» тавиурт.
+    void fetch("/api/korean/catalog")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((json: { lessons?: AssignableLesson[] } | null) => {
+        if (!alive || !json?.lessons?.length) return;
+        const korean = json.lessons;
+        setLessons((prev) => [...(prev ?? []).filter((l) => !l.id.startsWith("ko:")), ...korean]);
+      })
+      .catch(() => {
+        /* солонгос жагсаалтгүй ч хуудас ажиллана */
       });
     return () => {
       alive = false;
@@ -176,7 +188,7 @@ export function LessonLibraryView() {
                             className="flex items-center gap-2 rounded-xl px-2 py-2 hover:bg-slate-50"
                           >
                             <span className="w-7 shrink-0 text-right text-xs tabular-nums text-slate-400">
-                              {i + 1}.
+                              {l.id.startsWith("ko:") ? "" : `${i + 1}.`}
                             </span>
                             <span className="min-w-0 flex-1 truncate text-sm font-medium text-slate-900">
                               {l.title}
@@ -187,14 +199,14 @@ export function LessonLibraryView() {
                               ) : null}
                             </span>
                             <a
-                              href={`/lessons/${l.id}`}
+                              href={lessonPath(l.id)}
                               target="_blank"
                               rel="noreferrer"
                               className="shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold text-slate-600 ring-1 ring-slate-200 hover:bg-white"
                             >
                               Үзэх ↗
                             </a>
-                            {isAdmin ? (
+                            {isAdmin && !l.id.startsWith("ko:") ? (
                               <Link
                                 href={`/admin/lessons/${l.id}/edit`}
                                 className="shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold text-slate-600 ring-1 ring-slate-200 hover:bg-white"

@@ -12,6 +12,7 @@ import {
   getTeacherClassrooms,
 } from "@/lib/supabase/classrooms";
 import { courseSortKey, prettyCourseTitle } from "@/lib/classroom/course-label";
+import { lessonPath } from "@/lib/content";
 import {
   createAssignmentSchedule,
   remindResultText,
@@ -25,6 +26,11 @@ import {
 /* ------------------------------------------------------------------ */
 /* Даалгаврын төрлүүд — багшид ойлгомжтой нэр, тайлбартай               */
 /* ------------------------------------------------------------------ */
+
+/** Солонгос хичээл алхмуудтай (үгс, дүрэм 1 …) ирдэг — /api/korean/catalog. */
+type WizardLesson = AssignableLesson & {
+  parts?: { key: string; label: string; sub?: string; kind: string }[];
+};
 
 type KindKey = "full_lesson" | "vocabulary" | "quiz" | "review" | "watch" | "custom";
 
@@ -159,7 +165,9 @@ export function AssignmentWizard() {
   const [everyone, setEveryone] = useState(!preStudent);
   const [targetIds, setTargetIds] = useState<string[]>(preStudent ? [preStudent] : []);
 
-  const [lessons, setLessons] = useState<AssignableLesson[]>([]);
+  const [lessons, setLessons] = useState<WizardLesson[]>([]);
+  // Солонгос хичээлийн аль алхмыг өгөх вэ ("" = бүтэн хичээл).
+  const [koPart, setKoPart] = useState("");
   const [kind, setKind] = useState<KindKey>("full_lesson");
   const [course, setCourse] = useState("");
   const [lessonId, setLessonId] = useState(preLesson);
@@ -211,7 +219,7 @@ export function AssignmentWizard() {
     // Солонгос хэлний хичээлүүд (кодод байдаг) — номын жагсаалтын төгсгөлд «Солонгос · …» гэж нэмэгдэнэ.
     void fetch("/api/korean/catalog")
       .then((r) => (r.ok ? r.json() : null))
-      .then((json: { lessons?: AssignableLesson[] } | null) => {
+      .then((json: { lessons?: WizardLesson[] } | null) => {
         if (!alive || !json?.lessons?.length) return;
         const korean = json.lessons;
         setLessons((prev) => [...prev.filter((l) => !l.id.startsWith("ko:")), ...korean]);
@@ -295,17 +303,32 @@ export function AssignmentWizard() {
 
   // Солонгос хичээл хэсэгчилсэн (үг / тест / давтлага) хэлбэргүй — үргэлж бүтнээр нь өгнө.
   const koreanLesson = kind !== "custom" && Boolean(lesson?.id.startsWith("ko:"));
-  const kindEff: KindKey = koreanLesson ? "full_lesson" : kind;
+  const koParts = koreanLesson ? (lesson?.parts ?? []) : [];
+  const partSel = koParts.find((x) => x.key === koPart) ?? null;
+  // Алхам сонгосон бол төрөл нь алхмаасаа: үгс → «Үг цээжлэх», дүрэм → «Дасгал», бусад → хичээлийн хэсэг.
+  const kindEff: KindKey = koreanLesson
+    ? partSel?.kind === "words"
+      ? "vocabulary"
+      : partSel?.kind === "grammar"
+        ? "quiz"
+        : "full_lesson"
+    : kind;
+  const saveLessonId = lesson ? (partSel ? `${lesson.id}#${partSel.key}` : lesson.id) : lessonId;
+  const partTitle = partSel ? `${partSel.label}${partSel.sub ? ` (${partSel.sub})` : ""}` : "";
   const title =
     kind === "custom"
       ? customTitle.trim()
       : lesson
-        ? `${lesson.title} — ${KIND_TITLE[kindEff]}`
+        ? partSel
+          ? `${lesson.title} — ${partTitle}`
+          : `${lesson.title} — ${KIND_TITLE[kindEff]}`
         : "";
   const whatLabel =
     kind === "custom"
       ? customTitle.trim() || "Өөрийн даалгавар"
-      : `${KINDS.find((k) => k.key === kindEff)?.label} · ${lesson?.title ?? ""}`;
+      : partSel
+        ? `${partTitle} · ${lesson?.title ?? ""}`
+        : `${KINDS.find((k) => k.key === kindEff)?.label} · ${lesson?.title ?? ""}`;
 
   const step1Ok = Boolean(classroomId) && (everyone || targetIds.length > 0);
   const step2Ok = kind === "custom" ? customTitle.trim().length > 0 : Boolean(lesson);
@@ -339,7 +362,7 @@ export function AssignmentWizard() {
       for (const target of recipients) {
         const { data, error: createError } = await createAssignment({
           classroomId: cid,
-          lessonId: kind === "custom" ? null : (lesson?.id ?? lessonId),
+          lessonId: kind === "custom" ? null : saveLessonId,
           assignmentType: kind === "custom" ? "review" : kindEff,
           title,
           instructions,
@@ -676,7 +699,7 @@ export function AssignmentWizard() {
           {step === 2 ? (
             <div className="mt-4 flex flex-col gap-4">
               <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-                {KINDS.map((k) => (
+                {KINDS.filter((k) => !koreanLesson || k.key === "full_lesson" || k.key === "custom").map((k) => (
                   <button
                     key={k.key}
                     type="button"
@@ -695,12 +718,6 @@ export function AssignmentWizard() {
                   </button>
                 ))}
               </div>
-
-              {koreanLesson && kind !== "full_lesson" ? (
-                <p className="rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-900 ring-1 ring-amber-200">
-                  Солонгос хичээлийг хэсэгчилж өгөх боломжгүй — «Бүтэн хичээл» хэлбэрээр өгөгдөнө.
-                </p>
-              ) : null}
 
               {kind === "custom" ? (
                 <div className="flex flex-col gap-3">
@@ -758,11 +775,39 @@ export function AssignmentWizard() {
                       ))}
                     </select>
                   </label>
+                  {koParts.length > 0 ? (
+                    <div className="sm:col-span-2">
+                      <p className="text-sm font-semibold text-slate-700">Аль хэсгийг өгөх вэ?</p>
+                      <div className="mt-2 flex flex-wrap gap-2">
+                        {[{ key: "", label: "Бүтэн хичээл", sub: undefined as string | undefined }, ...koParts].map((x) => {
+                          const on = (partSel?.key ?? "") === x.key;
+                          return (
+                            <button
+                              key={x.key || "all"}
+                              type="button"
+                              aria-pressed={on}
+                              onClick={() => setKoPart(x.key)}
+                              className={`rounded-xl px-3 py-2 text-left text-sm ring-1 transition ${
+                                on ? "bg-emerald-50 font-semibold ring-2 ring-emerald-500" : "bg-white ring-slate-200 hover:bg-slate-50"
+                              }`}
+                            >
+                              <span className="block text-slate-900">{x.label}</span>
+                              {x.sub ? (
+                                <span className="block text-xs text-slate-500" lang="ko">
+                                  {x.sub}
+                                </span>
+                              ) : null}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  ) : null}
                   {lesson ? (
                     <p className="text-xs text-slate-500 sm:col-span-2">
                       Сурагчид яг юу харагдахыг шалгах бол:{" "}
                       <a
-                        href={`/lessons/${lesson.id}`}
+                        href={lessonPath(saveLessonId)}
                         target="_blank"
                         rel="noreferrer"
                         className="font-semibold text-emerald-700 hover:underline"

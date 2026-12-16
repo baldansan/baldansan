@@ -71,7 +71,8 @@ export function useQuestionTexts(refs: QuestionRef[]): (r: QuestionRef) => strin
     };
   }, [signature]);
 
-  return (r) => texts[keyOf(r)] ?? null;
+  // Солонгос хичээлийн алдаа: question_id нь асуултын бичвэр өөрөө (lib/korean/attempts.ts).
+  return (r) => (r.lessonId.startsWith("ko:") ? r.questionId : (texts[keyOf(r)] ?? null));
 }
 
 /** Бичвэр олдоогүй үед дотоод кодын оронд харуулах энгийн нэр. */

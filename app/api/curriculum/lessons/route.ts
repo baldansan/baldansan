@@ -2,8 +2,11 @@ import { getPublicLessonSummariesByCourseId } from "@/lib/content";
 import {
   CURRICULUM_COURSE_IDS,
   isCurriculumCourseId,
+  KOREAN_CURRICULUM_COURSE_IDS,
   type CurriculumLessonOption,
 } from "@/lib/classroom/types";
+import { getKoreanCatalog } from "@/lib/korean/catalog";
+import { KOREAN_LESSON_PREFIX, koreanBookFromCourseId } from "@/lib/korean/keys";
 
 /**
  * Ангийн заавал хөтөлбөрт сонгох хичээлүүд (багшийн хуудас client component тул).
@@ -37,7 +40,27 @@ export async function GET(request: Request) {
           lessonCount: (await getPublicLessonSummariesByCourseId(id)).length,
         }))
       );
+      const korean = getKoreanCatalog();
+      for (const id of KOREAN_CURRICULUM_COURSE_IDS) {
+        const sec = korean.find((s) => `ko-${s.id}` === id);
+        levels.push({ courseId: id as (typeof levels)[number]["courseId"], lessonCount: sec?.rows.filter((r) => !r.review).length ?? 0 });
+      }
       return Response.json({ levels });
+    }
+
+    // Солонгос ном (кодод байдаг): хичээлийн id = "ko:<түлхүүр>".
+    const koreanBook = koreanBookFromCourseId(courseId);
+    if (koreanBook) {
+      const sec = getKoreanCatalog().find((s) => s.id === koreanBook);
+      return Response.json({
+        courseId,
+        // Давтлага хичээл хөтөлбөрт орохгүй — жагсаалтын дугаар хичээлийн дугаартай таарна.
+        lessons: (sec?.rows ?? []).filter((r) => !r.review).map((r) => ({
+          id: `${KOREAN_LESSON_PREFIX}${r.key}`,
+          title: `${r.title}${r.mn ? ` — ${r.mn}` : ""}`,
+          chineseTitle: null,
+        })),
+      });
     }
 
     if (!isCurriculumCourseId(courseId)) {

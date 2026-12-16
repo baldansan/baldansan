@@ -95,6 +95,8 @@ export async function fetchMistakes(
       "question_id, lesson_id, stage, question_type, is_correct, selected_answer, correct_answer, created_at"
     )
     .eq("user_id", userId)
+    // Солонгос хичээлийн мөр (ko:…) хятад хэлний алдааны дэвтэрт орохгүй.
+    .not("lesson_id", "like", "ko:%")
     .order("created_at", { ascending: false })
     .limit(ATTEMPT_FETCH_LIMIT);
 

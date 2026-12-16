@@ -1,4 +1,4 @@
-import { koreanKeyFromLessonId, koreanLabelFromKey } from "@/lib/korean/keys";
+import { KOREAN_BOOK_IDS, koreanBookFromCourseId, koreanBookLabel, koreanKeyFromLessonId, koreanLabelFromKey } from "@/lib/korean/keys";
 /** Classroom domain types — Phase 7 Step 8 */
 
 export type TeacherProfile = {
@@ -172,9 +172,14 @@ export function isCurriculumCourseId(value: unknown): value is CurriculumCourseI
   );
 }
 
+/** Солонгос номууд ангийн заавал хөтөлбөр болж чадна: "ko-hangul", "ko-1", "ko-3a" … */
+export const KOREAN_CURRICULUM_COURSE_IDS: string[] = KOREAN_BOOK_IDS.map((id) => `ko-${id}`);
+
 /** "hsk3" → "HSK 3" */
 export function curriculumCourseLabel(courseId: string | null | undefined): string {
   if (!courseId) return "";
+  const korean = koreanBookFromCourseId(courseId);
+  if (korean) return `Солонгос · ${koreanBookLabel(korean)}`;
   const m = courseId.match(/^hsk(\d)$/i);
   return m ? `HSK ${m[1]}` : courseId;
 }

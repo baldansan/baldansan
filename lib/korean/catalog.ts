@@ -1,12 +1,12 @@
-import { BOOK1_INDEX } from "@/components/hangul/book1";
+import { BOOK1_INDEX, BOOK1_LESSONS } from "@/components/hangul/book1";
 import { BOOK2 } from "@/components/hangul/book2";
 import { BOOK3A } from "@/components/hangul/book3a";
 import { BOOK3B } from "@/components/hangul/book3b";
 import { BOOK4A } from "@/components/hangul/book4a";
 import { BOOK4B } from "@/components/hangul/book4b";
-import { BOOK5_INDEX } from "@/components/hangul/book5";
-import { BOOK6_INDEX } from "@/components/hangul/book6";
-import { HANGUL_INDEX } from "@/components/hangul/lessons";
+import { BOOK5_INDEX, BOOK5_LESSONS } from "@/components/hangul/book5";
+import { BOOK6_INDEX, BOOK6_LESSONS } from "@/components/hangul/book6";
+import { HANGUL_INDEX, type Lesson } from "@/components/hangul/lessons";
 
 /**
  * Солонгос хэлний бүх хичээлийн жагсаалт — админы «Солонгос хэл» хэсэгт.
@@ -21,7 +21,16 @@ export type KoreanLessonRow = {
   title: string;
   mn?: string;
   review: boolean;
+  /** Хичээлийн алхмууд (үгс, дүрэм 1 …) — багш хэсэгчилж өгөхөд. Алхамгүй хичээлд хоосон. */
+  parts: KoreanPartRow[];
 };
+
+export type KoreanPartRow = { key: string; label: string; sub?: string; kind: string };
+
+function partsOf(lesson: Lesson | undefined): KoreanPartRow[] {
+  const list = lesson?.parts ?? [];
+  return list.length > 1 ? list.map((p) => ({ key: p.key, label: p.label, sub: p.sub, kind: p.kind })) : [];
+}
 
 export type KoreanSection = {
   id: string;
@@ -32,7 +41,7 @@ export type KoreanSection = {
 
 type IndexRow = { id: string; title: string; mn?: string };
 
-function bookSection(key: string, name: string, rows: IndexRow[]): KoreanSection {
+function bookSection(key: string, name: string, rows: IndexRow[], lessons: Record<string, Lesson>): KoreanSection {
   return {
     id: key,
     name,
@@ -43,6 +52,7 @@ function bookSection(key: string, name: string, rows: IndexRow[]): KoreanSection
       title: r.title,
       mn: r.mn,
       review: /^r\d+$/.test(r.id),
+      parts: partsOf(lessons[r.id]),
     })),
   };
 }
@@ -58,6 +68,7 @@ export function getKoreanCatalog(): KoreanSection[] {
         no: String(i + 1),
         title: r.title,
         review: false,
+        parts: [],
       })),
     },
     {
@@ -70,15 +81,16 @@ export function getKoreanCatalog(): KoreanSection[] {
         title: r.title,
         mn: r.mn,
         review: r.id.startsWith("r"),
+        parts: partsOf(BOOK1_LESSONS[r.id]),
       })),
     },
-    bookSection("2", "2-р ном", BOOK2.index),
-    bookSection("3a", "3A ном", BOOK3A.index),
-    bookSection("3b", "3B ном", BOOK3B.index),
-    bookSection("4a", "4A ном", BOOK4A.index),
-    bookSection("4b", "4B ном", BOOK4B.index),
-    bookSection("5a", "5A ном", BOOK5_INDEX["5a"]),
-    bookSection("5b", "5B ном", BOOK5_INDEX["5b"]),
-    bookSection("6", "6-р ном (6A · 6B)", BOOK6_INDEX),
+    bookSection("2", "2-р ном", BOOK2.index, BOOK2.lessons),
+    bookSection("3a", "3A ном", BOOK3A.index, BOOK3A.lessons),
+    bookSection("3b", "3B ном", BOOK3B.index, BOOK3B.lessons),
+    bookSection("4a", "4A ном", BOOK4A.index, BOOK4A.lessons),
+    bookSection("4b", "4B ном", BOOK4B.index, BOOK4B.lessons),
+    bookSection("5a", "5A ном", BOOK5_INDEX["5a"], BOOK5_LESSONS["5a"]),
+    bookSection("5b", "5B ном", BOOK5_INDEX["5b"], BOOK5_LESSONS["5b"]),
+    bookSection("6", "6-р ном (6A · 6B)", BOOK6_INDEX, BOOK6_LESSONS),
   ];
 }
