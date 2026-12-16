@@ -45,7 +45,10 @@ export function KoreanIndex({
   book1,
   book1Overview,
   books = [],
+  view = "home",
 }: {
+  /** "books" — доод цэсийн «Ном»: зөвхөн номын тавиур. */
+  view?: "home" | "books";
   hangul: Row[];
   book1: Row[];
   book1Overview?: BookOverview;
@@ -167,7 +170,7 @@ export function KoreanIndex({
   const shownOpen = openId ?? next?.section ?? "hangul";
 
   return (
-    <AppShell activeTab="home">
+    <AppShell activeTab={view === "books" ? "books" : "home"}>
       <KoreanFontRoot />
       <div className={s.home}>
         <LangTabs active="ko" />
@@ -175,6 +178,8 @@ export function KoreanIndex({
         {/* Багшийн өгсөн даалгавар (солонгос хичээл ч орно) — хятад нүүрнийхтэй адил. */}
         <TeacherAssignmentBanner loggedIn={Boolean(signedIn)} />
 
+        {view === "home" && (
+          <>
         <div className={s.stats}>
           <div className={s.stat}>
             <span className={s.statNum}>{today ?? (signedIn === false ? "–" : 0)}</span>
@@ -346,7 +351,10 @@ export function KoreanIndex({
           </section>
         )}
 
-        <h2 className={s.h2}>Миний номууд</h2>
+          </>
+        )}
+
+        <h2 className={s.h2}>{view === "books" ? "Солонгос номууд" : "Миний номууд"}</h2>
         <div className={s.books}>
           {sections.map((sec) => {
             const lessons = sec.rows.filter((r) => !r.review);

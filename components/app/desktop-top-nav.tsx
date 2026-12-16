@@ -8,6 +8,7 @@ import { APP_NAV_ITEMS, type AppNavTab } from "@/lib/app-navigation";
 import { tr } from "@/lib/i18n/translate";
 import { useUiLocale } from "@/lib/i18n/ui-locale";
 import { getSelectedLanguage } from "@/lib/learner-onboarding";
+import { KOREAN_NAV, getStudyLang } from "@/components/lang/study-lang";
 
 type Props = {
   active: AppNavTab;
@@ -21,8 +22,11 @@ export function DesktopTopNav({ active }: Props) {
   const locale = useUiLocale();
   const pathname = usePathname() ?? "";
   const [showChinese, setShowChinese] = useState(false);
+  // Солонгос хэл сонгосон хүнд цэс бүр солонгос хэсэг рүүгээ очно.
+  const [korean, setKorean] = useState(false);
   useEffect(() => {
     setShowChinese(getSelectedLanguage() !== "ko");
+    setKorean(getStudyLang() === "ko");
   }, [pathname]);
 
   return (
@@ -32,7 +36,7 @@ export function DesktopTopNav({ active }: Props) {
       /* Хуудас солиход дээд цэс хөдлөхгүй (app/motion.css: bs-desk-nav) */
       style={{ viewTransitionName: "bs-desk-nav" }}
     >
-      <Link href="/home" className="bs-desknav-brand">
+      <Link href={korean ? "/korean" : "/home"} className="bs-desknav-brand">
         <span className="bs-desknav-logo" aria-hidden>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/brand/baldan-logo.webp" alt="" width={40} height={40} className="bs-brand-img" />
@@ -44,7 +48,7 @@ export function DesktopTopNav({ active }: Props) {
         {APP_NAV_ITEMS.map((item) => (
           <PrefetchLink
             key={item.key}
-            href={item.href}
+            href={korean ? KOREAN_NAV[item.key] : item.href}
             className={`bs-desknav-tab${active === item.key ? " bs-on" : ""}`}
             aria-current={active === item.key ? "page" : undefined}
           >

@@ -38,3 +38,12 @@ export function askedThisSession(): boolean {
 export function homeOf(lang: StudyLang): string {
   return lang === "ko" ? "/korean" : "/home";
 }
+
+/** Доод/дээд цэсийн таб бүр солонгос хэл сонгосон хүнд хаашаа очих вэ. */
+export const KOREAN_NAV: Record<"home" | "books" | "review" | "games" | "profile", string> = {
+  home: "/korean",
+  books: "/korean/nom",
+  review: "/korean/davtah",
+  games: "/korean/togloom",
+  profile: "/korean/profail",
+};

@@ -17,7 +17,7 @@ type Slot = { book: string; half: 0 | 1; start: string; startLabel: string; ques
 (async () => {
   const slots: Slot[] = [];
   for (const b of REVIEW_BOOKS) {
-    if (b.key === "hangul") continue;
+    if (b.key === "hangul" || b.key === "strokes") continue;
     const book = await b.load();
     const lessons = book.lessons;
     const mid = Math.floor(lessons.length / 2);
