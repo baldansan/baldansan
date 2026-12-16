@@ -3,7 +3,7 @@
  * Үг, дүрэм, харилцан ярианы хүрээ нь номынх. Тайлбар, жишээ, дасгал нь өөрсдийнх:
  * солонгос өгүүлбэрийн дарааллыг монгол хэлтэй зэрэгцүүлж заана.
  * Дуу: номын болон дасгалын номын жинхэнэ бичлэгээс тайрсан (public/korean1/l<N>).
- * Бичлэггүй үг, өгүүлбэр `mute` тэмдэгтэй — төхөөрөмжийн солонгос уншигчаар уншуулна (эзний шийдвэр, 2026-12-16).
+ * Бичлэггүй үг, өгүүлбэрийн дууг scripts/korean/tts.py-аар (Supertonic, төлбөргүй) үүсгэж mp3 болгон хадгалсан (эзний шийдвэр, 2026-12-16).
  */
 import {
   choiceRounds,
@@ -26,20 +26,20 @@ const COUNTRIES: Item[] = [
   { id: "s-miguk", big: "미국", hint: "Америк", pic: "🇺🇸", say: "저는 미국 사람이에요." },
   { id: "s-reosia", big: "러시아", hint: "Орос", pic: "🇷🇺", say: "저는 러시아 사람이에요." },
   { id: "s-beteunam", big: "베트남", hint: "Вьетнам", pic: "🇻🇳", say: "저는 베트남 사람이에요." },
-  { id: "w-jungguk", big: "중국", hint: "Хятад", pic: "🇨🇳", mute: true },
-  { id: "w-meksiko", big: "멕시코", hint: "Мексик", pic: "🇲🇽", mute: true },
-  { id: "w-monggol", big: "몽골", hint: "Монгол", pic: "🇲🇳", mute: true },
+  { id: "w-jungguk", big: "중국", hint: "Хятад", pic: "🇨🇳" },
+  { id: "w-meksiko", big: "멕시코", hint: "Мексик", pic: "🇲🇽" },
+  { id: "w-monggol", big: "몽골", hint: "Монгол", pic: "🇲🇳" },
 ];
 
 const WORDS: Item[] = [
-  { id: "w-jeo", big: "저", hint: "би", trick: "Эелдэг хэлбэр", mute: true },
-  { id: "w-saram", big: "사람", hint: "хүн", mute: true },
-  { id: "w-nara", big: "나라", hint: "улс", mute: true },
-  { id: "w-eoneu", big: "어느", hint: "аль, ямар", mute: true },
+  { id: "w-jeo", big: "저", hint: "би", trick: "Эелдэг хэлбэр" },
+  { id: "w-saram", big: "사람", hint: "хүн" },
+  { id: "w-nara", big: "나라", hint: "улс" },
+  { id: "w-eoneu", big: "어느", hint: "аль, ямар" },
   { id: "s-seonsaengnim", big: "선생님", hint: "багш", pic: "🧑‍🏫", say: "선생님이에요." },
   { id: "s-haksaeng", big: "학생", hint: "оюутан, сурагч", pic: "🧑‍🎓", say: "학생이에요." },
-  { id: "w-chingu", big: "친구", hint: "найз", pic: "🤝", mute: true },
-  { id: "w-ssi", big: "씨", hint: "ноён, хатагтай", trick: "Нэрийн ард залгана: 리사 씨", mute: true },
+  { id: "w-chingu", big: "친구", hint: "найз", pic: "🤝" },
+  { id: "w-ssi", big: "씨", hint: "ноён, хатагтай", trick: "Нэрийн ард залгана: 리사 씨" },
 ];
 
 const SENTENCES: Item[] = [
@@ -65,11 +65,11 @@ const DIALOGUE: Item[] = [
 ];
 /** Өөрсдийн зохиосон уншлага (номын бичвэр биш) — уншигчаар уншина. */
 const READING: Item[] = [
-  { id: "r1", big: "안녕하세요? 저는 바트예요.", hint: "Сайн байна уу? Би Бат.", mute: true },
-  { id: "r2", big: "저는 몽골 사람이에요.", hint: "Би монгол хүн.", mute: true },
-  { id: "r3", big: "저는 학생이에요.", hint: "Би оюутан.", mute: true },
-  { id: "r4", big: "사라 씨는 친구예요.", hint: "Сараа бол найз.", mute: true },
-  { id: "r5", big: "사라 씨는 선생님이에요.", hint: "Сараа бол багш.", mute: true },
+  { id: "r1", big: "안녕하세요? 저는 바트예요.", hint: "Сайн байна уу? Би Бат." },
+  { id: "r2", big: "저는 몽골 사람이에요.", hint: "Би монгол хүн." },
+  { id: "r3", big: "저는 학생이에요.", hint: "Би оюутан." },
+  { id: "r4", big: "사라 씨는 친구예요.", hint: "Сараа бол найз." },
+  { id: "r5", big: "사라 씨는 선생님이에요.", hint: "Сараа бол багш." },
 ];
 
 /** Дэвсгэртэй бол 이에요, дэвсгэргүй бол 예요. */
