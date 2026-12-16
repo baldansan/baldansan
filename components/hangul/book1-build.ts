@@ -67,7 +67,7 @@ function checkRounds(ask: string, pool: string[][]): Round[] {
 function practiceRounds(p: { ask: string; options?: string[]; rounds: string[][] }): Round[] {
   return shuffle(p.rounds).map(([show, answer, ...wrong]) => {
     const options = wrong.length ? [answer, ...wrong] : (p.options ?? [answer]);
-    const text = options.some((o) => o.length > 4);
+    const text = options.some((o) => o.length > (options.length === 3 ? 2 : 4));
     return { show, ask: p.ask, options: shuffle(options).map((o) => ({ key: o, big: o, text })), answer };
   });
 }

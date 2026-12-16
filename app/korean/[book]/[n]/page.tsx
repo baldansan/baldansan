@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import { notFound } from "next/navigation";
 import { BOOK2 } from "@/components/hangul/book2";
+import { BOOK3A } from "@/components/hangul/book3a";
+import { BOOK3B } from "@/components/hangul/book3b";
 import { BOOK4A } from "@/components/hangul/book4a";
 import { BOOK4B } from "@/components/hangul/book4b";
 import { BOOK5_LESSON_IDS } from "@/components/hangul/book5";
@@ -16,6 +18,8 @@ export const metadata: Metadata = {
 
 const BOOKS: Record<string, { ids: string[]; Play: ComponentType<{ lessonId: string }> }> = {
   "2": { ids: BOOK2.ids, Play: dynamic(() => import("@/components/hangul/book-play/b2")) },
+  "3a": { ids: BOOK3A.ids, Play: dynamic(() => import("@/components/hangul/book-play/b3a")) },
+  "3b": { ids: BOOK3B.ids, Play: dynamic(() => import("@/components/hangul/book-play/b3b")) },
   "4a": { ids: BOOK4A.ids, Play: dynamic(() => import("@/components/hangul/book-play/b4a")) },
   "4b": { ids: BOOK4B.ids, Play: dynamic(() => import("@/components/hangul/book-play/b4b")) },
   // 5A, 5B (ахисан шат): id нь 1…10
