@@ -24,6 +24,8 @@ export type Item = {
   say?: string;
   /** Үсэг ямар эрхтний хэлбэрээс гарсныг харуулах бүдүүвч. */
   art?: MouthArtKind;
+  /** Номын бичлэгт дуу нь байхгүй: дарахад дуугарахгүй, сонсох тоглоомд орохгүй. */
+  mute?: boolean;
 };
 
 export type Option = { key: string; big: string; small?: string; text?: boolean };
@@ -87,10 +89,13 @@ type PickSpec = {
   option: (item: Item) => { big: string; small?: string; text?: boolean };
   /** Хамт тавьж болохгүй (бараг адил сонсогддог) хосууд. */
   apart?: string[][];
+  /** Дуугүй (mute) зүйлийг асуултад оруулахгүй. */
+  needAudio?: boolean;
 };
 
 function pickRounds(spec: PickSpec, prompt: (item: Item) => Pick<Round, "audio" | "show">): Round[] {
-  const order = shuffle(spec.pool);
+  const order = shuffle(spec.needAudio ? spec.pool.filter((x) => !x.mute) : spec.pool);
+  if (order.length === 0) return [];
   const picks = Array.from({ length: spec.count }, (_, i) => order[i % order.length]);
   const choices = spec.choices ?? 4;
   return picks.map((item) => {
@@ -108,12 +113,15 @@ function pickRounds(spec: PickSpec, prompt: (item: Item) => Pick<Round, "audio" 
 
 /** Сонсоод сонго. */
 export function hearRounds(spec: PickSpec): Round[] {
-  return pickRounds(spec, (item) => ({ audio: `${spec.dir}/${item.id}.mp3${AUDIO_V}` }));
+  return pickRounds({ ...spec, needAudio: true }, (item) => ({ audio: `${spec.dir}/${item.id}.mp3${AUDIO_V}` }));
 }
 
 /** Хараад сонго (зөв хариулахад дууг нь сонсгоно). */
 export function showRounds(spec: PickSpec & { show: (item: Item) => string }): Round[] {
-  return pickRounds(spec, (item) => ({ show: spec.show(item), audio: `${spec.dir}/${item.id}.mp3${AUDIO_V}` }));
+  return pickRounds(spec, (item) => ({
+    show: spec.show(item),
+    audio: item.mute ? undefined : `${spec.dir}/${item.id}.mp3${AUDIO_V}`,
+  }));
 }
 
 /* ───────────── 1-р хичээл: найман эгшиг ───────────── */
@@ -145,8 +153,8 @@ const W1: Item[] = [
 const jamo = (x: Item) => ({ big: x.big });
 const syllable = (x: Item) => ({ big: x.say ?? x.big });
 const picture = (x: Item) => ({ big: x.pic ?? x.hint, small: x.pic ? x.hint : undefined, text: !x.pic });
-const meaning = (x: Item) => ({ big: x.hint, text: true });
-const word = (x: Item) => ({ big: x.big });
+export const meaning = (x: Item) => ({ big: x.hint, text: true });
+export const word = (x: Item) => ({ big: x.big });
 
 const LESSON_1: Lesson = {
   id: "1",
@@ -1242,13 +1250,13 @@ const LESSON_8: Lesson = {
 const D9 = "/hangul/l9";
 
 /** Үгийг харуулаад сонсгож, өгсөн сонголтоос зөвийг олуулна. */
-type Choice = { id: string; show: string; options: string[]; answer: string };
-function choiceRounds(dir: string, ask: string, pool: Choice[], count: number): Round[] {
+export type Choice = { id?: string; show: string; options: string[]; answer: string };
+export function choiceRounds(dir: string, ask: string, pool: Choice[], count: number): Round[] {
   return shuffle(pool)
     .slice(0, count)
     .map((c) => ({
-      audio: `${dir}/${c.id}.mp3${AUDIO_V}`,
-      hear: true,
+      audio: c.id ? `${dir}/${c.id}.mp3${AUDIO_V}` : undefined,
+      hear: Boolean(c.id),
       show: c.show,
       ask,
       options: shuffle(c.options).map((o) => ({ key: o, big: o })),
@@ -1445,11 +1453,11 @@ const LESSON_10: Lesson = {
 
 /* ───────────── 11, 12-р хичээл: хэллэг ───────────── */
 
-const phraseMeaning = (x: Item) => ({ big: x.hint, text: true });
-const phraseText = (x: Item) => ({ big: x.big, text: true });
+export const phraseMeaning = (x: Item) => ({ big: x.hint, text: true });
+export const phraseText = (x: Item) => ({ big: x.big, text: true });
 
 /** Сонсоод утгыг нь ол, дараа нь утгыг нь хараад солонгосоор нь ол. */
-const phraseGame = (dir: string, pool: Item[], count: number) => () => [
+export const phraseGame = (dir: string, pool: Item[], count: number) => () => [
   ...hearRounds({ dir, ask: "Сонсоод утгыг нь ол", pool, count, choices: Math.min(pool.length, 4), option: phraseMeaning }),
   ...showRounds({
     dir,
@@ -1463,8 +1471,8 @@ const phraseGame = (dir: string, pool: Item[], count: number) => () => [
 ];
 
 /** Хэлсэн үгэнд тохирох хариуг ол. */
-type Reply = { id: string; say: string; right: string; wrong: string[] };
-function replyRounds(dir: string, pool: Reply[]): Round[] {
+export type Reply = { id: string; say: string; right: string; wrong: string[] };
+export function replyRounds(dir: string, pool: Reply[]): Round[] {
   return shuffle(pool).map((r) => ({
     audio: `${dir}/${r.id}.mp3${AUDIO_V}`,
     hear: true,
@@ -1661,6 +1669,7 @@ const LESSON_12: Lesson = {
       title: "Хангылын хэсгийг дуусгалаа",
       lead: "Үсгээ уншдаг, мэндэлж чаддаг боллоо. Одоо сурах бичгийн нэгдүгээр хичээлээс жинхэнэ өгүүлбэр бүтээж эхэлнэ.",
       preview: ["잘", "했", "어", "요"],
+      next: { href: "/korean/1/1", label: "Сурах бичгийн 1-р хичээл" },
     },
   ],
 };

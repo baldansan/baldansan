@@ -4,12 +4,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AUDIO_V, HANGUL_LESSONS, shuffle, type Item, type Round } from "./lessons";
+import { BOOK1_LESSONS } from "./book1";
 import { MouthArt } from "./mouth-art";
 import s from "./hangul-play.module.css";
 
 /** Хангыл — тоглож сурах хичээлийн тоглуулагч. Агуулга: ./lessons.ts */
-export function HangulPlay({ lessonId }: { lessonId: string }) {
-  const lesson = HANGUL_LESSONS[lessonId];
+export function HangulPlay({ lessonId, book = "hangul" }: { lessonId: string; book?: "hangul" | "book1" }) {
+  const lesson = (book === "book1" ? BOOK1_LESSONS : HANGUL_LESSONS)[lessonId];
   const stages = lesson.stages;
 
   const [step, setStep] = useState(0);
@@ -98,8 +99,8 @@ export function HangulPlay({ lessonId }: { lessonId: string }) {
     }, 900);
   };
 
-  const hear = (id: string) => {
-    play(`${lesson.audioDir}/${id}.mp3${AUDIO_V}`);
+  const hear = (id: string, mute?: boolean) => {
+    if (!mute) play(`${lesson.audioDir}/${id}.mp3${AUDIO_V}`);
     setHeard((h) => (h.includes(id) ? h : [...h, id]));
   };
 
@@ -185,7 +186,7 @@ export function HangulPlay({ lessonId }: { lessonId: string }) {
             <div className={s.panels}>
               {stage.panels.map((panel) => (
                 <div key={panel.title} className={s.panel}>
-                  <div className={s.panelGlyph} lang="ko">
+                  <div className={`${s.panelGlyph} ${panel.glyph.length > 11 ? s.panelGlyphLong : ""}`} lang="ko">
                     {panel.glyph}
                   </div>
                   <h2 className={s.panelTitle}>{panel.title}</h2>
@@ -219,7 +220,7 @@ export function HangulPlay({ lessonId }: { lessonId: string }) {
                   key={item.id}
                   type="button"
                   className={`${s.card} ${heard.includes(item.id) ? s.cardHeard : ""}`}
-                  onClick={() => hear(item.id)}
+                  onClick={() => hear(item.id, item.mute)}
                 >
                   {item.top && <span className={s.cardTop}>{item.top}</span>}
                   {item.art && <MouthArt kind={item.art} />}
@@ -230,7 +231,7 @@ export function HangulPlay({ lessonId }: { lessonId: string }) {
                   <span className={s.cardHint}>{item.hint}</span>
                   {item.trick && <span className={s.cardTrick}>{item.trick}</span>}
                   <span className={s.cardPlay}>
-                    🔊 {item.say ? <span lang="ko">{item.say}</span> : "Сонсох"}
+                    {item.mute ? "🔇 Дуугүй" : <>🔊 {item.say ? <span lang="ko">{item.say}</span> : "Сонсох"}</>}
                   </span>
                 </button>
               ))}
@@ -261,9 +262,9 @@ export function HangulPlay({ lessonId }: { lessonId: string }) {
                   key={item.id}
                   type="button"
                   className={`${s.phrase} ${heard.includes(item.id) ? s.phraseHeard : ""}`}
-                  onClick={() => hear(item.id)}
+                  onClick={() => hear(item.id, item.mute)}
                 >
-                  <span className={s.phraseIcon}>{item.pic ?? "🔊"}</span>
+                  <span className={s.phraseIcon}>{item.pic ?? (item.mute ? "🔇" : "🔊")}</span>
                   <span className={s.phraseBody}>
                     <span className={s.phraseKo} lang="ko">
                       {item.big}

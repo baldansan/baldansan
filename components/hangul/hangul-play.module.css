@@ -404,7 +404,11 @@
   line-height: 1.2;
   font-weight: 700;
   color: var(--app-primary);
-  white-space: nowrap;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.panelGlyphLong {
+  font-size: 26px;
 }
 .panelTitle {
   font-size: 18px;
@@ -586,4 +590,12 @@
 .phraseWhen {
   font-size: 13px;
   color: var(--app-muted);
+}
+
+.phraseKo,
+.optionText,
+.cardPlay,
+.show,
+.twinPair {
+  word-break: keep-all;
 }
