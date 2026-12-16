@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { AUDIO_V, HANGUL_LESSONS, shuffle, type Item, type Round } from "./lessons";
 import { BOOK1_LESSONS } from "./book1";
 import { MouthArt } from "./mouth-art";
+import { HangulWrite } from "./hangul-write";
 import s from "./hangul-play.module.css";
 
 /** Хангыл — тоглож сурах хичээлийн тоглуулагч. Агуулга: ./lessons.ts */
@@ -85,6 +86,7 @@ export function HangulPlay({ lessonId, book = "hangul" }: { lessonId: string; bo
     }
     setPicked(key);
     if (round.show && round.audio) play(round.audio);
+    else if (round.speak) speakKo(round.speak);
     timer.current = setTimeout(() => {
       const nextIndex = roundIndex + 1;
       if (nextIndex >= rounds.length) {
@@ -99,8 +101,23 @@ export function HangulPlay({ lessonId, book = "hangul" }: { lessonId: string; bo
     }, 900);
   };
 
-  const hear = (id: string, mute?: boolean) => {
-    if (!mute) play(`${lesson.audioDir}/${id}.mp3${AUDIO_V}`);
+  /** Номын бичлэггүй бичвэрийг төхөөрөмжийн солонгос уншигчаар уншуулна. */
+  const speakKo = (text: string) => {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+    const synth = window.speechSynthesis;
+    synth.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = "ko-KR";
+    utterance.rate = 0.85;
+    const voice = synth.getVoices().find((v) => v.lang?.toLowerCase().startsWith("ko"));
+    if (voice) utterance.voice = voice;
+    synth.speak(utterance);
+  };
+
+  const hear = (id: string, mute?: boolean, text?: string) => {
+    if (mute) {
+      if (text) speakKo(text);
+    } else play(`${lesson.audioDir}/${id}.mp3${AUDIO_V}`);
     setHeard((h) => (h.includes(id) ? h : [...h, id]));
   };
 
@@ -220,7 +237,7 @@ export function HangulPlay({ lessonId, book = "hangul" }: { lessonId: string; bo
                   key={item.id}
                   type="button"
                   className={`${s.card} ${heard.includes(item.id) ? s.cardHeard : ""}`}
-                  onClick={() => hear(item.id, item.mute)}
+                  onClick={() => hear(item.id, item.mute, item.say ?? item.big)}
                 >
                   {item.top && <span className={s.cardTop}>{item.top}</span>}
                   {item.art && <MouthArt kind={item.art} />}
@@ -231,7 +248,7 @@ export function HangulPlay({ lessonId, book = "hangul" }: { lessonId: string; bo
                   <span className={s.cardHint}>{item.hint}</span>
                   {item.trick && <span className={s.cardTrick}>{item.trick}</span>}
                   <span className={s.cardPlay}>
-                    {item.mute ? "🔇 Дуугүй" : <>🔊 {item.say ? <span lang="ko">{item.say}</span> : "Сонсох"}</>}
+                    {item.mute ? "🤖 Уншигч" : <>🔊 {item.say ? <span lang="ko">{item.say}</span> : "Сонсох"}</>}
                   </span>
                 </button>
               ))}
@@ -252,6 +269,21 @@ export function HangulPlay({ lessonId, book = "hangul" }: { lessonId: string; bo
           </section>
         )}
 
+        {stage.kind === "write" && (
+          <section>
+            <h1 className={s.h1}>{stage.title}</h1>
+            <p className={s.lead}>{stage.lead}</p>
+            <HangulWrite
+              key={step}
+              glyphs={stage.glyphs}
+              onDone={() => goTo(step + 1)}
+              onMistake={() => {
+                /* бичих дасгалын алдааг одонд тооцохгүй */
+              }}
+            />
+          </section>
+        )}
+
         {stage.kind === "phrases" && (
           <section>
             <h1 className={s.h1}>{stage.title}</h1>
@@ -262,9 +294,9 @@ export function HangulPlay({ lessonId, book = "hangul" }: { lessonId: string; bo
                   key={item.id}
                   type="button"
                   className={`${s.phrase} ${heard.includes(item.id) ? s.phraseHeard : ""}`}
-                  onClick={() => hear(item.id, item.mute)}
+                  onClick={() => hear(item.id, item.mute, item.say ?? item.big)}
                 >
-                  <span className={s.phraseIcon}>{item.pic ?? (item.mute ? "🔇" : "🔊")}</span>
+                  <span className={s.phraseIcon}>{item.pic ?? (item.mute ? "🤖" : "🔊")}</span>
                   <span className={s.phraseBody}>
                     <span className={s.phraseKo} lang="ko">
                       {item.big}

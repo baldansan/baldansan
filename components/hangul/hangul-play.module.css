@@ -599,3 +599,62 @@
 .twinPair {
   word-break: keep-all;
 }
+
+.write {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.writeDots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.writeDot,
+.writeDotOn,
+.writeDotDone {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  border: 2px solid var(--app-border);
+  background: var(--app-card);
+  color: var(--app-muted);
+  font-size: 20px;
+  font-weight: 700;
+}
+.writeDotOn {
+  border-color: var(--app-primary);
+  color: var(--app-primary);
+}
+.writeDotDone {
+  border-color: #22a55b;
+  background: #e5f8ec;
+  color: #12653a;
+}
+.writeCanvas {
+  width: 300px;
+  max-width: 100%;
+  aspect-ratio: 1;
+  border-radius: 24px;
+  border: 3px solid var(--app-border);
+  background: var(--app-card);
+  color: var(--app-text);
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.writeRight {
+  border-color: #22a55b;
+}
+.writeRow {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+.writeRow .secondary {
+  flex: 1;
+}

@@ -24,7 +24,7 @@ export type Item = {
   say?: string;
   /** Үсэг ямар эрхтний хэлбэрээс гарсныг харуулах бүдүүвч. */
   art?: MouthArtKind;
-  /** Номын бичлэгт дуу нь байхгүй: дарахад дуугарахгүй, сонсох тоглоомд орохгүй. */
+  /** Номын бичлэгт дуу нь байхгүй: төхөөрөмжийн солонгос уншигчаар (speechSynthesis) уншуулна; сонсох тоглоомд орохгүй. */
   mute?: boolean;
 };
 
@@ -36,6 +36,8 @@ export type Round = {
   hear?: boolean;
   /** Зөв хариулсны дараа show-ийн оронд харуулах бичвэр (угсарсан үе). */
   reveal?: string;
+  /** Бичлэггүй зүйл: зөв хариулахад уншигчаар уншуулах солонгос бичвэр. */
+  speak?: string;
   ask: string;
   options: Option[];
   answer: string;
@@ -52,6 +54,8 @@ export type Stage =
   /** Дарааллаар нь цээжлэх: эхлээд дараалуулж сонсоно, дараа нь холилдсоноос өөрөө дараалуулж дарна. */
   | { kind: "chant"; title: string; lead: string; tip?: string; items: Item[] }
   | { kind: "cards"; title: string; lead: string; items: Item[]; note?: string }
+  /** Үсгийг хуруугаараа дагаж бичих дасгал. */
+  | { kind: "write"; title: string; lead: string; glyphs: string[] }
   /** Хэллэгийн жагсаалт: мөр бүр нэг хэллэг (big = солонгос, hint = монгол утга, trick = хэзээ хэлэх). */
   | { kind: "phrases"; title: string; lead: string; items: Item[]; note?: string }
   | { kind: "game"; title: string; make: () => Round[] }
@@ -121,6 +125,7 @@ export function showRounds(spec: PickSpec & { show: (item: Item) => string }): R
   return pickRounds(spec, (item) => ({
     show: spec.show(item),
     audio: item.mute ? undefined : `${spec.dir}/${item.id}.mp3${AUDIO_V}`,
+    speak: item.mute ? item.big : undefined,
   }));
 }
 
@@ -1674,7 +1679,27 @@ const LESSON_12: Lesson = {
   ],
 };
 
-export const HANGUL_LESSONS: Record<string, Lesson> = {
+/**
+ * Үсэг заасан карт бүрийн яг ард бичих дасгал суулгана.
+ * Үсгийн карт гэдгийг: бүх зүйл нь ганц тэмдэгт бөгөөд `top` (язгуурын тэмдэглэл)-той гэдгээр нь таниа.
+ */
+function withWriting(lesson: Lesson): Lesson {
+  const stages: Stage[] = [];
+  for (const stage of lesson.stages) {
+    stages.push(stage);
+    if (stage.kind !== "cards") continue;
+    if (!stage.items.every((item) => item.big.length === 1 && item.top)) continue;
+    stages.push({
+      kind: "write",
+      title: "Бичиж үз",
+      lead: "Бүдэг үсгийг хуруугаараа дагаж бич. Зураасыг дээрээс доош, зүүнээс баруун тийш татна.",
+      glyphs: stage.items.map((item) => item.big),
+    });
+  }
+  return { ...lesson, stages };
+}
+
+const RAW_LESSONS: Record<string, Lesson> = {
   "1": LESSON_1,
   "2": LESSON_2,
   "3": LESSON_3,
@@ -1688,4 +1713,7 @@ export const HANGUL_LESSONS: Record<string, Lesson> = {
   "11": LESSON_11,
   "12": LESSON_12,
 };
+export const HANGUL_LESSONS: Record<string, Lesson> = Object.fromEntries(
+  Object.entries(RAW_LESSONS).map(([id, lesson]) => [id, withWriting(lesson)])
+);
 export const HANGUL_LESSON_IDS = Object.keys(HANGUL_LESSONS);
