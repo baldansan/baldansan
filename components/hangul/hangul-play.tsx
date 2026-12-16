@@ -97,7 +97,9 @@ export function HangulPlay({
   const [sheet, setSheet] = useState<null | "path" | "words">(null);
   // «Тэмээ багшийн хичээл»: үгийн картыг нэг нэгээр нь задалж заана.
   const [teachAt, setTeachAt] = useState(0);
-  const [grid, setGrid] = useState(false);
+  // Дунд шатнаас дээш (3A-аас хойших ном): үгсийг нэг нэгээр нь биш, бүгдийг нэг дор харуулна (эзэн 2026-12-17: «хэт уйтгартай, хэрэггүй»).
+  const gridDefault = /^k[3-6]/.test(progressKey ?? "");
+  const [grid, setGrid] = useState(gridDefault);
   const examples = useMemo(() => {
     const all: { ko: string; mn: string }[] = [];
     for (const st of stages)
@@ -208,8 +210,8 @@ export function HangulPlay({
         setChantWrong(null);
       }
       setTeachAt(0);
-      setGrid(false);
-      if (target.kind === "cards" && isWordCards(target.items)) {
+      setGrid(gridDefault);
+      if (!gridDefault && target.kind === "cards" && isWordCards(target.items)) {
         const first = target.items[0];
         if (first && !first.mute)
           play(`${lesson.audioDir}/${first.id}.mp3${AUDIO_V}`);
@@ -219,7 +221,7 @@ export function HangulPlay({
       setSheet(null);
       if (typeof window !== "undefined") window.scrollTo({ top: 0 });
     },
-    [play, stages, lesson.audioDir]
+    [play, stages, lesson.audioDir, gridDefault]
   );
 
   const round = stage.kind === "game" ? rounds[roundIndex] : undefined;
@@ -822,12 +824,9 @@ export function HangulPlay({
                 <button
                   type="button"
                   className={s.primary}
-                  disabled={heard.length < stage.items.length}
                   onClick={advance}
                 >
-                  {heard.length < stage.items.length
-                    ? (muted ? "Бүгдийг нь дарж унш" : "Бүгдийг нь дарж сонс")
-                    : nextStage?.kind === "game"
+                  {nextStage?.kind === "game"
                     ? "Тоглоё"
                     : "Цааш"}
                 </button>
@@ -895,12 +894,9 @@ export function HangulPlay({
                 <button
                   type="button"
                   className={s.primary}
-                  disabled={heard.length < stage.items.length}
                   onClick={advance}
                 >
-                  {heard.length < stage.items.length
-                    ? (muted ? "Бүгдийг нь дарж унш" : "Бүгдийг нь дарж сонс")
-                    : nextStage?.kind === "game"
+                  {nextStage?.kind === "game"
                     ? "Тоглоё"
                     : "Цааш"}
                 </button>
@@ -1412,6 +1408,11 @@ function WordTeach({
       <button type="button" className={s.linkBtn} onClick={onGrid}>
         Бүх үгийг нэг дор харах
       </button>
+      {!last && (
+        <button type="button" className={s.linkBtn} onClick={onDone}>
+          Үгсийг алгасаад цааш →
+        </button>
+      )}
     </section>
   );
 }
