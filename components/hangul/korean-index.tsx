@@ -5,7 +5,6 @@ import { useEffect, useState } from "react";
 import { readProgress, syncProgress } from "./progress";
 import { supabase } from "@/lib/supabase/client";
 import { KoreanFontPicker, KoreanFontRoot } from "./korean-font-picker";
-import Image from "next/image";
 import { AppShell } from "@/components/app/app-shell";
 import { HomeTopRank } from "@/components/home/home-top-rank";
 import { fetchMyPointsToday } from "@/lib/points/rank";
@@ -13,6 +12,7 @@ import { POINTS_AWARDED_EVENT } from "@/lib/points/award";
 import { setStudyLang } from "@/components/lang/study-lang";
 import { LangTabs } from "@/components/lang/lang-tabs";
 import { ZEROTH_SETS } from "./zeroth-dictation";
+import { readPlacement, type PlacementResult } from "./placement/placement-store";
 import s from "./korean-index.module.css";
 
 type Row = { id: string; title: string; mn?: string };
@@ -42,10 +42,12 @@ export function KoreanIndex({ hangul, book1, books = [] }: { hangul: Row[]; book
   const [progress, setProgress] = useState<Record<string, number>>({});
   const [signedIn, setSignedIn] = useState<boolean | null>(null);
   const [today, setToday] = useState<number | null>(null);
+  const [placement, setPlacement] = useState<PlacementResult | null>(null);
   useEffect(() => {
     let alive = true;
     setStudyLang("ko");
     setProgress(readProgress());
+    setPlacement(readPlacement());
     void syncProgress().then((merged) => {
       if (alive) setProgress(merged);
     });
@@ -104,6 +106,8 @@ export function KoreanIndex({ hangul, book1, books = [] }: { hangul: Row[]; book
   // Сонсголын нэмэлт хэсэг зөвхөн ахисан шатныханд (4-р номоос дээш хичээл үзсэн, эсвэл дараагийн хичээл нь тэнд байгаа).
   const levelOf = (section: string) => (section.startsWith("6") ? 6 : section.startsWith("5") ? 5 : section.startsWith("4") ? 4 : 0);
   const listenLevel = Math.max(levelOf(next?.section ?? ""), ...all.filter((r) => progress[r.key]).map((r) => levelOf(r.section)), 0);
+  // «Үргэлжлүүлж үзэх»: үзсэн хичээлтэй бол дараагийнх нь; үгүй ч түвшин тогтоосон бол зөвлөсөн хичээл.
+  const resume = done && next ? { href: next.href, label: next.title } : placement ? { href: placement.href, label: placement.lessonLabel } : null;
   const [openId, setOpenId] = useState<string | null>(null);
   const shownOpen = openId ?? next?.section ?? "hangul";
 
@@ -133,19 +137,55 @@ export function KoreanIndex({ hangul, book1, books = [] }: { hangul: Row[]; book
           </div>
         </div>
 
-        {next && (
-          <Link href={next.href} className={s.hero}>
-            <span className={s.heroText}>
-              <span className={s.heroKicker}>{done ? "Үргэлжлүүлэх" : "Эндээс эхэл"}</span>
-              <span className={s.heroTitle} lang={next.section === "hangul" ? undefined : "ko"}>
-                {next.title}
-              </span>
-              {next.mn && <span className={s.heroMn}>{next.mn}</span>}
-              <span className={s.heroBtn}>{done ? "Үргэлжлүүлэх" : "Эхлэх"} →</span>
+        {/* Орох гурван зам: эхнээс нь · үргэлжлүүлэх · түвшин тогтоох */}
+        <div className={s.paths}>
+          <Link href="/hangul/1" className={done ? s.path : `${s.path} ${s.pathMain}`}>
+            <span className={s.pathIcon} aria-hidden>
+              🌱
             </span>
-            <Image src="/temee/v3/teach-sm.webp" alt="" width={96} height={96} className={s.heroImg} />
+            <span className={s.pathText}>
+              <span className={s.pathTitle}>Эхнээс нь эхлэх</span>
+              <span className={s.pathSub}>Хангыл үсгээс, юу ч мэдэхгүй байсан болно</span>
+            </span>
+            <span aria-hidden>›</span>
           </Link>
-        )}
+          {resume ? (
+            <Link href={resume.href} className={done ? `${s.path} ${s.pathMain}` : s.path}>
+              <span className={s.pathIcon} aria-hidden>
+                ▶️
+              </span>
+              <span className={s.pathText}>
+                <span className={s.pathTitle}>Үргэлжлүүлж үзэх</span>
+                <span className={s.pathSub} lang="ko">
+                  {resume.label}
+                </span>
+              </span>
+              <span aria-hidden>›</span>
+            </Link>
+          ) : (
+            <div className={`${s.path} ${s.pathOff}`} aria-disabled>
+              <span className={s.pathIcon} aria-hidden>
+                ▶️
+              </span>
+              <span className={s.pathText}>
+                <span className={s.pathTitle}>Үргэлжлүүлж үзэх</span>
+                <span className={s.pathSub}>Нэг хичээл үзсэний дараа зогссон газраас чинь эндээс үргэлжилнэ</span>
+              </span>
+            </div>
+          )}
+          <Link href="/korean/tuvshin" className={s.path}>
+            <span className={s.pathIcon} aria-hidden>
+              🎯
+            </span>
+            <span className={s.pathText}>
+              <span className={s.pathTitle}>Түвшин тогтоох</span>
+              <span className={s.pathSub}>
+                {placement ? `Таны түвшин: ${placement.level}. Дахин өгч болно` : "20 асуулт · 5 минут · аль хичээлээс эхлэхийг хэлж өгнө"}
+              </span>
+            </span>
+            <span aria-hidden>›</span>
+          </Link>
+        </div>
         {signedIn === false && (
           <p className={s.loginNote}>
             <Link href="/login">Нэвтэрвэл</Link> хичээл бүрд 50 оноо авч, шилдгүүдийн жагсаалтад орно. Явц чинь бүртгэлд хадгалагдана.
