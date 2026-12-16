@@ -9,6 +9,7 @@ import { KoreanFontPicker, KoreanFontRoot } from "./korean-font-picker";
 import { AppShell } from "@/components/app/app-shell";
 import { HomeTopRank } from "@/components/home/home-top-rank";
 import { TeacherAssignmentBanner } from "@/components/home/teacher-assignment-banner";
+import { KoreanCurriculumCard } from "./korean-curriculum-card";
 import { fetchMyPointsToday } from "@/lib/points/rank";
 import { POINTS_AWARDED_EVENT } from "@/lib/points/award";
 import { setStudyLang } from "@/components/lang/study-lang";
@@ -177,6 +178,8 @@ export function KoreanIndex({
 
         {/* Багшийн өгсөн даалгавар (солонгос хичээл ч орно) — хятад нүүрнийхтэй адил. */}
         <TeacherAssignmentBanner loggedIn={Boolean(signedIn)} />
+        {/* Ангийн заавал хөтөлбөр (багш солонгос ном сонгосон бол). */}
+        <KoreanCurriculumCard loggedIn={Boolean(signedIn)} />
 
         {view === "home" && (
           <>
