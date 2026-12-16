@@ -680,3 +680,22 @@
 .strokeBox svg {
   display: block;
 }
+
+/* Ахисан шатны номын урт сонголт (기여하고, 의사 선생님에 따르면): жижиг үсгээр, үгийн дундуур таслахгүй. */
+.optionBig.longKo {
+  font-size: 23px;
+  line-height: 1.3;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  padding: 6px 2px;
+}
+/* Урт өгүүлбэр сонголт: нарийн багана биш, нэг баганаар доош цувна. */
+.optionsStack {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 1fr;
+}
+.optionsStack .option {
+  min-height: 64px;
+  padding: 12px 14px;
+}

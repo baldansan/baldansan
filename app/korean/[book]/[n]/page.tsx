@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import { notFound } from "next/navigation";
 import { BOOK2 } from "@/components/hangul/book2";
+import { BOOK5_LESSON_IDS } from "@/components/hangul/book5";
 import { BOOK6_LESSON_IDS } from "@/components/hangul/book6";
 
 // 2-р номоос хойшхи номууд. Ноорог: цэснээс холбоогүй (Саруул шалгана). 1-р ном нь app/korean/1.
@@ -13,6 +14,9 @@ export const metadata: Metadata = {
 
 const BOOKS: Record<string, { ids: string[]; Play: ComponentType<{ lessonId: string }> }> = {
   "2": { ids: BOOK2.ids, Play: dynamic(() => import("@/components/hangul/book-play/b2")) },
+  // 5A, 5B (ахисан шат): id нь 1…10
+  "5a": { ids: BOOK5_LESSON_IDS("5a"), Play: dynamic(() => import("@/components/hangul/book-play/b5a")) },
+  "5b": { ids: BOOK5_LESSON_IDS("5b"), Play: dynamic(() => import("@/components/hangul/book-play/b5b")) },
   // 6A · 6B (ахисан шат): id нь a1…a10, b1…b10
   "6": { ids: BOOK6_LESSON_IDS, Play: dynamic(() => import("@/components/hangul/book-play/b6")) },
 };

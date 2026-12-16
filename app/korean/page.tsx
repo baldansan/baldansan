@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { KoreanIndex } from "@/components/hangul/korean-index";
 import { BOOK1_INDEX } from "@/components/hangul/book1";
 import { BOOK2 } from "@/components/hangul/book2";
+import { BOOK5_INDEX } from "@/components/hangul/book5";
 import { BOOK6_INDEX } from "@/components/hangul/book6";
 import { HANGUL_INDEX } from "@/components/hangul/lessons";
 
@@ -18,6 +19,8 @@ export default function KoreanIndexPage() {
       book1={BOOK1_INDEX}
       books={[
         { key: "2", name: "2-р ном: 세종학당 한국어 2", rows: BOOK2.index, total: 20 },
+        { key: "5a", name: "5A ном (ахисан шат): 세종학당 한국어 5A", rows: BOOK5_INDEX["5a"], total: 10 },
+        { key: "5b", name: "5B ном (ахисан шат): 세종학당 한국어 5B", rows: BOOK5_INDEX["5b"], total: 10 },
         { key: "6", name: "6-р ном (ахисан шат): 세종학당 한국어 6A · 6B", rows: BOOK6_INDEX, total: 20 },
       ]}
     />

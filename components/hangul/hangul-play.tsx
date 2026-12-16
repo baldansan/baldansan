@@ -402,7 +402,15 @@ export function HangulPlay({
                 🔊<span>Дахин сонсох</span>
               </button>
             )}
-            <div className={round.options.length === 3 ? s.options3 : s.options}>
+            <div
+              className={
+                round.options.some((o) => o.big.length > 22)
+                  ? s.optionsStack
+                  : round.options.length === 3
+                    ? s.options3
+                    : s.options
+              }
+            >
               {round.options.map((o) => {
                 const isRight = picked === o.key;
                 const isWrong = wrong.includes(o.key);
@@ -414,7 +422,10 @@ export function HangulPlay({
                     disabled={isWrong}
                     onClick={() => choose(o.key)}
                   >
-                    <span className={o.text ? s.optionText : s.optionBig} lang={o.text ? undefined : "ko"}>
+                    <span
+                      className={o.text ? s.optionText : o.big.length > 3 ? `${s.optionBig} ${s.longKo}` : s.optionBig}
+                      lang={o.text ? undefined : "ko"}
+                    >
                       {o.big}
                     </span>
                     {o.small && <span className={s.optionSmall}>{o.small}</span>}
