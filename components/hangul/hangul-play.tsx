@@ -11,7 +11,7 @@ import {
   type Lesson,
   type Round,
 } from "./lessons";
-import { saveStars } from "./progress";
+import { markGrammarDone, readProgress, saveStars } from "./progress";
 import { BOOK1_LESSONS } from "./book1";
 import { MouthArt } from "./mouth-art";
 import { HangulWrite } from "./hangul-write";
@@ -106,6 +106,18 @@ export function HangulPlay({
     return all;
   }, [stages]);
 
+  // Алхамтай хичээл: сурагч алхмыг (үгс, дүрэм бүр, яриа, уншлага) тус тусад нь нээнэ.
+  const parts = lesson.parts && lesson.parts.length > 1 ? lesson.parts : null;
+  const lessonKey = progressKey ?? `${book === "book1" ? "b" : "h"}${lessonId}`;
+  const [view, setView] = useState<"map" | "run" | "partDone">(parts ? "map" : "run");
+  const [partKey, setPartKey] = useState<string | null>(null);
+  const [partMistakes, setPartMistakes] = useState(0);
+  const [partStars, setPartStars] = useState<Record<string, number>>({});
+  const seq = useMemo(
+    () => (partKey ? stages.map((st, i) => (st.part === partKey ? i : -1)).filter((i) => i >= 0) : []),
+    [partKey, stages]
+  );
+
   const [step, setStep] = useState(0);
   const [rounds, setRounds] = useState<Round[]>([]);
   const [roundIndex, setRoundIndex] = useState(0);
@@ -176,29 +188,95 @@ export function HangulPlay({
   );
 
   const round = stage.kind === "game" ? rounds[roundIndex] : undefined;
+  const part = parts?.find((x) => x.key === partKey) ?? null;
+  const pos = seq.indexOf(step);
+  const nextStage = parts && view === "run" && stage.kind !== "done" ? stages[seq[pos + 1]] : stages[step + 1];
+
+  const startPart = useCallback(
+    (key: string) => {
+      const first = stages.findIndex((st) => st.part === key);
+      if (first < 0) return;
+      setPartKey(key);
+      setPartMistakes(0);
+      setView("run");
+      goTo(first);
+    },
+    [goTo, stages]
+  );
+
+  // Хадгалсан алхмын одыг унших; ?p=<алхам> холбоосоор шууд тэр алхам руу орно (өдрийн төлөвлөгөөнөөс).
+  useEffect(() => {
+    if (!parts) return;
+    const all = readProgress();
+    const mine: Record<string, number> = {};
+    for (const x of parts) if (all[`${lessonKey}#${x.key}`]) mine[x.key] = all[`${lessonKey}#${x.key}`];
+    setPartStars(mine);
+    const want = new URLSearchParams(window.location.search).get("p");
+    if (want && parts.some((x) => x.key === want)) startPart(want);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lessonKey]);
+
+  /** Хичээлийн замаас шууд үе рүү үсрэх: алхамтай хичээлд тэр үеийн алхмыг нээнэ. */
+  const jumpTo = (index: number) => {
+    const key = stages[index]?.part;
+    if (!parts) return goTo(index);
+    setSheet(null);
+    if (!key) {
+      setView("map");
+      return;
+    }
+    setPartKey(key);
+    setPartMistakes(0);
+    setView("run");
+    goTo(index);
+  };
+  const partResult = partMistakes <= 1 ? 3 : partMistakes <= 4 ? 2 : 1;
+  const finishPart = () => {
+    if (!partKey) return;
+    if (audioRef.current) audioRef.current.onended = null;
+    saveStars(`${lessonKey}#${partKey}`, partResult);
+    setPartStars((m) => ({ ...m, [partKey]: Math.max(m[partKey] ?? 0, partResult) }));
+    if (part?.kind === "grammar") markGrammarDone(`${lessonKey}#${partKey}`);
+    setView("partDone");
+    if (typeof window !== "undefined") window.scrollTo({ top: 0 });
+  };
+  /** Дараагийн шат: алхам дотор бол алхмын дараагийн шат, алхам дуусвал дүнгийн дэлгэц. */
+  const advance = () => {
+    if (parts && view === "run" && stage.kind !== "done") {
+      if (pos >= 0 && pos < seq.length - 1) goTo(seq[pos + 1]);
+      else finishPart();
+    } else goTo(step + 1);
+  };
+  const miss = () => {
+    setMistakes((m) => m + 1);
+    setPartMistakes((m) => m + 1);
+  };
 
   const choose = (key: string) => {
     if (!round || picked) return;
     if (key !== round.answer) {
       if (!wrong.includes(key)) {
         setWrong((w) => [...w, key]);
-        setMistakes((m) => m + 1);
+        miss();
       }
       return;
     }
     setPicked(key);
+    // Дүрмийг нухах: буруу хариулсан асуултыг энэ тоглоомын төгсгөлд дахин асууна (нэг удаа).
+    const list = part?.kind === "grammar" && wrong.length > 0 && !round.again ? [...rounds, { ...round, again: true }] : rounds;
+    if (list !== rounds) setRounds(list);
     if (round.show && round.audio) play(round.audio);
     else if (round.speak) speakKo(round.speak);
     timer.current = setTimeout(() => {
       const nextIndex = roundIndex + 1;
-      if (nextIndex >= rounds.length) {
-        goTo(step + 1);
+      if (nextIndex >= list.length) {
+        advance();
         return;
       }
       setPicked(null);
       setWrong([]);
       setRoundIndex(nextIndex);
-      const next = rounds[nextIndex];
+      const next = list[nextIndex];
       if (next.audio && (!next.show || next.hear)) play(next.audio);
     }, 900);
   };
@@ -258,7 +336,7 @@ export function HangulPlay({
   const tapOrder = (items: Item[], item: Item) => {
     if (items[ordered]?.id !== item.id) {
       setChantWrong(item.id);
-      setMistakes((m) => m + 1);
+      miss();
       return;
     }
     setChantWrong(null);
@@ -272,7 +350,7 @@ export function HangulPlay({
   const finished = stage.kind === "done";
   useEffect(() => {
     if (!finished) return;
-    const key = progressKey ?? `${book === "book1" ? "b" : "h"}${lessonId}`;
+    const key = lessonKey;
     saveStars(key, stars);
     // Аппын оноо (долоо хоногийн шилдгүүд): хичээл бүр нэг удаа 50 оноо — сервер давхардлыг өөрөө шүүнэ.
     void import("@/lib/points/award").then(({ awardPoints }) =>
@@ -283,8 +361,32 @@ export function HangulPlay({
         lessonId: `ko:${key}`,
       })
     );
-  }, [finished, stars, book, lessonId, progressKey]);
-  const percent = Math.round((step / (stages.length - 1)) * 100);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [finished, stars, lessonKey]);
+  const inPart = Boolean(parts) && view !== "map" && stage.kind !== "done";
+  const percent = inPart
+    ? Math.round(((view === "partDone" ? seq.length : Math.max(0, pos)) / Math.max(1, seq.length)) * 100)
+    : Math.round((step / (stages.length - 1)) * 100);
+  const intro = stages[0].kind === "intro" ? stages[0] : null;
+  const doneIndex = stages.findIndex((st) => st.kind === "done");
+  const nextPart = parts?.find((x) => !partStars[x.key]) ?? null;
+  const allDone = Boolean(parts) && !nextPart;
+  const partIndex = parts && partKey ? parts.findIndex((x) => x.key === partKey) : -1;
+  const following = parts && partIndex >= 0 ? (parts.slice(partIndex + 1).find((x) => !partStars[x.key]) ?? nextPart) : null;
+  const finishLesson = () => {
+    setView("run");
+    setPartKey(null);
+    goTo(doneIndex);
+  };
+  const starRow = (n: number) => (
+    <span className={s.partStars} aria-label={`${n} од`}>
+      {[1, 2, 3].map((k) => (
+        <span key={k} className={k <= n ? s.starOn : s.starOff}>
+          ★
+        </span>
+      ))}
+    </span>
+  );
   const activePath = Math.max(
     0,
     path.findLastIndex((entry) => entry.index <= step)
@@ -326,7 +428,7 @@ export function HangulPlay({
                     className={`${s.pathRow} ${
                       index === activePath ? s.pathOn : ""
                     }`}
-                    onClick={() => goTo(entry.index)}
+                    onClick={() => jumpTo(entry.index)}
                   >
                     <span
                       className={`${s.pathNum} ${
@@ -346,19 +448,36 @@ export function HangulPlay({
           </aside>
           <div className={s.inner}>
             <header className={s.top}>
-              <Link
-                href="/korean"
-                className={s.close}
-                aria-label="Хичээлийн жагсаалт руу гарах"
-              >
-                ✕
-              </Link>
+          {inPart ? (
+            <button
+              type="button"
+              className={s.close}
+              aria-label="Хичээлийн алхмууд руу буцах"
+              onClick={() => {
+                if (audioRef.current) audioRef.current.onended = null;
+                audioRef.current?.pause();
+                setView("map");
+              }}
+            >
+              ✕
+            </button>
+          ) : (
+            <Link href="/korean" className={s.close} aria-label="Хичээлийн жагсаалт руу гарах">
+              ✕
+            </Link>
+          )}
+          {parts && view === "map" ? (
+            <span className={s.mapCount}>
+              {parts.filter((x) => partStars[x.key]).length}/{parts.length} алхам
+            </span>
+          ) : (
+            <>
               <div className={s.bar} aria-hidden>
                 <div className={s.barFill} style={{ width: `${percent}%` }} />
               </div>
-              <span className={s.count}>
-                {step + 1}/{stages.length}
-              </span>
+              <span className={s.count}>{inPart ? `${Math.min(seq.length, pos + 1)}/${seq.length}` : `${step + 1}/${stages.length}`}</span>
+            </>
+          )}
               <button
                 type="button"
                 className={s.chip}
@@ -377,7 +496,116 @@ export function HangulPlay({
               )}
             </header>
 
-            {stage.kind === "intro" && (
+        {parts && view === "map" && (
+          <section>
+            {intro && (
+              <>
+                <h1 className={intro.title.length > 14 ? `${s.h1} ${s.h1Long}` : s.h1} lang="ko">
+                  {intro.title}
+                </h1>
+                <p className={s.lead}>{intro.lead}</p>
+              </>
+            )}
+            <ol className={s.partList}>
+              {parts.map((x, i) => {
+                const got = partStars[x.key] ?? 0;
+                const isNext = nextPart?.key === x.key;
+                return (
+                  <li key={x.key}>
+                    <button
+                      type="button"
+                      className={`${s.partRow} ${got ? s.partDone : ""} ${isNext ? s.partNext : ""}`}
+                      onClick={() => startPart(x.key)}
+                    >
+                      <span className={s.partIcon}>{got ? "✓" : x.icon}</span>
+                      <span className={s.partBody}>
+                        <span className={s.partLabel}>
+                          {i + 1}. {x.label}
+                        </span>
+                        {x.sub && (
+                          <span className={s.partSub} lang="ko">
+                            {x.sub}
+                          </span>
+                        )}
+                      </span>
+                      {got ? starRow(got) : isNext ? <span className={s.partGo}>Эхлэх</span> : null}
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
+            {allDone ? (
+              <button type="button" className={s.primary} onClick={finishLesson}>
+                Хичээлээ дуусгах
+              </button>
+            ) : (
+              nextPart && (
+                <button type="button" className={s.primary} onClick={() => startPart(nextPart.key)}>
+                  {Object.keys(partStars).length ? "Үргэлжлүүлэх" : "Эхлэх"}: {nextPart.label}
+                </button>
+              )
+            )}
+          </section>
+        )}
+
+        {parts && view === "partDone" && part && (
+          <section className={s.center}>
+            <Image src="/temee/v3/celebrate.webp" alt="Тэмээ багш баярлаж байна" width={140} height={140} />
+            <div className={s.stars} aria-label={`${partResult} од`}>
+              {[1, 2, 3].map((n) => (
+                <span key={n} className={n <= partResult ? s.starOn : s.starOff}>
+                  ★
+                </span>
+              ))}
+            </div>
+            <h1 className={s.h1}>
+              {part.kind === "grammar"
+                ? partResult >= 2
+                  ? "Энэ дүрэм болсон!"
+                  : "Дахиад нэг нухвал бат болно"
+                : `«${part.label}» дууслаа`}
+            </h1>
+            <p className={s.lead}>
+              {part.kind === "grammar" && partResult < 2
+                ? `${partMistakes} удаа андуурлаа. Дахин нэг үзээд бататгах уу, эсвэл цааш явах уу — өөрөө шийд.`
+                : allDone
+                  ? "Энэ хичээлийн бүх алхам дууслаа."
+                  : following
+                    ? `Дараагийн алхам: ${following.label}${following.sub ? ` (${following.sub})` : ""}`
+                    : ""}
+            </p>
+            {part.kind === "grammar" && partResult < 2 && (
+              <button type="button" className={s.primary} onClick={() => startPart(part.key)}>
+                Дахин нухах
+              </button>
+            )}
+            {allDone ? (
+              <button type="button" className={part.kind === "grammar" && partResult < 2 ? s.secondary : s.primary} onClick={finishLesson}>
+                Хичээлээ дуусгах
+              </button>
+            ) : (
+              following && (
+                <button
+                  type="button"
+                  className={part.kind === "grammar" && partResult < 2 ? s.secondary : s.primary}
+                  onClick={() => startPart(following.key)}
+                >
+                  Дараагийнх: {following.label}
+                </button>
+              )
+            )}
+            {!(part.kind === "grammar" && partResult < 2) && (
+              <button type="button" className={s.secondary} onClick={() => startPart(part.key)}>
+                Дахин үзэх
+              </button>
+            )}
+            <button type="button" className={s.secondary} onClick={() => setView("map")}>
+              Хичээлийн алхмууд
+            </button>
+          </section>
+        )}
+
+            {view === "run" && stage.kind === "intro" && (
               <section className={s.center}>
                 <Image
                   src="/temee/v3/wave.webp"
@@ -409,7 +637,7 @@ export function HangulPlay({
               </section>
             )}
 
-            {stage.kind === "story" && (
+            {view === "run" && stage.kind === "story" && (
               <section>
                 <h1 className={s.h1}>{stage.title}</h1>
                 {stage.lead && <Teach pose="teach">{stage.lead}</Teach>}
@@ -445,21 +673,21 @@ export function HangulPlay({
                 <button
                   type="button"
                   className={s.primary}
-                  onClick={() => goTo(step + 1)}
+                  onClick={advance}
                 >
                   Ойлголоо
                 </button>
               </section>
             )}
 
-            {stage.kind === "cards" && isWordCards(stage.items) && !grid && (
+            {view === "run" && stage.kind === "cards" && isWordCards(stage.items) && !grid && (
               <WordTeach
                 title={stage.title}
                 items={stage.items}
                 at={teachAt}
                 examples={examples}
                 nextLabel={
-                  stages[step + 1]?.kind === "game" ? "Тоглоё →" : "Цааш →"
+                  nextStage?.kind === "game" ? "Тоглоё →" : "Цааш →"
                 }
                 onHear={(item) =>
                   hear(item.id, item.mute, item.say ?? item.big)
@@ -470,12 +698,12 @@ export function HangulPlay({
                   setTeachAt(to);
                   hear(next.id, next.mute, next.say ?? next.big);
                 }}
-                onDone={() => goTo(step + 1)}
+                onDone={advance}
                 onGrid={() => setGrid(true)}
               />
             )}
 
-            {stage.kind === "cards" && (!isWordCards(stage.items) || grid) && (
+            {view === "run" && stage.kind === "cards" && (!isWordCards(stage.items) || grid) && (
               <section>
                 <h1 className={s.h1}>{stage.title}</h1>
                 <Teach pose="listen">{stage.lead}</Teach>
@@ -537,18 +765,18 @@ export function HangulPlay({
                   type="button"
                   className={s.primary}
                   disabled={heard.length < stage.items.length}
-                  onClick={() => goTo(step + 1)}
+                  onClick={advance}
                 >
                   {heard.length < stage.items.length
                     ? "Бүгдийг нь дарж сонс"
-                    : stages[step + 1]?.kind === "game"
+                    : nextStage?.kind === "game"
                     ? "Тоглоё"
                     : "Цааш"}
                 </button>
               </section>
             )}
 
-            {stage.kind === "write" && (
+            {view === "run" && stage.kind === "write" && (
               <section>
                 <h1 className={s.h1}>{stage.title}</h1>
                 <Teach pose="write">{stage.lead}</Teach>
@@ -556,7 +784,7 @@ export function HangulPlay({
                   <HangulStrokeWrite
                     key={step}
                     glyphs={stage.glyphs}
-                    onDone={() => goTo(step + 1)}
+                    onDone={advance}
                     onMistake={() => {
                       /* бичих дасгалын алдааг одонд тооцохгүй */
                     }}
@@ -565,7 +793,7 @@ export function HangulPlay({
                   <HangulWrite
                     key={step}
                     glyphs={stage.glyphs}
-                    onDone={() => goTo(step + 1)}
+                    onDone={advance}
                     onMistake={() => {
                       /* бичих дасгалын алдааг одонд тооцохгүй */
                     }}
@@ -574,7 +802,7 @@ export function HangulPlay({
               </section>
             )}
 
-            {stage.kind === "phrases" && (
+            {view === "run" && stage.kind === "phrases" && (
               <section>
                 <h1 className={s.h1}>{stage.title}</h1>
                 <Teach pose="read">{stage.lead}</Teach>
@@ -610,18 +838,18 @@ export function HangulPlay({
                   type="button"
                   className={s.primary}
                   disabled={heard.length < stage.items.length}
-                  onClick={() => goTo(step + 1)}
+                  onClick={advance}
                 >
                   {heard.length < stage.items.length
                     ? "Бүгдийг нь дарж сонс"
-                    : stages[step + 1]?.kind === "game"
+                    : nextStage?.kind === "game"
                     ? "Тоглоё"
                     : "Цааш"}
                 </button>
               </section>
             )}
 
-            {stage.kind === "game" && round && (
+            {view === "run" && stage.kind === "game" && round && (
               <section>
                 <p className={s.gameTitle}>
                   {stage.title} · {roundIndex + 1}/{rounds.length}
@@ -719,7 +947,7 @@ export function HangulPlay({
               </section>
             )}
 
-            {stage.kind === "chant" && (
+            {view === "run" && stage.kind === "chant" && (
               <section>
                 <h1 className={s.h1} lang="ko">
                   {stage.title}
@@ -791,7 +1019,7 @@ export function HangulPlay({
                     type="button"
                     className={s.primary}
                     disabled={ordered < stage.items.length}
-                    onClick={() => goTo(step + 1)}
+                    onClick={advance}
                   >
                     {ordered < stage.items.length
                       ? `${ordered}/${stage.items.length}`
@@ -801,7 +1029,7 @@ export function HangulPlay({
               </section>
             )}
 
-            {stage.kind === "rules" && (
+            {view === "run" && stage.kind === "rules" && (
               <section>
                 <h1 className={s.h1}>{stage.title}</h1>
                 <Teach pose="teach">{stage.lead}</Teach>
@@ -829,14 +1057,14 @@ export function HangulPlay({
                 <button
                   type="button"
                   className={s.primary}
-                  onClick={() => goTo(step + 1)}
+                  onClick={advance}
                 >
                   Тоглоё
                 </button>
               </section>
             )}
 
-            {stage.kind === "twins" && (
+            {view === "run" && stage.kind === "twins" && (
               <section>
                 <h1 className={s.h1}>{stage.title}</h1>
                 <Teach pose="think">{stage.lead}</Teach>
@@ -859,14 +1087,14 @@ export function HangulPlay({
                 <button
                   type="button"
                   className={s.primary}
-                  onClick={() => goTo(step + 1)}
+                  onClick={advance}
                 >
                   Цааш
                 </button>
               </section>
             )}
 
-            {stage.kind === "done" && (
+            {view === "run" && stage.kind === "done" && (
               <section className={s.center}>
                 <Image
                   src="/temee/v3/celebrate.webp"
@@ -898,6 +1126,7 @@ export function HangulPlay({
                   className={stage.next ? s.secondary : s.primary}
                   onClick={() => {
                     setMistakes(0);
+                    if (parts) setView("map");
                     goTo(0);
                   }}
                 >
@@ -912,11 +1141,11 @@ export function HangulPlay({
                 </Link>
               </section>
             )}
-            {step > 0 && stage.kind !== "done" && (
+            {step > 0 && stage.kind !== "done" && view === "run" && (
               <button
                 type="button"
                 className={s.prev}
-                onClick={() => goTo(step - 1)}
+                onClick={() => (inPart ? (pos > 0 ? goTo(seq[pos - 1]) : setView("map")) : goTo(step - 1))}
               >
                 ← Өмнөх
               </button>

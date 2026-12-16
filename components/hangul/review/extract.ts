@@ -4,11 +4,13 @@ import { AUDIO_V, type Item, type Lesson } from "../lessons";
 export type ReviewItem = {
   key: string;
   lesson: string;
-  kind: "Үг, өгүүлбэр" | "Дүрмийн тайлбар" | "Асуулт";
+  kind: "Үг, өгүүлбэр" | "Дүрмийн тайлбар" | "Асуулт" | "Бичих дараалал";
   ko?: string;
   mn?: string;
   audio?: string;
   options?: { text: string; right: boolean }[];
+  /** Зурлагын дарааллыг дугаартайгаар зурж үзүүлэх үсэг. */
+  strokes?: string;
 };
 
 const idOf = (src?: string) => (src ? src.split("/").pop()!.replace(/\.mp3.*$/, "") : "");
@@ -107,6 +109,22 @@ export function extractBook(
 
 /** Ном бүрийг зөвхөн сонгосон үед нь татна. */
 export const REVIEW_BOOKS: { key: string; name: string; load: () => Promise<ReviewBook> }[] = [
+  {
+    key: "strokes",
+    name: "Үсэг бичих дараалал",
+    load: async () => {
+      const m = await import("../hangul-strokes");
+      const items: ReviewItem[] = m.HANGUL_STROKE_GLYPHS.map((g) => ({
+        key: `stroke:${g}`,
+        lesson: g,
+        kind: "Бичих дараалал",
+        ko: g,
+        mn: `${m.hangulStrokes(g)?.length ?? 0} зурлага. Дугаар = дараалал, сум = чиглэл.`,
+        strokes: g,
+      }));
+      return { key: "strokes", name: "Үсэг бичих дараалал", items, lessons: [{ id: "all", label: "Бүх үсэг", start: 0 }] };
+    },
+  },
   {
     key: "hangul",
     name: "Хангыл",

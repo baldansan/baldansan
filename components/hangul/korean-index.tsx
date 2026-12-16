@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { readProgress, syncProgress } from "./progress";
+import { readDaily, readProgress, saveDailyGoal, syncProgress, type KoreanDaily } from "./progress";
+import type { BookOverview } from "./overview";
 import { supabase } from "@/lib/supabase/client";
 import { KoreanFontPicker, KoreanFontRoot } from "./korean-font-picker";
 import { AppShell } from "@/components/app/app-shell";
@@ -30,15 +31,27 @@ function Stars({ n }: { n: number }) {
   );
 }
 
-type Book = { key: string; name: string; rows: Row[]; total: number };
+type Book = { key: string; name: string; rows: Row[]; total: number; overview?: BookOverview };
 
-type Section = { id: string; name: string; rows: { key: string; href: string; id: string; title: string; mn?: string; review: boolean }[]; total: number };
+type Section = { id: string; name: string; overview?: BookOverview; prefix: string; base: string; rows: { key: string; href: string; id: string; title: string; mn?: string; review: boolean }[]; total: number };
 
 /**
  * Солонгос хэлний нүүр. Хятад нүүртэй ижил бүтэц: хэл солих таб → өнөөдрийн оноо, явц → «Үргэлжлүүлэх»
  * → долоо хоногийн шилдгүүд (оноо хоёр хэлэнд нэг) → хэрэгсэл (толь, TOPIK) → номууд (дарж задална).
  */
-export function KoreanIndex({ hangul, book1, books = [] }: { hangul: Row[]; book1: Row[]; books?: Book[] }) {
+export function KoreanIndex({
+  hangul,
+  book1,
+  book1Overview,
+  books = [],
+}: {
+  hangul: Row[];
+  book1: Row[];
+  book1Overview?: BookOverview;
+  books?: Book[];
+}) {
+  const [daily, setDaily] = useState<KoreanDaily | null>(null);
+  const [grammarOpen, setGrammarOpen] = useState<string | null>(null);
   const [progress, setProgress] = useState<Record<string, number>>({});
   const [signedIn, setSignedIn] = useState<boolean | null>(null);
   const [today, setToday] = useState<number | null>(null);
@@ -48,6 +61,7 @@ export function KoreanIndex({ hangul, book1, books = [] }: { hangul: Row[]; book
     setStudyLang("ko");
     setProgress(readProgress());
     setPlacement(readPlacement());
+    setDaily(readDaily());
     void syncProgress().then((merged) => {
       if (alive) setProgress(merged);
     });
@@ -69,18 +83,26 @@ export function KoreanIndex({ hangul, book1, books = [] }: { hangul: Row[]; book
   const sections: Section[] = [
     {
       id: "hangul",
+      prefix: "h",
+      base: "/hangul/",
       name: "Хангыл: үсэг сурах",
       total: hangul.length,
       rows: hangul.map((r, i) => ({ key: `h${r.id}`, href: `/hangul/${r.id}`, id: String(i + 1), title: r.title, review: false })),
     },
     {
       id: "1",
+      prefix: "b",
+      base: "/korean/1/",
+      overview: book1Overview,
       name: "1-р ном: 세종학당 한국어 1",
       total: book1.filter((r) => !r.id.startsWith("r")).length,
       rows: book1.map((r) => ({ key: `b${r.id}`, href: `/korean/1/${r.id}`, id: r.id, title: r.title, mn: r.mn, review: r.id.startsWith("r") })),
     },
     ...books.map((b) => ({
       id: b.key,
+      prefix: `k${b.key}-`,
+      base: `/korean/${b.key}/`,
+      overview: b.overview,
       name: b.name,
       total: b.total,
       rows: b.rows.map((r) => ({
@@ -108,6 +130,38 @@ export function KoreanIndex({ hangul, book1, books = [] }: { hangul: Row[]; book
   const listenLevel = Math.max(levelOf(next?.section ?? ""), ...all.filter((r) => progress[r.key]).map((r) => levelOf(r.section)), 0);
   // «Үргэлжлүүлж үзэх»: үзсэн хичээлтэй бол дараагийнх нь; үгүй ч түвшин тогтоосон бол зөвлөсөн хичээл.
   const resume = done && next ? { href: next.href, label: next.title } : placement ? { href: placement.href, label: placement.lessonLabel } : null;
+  // Дүрмийн алхмууд дарааллаараа: өдрийн зорилгод дараагийн үзээгүй дүрмүүдийг эндээс авна.
+  const grammarSteps = sections.flatMap((sec) => {
+    const seen = new Set<string>();
+    return (sec.overview?.grammar ?? []).flatMap((g) => {
+      const id = `${sec.prefix}${g.lesson}#${g.part}`;
+      if (!g.part || seen.has(id)) return [];
+      seen.add(id);
+      const same = (sec.overview?.grammar ?? []).filter((x) => x.lesson === g.lesson && x.part === g.part);
+      const wordsDone = Boolean(progress[`${sec.prefix}${g.lesson}#w`]);
+      return [
+        {
+          id,
+          section: sec.id,
+          lessonKey: `${sec.prefix}${g.lesson}`,
+          glyph: same.map((x) => x.glyph).join(" · "),
+          title: same.length === 1 ? g.title : `${g.lesson}-р хичээлийн ${same.length} дүрэм`,
+          href: wordsDone ? `${sec.base}${g.lesson}?p=${g.part}` : `${sec.base}${g.lesson}`,
+          wordsDone,
+        },
+      ];
+    });
+  });
+  const atLesson = grammarSteps.findIndex((g) => g.lessonKey === next?.key);
+  const startAt = Math.max(0, atLesson >= 0 ? atLesson : grammarSteps.findIndex((g) => g.section === (next?.section ?? "")));
+  const todo = [...grammarSteps.slice(startAt), ...grammarSteps.slice(0, startAt)].filter((g) => !progress[g.id]);
+  const doneToday = daily?.done.length ?? 0;
+  const goal = daily?.goal ?? 0;
+  const showGoal = next?.section !== "hangul" && todo.length > 0;
+  const pickGoal = (n: number) => {
+    saveDailyGoal(n);
+    setDaily(readDaily());
+  };
   const [openId, setOpenId] = useState<string | null>(null);
   const shownOpen = openId ?? next?.section ?? "hangul";
 
@@ -136,6 +190,48 @@ export function KoreanIndex({ hangul, book1, books = [] }: { hangul: Row[]; book
             <span className={s.statLabel}>од</span>
           </div>
         </div>
+
+        {showGoal && goal === 0 && (
+          <section className={s.goal}>
+            <h2 className={s.goalTitle}>Өнөөдөр хэдэн дүрэм үзэх вэ?</h2>
+            <p className={s.goalLead}>Нэг дүрмийг сайн нухаад л дараагийнх руу орно. Өөртөө тохирохыг сонго.</p>
+            <div className={s.goalPick}>
+              {[1, 2, 3].map((n) => (
+                <button key={n} type="button" className={s.goalBtn} onClick={() => pickGoal(n)}>
+                  <b>{n}</b> дүрэм
+                </button>
+              ))}
+            </div>
+          </section>
+        )}
+        {showGoal && goal > 0 && (
+          <section className={s.goal}>
+            <div className={s.goalHead}>
+              <h2 className={s.goalTitle}>
+                {doneToday >= goal ? "Өнөөдрийн зорилго биеллээ 🎉" : `Өнөөдөр: ${doneToday}/${goal} дүрэм`}
+              </h2>
+              <button type="button" className={s.goalChange} onClick={() => pickGoal(0)}>
+                Солих
+              </button>
+            </div>
+            <ol className={s.goalList}>
+              {todo.slice(0, Math.max(1, goal - doneToday)).map((g, i) => (
+                <li key={g.id}>
+                  <Link href={g.href} className={s.goalRow}>
+                    <span className={s.goalNum}>{doneToday >= goal ? "+" : doneToday + i + 1}</span>
+                    <span className={s.goalText}>
+                      <span className={s.goalGlyph} lang="ko">
+                        {g.glyph}
+                      </span>
+                      <span className={s.goalMn}>{g.wordsDone ? g.title : `${g.title} · эхлээд шинэ үгсээ үзнэ`}</span>
+                    </span>
+                    <span className={s.goalGo}>→</span>
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
 
         {/* Орох гурван зам: эхнээс нь · үргэлжлүүлэх · түвшин тогтоох */}
         <div className={s.paths}>
@@ -275,6 +371,41 @@ export function KoreanIndex({ hangul, book1, books = [] }: { hangul: Row[]; book
                 </button>
                 {open && (
                   <>
+                    {sec.overview && sec.overview.grammar.length > 0 && (
+                      <div className={s.over}>
+                        <p className={s.overLine}>
+                          Энэ номоор <b>{sec.overview.grammar.length} дүрэм</b>, <b>{sec.overview.words} шинэ үг</b> сурна.
+                        </p>
+                        <button
+                          type="button"
+                          className={s.overBtn}
+                          aria-expanded={grammarOpen === sec.id}
+                          onClick={() => setGrammarOpen(grammarOpen === sec.id ? null : sec.id)}
+                        >
+                          {grammarOpen === sec.id ? "Дүрмүүдийг хураах ▴" : `Ямар дүрмүүд вэ? (${sec.overview.grammar.length}) ▾`}
+                        </button>
+                        {grammarOpen === sec.id && (
+                          <ol className={s.overList}>
+                            {sec.overview.grammar.map((g, gi) => {
+                              const ok = Boolean(g.part && progress[`${sec.prefix}${g.lesson}#${g.part}`]) || Boolean(progress[`${sec.prefix}${g.lesson}`]);
+                              return (
+                                <li key={`${g.lesson}-${gi}`}>
+                                  <Link href={`${sec.base}${g.lesson}`} className={s.overRow}>
+                                    <span className={ok ? s.overOk : s.overNum}>{ok ? "✓" : g.lesson}</span>
+                                    <span className={s.overText}>
+                                      <span className={s.overGlyph} lang="ko">
+                                        {g.glyph}
+                                      </span>
+                                      <span className={s.overMn}>{g.title}</span>
+                                    </span>
+                                  </Link>
+                                </li>
+                              );
+                            })}
+                          </ol>
+                        )}
+                      </div>
+                    )}
                     <ol className={s.list}>
                       {sec.rows.map((row) => (
                         <li key={row.key}>

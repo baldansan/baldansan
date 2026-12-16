@@ -14,6 +14,7 @@ import {
   type Item,
   type Lesson,
   type Stage,
+  partMarker,
 } from "./lessons";
 
 export type Book6Spec = {
@@ -124,6 +125,8 @@ export function buildBook6Lesson(
     if (!g) return;
     stages.push({ kind: "phrases", title: g.title, lead: "Мөр бүрийг дарж сонсоод дагаж хэл.", items: g.list, note: g.note });
   };
+  const pm = partMarker(stages);
+  pm.mark({ key: "w", label: "Шинэ үгс", icon: "🔤", kind: "words", sub: `${wordGroups.reduce((n, g) => n + g.list.length, 0)} үг` });
   pushWords(0);
   pushSentences(0);
   pushWords(1);
@@ -136,6 +139,7 @@ export function buildBook6Lesson(
       items: talk,
     });
   }
+  pm.mark({ key: "g", label: spec.grammar.length > 1 ? `Дүрэм (${spec.grammar.length})` : "Дүрэм", icon: "🧩", kind: "grammar", sub: spec.grammar.map((g) => g.glyph).join(" · ") });
   stages.push({ kind: "story", title: "Энэ хичээлийн дүрэм", panels: spec.grammar });
   (spec.choices ?? []).forEach((c) => {
     const pool = c.rounds.map(([show, answer]) => ({ show, answer, options: c.options }));
@@ -143,12 +147,14 @@ export function buildBook6Lesson(
   });
   sentGroups.slice(1).forEach((_, i) => pushSentences(i + 1));
   stages.push({ kind: "game", title: "Юу гэж хэлэв", make: phraseGame(dir, allSentences, Math.min(6, allSentences.length)) });
+  pm.mark({ key: "d", label: "Харилцан яриа", icon: "🗣️", kind: "talk" });
   stages.push({ kind: "phrases", title: spec.dialogue.title, lead: "Харилцан яриа. Мөр бүрийг дарж сонс.", items: dialogue });
   stages.push({
     kind: "game",
     title: "Хариул",
     make: () => replyRounds(dir, spec.replies.map(([say, right, ...wrong], i) => ({ id: `q${i + 1}`, say, right, wrong }))),
   });
+  pm.mark({ key: "r", label: "Уншлага", icon: "📖", kind: "read" });
   stages.push({ kind: "phrases", title: "Одоо өөрөө унш", lead: spec.reading.lead, items: reading });
   stages.push({
     kind: "game",
@@ -158,6 +164,7 @@ export function buildBook6Lesson(
       ...showRounds({ dir, ask: "Солонгосоор яаж хэлэх вэ?", pool: [...allSentences, ...reading], count: 5, choices: 3, option: phraseText, show: (x) => x.hint }),
     ],
   });
+  pm.mark({ key: "t", label: "Өөрөө хий", icon: "✍️", kind: "task" });
   if (spec.task && frames.length) {
     stages.push({
       kind: "phrases",
@@ -181,6 +188,6 @@ export function buildBook6Lesson(
     }
   }
   stages.push({ kind: "done", title: spec.done.title, lead: spec.done.lead, preview: ["잘", "했", "어", "요"], next });
-  return { id: opts.id ?? String(spec.n), audioDir: dir, stages };
+  return { id: opts.id ?? String(spec.n), audioDir: dir, stages, parts: pm.finish() };
 }
 

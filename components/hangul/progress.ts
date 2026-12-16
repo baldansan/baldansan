@@ -90,3 +90,48 @@ export async function syncProgress(): Promise<KoreanStars> {
     return before;
   }
 }
+
+/** Өдрийн зорилго: «өнөөдөр хэдэн дүрэм үзэх вэ». Өдөр бүр шинээр асууна. */
+const DAILY_KEY = "bs:progress:korean-course:daily";
+export type KoreanDaily = { date: string; goal: number; done: string[] };
+
+export function todayKey(): string {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+export function readDaily(): KoreanDaily | null {
+  try {
+    const raw = window.localStorage.getItem(DAILY_KEY);
+    if (!raw) return null;
+    const data = JSON.parse(raw) as KoreanDaily;
+    if (data?.date !== todayKey() || typeof data.goal !== "number") return null;
+    return { date: data.date, goal: data.goal, done: Array.isArray(data.done) ? data.done : [] };
+  } catch {
+    return null;
+  }
+}
+
+export function saveDailyGoal(goal: number) {
+  try {
+    const prev = readDaily();
+    const raw = JSON.stringify({ date: todayKey(), goal, done: prev?.done ?? [] });
+    window.localStorage.setItem(DAILY_KEY, raw);
+    mirrorLocalState(DAILY_KEY, raw);
+  } catch {
+    /* хадгалж чадахгүй бол өнгөрнө */
+  }
+}
+
+/** Өнөөдөр нэг дүрмийн алхам дуусгаснаа тэмдэглэнэ (зорилго тавиагүй байсан ч тоолно). */
+export function markGrammarDone(id: string) {
+  try {
+    const prev = readDaily() ?? { date: todayKey(), goal: 0, done: [] };
+    if (prev.done.includes(id)) return;
+    const raw = JSON.stringify({ ...prev, done: [...prev.done, id] });
+    window.localStorage.setItem(DAILY_KEY, raw);
+    mirrorLocalState(DAILY_KEY, raw);
+  } catch {
+    /* өнгөрнө */
+  }
+}

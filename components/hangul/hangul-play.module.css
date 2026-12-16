@@ -1147,3 +1147,15 @@
   text-decoration: underline;
   cursor: pointer;
 }
+/* ——— Хичээлийн алхмууд */
+.mapCount { flex: 1; text-align: right; font-size: 13px; font-weight: 700; color: var(--app-muted); }
+.partList { list-style: none; padding: 0; margin: 18px 0 20px; display: grid; gap: 10px; }
+.partRow { width: 100%; display: flex; align-items: center; gap: 12px; text-align: left; padding: 14px; border-radius: 18px; border: 2px solid var(--app-border); background: var(--app-card); color: var(--app-text); box-shadow: 0 3px 0 var(--app-border); cursor: pointer; font-family: inherit; }
+.partNext { border-color: var(--app-primary); box-shadow: 0 3px 0 var(--app-primary); }
+.partDone { background: var(--app-primary-light); }
+.partIcon { width: 42px; height: 42px; flex: none; display: grid; place-items: center; border-radius: 12px; background: var(--app-bg); font-size: 22px; font-weight: 800; color: var(--app-primary); }
+.partBody { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.partLabel { font-size: 17px; font-weight: 800; }
+.partSub { font-size: 14px; color: var(--app-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.partStars { flex: none; font-size: 16px; letter-spacing: 1px; }
+.partGo { flex: none; padding: 6px 12px; border-radius: 99px; background: var(--app-primary); color: #fff; font-size: 13px; font-weight: 800; }

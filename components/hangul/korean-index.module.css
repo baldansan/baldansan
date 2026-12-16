@@ -437,3 +437,33 @@
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
+/* ——— Өдрийн зорилго */
+.goal { margin: 14px 0; padding: 16px; border-radius: 20px; border: 2px solid var(--app-primary); background: var(--app-card); }
+.goalHead { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.goalTitle { font-size: 18px; font-weight: 800; margin: 0; }
+.goalLead { font-size: 14px; line-height: 1.5; color: var(--app-muted); margin: 6px 0 12px; }
+.goalPick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.goalBtn { padding: 14px 6px; border-radius: 14px; border: 2px solid var(--app-border); background: var(--app-bg); color: var(--app-text); font-size: 15px; font-weight: 700; cursor: pointer; font-family: inherit; box-shadow: 0 3px 0 var(--app-border); }
+.goalBtn b { display: block; font-size: 26px; color: var(--app-primary); }
+.goalChange { border: 0; background: none; color: var(--app-primary); font-size: 13px; font-weight: 800; cursor: pointer; padding: 4px; }
+.goalList { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; }
+.goalRow { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 14px; background: var(--app-primary-light); color: var(--app-text); text-decoration: none; }
+.goalNum { width: 30px; height: 30px; flex: none; display: grid; place-items: center; border-radius: 99px; background: var(--app-primary); color: #fff; font-weight: 800; font-size: 14px; }
+.goalText { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.goalGlyph { font-size: 17px; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.goalMn { font-size: 13px; color: var(--app-muted); }
+.goalGo { font-size: 18px; font-weight: 800; color: var(--app-primary); }
+
+/* ——— Номын тойм */
+.over { padding: 4px 14px 12px; }
+.overLine { font-size: 15px; line-height: 1.5; margin: 0 0 8px; }
+.overLine b { color: var(--app-primary); }
+.overBtn { border: 2px solid var(--app-border); background: var(--app-bg); color: var(--app-text); border-radius: 12px; padding: 8px 12px; font-size: 14px; font-weight: 800; cursor: pointer; font-family: inherit; }
+.overList { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 6px; }
+.overRow { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 12px; background: var(--app-bg); color: var(--app-text); text-decoration: none; }
+.overNum, .overOk { width: 28px; height: 28px; flex: none; display: grid; place-items: center; border-radius: 8px; font-size: 13px; font-weight: 800; }
+.overNum { background: var(--app-card); color: var(--app-muted); }
+.overOk { background: var(--app-primary); color: #fff; }
+.overText { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.overGlyph { font-size: 15px; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.overMn { font-size: 13px; color: var(--app-muted); }

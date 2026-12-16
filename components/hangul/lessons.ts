@@ -41,9 +41,11 @@ export type Round = {
   ask: string;
   options: Option[];
   answer: string;
+  /** Буруу хариулсан тул дахин асууж буй асуулт (дүрмийг нухах). */
+  again?: boolean;
 };
 
-export type Stage =
+export type Stage = (
   | { kind: "intro"; title: string; lead: string; preview: string[] }
   | {
       kind: "story";
@@ -66,9 +68,45 @@ export type Stage =
       rules: { row: string[]; result: string; text: string; items: Item[] }[];
     }
   | { kind: "twins"; title: string; lead: string; pairs: { id: string; pair: string; tip: string }[] }
-  | { kind: "done"; title: string; lead: string; preview: string[]; next?: { href: string; label: string } };
+  | { kind: "done"; title: string; lead: string; preview: string[]; next?: { href: string; label: string } }
+) & {
+  /** Хичээлийн аль алхамд (Part.key) хамаарахыг заана. Байхгүй бол (оршил, төгсгөл) алхамд орохгүй. */
+  part?: string;
+};
 
-export type Lesson = { id: string; audioDir: string; stages: Stage[] };
+/** Хичээлийн нэг алхам: сурагч алхмыг тус тусад нь нээж, дуусгаад дараагийнх руу өөрөө орно. */
+export type Part = {
+  key: string;
+  label: string;
+  icon: string;
+  /** Жижиг тайлбар (дүрмийн хэлбэр г.м.). */
+  sub?: string;
+  kind: "words" | "grammar" | "practice" | "talk" | "read" | "task";
+};
+
+export type Lesson = { id: string; audioDir: string; stages: Stage[]; parts?: Part[] };
+
+/** Угсрагчид: `mark(part)` дуудсанаас хойш нэмэгдсэн шатууд тэр алхамд орно; `mark(null)` — алхамгүй. */
+export function partMarker(stages: Stage[]) {
+  const marks: { at: number; part: Part | null }[] = [];
+  return {
+    mark(part: Part | null) {
+      marks.push({ at: stages.length, part });
+    },
+    finish(): Part[] {
+      const parts: Part[] = [];
+      marks.forEach((m, i) => {
+        const end = marks[i + 1]?.at ?? stages.length;
+        if (!m.part || end <= m.at) return;
+        if (!parts.some((x) => x.key === m.part!.key)) parts.push(m.part);
+        for (let k = m.at; k < end; k++) if (stages[k].kind !== "done") stages[k].part = m.part.key;
+      });
+      // Аль ч тэмдэглэгээнд ороогүй шат (зорилго, оршил асуулт) эхний алхамд орно.
+      if (parts[0]) for (const st of stages) if (!st.part && st.kind !== "intro" && st.kind !== "done") st.part = parts[0].key;
+      return parts;
+    },
+  };
+}
 
 /** Дууны файлыг сольсон бол энэ тоог ахиулна — утасны хуучин хадгалсан хувилбарыг алгасуулна. */
 export const AUDIO_V = "?v=3";

@@ -17,6 +17,7 @@ import {
   type Lesson,
   type Round,
   type Stage,
+  partMarker,
 } from "./lessons";
 
 export type Book1Spec = {
@@ -102,22 +103,35 @@ export function buildBook1Lesson(spec: Book1Spec, next?: { href: string; label: 
   // Багшийн номын арга: дүрмийг эхэнд нь бөөнөөр биш, үгийн дараа нэг нэгээр нь (тайлбар → жишээ яриа → дасгал).
   const teacher =
     warmup.length > 0 || spec.grammar.some((g) => g.examples?.length || g.practice) || Boolean(spec.dialogue.check || spec.reading.check);
-  const grammarStages: Stage[] = spec.grammar.flatMap((g, gi): Stage[] => {
+  const grammarStages = (g: Book1Spec["grammar"][number], gi: number): Stage[] => {
     const out: Stage[] = [
       { kind: "story", title: `Дүрэм ${gi + 1}`, panels: [{ glyph: g.glyph, title: g.title, text: g.text }] },
     ];
-    if (g.examples?.length) {
+    const examples = (g.examples ?? []).map(
+      ([who, big, hint], i): Item => ({ id: `g${gi + 1}-${i + 1}`, pic: who === "가" ? "🅰️" : "🅱️", big, hint })
+    );
+    if (examples.length) {
       out.push({
         kind: "phrases",
         title: "Жишээ яриа",
         lead: "Хоёр хүний яриа. Дүрэм хаана орсныг анзаараад, мөр бүрийг дарж сонсоод дагаж хэл.",
-        items: g.examples.map(([who, big, hint], i): Item => ({ id: `g${gi + 1}-${i + 1}`, pic: who === "가" ? "🅰️" : "🅱️", big, hint })),
+        items: examples,
       });
     }
     const practice = g.practice;
     if (practice) out.push({ kind: "game", title: practice.title, make: () => practiceRounds(practice) });
+    // Нухах: жишээ өгүүлбэрүүдийг сонсоод утгыг нь, дараа нь монголоос солонгосыг нь олно.
+    if (examples.length >= 3) {
+      out.push({ kind: "game", title: "Сонсоод ойлго", make: phraseGame(dir, examples, Math.min(4, examples.length)) });
+      out.push({
+        kind: "game",
+        title: "Солонгосоор хэл",
+        make: () =>
+          showRounds({ dir, ask: "Солонгосоор яаж хэлэх вэ?", pool: examples, count: Math.min(4, examples.length), choices: 3, option: phraseText, show: (x) => x.hint }),
+      });
+    }
     return out;
-  });
+  };
 
   const stages: Stage[] = [
     {
@@ -127,6 +141,8 @@ export function buildBook1Lesson(spec: Book1Spec, next?: { href: string; label: 
       preview: [...spec.title.replace(/[^가-힣]/g, "")].slice(0, 5),
     },
   ];
+  const pm = partMarker(stages);
+  pm.mark({ key: "w", label: "Шинэ үгс", icon: "🔤", kind: "words", sub: `${wordGroups.reduce((n, g) => n + g.list.length, 0)} үг` });
   if (teacher) {
     if (warmup.length) {
       stages.push({
@@ -136,8 +152,6 @@ export function buildBook1Lesson(spec: Book1Spec, next?: { href: string; label: 
         items: warmup,
       });
     }
-  } else {
-    stages.push({ kind: "story", title: "Энэ хичээлийн дүрэм", panels: spec.grammar });
   }
   wordGroups.forEach((g) => {
     stages.push({
@@ -159,15 +173,26 @@ export function buildBook1Lesson(spec: Book1Spec, next?: { href: string; label: 
       ],
     });
   });
-  if (teacher) stages.push(...grammarStages);
+  if (teacher) {
+    spec.grammar.forEach((g, gi) => {
+      pm.mark({ key: `g${gi + 1}`, label: `Дүрэм ${gi + 1}`, icon: "🧩", kind: "grammar", sub: g.glyph });
+      stages.push(...grammarStages(g, gi));
+    });
+    pm.mark({ key: "s", label: "Өгүүлбэр, дадлага", icon: "💬", kind: "practice" });
+  } else {
+    pm.mark({ key: "g", label: spec.grammar.length > 1 ? `Дүрэм (${spec.grammar.length})` : "Дүрэм", icon: "🧩", kind: "grammar", sub: spec.grammar.map((g) => g.glyph).join(" · ") });
+    stages.push({ kind: "story", title: "Энэ хичээлийн дүрэм", panels: spec.grammar });
+  }
   (spec.choices ?? []).forEach((c) => {
     const pool = c.rounds.map(([show, answer]) => ({ show, answer, options: c.options }));
     stages.push({ kind: "game", title: c.title, make: () => choiceRounds(dir, c.ask, pool, pool.length) });
   });
+  if (!teacher) pm.mark({ key: "s", label: "Өгүүлбэр, дадлага", icon: "💬", kind: "practice" });
   sentGroups.forEach((g) => {
     stages.push({ kind: "phrases", title: g.title, lead: "Мөр бүрийг дарж сонсоод дагаж хэл.", items: g.list, note: g.note });
   });
   stages.push({ kind: "game", title: "Юу гэж хэлэв", make: phraseGame(dir, allSentences, Math.min(6, allSentences.length)) });
+  pm.mark({ key: "d", label: "Харилцан яриа", icon: "🗣️", kind: "talk" });
   stages.push({
     kind: "phrases",
     title: spec.dialogue.title,
@@ -185,6 +210,7 @@ export function buildBook1Lesson(spec: Book1Spec, next?: { href: string; label: 
     title: "Хариул",
     make: () => replyRounds(dir, spec.replies.map(([say, right, ...wrong], i) => ({ id: `q${i + 1}`, say, right, wrong }))),
   });
+  pm.mark({ key: "r", label: "Уншлага", icon: "📖", kind: "read" });
   stages.push({ kind: "phrases", title: "Одоо өөрөө унш", lead: spec.reading.lead, items: reading });
   const readingCheck = spec.reading.check;
   if (readingCheck?.length) {
@@ -205,7 +231,7 @@ export function buildBook1Lesson(spec: Book1Spec, next?: { href: string; label: 
     preview: ["잘", "했", "어", "요"],
     next,
   });
-  return { id: String(spec.n), audioDir: dir, stages };
+  return { id: String(spec.n), audioDir: dir, stages, parts: pm.finish() };
 }
 
 /**

@@ -20,6 +20,7 @@ import {
   type Item,
   type Lesson,
   type Stage,
+  partMarker,
 } from "./lessons";
 
 type ChoiceSet = { title: string; ask: string; options: string[]; rounds: string[][] };
@@ -97,6 +98,8 @@ export function buildBook5Lesson(
       items: think,
     },
   ];
+  const pm = partMarker(stages);
+  pm.mark({ key: "w", label: "Шинэ үгс", icon: "🔤", kind: "words", sub: `${wordGroups.reduce((n, g) => n + g.list.length, 0)} үг` });
   wordGroups.forEach((g) => {
     stages.push({
       kind: "cards",
@@ -120,6 +123,7 @@ export function buildBook5Lesson(
     });
   });
   stages.push(...choiceStages(spec.choices));
+  pm.mark({ key: "r", label: "Уншлага", icon: "📖", kind: "read" });
   stages.push({ kind: "phrases", title: spec.reading.title, lead: spec.reading.lead, items: reading });
   stages.push({
     kind: "game",
@@ -129,12 +133,14 @@ export function buildBook5Lesson(
       ...showRounds({ dir, ask: "Утгыг нь ол", pool: reading, count: Math.min(3, reading.length), choices: 3, option: phraseMeaning, show: (x) => x.big }),
     ],
   });
+  pm.mark({ key: "g", label: spec.grammar.length > 1 ? `Дүрэм (${spec.grammar.length})` : "Дүрэм", icon: "🧩", kind: "grammar", sub: spec.grammar.map((g) => g.glyph).join(" · ") });
   stages.push({ kind: "story", title: "Энэ хичээлийн хэлбэр", panels: spec.grammar });
   sentGroups.forEach((g) => {
     stages.push({ kind: "phrases", title: g.title, lead: "Мөр бүрийг дарж сонсоод дагаж хэл.", items: g.list, note: g.note });
   });
   stages.push(...choiceStages(spec.gchoices));
   stages.push({ kind: "game", title: "Юу гэж хэлэв", make: phraseGame(dir, allSentences, Math.min(5, allSentences.length)) });
+  pm.mark({ key: "d", label: "Харилцан яриа", icon: "🗣️", kind: "talk" });
   stages.push({ kind: "phrases", title: spec.dialogue.title, lead: "Харилцан яриа. Мөр бүрийг дарж сонс.", items: dialogue });
   stages.push({
     kind: "game",
@@ -148,5 +154,5 @@ export function buildBook5Lesson(
       showRounds({ dir, ask: "Солонгосоор яаж хэлэх вэ?", pool: [...allSentences, ...allExamples], count: 6, choices: 3, option: phraseText, show: (x) => x.hint }),
   });
   stages.push({ kind: "done", title: spec.done.title, lead: spec.done.lead, preview: ["잘", "했", "어", "요"], next });
-  return { id, audioDir: dir, stages };
+  return { id, audioDir: dir, stages, parts: pm.finish() };
 }

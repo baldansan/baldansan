@@ -4,7 +4,46 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { supabase } from "@/lib/supabase/client";
 import { REVIEW_BOOKS, type ReviewBook, type ReviewItem } from "./extract";
+import { hangulStrokes } from "../hangul-strokes";
 import s from "./korean-review.module.css";
+
+const INK = ["#7c3aed", "#ea580c", "#0891b2", "#16a34a", "#db2777", "#ca8a04", "#4f46e5", "#dc2626"];
+
+/** Зурлага бүрийг өөр өнгөөр, эхлэх цэгт дугаартай, төгсгөлд сумтай зурна. */
+function StrokeDiagram({ glyph }: { glyph: string }) {
+  const strokes = hangulStrokes(glyph) ?? [];
+  return (
+    <svg viewBox="-6 -6 112 112" className={s.strokeSvg} role="img" aria-label={`${glyph} үсгийн зурлагын дараалал`}>
+      <defs>
+        {strokes.map((_, i) => (
+          <marker key={i} id={`arr${i}`} viewBox="0 0 10 10" refX="7" refY="5" markerWidth="2.4" markerHeight="2.4" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill={INK[i % INK.length]} />
+          </marker>
+        ))}
+      </defs>
+      {strokes.map((st, i) => (
+        <polyline
+          key={i}
+          points={st.map(([x, y]) => `${x},${y}`).join(" ")}
+          fill="none"
+          stroke={INK[i % INK.length]}
+          strokeWidth={5}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          markerEnd={`url(#arr${i})`}
+        />
+      ))}
+      {strokes.map((st, i) => (
+        <g key={`n${i}`}>
+          <circle cx={st[0][0]} cy={st[0][1]} r={6.5} fill={INK[i % INK.length]} />
+          <text x={st[0][0]} y={st[0][1] + 3} textAnchor="middle" fontSize="8.5" fontWeight="800" fill="#fff">
+            {i + 1}
+          </text>
+        </g>
+      ))}
+    </svg>
+  );
+}
 
 const STORE = "bs:ko-review:v1";
 const TYPES = ["Солонгос бичвэр", "Дуу", "Монгол орчуулга", "Бусад"] as const;
@@ -292,6 +331,7 @@ export function KoreanReview() {
             {flagged ? " · алдаатай гэж тэмдэглэсэн" : ""}
           </p>
           {item.ko && <p className={item.ko.length > 26 ? s.koLong : s.ko}>{item.ko}</p>}
+          {item.strokes && <StrokeDiagram glyph={item.strokes} />}
           {item.audio && (
             <button type="button" className={s.listen} onClick={() => play(item.audio)}>
               🔊 Дахин сонсох

@@ -165,3 +165,6 @@ export function hangulCharData(glyph: string): HangulCharData | null {
   const half = glyph >= "가" && glyph <= "힣" ? HALF_SYLLABLE : HALF_JAMO;
   return { strokes: medians.map((m) => outline(m, half)), medians };
 }
+
+/** Зурлагын өгөгдөлтэй бүх үсэг (шалгах дэлгэцэд). */
+export const HANGUL_STROKE_GLYPHS: string[] = [...Object.keys(BASE), ...Object.keys(COMPOUND)];
