@@ -9,9 +9,12 @@ lvl = int(x.get("level", 0))
 exp = 70 if lvl == 1 else 104
 qs = x.get("questions", [])
 if x.get("test_id") != tid: errs.append(f"test_id {x.get('test_id')} != {tid}")
+# Сонсголын бичлэггүй TOPIK II багц (48/54/57): зөвхөн 쓰기 51–54 + 읽기 55–104, "no_listening": true
+first = 51 if (lvl == 2 and x.get("no_listening")) else 1
+if first == 51: exp = 54
 if len(qs) != exp: errs.append(f"асуулт {len(qs)} (хүлээсэн {exp})")
 nos = [q.get("q_no") for q in qs]
-if nos != list(range(1, len(qs) + 1)): errs.append("q_no 1..N дараалал биш")
+if nos != list(range(first, first + len(qs))): errs.append(f"q_no {first}..N дараалал биш")
 durs = json.load(open(f"{WORK}/src/{tid}/audio/durations.json")) if os.path.exists(f"{WORK}/src/{tid}/audio/durations.json") else {}
 if "full.mp3" in durs:   # бүтэн бичлэг → cues.json-ийн түлхүүрүүд (align.py), эсвэл qNN.mp3 бүгд зөвшөөрөгдөнө
     cp = f"{WORK}/src/{tid}/audio/cues.json"

@@ -109,8 +109,8 @@ for q in qs:
 
 pkg = {
     "test_id": tid, "hsk_level": level, "language": "ko",
-    "title": f"TOPIK {roman} — {rnd}-р шалгалт (жинхэнэ шалгалт)",
-    "total_questions": len(rows), "time_limit_min": sum(SEC_MIN.values()),
+    "title": f"TOPIK {roman} — {rnd}-р шалгалт (жинхэнэ шалгалт)" + ("" if HAS_AUDIO else " — сонсголгүй"),
+    "total_questions": len(rows), "time_limit_min": sum(s["time_min"] for s in sections),
     "has_writing": any(r["skill"] == "writing" for r in rows),
     "sections": sections, "questions": rows,
 }

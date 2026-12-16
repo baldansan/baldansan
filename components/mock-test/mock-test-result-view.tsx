@@ -146,6 +146,8 @@ export function MockTestResultView({
               return next ? ` · ${next.grade}-р түвшинд ${next.missing} оноо дутуу` : "";
             })()}
           </p>
+        ) : hsk.passed ? (
+          <p className="bs-mt-pass-badge bs-mt-pass-badge--ok">Тэнцлээ ✓</p>
         ) : (
           <p className="bs-mt-pass-badge bs-mt-pass-badge--no">
             {hsk.passThreshold}-д {Math.max(0, hsk.passThreshold - hsk.totalScore)} оноо дутлаа

@@ -282,7 +282,7 @@ export function MockTestListClient({
                           <Link href={href} className="bs-mt-row-main">
                             <span className="bs-mt-row-title">
                               {topik
-                                ? `Жинхэнэ ${topik.label}`
+                                ? `Жинхэнэ ${topik.label}${skillKeys.includes("listening") ? "" : " · сонсголгүй"}`
                                 : meta?.isSample
                                 ? "Албан загвар (样卷)"
                                 : meta

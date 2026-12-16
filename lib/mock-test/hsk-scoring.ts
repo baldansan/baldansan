@@ -141,9 +141,15 @@ export function computeHskScoreBreakdown(
   );
   const isTopik = test.language === "ko";
   const topikLevel: 1 | 2 = test.hsk_level >= 2 ? 2 : 1;
+  // TOPIK-ийн бүх хэсэг (I: 2, II: 3) байгаа үед л жинхэнэ 급 тооцно; хэсэг дутуу (жнь сонсголын бичлэггүй
+  // 48/54/57-р шалгалт) бол босгыг байгаа хэсгийн тоогоор хувааж тооцно, 급 харуулахгүй.
+  const topikSections = topikLevel === 2 ? 3 : 2;
+  const topikFull = isTopik && skills.length >= topikSections;
   const maxTotal = hskMaxTotal(test.hsk_level, skills.length);
   const passThreshold = isTopik
-    ? topikPassThreshold(topikLevel)
+    ? topikFull
+      ? topikPassThreshold(topikLevel)
+      : Math.round((topikPassThreshold(topikLevel) * skills.length) / topikSections)
     : hskPassThreshold(test.hsk_level, skills.length);
   const countedTotal = writingPending
     ? scoredSections
@@ -161,7 +167,7 @@ export function computeHskScoreBreakdown(
     sectionMax,
     writingGraded,
     writingPending,
-    topikGrade: isTopik ? topikGrade(topikLevel, writingPending ? countedTotal : totalScore) : undefined,
+    topikGrade: topikFull ? topikGrade(topikLevel, writingPending ? countedTotal : totalScore) : undefined,
   };
 }
 
