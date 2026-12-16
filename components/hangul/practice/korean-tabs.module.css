@@ -421,3 +421,6 @@
   background: rgba(122, 75, 219, 0.12);
   color: var(--app-primary, #7a4bdb);
 }
+
+.profileExtras { margin: 14px 0 6px; }
+.profileExtras .h2 { margin-top: 18px; }

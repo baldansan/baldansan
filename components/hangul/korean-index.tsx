@@ -8,6 +8,10 @@ import { supabase } from "@/lib/supabase/client";
 import { KoreanFontPicker, KoreanFontRoot } from "./korean-font-picker";
 import { AppShell } from "@/components/app/app-shell";
 import { HomeTopRank } from "@/components/home/home-top-rank";
+import { HomeHelloStatus } from "@/components/home/home-hello-status";
+import { InstallAppGuide } from "@/components/intro/install-app-guide";
+import { PushAfterInstallPrompt } from "@/components/pwa/push-after-install-prompt";
+import { OpenClassQuizBanner } from "@/components/student/open-class-quiz-banner";
 import { TeacherAssignmentBanner } from "@/components/home/teacher-assignment-banner";
 import { KoreanCurriculumCard } from "./korean-curriculum-card";
 import { fetchMyPointsToday } from "@/lib/points/rank";
@@ -286,25 +290,9 @@ export function KoreanIndex({
 
         {view === "home" && (
           <>
-        <div className={s.stats}>
-          <div className={s.stat}>
-            <span className={s.statNum}>{today ?? (signedIn === false ? "–" : 0)}</span>
-            <span className={s.statLabel}>өнөөдрийн оноо</span>
-          </div>
-          <div className={s.stat}>
-            <span className={s.statNum}>
-              {done}
-              <small>/{total}</small>
-            </span>
-            <span className={s.statLabel}>хичээл</span>
-          </div>
-          <div className={s.stat}>
-            <span className={s.statNum}>
-              <span className={s.on}>★</span> {starSum}
-            </span>
-            <span className={s.statLabel}>од</span>
-          </div>
-        </div>
+        {/* Хятад нүүртэй адил: мэндчилгээ, 🔥 дараалсан өдөр · ⭐ оноо · 🏆 ангийн байр */}
+        <HomeHelloStatus />
+        <InstallAppGuide />
 
         {showGoal && goal === 0 && (
           <section className={s.goal}>
@@ -403,7 +391,18 @@ export function KoreanIndex({
           </p>
         )}
 
+        <Link href="/join" className={s.joinRow}>
+          <span aria-hidden>👥</span>
+          <span className={s.joinText}>
+            <b>Хамт сурах бүлэг</b>
+            <small>Найзуудтайгаа зорилго тавиад хамт сур</small>
+          </span>
+          <span aria-hidden>›</span>
+        </Link>
+        <OpenClassQuizBanner />
+
         <HomeTopRank loggedIn={Boolean(signedIn)} />
+        <PushAfterInstallPrompt loggedIn={Boolean(signedIn)} />
 
         <div className={s.tools}>
           <Link href="/korean/toli" className={s.tool}>

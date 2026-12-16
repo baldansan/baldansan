@@ -5,7 +5,7 @@ import { useUiLocale } from "@/lib/i18n/ui-locale";
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { TemeeEmojiIcon } from "@/components/temee/temee-emoji-icon";
 import { AuthLoadErrorCard } from "@/components/auth/auth-load-error-card";
 import { buildFallbackAuthCheckResult } from "@/lib/auth/auth-check-utils";
@@ -23,6 +23,7 @@ import { useActiveHskLevel } from "@/components/providers/active-hsk-level-provi
 import { formatActiveHskLevel } from "@/lib/hsk/active-hsk-level";
 import { formatTopikLevel, readTopikLevel } from "@/components/hangul/korean-level";
 import { getStudyLang } from "@/components/lang/study-lang";
+import { LangTabs } from "@/components/lang/lang-tabs";
 import { features } from "@/lib/features";
 import { isCurrentUserAdmin } from "@/lib/supabase/admin";
 import { hasSupabaseConfig, signOut } from "@/lib/supabase/auth";
@@ -115,7 +116,8 @@ function LinkRow({
   );
 }
 
-export function ProfileAppView() {
+export function ProfileAppView({ koreanExtras }: { /** Солонгос профайл: хятадынхтай ижил дэлгэц + солонгос хэлний ахиц. */ koreanExtras?: ReactNode } = {}) {
+  const korean = Boolean(koreanExtras);
   const locale = useUiLocale();
   const router = useRouter();
   const { level: activeLevel, hydrated } = useActiveHskLevel();
@@ -432,12 +434,20 @@ export function ProfileAppView() {
       desktopWidth="wide"
       rightRail={<ProfileStatsRail />}
       >
+      {korean ? (
+        <div className="max-[919px]:pt-12">
+          <LangTabs active="ko" />
+        </div>
+      ) : null}
       <div className="bs-tm-phead">
         <ProfileAvatar displayName={displayName} emoji={ownProfile.avatar} />
         <h1 className="bs-tm-pname" translate="no">{displayName}</h1>
         <p className="bs-tm-prank">
           {hydrated
-            ? [koLevel && koOnly ? null : formatActiveHskLevel(activeLevel), koLevel ? formatTopikLevel(koLevel) : null]
+            ? (korean
+                ? [koLevel ? formatTopikLevel(koLevel) : null, koOnly ? null : formatActiveHskLevel(activeLevel)]
+                : [koLevel && koOnly ? null : formatActiveHskLevel(activeLevel), koLevel ? formatTopikLevel(koLevel) : null]
+              )
                 .filter(Boolean)
                 .join(" · ")
             : tr(locale, "Суралцагч")}
@@ -452,7 +462,9 @@ export function ProfileAppView() {
         </MobileCard>
       ) : null}
 
-      <ProfileSummary userId={user.id} streak={streak} completedLessons={completedLessons}>
+      {koreanExtras}
+
+      <ProfileSummary userId={user.id} streak={streak} completedLessons={completedLessons} hideProgressCard={korean}>
         {/* Групп чат — уншаагүй мессежийн тоотой */}
         <Link href="/chat" className="bs-tm-card mt-2">
           <span className="bs-tm-card-ic bs-tm-card-ic--green" aria-hidden>
@@ -461,7 +473,7 @@ export function ProfileAppView() {
           <span className="flex-1">
             <span className="bs-tm-card-title">{tr(locale, "Групп чат")}</span>
             <span className="block text-xs text-[var(--app-muted)]">
-              {tr(locale, "Нэг түвшнийхэнтэйгээ асууж, хамт суралц")}
+              {korean ? "Солонгос хэл сурч буй нэг түвшнийхэнтэйгээ асууж, хамт суралц" : tr(locale, "Нэг түвшнийхэнтэйгээ асууж, хамт суралц")}
             </span>
           </span>
           <HomeChatBadge />

@@ -15,10 +15,12 @@ type Props = {
   completedLessons: number;
   /** Ахицын карт ба тэмдгийн хооронд орох мөрүүд (жишээ нь групп чат). */
   children?: ReactNode;
+  /** Солонгос профайлд: хятадын «үг · хичээл» карт биш, солонгос хэлний ахиц тусдаа харагдана. */
+  hideProgressCard?: boolean;
 };
 
 /** Профайлын товч хэсэг: «Миний ахиц» карт (үг · хичээл · оноо) + эвхээстэй тэмдгүүд. */
-export function ProfileSummary({ userId, streak, completedLessons, children }: Props) {
+export function ProfileSummary({ userId, streak, completedLessons, children, hideProgressCard = false }: Props) {
   const { level: activeLevel } = useActiveHskLevel();
   const [studied, setStudied] = useState<number | null>(null);
   const [accuracy, setAccuracy] = useState(0);
@@ -51,6 +53,7 @@ export function ProfileSummary({ userId, streak, completedLessons, children }: P
 
   return (
     <>
+      {hideProgressCard ? null : (
       <Link href="/progress" className="bs-pp-card">
         <span className="bs-pp-card-head">
           <span>Миний ахиц</span>
@@ -80,6 +83,7 @@ export function ProfileSummary({ userId, streak, completedLessons, children }: P
           </span>
         </span>
       </Link>
+      )}
 
       {children}
 

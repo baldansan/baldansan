@@ -2,6 +2,7 @@
 
 import { formatTopikLevel, readTopikLevel } from "@/components/hangul/korean-level";
 import Link from "next/link";
+import { ProfileAppView } from "@/components/mobile/profile-app-view";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AppShell } from "@/components/app/app-shell";
 import { LangTabs } from "@/components/lang/lang-tabs";
@@ -709,7 +710,20 @@ export function KoreanGamesTab() {
 
 /* ───────────────────────── Профайл ───────────────────────── */
 
+/**
+ * Профайл — хятад талын профайлтай ЯГ адил (нэр, зураг солих, амжилтын тэмдэг, сануулга, бүлэг, гарах);
+ * дээр нь солонгос хэлний ахиц (хичээл, од, цээжлэх үгс, түвшин, номын ахиц) нэмэгдэнэ.
+ */
 export function KoreanProfileTab({ shelf }: { shelf: { id: string; name: string; keys: string[] }[] }) {
+  return (
+    <>
+      <KoreanFontRoot />
+      <ProfileAppView koreanExtras={<KoreanProfileExtras shelf={shelf} />} />
+    </>
+  );
+}
+
+function KoreanProfileExtras({ shelf }: { shelf: { id: string; name: string; keys: string[] }[] }) {
   const [progress, setProgress] = useState<Record<string, number>>({});
   const [email, setEmail] = useState<string | null | undefined>(undefined);
   const [today, setToday] = useState<number | null>(null);
@@ -748,27 +762,9 @@ export function KoreanProfileTab({ shelf }: { shelf: { id: string; name: string;
   const all = shelf.flatMap((b) => b.keys);
   const done = all.filter((k) => progress[k]).length;
   const stars = all.reduce((n, k) => n + (progress[k] ?? 0), 0);
-  const name = email ? email.split("@")[0] : null;
 
   return (
-    <Shell tab="profile" title="Профайл">
-      <div className={s.card}>
-        <div className={s.who}>
-          <span className={s.avatar} aria-hidden>
-            {name ? name[0].toUpperCase() : "🙂"}
-          </span>
-          <span>
-            <b className={s.name}>{email === undefined ? "…" : (name ?? "Зочин")}</b>
-            <small className={s.muted}>{email === null ? "Нэвтрээгүй — явц зөвхөн энэ утсанд хадгалагдана" : [koLevel ? formatTopikLevel(koLevel) : null, hskLevel ? `HSK ${hskLevel}` : null].filter(Boolean).join(" · ") || "Солонгос хэл сурч байна"}</small>
-          </span>
-        </div>
-        {email === null && (
-          <Link href="/login" className={s.primary}>
-            Нэвтрэх / бүртгүүлэх
-          </Link>
-        )}
-      </div>
-
+    <div className={s.profileExtras}>
       <div className={s.stats}>
         <div>
           <b>
@@ -791,14 +787,6 @@ export function KoreanProfileTab({ shelf }: { shelf: { id: string; name: string;
         <span>
           <b>Цээжлэх үгс: {savedCount}</b>
           <small>Өөрөө нэмсэн үгсээ давтах, шинээр нэмэх</small>
-        </span>
-      </Link>
-
-      <Link href="/chat" className={s.link}>
-        <span aria-hidden>💬</span>
-        <span>
-          <b>Групп чат</b>
-          <small>Солонгос хэл сурч буй нэг түвшнийхэнтэйгээ асууж, хамт суралц</small>
         </span>
       </Link>
 
@@ -828,24 +816,8 @@ export function KoreanProfileTab({ shelf }: { shelf: { id: string; name: string;
         })}
       </div>
 
-      <h2 className={s.h2}>Тохиргоо</h2>
+      <h2 className={s.h2}>Солонгос үсгийн хэлбэр</h2>
       <KoreanFontPicker sample="한국어" />
-      <div className={s.links}>
-        <Link href="/profile" className={s.link}>
-          <span aria-hidden>👤</span>
-          <span>
-            <b>Бүртгэл, анги, гэрчилгээ</b>
-            <small>Нийт бүртгэлийн хуудас (хятад хэлний ахицтай хамт)</small>
-          </span>
-        </Link>
-        <Link href="/settings" className={s.link}>
-          <span aria-hidden>⚙️</span>
-          <span>
-            <b>Аппын тохиргоо</b>
-            <small>Өнгө, сануулга, хэл</small>
-          </span>
-        </Link>
-      </div>
-    </Shell>
+    </div>
   );
 }
