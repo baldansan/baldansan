@@ -142,7 +142,13 @@ for n in range(1, N + 1):
             if n not in PAIR_FIRST:
                 mk = [tm for (k, tm) in marks if k == n and t0 - 20 <= tm <= t0 + 1]
                 if mk: anchor = max(0.0, min(mk) - 0.6); how[n] = "marker"
-            st = snap(anchor, 12 if n in PAIR_FIRST else 6)
+            tol = 6
+            if n in PAIR_FIRST:
+                # хосын блок «두 번 읽겠습니다/다음을 듣고…»-оор эхэлдэг → блокийн эхлэлийг авна
+                tol = 12
+                for (b, e), lab in zip(blocks, labels):
+                    if b - 1.0 <= anchor <= e and any(k in lab for k in ("다음", "읽겠", "듣고", "답하")): tol = 10 ** 6; break
+            st = snap(anchor, tol)
     if st is None:
         mk = [tm for (k, tm) in marks if k == n and lo <= tm <= hi]
         if mk: st = snap(max(0.0, mk[0] - 0.6)); how[n] = "marker-only"
