@@ -160,3 +160,222 @@
   text-decoration: none;
   font-size: 20px;
 }
+
+/* ── Солонгос нүүр (хятад нүүртэй ижил бүтэц) ── */
+.home {
+  font-family: var(--bs-ko);
+  color: var(--app-text, #1f1a3a);
+  padding-top: 44px;
+}
+.langTabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 16px;
+  background: rgba(122, 75, 219, 0.1);
+  margin-bottom: 14px;
+}
+.langTab {
+  border: 0;
+  border-radius: 12px;
+  padding: 10px 6px;
+  background: transparent;
+  color: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  opacity: 0.7;
+}
+.langOn {
+  background: var(--app-card, #fff);
+  color: var(--app-primary, #7a4bdb);
+  opacity: 1;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.stat {
+  display: grid;
+  gap: 2px;
+  padding: 10px 6px;
+  border-radius: 16px;
+  background: var(--app-card, #fff);
+  border: 2px solid var(--app-border, #e6defa);
+  text-align: center;
+}
+.statNum {
+  font-size: 20px;
+  font-weight: 800;
+}
+.statNum small {
+  font-size: 12px;
+  opacity: 0.55;
+}
+.statLabel {
+  font-size: 11px;
+  opacity: 0.65;
+}
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 12px 16px 18px;
+  border-radius: 22px;
+  background: var(--app-primary, #7a4bdb);
+  color: #fff;
+  text-decoration: none;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.18);
+  margin-bottom: 12px;
+}
+.heroText {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+.heroKicker {
+  font-size: 12px;
+  font-weight: 800;
+  opacity: 0.8;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.heroTitle {
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.3;
+  word-break: keep-all;
+}
+.heroMn {
+  font-size: 13px;
+  opacity: 0.85;
+  line-height: 1.35;
+}
+.heroBtn {
+  justify-self: start;
+  margin-top: 6px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--app-primary, #7a4bdb);
+  font-size: 14px;
+  font-weight: 800;
+}
+.heroImg {
+  flex: none;
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+}
+.loginNote {
+  margin: 0 2px 12px;
+  font-size: 13px;
+  line-height: 1.45;
+  opacity: 0.8;
+}
+.loginNote a {
+  color: var(--app-primary, #7a4bdb);
+  font-weight: 800;
+}
+.tools {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+}
+.tool {
+  display: grid;
+  gap: 2px;
+  justify-items: center;
+  padding: 12px 6px;
+  border-radius: 16px;
+  background: var(--app-card, #fff);
+  border: 2px solid var(--app-border, #e6defa);
+  color: inherit;
+  text-decoration: none;
+  text-align: center;
+}
+.toolIcon {
+  font-size: 24px;
+}
+.toolTitle {
+  font-size: 14px;
+  font-weight: 800;
+}
+.toolSub {
+  font-size: 11px;
+  opacity: 0.65;
+  line-height: 1.3;
+}
+.books {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.book {
+  border-radius: 18px;
+  background: var(--app-card, #fff);
+  border: 2px solid var(--app-border, #e6defa);
+  overflow: hidden;
+}
+.bookOpen {
+  background: transparent;
+  border-color: transparent;
+  overflow: visible;
+}
+.bookHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+}
+.bookOpen .bookHead {
+  padding: 10px 4px;
+}
+.bookText {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 7px;
+}
+.bookName {
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.bookBar {
+  display: block;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(122, 75, 219, 0.15);
+  overflow: hidden;
+}
+.bookBarFill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--app-primary, #7a4bdb);
+}
+.bookCount {
+  font-size: 13px;
+  font-weight: 800;
+  opacity: 0.7;
+}
+.chev {
+  font-size: 18px;
+  opacity: 0.5;
+  width: 14px;
+  text-align: center;
+}

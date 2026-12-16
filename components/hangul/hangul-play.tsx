@@ -195,7 +195,13 @@ export function HangulPlay({
   // Дуусгасан хичээлийн одыг энэ төхөөрөмжид хадгална (курсийн нүүрэнд харагдана).
   const finished = stage.kind === "done";
   useEffect(() => {
-    if (finished) saveStars(progressKey ?? `${book === "book1" ? "b" : "h"}${lessonId}`, stars);
+    if (!finished) return;
+    const key = progressKey ?? `${book === "book1" ? "b" : "h"}${lessonId}`;
+    saveStars(key, stars);
+    // Аппын оноо (долоо хоногийн шилдгүүд): хичээл бүр нэг удаа 50 оноо — сервер давхардлыг өөрөө шүүнэ.
+    void import("@/lib/points/award").then(({ awardPoints }) =>
+      awardPoints("lesson_complete", `ko:${key}`, 50, { label: `Солонгос: ${lesson.stages[0]?.kind === "intro" ? lesson.stages[0].title : key}`, lessonId: `ko:${key}` })
+    );
   }, [finished, stars, book, lessonId, progressKey]);
   const percent = Math.round((step / (stages.length - 1)) * 100);
 

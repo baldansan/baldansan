@@ -11,6 +11,7 @@ import { PendingClassJoin } from "@/components/classroom/pending-class-join";
 import { ThemeController } from "@/components/theme/theme-controller";
 import { HanziFontLoader } from "@/components/theme/hanzi-font-loader";
 import { FirstVisitIntro } from "@/components/intro/first-visit-intro";
+import { LanguageGate } from "@/components/lang/language-gate";
 import { CelebrationLayer } from "@/components/celebrate/celebration-layer";
 import { DeviceLimitGuard } from "@/components/auth/device-limit-guard";
 import { LocalStateSync } from "@/components/resume/local-state-sync";
@@ -28,6 +29,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
         <UiTranslator />
         <PendingClassJoin />
         <FirstVisitIntro />
+        <LanguageGate />
         <FloatingDictionary />
         <DeviceLimitGuard />
         <LocalStateSync />

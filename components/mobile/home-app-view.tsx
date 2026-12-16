@@ -45,6 +45,7 @@ import {
 import { HomeFocus } from "@/components/home/home-focus";
 import { resolveCscaContinue } from "@/components/csca/csca-last";
 import { HomeTopRank } from "@/components/home/home-top-rank";
+import { LangTabs } from "@/components/lang/lang-tabs";
 import { HomeTodayPath } from "@/components/home/home-today-path";
 import { StartWizard, type StartWizardResult } from "@/components/start/start-wizard";
 import { readBookStart, writeBookStart } from "@/lib/today/today-path";
@@ -588,6 +589,7 @@ export function HomeAppView({
       desktopWidth="wide"
       rightRail={rightRail}
     >
+      <LangTabs active="zh" />
       {/* Том танилцуулга — зөвхөн шинэ / нэвтрээгүй хүнд. Явцтай хүнд богино мэндчилгээ. */}
       {!loggedIn || !(totals.completed > 0 || streak > 0 || cscaUser) ? (
         <section className="bs-page-in relative mb-4 overflow-hidden rounded-[24px] bg-gradient-to-br from-[var(--bs-green)] via-emerald-500 to-emerald-700 p-5 text-white shadow-[0_10px_30px_rgba(124,77,219,0.28)]">

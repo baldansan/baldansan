@@ -6,7 +6,6 @@ import { BOOK1_LESSON_IDS } from "@/components/hangul/book1";
 // Ноорог: хаанаас ч холбоогүй, зөвхөн шууд холбоосоор орно (Саруул шалгана).
 export const metadata: Metadata = {
   title: "Солонгос хэл 1 — хичээл",
-  robots: { index: false, follow: false },
 };
 
 export function generateStaticParams() {

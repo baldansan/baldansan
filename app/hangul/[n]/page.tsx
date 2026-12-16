@@ -6,7 +6,6 @@ import { HANGUL_LESSON_IDS } from "@/components/hangul/lessons";
 // Ноорог: хаанаас ч холбоогүй, зөвхөн шууд холбоосоор орно (Саруул шалгана).
 export const metadata: Metadata = {
   title: "Хангыл — тоглож сурах",
-  robots: { index: false, follow: false },
 };
 
 export function generateStaticParams() {

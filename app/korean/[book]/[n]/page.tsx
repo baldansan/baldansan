@@ -10,10 +10,9 @@ import { BOOK4B } from "@/components/hangul/book4b";
 import { BOOK5_LESSON_IDS } from "@/components/hangul/book5";
 import { BOOK6_LESSON_IDS } from "@/components/hangul/book6";
 
-// 2-р номоос хойшхи номууд. Ноорог: цэснээс холбоогүй (Саруул шалгана). 1-р ном нь app/korean/1.
+// 2-р номоос хойшхи номууд. 1-р ном нь app/korean/1.
 export const metadata: Metadata = {
   title: "Солонгос хэл — хичээл",
-  robots: { index: false, follow: false },
 };
 
 const BOOKS: Record<string, { ids: string[]; Play: ComponentType<{ lessonId: string }> }> = {

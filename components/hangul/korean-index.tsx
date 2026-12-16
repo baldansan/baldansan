@@ -5,6 +5,13 @@ import { useEffect, useState } from "react";
 import { readProgress, syncProgress } from "./progress";
 import { supabase } from "@/lib/supabase/client";
 import { KoreanFontPicker, KoreanFontRoot } from "./korean-font-picker";
+import Image from "next/image";
+import { AppShell } from "@/components/app/app-shell";
+import { HomeTopRank } from "@/components/home/home-top-rank";
+import { fetchMyPointsToday } from "@/lib/points/rank";
+import { POINTS_AWARDED_EVENT } from "@/lib/points/award";
+import { setStudyLang } from "@/components/lang/study-lang";
+import { LangTabs } from "@/components/lang/lang-tabs";
 import s from "./korean-index.module.css";
 
 type Row = { id: string; title: string; mn?: string };
@@ -24,11 +31,19 @@ function Stars({ n }: { n: number }) {
 
 type Book = { key: string; name: string; rows: Row[]; total: number };
 
+type Section = { id: string; name: string; rows: { key: string; href: string; id: string; title: string; mn?: string; review: boolean }[]; total: number };
+
+/**
+ * Солонгос хэлний нүүр. Хятад нүүртэй ижил бүтэц: хэл солих таб → өнөөдрийн оноо, явц → «Үргэлжлүүлэх»
+ * → долоо хоногийн шилдгүүд (оноо хоёр хэлэнд нэг) → хэрэгсэл (толь, TOPIK) → номууд (дарж задална).
+ */
 export function KoreanIndex({ hangul, book1, books = [] }: { hangul: Row[]; book1: Row[]; books?: Book[] }) {
   const [progress, setProgress] = useState<Record<string, number>>({});
   const [signedIn, setSignedIn] = useState<boolean | null>(null);
+  const [today, setToday] = useState<number | null>(null);
   useEffect(() => {
     let alive = true;
+    setStudyLang("ko");
     setProgress(readProgress());
     void syncProgress().then((merged) => {
       if (alive) setProgress(merged);
@@ -36,136 +51,195 @@ export function KoreanIndex({ hangul, book1, books = [] }: { hangul: Row[]; book
     void supabase?.auth.getSession().then(({ data }) => {
       if (alive) setSignedIn(Boolean(data.session));
     });
+    const loadToday = () =>
+      void fetchMyPointsToday().then((n) => {
+        if (alive) setToday(n);
+      });
+    loadToday();
+    window.addEventListener(POINTS_AWARDED_EVENT, loadToday);
     return () => {
       alive = false;
+      window.removeEventListener(POINTS_AWARDED_EVENT, loadToday);
     };
   }, []);
 
-  const more = books.flatMap((b) => b.rows.map((r) => ({ key: `k${b.key}-${r.id}`, href: `/korean/${b.key}/${r.id}`, title: r.title })));
-  const total = hangul.length + book1.length + more.length;
-  const done = [...hangul.map((r) => `h${r.id}`), ...book1.map((r) => `b${r.id}`), ...more.map((r) => r.key)].filter(
-    (k) => progress[k]
-  ).length;
-  const nextMore = more.find((r) => !progress[r.key]);
-  const nextHangul = hangul.find((r) => !progress[`h${r.id}`]);
-  const nextBook = book1.find((r) => !progress[`b${r.id}`]);
-  const next = nextHangul
-    ? { href: `/hangul/${nextHangul.id}`, label: nextHangul.title }
-    : nextBook
-      ? { href: `/korean/1/${nextBook.id}`, label: nextBook.title }
-      : nextMore
-        ? { href: nextMore.href, label: nextMore.title }
-        : null;
+  const sections: Section[] = [
+    {
+      id: "hangul",
+      name: "Хангыл: үсэг сурах",
+      total: hangul.length,
+      rows: hangul.map((r, i) => ({ key: `h${r.id}`, href: `/hangul/${r.id}`, id: String(i + 1), title: r.title, review: false })),
+    },
+    {
+      id: "1",
+      name: "1-р ном: 세종학당 한국어 1",
+      total: book1.filter((r) => !r.id.startsWith("r")).length,
+      rows: book1.map((r) => ({ key: `b${r.id}`, href: `/korean/1/${r.id}`, id: r.id, title: r.title, mn: r.mn, review: r.id.startsWith("r") })),
+    },
+    ...books.map((b) => ({
+      id: b.key,
+      name: b.name,
+      total: b.total,
+      rows: b.rows.map((r) => ({
+        key: `k${b.key}-${r.id}`,
+        href: `/korean/${b.key}/${r.id}`,
+        id: r.id,
+        title: r.title,
+        mn: r.mn,
+        review: r.id.startsWith("r"),
+      })),
+    })),
+  ];
+  const all = sections.flatMap((sec) => sec.rows.map((r) => ({ ...r, section: sec.id })));
+  const total = all.length;
+  const done = all.filter((r) => progress[r.key]).length;
+  const starSum = all.reduce((n, r) => n + (progress[r.key] ?? 0), 0);
+  // Үргэлжлүүлэх: хамгийн сүүлд дуусгасан хичээлийн дараагийнх (дээд түвшний номоос шууд эхэлсэн хүн Хангыл руу буцахгүй).
+  let lastDone = -1;
+  all.forEach((r, i) => {
+    if (progress[r.key]) lastDone = i;
+  });
+  const next = all.slice(lastDone + 1).find((r) => !progress[r.key]) ?? all.find((r) => !progress[r.key]) ?? null;
+  const [openId, setOpenId] = useState<string | null>(null);
+  const shownOpen = openId ?? next?.section ?? "hangul";
 
   return (
-    <main className={s.page}>
+    <AppShell activeTab="home">
       <KoreanFontRoot />
-      <div className={s.inner}>
-        <Link href="/home" className={s.back}>
-          ← Нүүр
-        </Link>
-        <h1 className={s.h1}>Солонгос хэл</h1>
-        <p className={s.lead}>Эхлээд үсгээ сураад, дараа нь номын хичээл рүү ор. Хичээл бүр 10–15 минут.</p>
+      <div className={s.home}>
+        <LangTabs active="ko" />
 
-        <div className={s.summary}>
-          <div className={s.bar} aria-hidden>
-            <div className={s.barFill} style={{ width: `${Math.round((done / total) * 100)}%` }} />
+        <div className={s.stats}>
+          <div className={s.stat}>
+            <span className={s.statNum}>{today ?? (signedIn === false ? "–" : 0)}</span>
+            <span className={s.statLabel}>өнөөдрийн оноо</span>
           </div>
-          <span className={s.count}>
-            {done}/{total} хичээл
-          </span>
+          <div className={s.stat}>
+            <span className={s.statNum}>
+              {done}
+              <small>/{total}</small>
+            </span>
+            <span className={s.statLabel}>хичээл</span>
+          </div>
+          <div className={s.stat}>
+            <span className={s.statNum}>
+              <span className={s.on}>★</span> {starSum}
+            </span>
+            <span className={s.statLabel}>од</span>
+          </div>
         </div>
+
         {next && (
-          <Link href={next.href} className={s.primary}>
-            {done ? "Үргэлжлүүлэх" : "Эхлэх"}: <span lang="ko">{next.label}</span>
+          <Link href={next.href} className={s.hero}>
+            <span className={s.heroText}>
+              <span className={s.heroKicker}>{done ? "Үргэлжлүүлэх" : "Эндээс эхэл"}</span>
+              <span className={s.heroTitle} lang={next.section === "hangul" ? undefined : "ko"}>
+                {next.title}
+              </span>
+              {next.mn && <span className={s.heroMn}>{next.mn}</span>}
+              <span className={s.heroBtn}>{done ? "Үргэлжлүүлэх" : "Эхлэх"} →</span>
+            </span>
+            <Image src="/temee/v3/teach-sm.webp" alt="" width={96} height={96} className={s.heroImg} />
           </Link>
         )}
+        {signedIn === false && (
+          <p className={s.loginNote}>
+            <Link href="/login">Нэвтэрвэл</Link> хичээл бүрд 50 оноо авч, шилдгүүдийн жагсаалтад орно. Явц чинь бүртгэлд хадгалагдана.
+          </p>
+        )}
 
-        <Link href="/korean/toli" className={s.dict}>
-          <span aria-hidden>📖</span>
-          <span className={s.text}>
-            <span className={s.title}>Солонгос-монгол толь</span>
-            <span className={s.mn}>50 000 үг · бичиж эсвэл зурж хай</span>
-          </span>
-          <span aria-hidden>›</span>
-        </Link>
-        <KoreanFontPicker sample="한국어" />
+        <HomeTopRank loggedIn={Boolean(signedIn)} />
 
-        <h2 className={s.h2}>Хангыл: үсэг сурах</h2>
-        <ol className={s.list}>
-          {hangul.map((row, index) => (
-            <li key={row.id}>
-              <Link href={`/hangul/${row.id}`} className={s.row}>
-                <span className={s.num}>{index + 1}</span>
-                <span className={s.text}>
-                  <span className={s.title}>{row.title}</span>
-                </span>
-                <Stars n={progress[`h${row.id}`] ?? 0} />
-              </Link>
-            </li>
-          ))}
-        </ol>
+        <div className={s.tools}>
+          <Link href="/korean/toli" className={s.tool}>
+            <span aria-hidden className={s.toolIcon}>
+              📖
+            </span>
+            <span className={s.toolTitle}>Толь</span>
+            <span className={s.toolSub}>50 000 үг, зурж хайна</span>
+          </Link>
+          <Link href="/mock-tests" className={s.tool}>
+            <span aria-hidden className={s.toolIcon}>
+              📝
+            </span>
+            <span className={s.toolTitle}>TOPIK</span>
+            <span className={s.toolSub}>Загвар шалгалт</span>
+          </Link>
+          <Link href="/hangul/1" className={s.tool}>
+            <span aria-hidden className={s.toolIcon}>
+              ✍️
+            </span>
+            <span className={s.toolTitle}>Хангыл</span>
+            <span className={s.toolSub}>Үсгээс эхлэх</span>
+          </Link>
+        </div>
 
-        <h2 className={s.h2}>1-р ном: 세종학당 한국어 1</h2>
-        <ol className={s.list}>
-          {book1.map((row) => {
-            const review = row.id.startsWith("r");
+        <h2 className={s.h2}>Миний номууд</h2>
+        <div className={s.books}>
+          {sections.map((sec) => {
+            const lessons = sec.rows.filter((r) => !r.review);
+            const secDone = lessons.filter((r) => progress[r.key]).length;
+            const open = shownOpen === sec.id;
             return (
-              <li key={row.id}>
-                <Link href={`/korean/1/${row.id}`} className={review ? `${s.row} ${s.review}` : s.row}>
-                  <span className={s.num}>{review ? "↻" : row.id}</span>
-                  <span className={s.text}>
-                    <span className={s.title} lang={review ? undefined : "ko"}>
-                      {row.title}
+              <section key={sec.id} className={`${s.book} ${open ? s.bookOpen : ""}`}>
+                <button
+                  type="button"
+                  className={s.bookHead}
+                  aria-expanded={open}
+                  onClick={() => setOpenId(open ? "" : sec.id)}
+                >
+                  <span className={s.bookText}>
+                    <span className={s.bookName}>{sec.name}</span>
+                    <span className={s.bookBar} aria-hidden>
+                      <span className={s.bookBarFill} style={{ width: `${lessons.length ? Math.round((secDone / lessons.length) * 100) : 0}%` }} />
                     </span>
-                    {row.mn && <span className={s.mn}>{row.mn}</span>}
                   </span>
-                  <Stars n={progress[`b${row.id}`] ?? 0} />
-                </Link>
-              </li>
+                  <span className={s.bookCount}>
+                    {secDone}/{lessons.length}
+                  </span>
+                  <span className={s.chev} aria-hidden>
+                    {open ? "▾" : "›"}
+                  </span>
+                </button>
+                {open && (
+                  <>
+                    <ol className={s.list}>
+                      {sec.rows.map((row) => (
+                        <li key={row.key}>
+                          <Link href={row.href} className={row.review ? `${s.row} ${s.review}` : s.row}>
+                            <span className={s.num}>{row.review ? "↻" : row.id}</span>
+                            <span className={s.text}>
+                              <span className={s.title} lang={row.review || sec.id === "hangul" ? undefined : "ko"}>
+                                {row.title}
+                              </span>
+                              {row.mn && <span className={s.mn}>{row.mn}</span>}
+                            </span>
+                            <Stars n={progress[row.key] ?? 0} />
+                          </Link>
+                        </li>
+                      ))}
+                    </ol>
+                    {lessons.length < sec.total && (
+                      <p className={s.soon}>
+                        {sec.total} хичээлээс {lessons.length} нь бэлэн. Үлдсэн нь удахгүй нэмэгдэнэ.
+                      </p>
+                    )}
+                  </>
+                )}
+              </section>
             );
           })}
-        </ol>
-        {books.map((book) => (
-          <section key={book.key}>
-            <h2 className={s.h2}>{book.name}</h2>
-            <ol className={s.list}>
-              {book.rows.map((row) => {
-                const review = row.id.startsWith("r");
-                return (
-                  <li key={row.id}>
-                    <Link href={`/korean/${book.key}/${row.id}`} className={review ? `${s.row} ${s.review}` : s.row}>
-                      <span className={s.num}>{review ? "↻" : row.id}</span>
-                      <span className={s.text}>
-                        <span className={s.title} lang={review ? undefined : "ko"}>
-                          {row.title}
-                        </span>
-                        {row.mn && <span className={s.mn}>{row.mn}</span>}
-                      </span>
-                      <Stars n={progress[`k${book.key}-${row.id}`] ?? 0} />
-                    </Link>
-                  </li>
-                );
-              })}
-            </ol>
-            {book.rows.filter((r) => !r.id.startsWith("r")).length < book.total && (
-              <p className={s.soon}>
-                {book.total} хичээлээс {book.rows.filter((r) => !r.id.startsWith("r")).length} нь бэлэн. Үлдсэн нь удахгүй нэмэгдэнэ.
-              </p>
-            )}
-          </section>
-        ))}
+        </div>
+
+        <KoreanFontPicker sample="한국어" />
         <p className={s.note}>
-          {signedIn === false ? (
-            <>
-              Явц одоо зөвхөн энэ төхөөрөмж дээр хадгалагдаж байна. <Link href="/login">Нэвтэрвэл</Link> бүртгэлд чинь
-              хадгалагдаж, өөр төхөөрөмжөөс ч үргэлжлүүлж болно.
-            </>
-          ) : signedIn ? (
-            "Явц бүртгэлд чинь хадгалагдана. Өөр төхөөрөмжөөс нэвтрээд үргэлжлүүлж болно."
-          ) : null}
+          {signedIn === false
+            ? "Явц одоо зөвхөн энэ төхөөрөмж дээр хадгалагдаж байна."
+            : signedIn
+              ? "Явц бүртгэлд чинь хадгалагдана. Өөр төхөөрөмжөөс нэвтрээд үргэлжлүүлж болно."
+              : null}
         </p>
       </div>
-    </main>
+    </AppShell>
   );
 }

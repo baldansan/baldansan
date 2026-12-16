@@ -53,7 +53,8 @@ export function FirstVisitIntro() {
     setIdx(Math.round(el.scrollLeft / el.clientWidth));
   }, []);
 
-  if (!open) return null;
+  // Солонгос хэл сонгоод /korean руу шилжсэн бол хятад аппын танилцуулгыг үзүүлэхгүй.
+  if (!open || SKIP.test(pathname)) return null;
 
   return (
     <div className="bs-intro-overlay" role="dialog" aria-modal="true" aria-label="Аппын танилцуулга">
