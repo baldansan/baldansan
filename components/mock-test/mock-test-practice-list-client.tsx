@@ -4,6 +4,7 @@ import { displayTestTitle } from "@/lib/mock-test/test-id-meta";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { SKILL_LABELS_MN, type MockTestRow } from "@/lib/mock-test/types";
+import { testLevelLabel } from "@/lib/mock-test/test-lang";
 
 type Props = {
   tests: MockTestRow[];
@@ -13,24 +14,30 @@ type Props = {
   initialLevel?: number | null;
 };
 
-function levelLabel(level: number): string {
-  return level >= 7 ? "HSK 7–9" : `HSK ${level}`;
+/** Түвшний товч: HSK 1–6 → тоогоор, TOPIK → 11 (I), 12 (II) гэж ялгаж хадгална. */
+function levelKey(test: MockTestRow): number {
+  return test.language === "ko" ? (test.hsk_level >= 2 ? 12 : 11) : test.hsk_level;
+}
+function levelKeyLabel(key: number): string {
+  if (key === 11) return "TOPIK I";
+  if (key === 12) return "TOPIK II";
+  return key >= 7 ? "HSK 7–9" : `HSK ${key}`;
 }
 
 export function MockTestPracticeListClient({ tests, tutorCounts = {}, initialLevel }: Props) {
   const levels = useMemo(
-    () => [...new Set(tests.map((test) => test.hsk_level))].sort((a, b) => a - b),
+    () => [...new Set(tests.map(levelKey))].sort((a, b) => a - b),
     [tests]
   );
   const [level, setLevel] = useState<number | null>(initialLevel ?? null);
 
-  const shown = level == null ? tests : tests.filter((t) => t.hsk_level === level);
+  const shown = level == null ? tests : tests.filter((t) => levelKey(t) === level);
 
   return (
     <div className="bs-mtp-hub">
       <h1 className="bs-mtp-title">Шалгалтын дасгал</h1>
       <p className="bs-mtp-sub">
-        Жинхэнэ HSK шалгалтын асуултууд — гэхдээ цаг хэмжихгүй. Хариулсан
+        Жинхэнэ HSK, TOPIK шалгалтын асуултууд — гэхдээ цаг хэмжихгүй. Хариулсан
         даруйд зөв хариулт, яагаад тэр болохыг нь шууд харуулна.
       </p>
 
@@ -57,7 +64,7 @@ export function MockTestPracticeListClient({ tests, tutorCounts = {}, initialLev
               className={`bs-mtp-level${level === item ? " bs-mtp-level--on" : ""}`}
               onClick={() => setLevel(item)}
             >
-              {levelLabel(item)}
+              {levelKeyLabel(item)}
             </button>
           ))}
         </div>
@@ -70,7 +77,7 @@ export function MockTestPracticeListClient({ tests, tutorCounts = {}, initialLev
             href={`/review/practice/${test.id}`}
             className="bs-mtp-hub-card"
           >
-            <span className="bs-mtp-hub-level">{levelLabel(test.hsk_level)}</span>
+            <span className="bs-mtp-hub-level">{testLevelLabel(test)}</span>
             <span className="bs-mtp-hub-body">
               <span className="bs-mtp-hub-title">{displayTestTitle(test.id, test.title)}</span>
               <span className="bs-mtp-hub-meta">

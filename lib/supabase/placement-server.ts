@@ -1,3 +1,4 @@
+import { isTopikTestId } from "@/lib/mock-test/test-lang";
 import type { MockTestQuestionRow } from "@/lib/mock-test/types";
 import {
   createServerSupabaseClient,
@@ -106,7 +107,11 @@ export async function fetchPlacementPool(salt: string): Promise<PlacementPool | 
   }
   if (tErr || !tests?.length) return null;
   const levelOfTest = new Map<string, number>();
-  for (const t of tests as { id: string; hsk_level: number }[]) levelOfTest.set(String(t.id), Number(t.hsk_level));
+  for (const t of tests as { id: string; hsk_level: number }[]) {
+    if (isTopikTestId(String(t.id))) continue; // TOPIK тест HSK түвшин тогтооход орохгүй
+    levelOfTest.set(String(t.id), Number(t.hsk_level));
+  }
+  if (!levelOfTest.size) return null;
 
   const { data: rows, error } = await client
     .from("mock_test_questions")

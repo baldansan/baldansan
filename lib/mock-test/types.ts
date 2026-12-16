@@ -1,4 +1,5 @@
 import type { TutorNote } from "@/lib/mock-test/tutor-note";
+import type { MockTestLanguage } from "@/lib/mock-test/test-lang";
 
 export type MockTestExamMode = "real" | "practice";
 
@@ -32,6 +33,8 @@ export type MockTestRow = {
   created_at: string;
   /** false бол суралцагчид харагдахгүй (084). */
   is_active: boolean;
+  /** zh = HSK, ko = TOPIK (134). */
+  language: MockTestLanguage;
 };
 
 export type MockTestQuestionRow = {

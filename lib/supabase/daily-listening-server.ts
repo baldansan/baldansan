@@ -1,3 +1,4 @@
+import { isTopikTestId } from "@/lib/mock-test/test-lang";
 import type { MockTestQuestionRow } from "@/lib/mock-test/types";
 import {
   createServerSupabaseClient,
@@ -112,7 +113,9 @@ export async function fetchDailyListeningSet(opts: {
     ({ data: tests, error: tErr } = await client.from("mock_tests").select("id").eq("hsk_level", level));
   }
   if (tErr || !tests?.length) return null;
-  const testIds = tests.map((t) => String(t.id));
+  // TOPIK (K…) тестүүд hsk_level 1/2-той ч өдрийн HSK сонсголд орохгүй.
+  const testIds = tests.map((t) => String(t.id)).filter((id) => !isTopikTestId(id));
+  if (!testIds.length) return null;
 
   const { data: rows, error } = await client
     .from("mock_test_questions")

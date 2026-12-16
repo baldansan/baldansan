@@ -1,4 +1,5 @@
 import { orderedSkillsForTest } from "@/lib/mock-test/section-timing";
+import { topikGrade, topikPassThreshold } from "@/lib/mock-test/test-lang";
 import type {
   MockTestQuestionRow,
   MockTestRow,
@@ -16,6 +17,8 @@ export type HskScoreBreakdown = {
   sectionMax: Record<string, number>;
   writingGraded: boolean;
   writingPending: boolean;
+  /** TOPIK: хүрсэн түвшин (0 = хүрээгүй). HSK-д undefined. */
+  topikGrade?: number;
 };
 
 /** Нийт дээд оноо = хэсэг бүр 100. HSK 2.0: 1–2 түвшин 2 хэсэг (200), 3+ 3 хэсэг (300). HSK 3.0-д 2-р түвшин ч бичихтэй — хэсгийн тоогоор. */
@@ -136,8 +139,12 @@ export function computeHskScoreBreakdown(
     (sum, skill) => sum + (sectionScores[skill] ?? 0),
     0
   );
+  const isTopik = test.language === "ko";
+  const topikLevel: 1 | 2 = test.hsk_level >= 2 ? 2 : 1;
   const maxTotal = hskMaxTotal(test.hsk_level, skills.length);
-  const passThreshold = hskPassThreshold(test.hsk_level, skills.length);
+  const passThreshold = isTopik
+    ? topikPassThreshold(topikLevel)
+    : hskPassThreshold(test.hsk_level, skills.length);
   const countedTotal = writingPending
     ? scoredSections
         .filter((skill) => skill !== "writing")
@@ -154,6 +161,7 @@ export function computeHskScoreBreakdown(
     sectionMax,
     writingGraded,
     writingPending,
+    topikGrade: isTopik ? topikGrade(topikLevel, writingPending ? countedTotal : totalScore) : undefined,
   };
 }
 

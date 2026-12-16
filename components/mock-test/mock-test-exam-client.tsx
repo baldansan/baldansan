@@ -1,5 +1,6 @@
 "use client";
 
+import { testLevelLabel } from "@/lib/mock-test/test-lang";
 import { displayTestTitle } from "@/lib/mock-test/test-id-meta";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -604,7 +605,7 @@ export function MockTestExamClient({
         </Link>
         <h1 className="bs-mt-title mt-3">{displayTestTitle(test.id, test.title)}</h1>
         <p className="bs-mt-sub">
-          {test.hsk_level >= 7 ? "HSK 7–9" : `HSK ${test.hsk_level}`} · {test.id}
+          {testLevelLabel(test)} · {test.id}
         </p>
         <div className="bs-mock-info-card mt-4">
           <p className="bs-mock-info-row">

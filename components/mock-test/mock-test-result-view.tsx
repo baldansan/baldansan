@@ -3,6 +3,7 @@
 
 
 import { displayTestTitle } from "@/lib/mock-test/test-id-meta";
+import { topikNextGrade } from "@/lib/mock-test/test-lang";
 import Link from "next/link";
 
 import { useMemo, useState } from "react";
@@ -136,20 +137,27 @@ export function MockTestResultView({
 
 
 
-      {hsk.passed ? (
-
+      {test.language === "ko" ? (
+        hsk.topikGrade ? (
+          <p className="bs-mt-pass-badge bs-mt-pass-badge--ok">
+            TOPIK {hsk.topikGrade}-р түвшин ✓
+            {(() => {
+              const next = topikNextGrade(test.hsk_level >= 2 ? 2 : 1, hsk.totalScore);
+              return next ? ` · ${next.grade}-р түвшинд ${next.missing} оноо дутуу` : "";
+            })()}
+          </p>
+        ) : (
+          <p className="bs-mt-pass-badge bs-mt-pass-badge--no">
+            {hsk.passThreshold}-д {Math.max(0, hsk.passThreshold - hsk.totalScore)} оноо дутлаа
+          </p>
+        )
+      ) : hsk.passed ? (
         <p className="bs-mt-pass-badge bs-mt-pass-badge--ok">Тэнцлээ ✓</p>
-
       ) : (
-
         <p className="bs-mt-pass-badge bs-mt-pass-badge--no">
-
           {hsk.passThreshold}-д {Math.max(0, hsk.passThreshold - hsk.totalScore)}{" "}
-
           оноо дутлаа
-
         </p>
-
       )}
 
 

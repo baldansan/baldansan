@@ -16,6 +16,7 @@ export function devDemoPracticeData(
   const test: MockTestRow = {
     id,
     hsk_level: 1,
+    language: "zh",
     title: "(жишээ) Багшийн тайлбарын үзүүлбэр",
     total_questions: 1,
     time_limit_min: 5,

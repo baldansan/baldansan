@@ -83,6 +83,7 @@ async function upsertPackage(supabase: Client, pkg: MockPackage) {
   const header = {
     id: pkg.test_id,
     hsk_level: pkg.hsk_level,
+    language: pkg.language ?? "zh",
     title: pkg.title,
     total_questions: pkg.total_questions,
     time_limit_min: pkg.time_limit_min,

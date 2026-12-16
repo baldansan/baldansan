@@ -1,6 +1,7 @@
 "use client";
 
 import { describeTestId, displayTestTitle, isHsk30TestId } from "@/lib/mock-test/test-id-meta";
+import { describeTopikId, type MockTestLanguage } from "@/lib/mock-test/test-lang";
 import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { MobileAppShell } from "@/components/mobile/mobile-app-shell";
@@ -103,11 +104,18 @@ export function MockTestListClient({
   latestScores = {},
   embedded = false,
 }: Props) {
-  // HSK 3.0 (шинэ бүтэц, 2026-) / HSK 2.0 (хуучин 真题) — хоёр ангилал.
-  const has30 = tests.some((t) => isHsk30TestId(t.id));
-  const has20 = tests.some((t) => !isHsk30TestId(t.id));
+  // Хэл: HSK (zh) / TOPIK (ko). TOPIK тест байвал дээд талд таб гарна.
+  const hasKo = tests.some((t) => t.language === "ko");
+  const hasZh = tests.some((t) => t.language !== "ko");
+  const [lang, setLang] = useState<MockTestLanguage>(hasZh ? "zh" : "ko");
+  const isKo = lang === "ko";
+  const langTests = tests.filter((t) => (t.language === "ko") === isKo);
+
+  // HSK 3.0 (шинэ бүтэц, 2026-) / HSK 2.0 (хуучин 真题) — хоёр ангилал (зөвхөн HSK).
+  const has30 = langTests.some((t) => isHsk30TestId(t.id));
+  const has20 = langTests.some((t) => !isHsk30TestId(t.id));
   const [standard, setStandard] = useState<"3.0" | "2.0">(has30 ? "3.0" : "2.0");
-  const shown = tests.filter((t) => (standard === "3.0") === isHsk30TestId(t.id));
+  const shown = isKo ? langTests : langTests.filter((t) => (standard === "3.0") === isHsk30TestId(t.id));
 
   const byLevel = shown.reduce<Record<number, MockTestRow[]>>((acc, t) => {
     const lvl = t.hsk_level;
@@ -132,7 +140,7 @@ export function MockTestListClient({
   // Анхан шатны түвшин нээгдэхэд тухайн түвшний дуусгасан хичээлийн тоог нэг удаа асууна.
   const [lessonsDone, setLessonsDone] = useState<Record<number, number | null>>({});
   useEffect(() => {
-    if (openLevel == null || openLevel > 3 || openLevel in lessonsDone) return;
+    if (isKo || openLevel == null || openLevel > 3 || openLevel in lessonsDone) return;
     let alive = true;
     const lvl = openLevel;
     void fetchCompletedLessonCountForLevelClient(lvl).then((n) => {
@@ -151,11 +159,34 @@ export function MockTestListClient({
         </Link>
       ) : null}
       <h1 className={`bs-mt-title ${embedded ? "bs-mt-title--embedded" : "mt-3"}`}>
-        HSK загвар шалгалт
+        {isKo ? "TOPIK загвар шалгалт" : "HSK загвар шалгалт"}
       </h1>
       <p className="bs-mt-sub">Түвшнээ сонгоод шалгалтаа эхлүүл.</p>
 
-      {has30 && has20 ? (
+      {hasKo && hasZh ? (
+        <div className="bs-mt-std" role="tablist" aria-label="Хэл">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={!isKo}
+            className={`bs-mt-std-btn${!isKo ? " bs-mt-std-btn--on" : ""}`}
+            onClick={() => { setLang("zh"); setChosen(undefined); }}
+          >
+            HSK <span className="bs-mt-std-tag">хятад</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={isKo}
+            className={`bs-mt-std-btn${isKo ? " bs-mt-std-btn--on" : ""}`}
+            onClick={() => { setLang("ko"); setChosen(undefined); }}
+          >
+            TOPIK <span className="bs-mt-std-tag">солонгос</span>
+          </button>
+        </div>
+      ) : null}
+
+      {!isKo && has30 && has20 ? (
         <div className="bs-mt-std" role="tablist" aria-label="Шалгалтын бүтэц">
           <button
             type="button"
@@ -178,7 +209,9 @@ export function MockTestListClient({
         </div>
       ) : null}
       <p className="bs-mt-std-note">
-        {standard === "3.0"
+        {isKo
+          ? "Албан ёсны TOPIK шалгалтын асуултууд (한국어능력시험 기출문제): цаг хэмжинэ, жинхэнэ бичлэгтэй, оноо, түвшин автоматаар бодогдоно, монгол тайлбартай."
+          : standard === "3.0"
           ? "2026 оны 12-р сараас авах шинэ хэлбэрийн 全真模拟 загвар шалгалтууд: цаг хэмжинэ, аудиотой, оноо автоматаар бодогдоно, монгол тайлбартай."
           : "Хуучин бүтцийн албан ёсны 真题 — бодит шалгалтын асуултууд, монгол тайлбартай."}
       </p>
@@ -201,7 +234,7 @@ export function MockTestListClient({
                   onClick={() => setOpenLevel(open ? null : lvl)}
                   aria-expanded={open}
                 >
-                  <span className="bs-mt-level-badge">{lvl >= 7 ? "HSK 7–9" : `HSK ${lvl}`}</span>
+                  <span className="bs-mt-level-badge">{isKo ? (lvl >= 2 ? "TOPIK II" : "TOPIK I") : lvl >= 7 ? "HSK 7–9" : `HSK ${lvl}`}</span>
                   <span className="bs-mt-level-meta">
                     {levelTests.length} шалгалт
                     {doneCount ? ` · ${doneCount} өгсөн` : ""}
@@ -211,7 +244,7 @@ export function MockTestListClient({
 
                 {open ? (
                   <div className="bs-mt-rows">
-                    {lvl <= 3 && active?.level === lvl && typeof lessonsDone[lvl] === "number" && (lessonsDone[lvl] as number) < READY_LESSONS ? (
+                    {!isKo && lvl <= 3 && active?.level === lvl && typeof lessonsDone[lvl] === "number" && (lessonsDone[lvl] as number) < READY_LESSONS ? (
                       <div className="bs-mt-ready">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src={temeePoseSrc("teach", "sm")} alt="" className="bs-mt-ready-img" />
@@ -233,6 +266,7 @@ export function MockTestListClient({
                     ) : null}
                     {levelTests.map((test) => {
                       const meta = describeTestId(test.id);
+                      const topik = describeTopikId(test.id);
                       const latest = latestScores[test.id];
                       const skillKeys = skillKeysForTest(test);
                       const href = embedded ? `/test/${test.id}?from=review` : `/test/${test.id}?from=test`;
@@ -240,7 +274,9 @@ export function MockTestListClient({
                         <div key={test.id} className="bs-mt-row">
                           <Link href={href} className="bs-mt-row-main">
                             <span className="bs-mt-row-title">
-                              {meta?.isSample
+                              {topik
+                                ? `Жинхэнэ шалгалт · ${topik.label}`
+                                : meta?.isSample
                                 ? "Албан загвар (样卷)"
                                 : meta
                                   ? meta.standard === "HSK 3.0"

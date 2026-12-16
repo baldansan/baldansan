@@ -14,6 +14,7 @@ import {
 } from "@/lib/mock-test/hsk-scoring";
 import { scoreResultFromSavedResponses } from "@/lib/mock-test/scoring";
 import { mapQuestion } from "@/lib/mock-test/map-question";
+import { parseMockTestLanguage } from "@/lib/mock-test/test-lang";
 import { withTemeeNotes } from "@/lib/mock-test/temee-test-notes";
 import type {
   MockTestQuestionRow,
@@ -70,6 +71,7 @@ function mapTest(raw: Record<string, unknown>): MockTestRow {
     sections: mapSections(raw.sections),
     created_at: String(raw.created_at),
     is_active: raw.is_active == null ? true : Boolean(raw.is_active),
+    language: parseMockTestLanguage(raw.language, String(raw.id)),
   };
 }
 

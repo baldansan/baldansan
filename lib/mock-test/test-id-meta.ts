@@ -1,3 +1,4 @@
+import { describeTopikId } from "@/lib/mock-test/test-lang";
 /**
  * Шалгалтын ID-ээс мета гаргана.
  * H41329 → HSK4 (2.0 бүтэц), 2013 он, №29; H11555B → 2015 он, №55 B хувилбар; H40000 → 样卷 (загвар).
@@ -50,6 +51,8 @@ export function describeTestId(id: string): TestIdMeta | null {
 
 /** Хэрэглэгчид харуулах шалгалтын нэр: оныг хэзээ ч харуулахгүй. */
 export function displayTestTitle(id: string, title?: string | null): string {
+  const topik = describeTopikId(id);
+  if (topik) return `TOPIK ${topik.level === 2 ? "II" : "I"} · ${topik.label}`;
   const meta = describeTestId(id);
   if (meta) return `HSK ${meta.level >= 7 ? "7–9" : meta.level} · ${meta.label}`;
   const cleaned = (title ?? "")

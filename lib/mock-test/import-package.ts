@@ -1,3 +1,4 @@
+import { parseMockTestLanguage, type MockTestLanguage } from "@/lib/mock-test/test-lang";
 /**
  * Жинхэнэ шалгалт (真题) импортын багцын формат — `<TID>.json`.
  * Zip: `<TID>.json` + `audio/<TID>.mp3` + `images/*.png|jpg`.
@@ -40,6 +41,8 @@ export type MockPackageSection = {
 export type MockPackage = {
   test_id: string;
   hsk_level: number;
+  /** zh = HSK (анхдагч), ko = TOPIK. */
+  language: MockTestLanguage;
   title: string;
   total_questions: number;
   time_limit_min: number;
@@ -97,10 +100,16 @@ export function validateMockPackage(raw: unknown): { pkg: MockPackage | null; re
     return fail();
   }
   const testId = typeof raw.test_id === "string" ? raw.test_id.trim() : "";
-  if (!TEST_ID_RE.test(testId)) errors.push(`test_id буруу: «${testId}» (жишээ H41329).`);
+  if (!TEST_ID_RE.test(testId)) errors.push(`test_id буруу: «${testId}» (жишээ H41329, TOPIK: K10102).`);
+  const language = parseMockTestLanguage(raw.language, testId);
   const hskLevel = Number(raw.hsk_level);
   if (!Number.isInteger(hskLevel) || hskLevel < 1 || hskLevel > 9) errors.push("hsk_level 1–9 байх ёстой.");
-  const title = typeof raw.title === "string" && raw.title.trim() ? raw.title.trim() : `HSK ${hskLevel} — ${testId}`;
+  const title =
+    typeof raw.title === "string" && raw.title.trim()
+      ? raw.title.trim()
+      : language === "ko"
+        ? `TOPIK ${hskLevel >= 2 ? "II" : "I"} — ${testId}`
+        : `HSK ${hskLevel} — ${testId}`;
   const totalQuestions = Number(raw.total_questions);
   const timeLimit = Number(raw.time_limit_min);
   if (!Number.isInteger(totalQuestions) || totalQuestions <= 0) errors.push("total_questions буруу.");
@@ -237,6 +246,7 @@ export function validateMockPackage(raw: unknown): { pkg: MockPackage | null; re
     pkg: {
       test_id: testId,
       hsk_level: hskLevel,
+      language,
       title,
       total_questions: totalQuestions,
       time_limit_min: timeLimit,
