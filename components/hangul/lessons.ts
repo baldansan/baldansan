@@ -50,6 +50,8 @@ export type Stage =
   /** Дарааллаар нь цээжлэх: эхлээд дараалуулж сонсоно, дараа нь холилдсоноос өөрөө дараалуулж дарна. */
   | { kind: "chant"; title: string; lead: string; tip?: string; items: Item[] }
   | { kind: "cards"; title: string; lead: string; items: Item[]; note?: string }
+  /** Хэллэгийн жагсаалт: мөр бүр нэг хэллэг (big = солонгос, hint = монгол утга, trick = хэзээ хэлэх). */
+  | { kind: "phrases"; title: string; lead: string; items: Item[]; note?: string }
   | { kind: "game"; title: string; make: () => Round[] }
   | {
       kind: "rules";
@@ -1436,6 +1438,229 @@ const LESSON_10: Lesson = {
       title: "Хангылыг уншиж сурлаа",
       lead: "Үсэг, дэвсгэр, нүүх дүрэм гурвыг мэдэж авлаа. Одоо чи солонгос бичвэрийг өөрөө уншиж чадна. Дараагийн хичээлд ангид хэрэглэдэг хэллэг сурна.",
       preview: ["한", "국", "어"],
+      next: { href: "/hangul/11", label: "Дараагийн хичээл" },
+    },
+  ],
+};
+
+/* ───────────── 11, 12-р хичээл: хэллэг ───────────── */
+
+const phraseMeaning = (x: Item) => ({ big: x.hint, text: true });
+const phraseText = (x: Item) => ({ big: x.big, text: true });
+
+/** Сонсоод утгыг нь ол, дараа нь утгыг нь хараад солонгосоор нь ол. */
+const phraseGame = (dir: string, pool: Item[], count: number) => () => [
+  ...hearRounds({ dir, ask: "Сонсоод утгыг нь ол", pool, count, choices: Math.min(pool.length, 4), option: phraseMeaning }),
+  ...showRounds({
+    dir,
+    ask: "Солонгосоор яаж хэлэх вэ?",
+    pool,
+    count,
+    choices: Math.min(pool.length, 3),
+    option: phraseText,
+    show: (x) => x.hint,
+  }),
+];
+
+/** Хэлсэн үгэнд тохирох хариуг ол. */
+type Reply = { id: string; say: string; right: string; wrong: string[] };
+function replyRounds(dir: string, pool: Reply[]): Round[] {
+  return shuffle(pool).map((r) => ({
+    audio: `${dir}/${r.id}.mp3${AUDIO_V}`,
+    hear: true,
+    show: r.say,
+    ask: "Ямар хариу тохирох вэ?",
+    options: shuffle([r.right, ...r.wrong]).map((o) => ({ key: o, big: o, text: true })),
+    answer: r.right,
+  }));
+}
+
+const D11 = "/hangul/l11";
+
+const F11_1: Item[] = [
+  { id: "boseyo", big: "보세요", hint: "Харна уу", pic: "👀" },
+  { id: "deureuseyo", big: "들으세요", hint: "Сонсоно уу", pic: "👂" },
+  { id: "ilgeuseyo", big: "읽으세요", hint: "Уншина уу", pic: "📖" },
+  { id: "sseuseyo", big: "쓰세요", hint: "Бичнэ үү", pic: "✍️" },
+];
+const F11_2: Item[] = [
+  { id: "malhaseyo", big: "말하세요", hint: "Хэлнэ үү", pic: "🗣️" },
+  { id: "iyagihaseyo", big: "이야기하세요", hint: "Ярилцана уу", pic: "💬" },
+  { id: "ttarahaseyo", big: "따라 하세요", hint: "Дагаж хэлнэ үү", pic: "🔁" },
+  { id: "joayo", big: "좋아요", hint: "Сайн байна", pic: "👍" },
+  { id: "jalhaesseoyo", big: "잘했어요", hint: "Сайн байлаа", pic: "👏" },
+  { id: "swiseyo", big: "쉬세요", hint: "Амарна уу", pic: "☕" },
+];
+const F11_3: Item[] = [
+  { id: "jilmun", big: "질문이 있어요?", hint: "Асуулт байна уу?" },
+  { id: "ne-isseoyo", big: "네, 있어요.", hint: "Тийм, байна." },
+  { id: "aniyo-eopseoyo", big: "아니요, 없어요.", hint: "Үгүй, байхгүй." },
+  { id: "algesseoyo", big: "알겠어요?", hint: "Ойлгосон уу?" },
+  { id: "ne-algesseoyo", big: "네, 알겠어요.", hint: "Тийм, ойлголоо." },
+  { id: "aniyo-moreugesseoyo", big: "아니요, 모르겠어요.", hint: "Үгүй, ойлгосонгүй." },
+];
+
+const LESSON_11: Lesson = {
+  id: "11",
+  audioDir: D11,
+  stages: [
+    {
+      kind: "intro",
+      title: "Ангийн хэллэг",
+      lead: "Одоо уншиж чаддаг болсон тул бүтэн хэллэг сурна. Солонгос хэлний хичээл дээр багш хамгийн их хэлдэг арван зургаан хэллэг.",
+      preview: ["보", "세", "요"],
+    },
+    {
+      kind: "story",
+      title: "세요 гэж төгсвөл хүсэлт",
+      panels: [
+        {
+          glyph: "보 + 세요",
+          title: "«…на уу» гэсэн эелдэг хүсэлт",
+          text: "Үйл үгийн ард 세요 залгавал хүндэтгэлтэй хүсэлт болно. 보세요 бол «харна уу», 쓰세요 бол «бичнэ үү». Багш энэ хэлбэрээр л даалгавар өгдөг.",
+        },
+        {
+          glyph: "네 · 아니요",
+          title: "Тийм ба үгүй",
+          text: "네 бол «тийм», 아니요 бол «үгүй». Асуултын хариуг энэ хоёрын аль нэгээр эхэлнэ.",
+        },
+      ],
+    },
+    { kind: "phrases", title: "Дөрвөн үйлдэл", lead: "Мөр бүрийг дарж сонсоод дагаж хэл.", items: F11_1 },
+    { kind: "game", title: "Багш юу гэв", make: phraseGame(D11, F11_1, 4) },
+    { kind: "phrases", title: "Хичээл дээр", lead: "Мөр бүрийг дарж сонсоод дагаж хэл.", items: F11_2 },
+    { kind: "game", title: "Багш юу гэв", make: phraseGame(D11, [...F11_1, ...F11_2], 6) },
+    {
+      kind: "phrases",
+      title: "Асуулт, хариулт",
+      lead: "Багш асууна, чи хариулна. Мөр бүрийг дарж сонс.",
+      items: F11_3,
+      note: "없어요 нь [업써요], 있어요 нь [이써요] гэж дуудагдана. Өмнөх хичээлийн нүүх дүрэм.",
+    },
+    {
+      kind: "game",
+      title: "Хариул",
+      make: () =>
+        replyRounds(D11, [
+          { id: "jilmun", say: "질문이 있어요?", right: "네, 있어요.", wrong: ["네, 알겠어요.", "쉬세요."] },
+          { id: "jilmun", say: "질문이 있어요?", right: "아니요, 없어요.", wrong: ["아니요, 모르겠어요.", "보세요."] },
+          { id: "algesseoyo", say: "알겠어요?", right: "네, 알겠어요.", wrong: ["네, 있어요.", "쓰세요."] },
+          { id: "algesseoyo", say: "알겠어요?", right: "아니요, 모르겠어요.", wrong: ["아니요, 없어요.", "좋아요."] },
+        ]),
+    },
+    { kind: "game", title: "Бүх хэллэг", make: phraseGame(D11, [...F11_1, ...F11_2, ...F11_3], 6) },
+    {
+      kind: "done",
+      title: "Ангийн хэллэгийг сурлаа",
+      lead: "Одоо солонгос хэлний хичээл дээр багшийн хэлснийг ойлгоно. Дараагийн хичээлд мэндчилгээ, талархал, уучлал гуйх хэллэг сурна.",
+      preview: ["네", "좋", "아", "요"],
+      next: { href: "/hangul/12", label: "Дараагийн хичээл" },
+    },
+  ],
+};
+
+const D12 = "/hangul/l12";
+
+const F12_1: Item[] = [
+  { id: "annyeonghaseyo", big: "안녕하세요?", hint: "Сайн байна уу?", trick: "Хэнд ч, хэзээ ч хэлж болно" },
+  { id: "annyeonghasimnikka", big: "안녕하십니까?", hint: "Сайн байна уу?", trick: "Албан ёсны" },
+  { id: "annyeong", big: "안녕?", hint: "Сайн уу?", trick: "Найз, дүүдээ" },
+  { id: "cheoeum", big: "처음 뵙겠습니다.", hint: "Танилцъя.", trick: "Анх уулзахад" },
+  { id: "mannaseo", big: "만나서 반갑습니다.", hint: "Танилцсандаа таатай байна." },
+  { id: "bangawoyo", big: "반가워요.", hint: "Таатай байна." },
+];
+const F12_2: Item[] = [
+  { id: "sillyehamnida", big: "실례합니다.", hint: "Саад болсонд уучлаарай.", trick: "Хүнээс юм асуух, хажуугаар нь өнгөрөхийн өмнө" },
+  { id: "gamsahamnida", big: "감사합니다.", hint: "Баярлалаа.", trick: "Хүндэтгэлтэй" },
+  { id: "gomapseumnida", big: "고맙습니다.", hint: "Баярлалаа.", trick: "Хүндэтгэлтэй" },
+  { id: "gomawoyo", big: "고마워요.", hint: "Баярлалаа.", trick: "Дотно" },
+  { id: "animnida", big: "아닙니다.", hint: "Зүгээр ээ.", trick: "Талархалд хариулах" },
+  { id: "anieyo", big: "아니에요.", hint: "Зүгээр зүгээр.", trick: "Талархалд хариулах" },
+  { id: "byeolmalsseumeuryo", big: "별말씀을요.", hint: "Юу гэж дээ.", trick: "Талархалд хариулах" },
+];
+const F12_3: Item[] = [
+  { id: "joesonghamnida", big: "죄송합니다.", hint: "Уучлаарай.", trick: "Буруу зүйл хийсэн үед, хүндэтгэлтэй" },
+  { id: "mianhamnida", big: "미안합니다.", hint: "Уучлаарай.", trick: "Арай энгийн" },
+  { id: "gwaenchanayo", big: "괜찮아요.", hint: "Зүгээр.", trick: "Уучлал гуйхад хариулах" },
+  { id: "masitge-meogeoyo", big: "맛있게 먹어요.", hint: "Сайхан хооллоорой." },
+  { id: "jal-meokgetseumnida", big: "잘 먹겠습니다.", hint: "Сайхан идье.", trick: "Хоолны өмнө" },
+  { id: "masitge-meogeosseoyo", big: "맛있게 먹었어요?", hint: "Сайхан хооллов уу?" },
+  { id: "jal-meogeotseumnida", big: "잘 먹었습니다.", hint: "Сайхан хооллолоо.", trick: "Хоолны дараа" },
+  { id: "saengil", big: "생일 축하해요.", hint: "Төрсөн өдрийн мэнд." },
+];
+const F12_4: Item[] = [
+  { id: "annyeonghi-gaseyo", big: "안녕히 가세요.", hint: "Сайн яваарай.", trick: "Явж байгаа хүнд" },
+  { id: "annyeonghi-gyeseyo", big: "안녕히 계세요.", hint: "Сайн сууж байгаарай.", trick: "Үлдэж байгаа хүнд" },
+  { id: "jal-gayo", big: "잘 가요.", hint: "Сайн яваарай.", trick: "Дотно" },
+  { id: "tto-bwayo", big: "또 봐요.", hint: "Дараа уулзъя." },
+];
+/** Утга нь давхцдаггүй хэллэгүүд — утга олох тоглоомд. */
+const F12_QUIZ: Item[] = [
+  F12_1[0], F12_1[3], F12_1[4],
+  F12_2[0], F12_2[1], F12_2[6],
+  F12_3[0], F12_3[2], F12_3[3], F12_3[4], F12_3[6], F12_3[7],
+  F12_4[0], F12_4[1], F12_4[3],
+];
+
+const LESSON_12: Lesson = {
+  id: "12",
+  audioDir: D12,
+  stages: [
+    {
+      kind: "intro",
+      title: "Мэндчилгээ ба эелдэг үг",
+      lead: "Солонгос хүнтэй уулзахад эхний өдрөөс хэрэг болох хорин таван хэллэг: мэндлэх, талархах, уучлал гуйх, хооллох, салах.",
+      preview: ["안", "녕"],
+    },
+    {
+      kind: "story",
+      title: "Хэнд хэлж байгаагаас төгсгөл нь өөрчлөгдөнө",
+      panels: [
+        {
+          glyph: "습니다 · 요 · —",
+          title: "Гурван түвшин",
+          text: "습니다, ㅂ니다 гэж төгсвөл албан ёсны. 요 гэж төгсвөл эелдэг боловч энгийн. Юу ч залгахгүй бол найз, дүүдээ хэлнэ. 안녕하십니까, 안녕하세요, 안녕 гурав нэг л мэндчилгээ.",
+        },
+        {
+          glyph: "가세요 · 계세요",
+          title: "Салахдаа хоёр өөр үг",
+          text: "Явж байгаа хүнд 안녕히 가세요 гэнэ, «сайн яваарай». Үлдэж байгаа хүнд 안녕히 계세요 гэнэ, «сайн байж байгаарай». Хоёулаа явж байвал хоёулаа 가세요 гэнэ.",
+        },
+      ],
+    },
+    { kind: "phrases", title: "Мэндлэх, танилцах", lead: "Мөр бүрийг дарж сонсоод дагаж хэл.", items: F12_1 },
+    { kind: "phrases", title: "Талархах", lead: "Мөр бүрийг дарж сонсоод дагаж хэл.", items: F12_2 },
+    {
+      kind: "game",
+      title: "Хариул",
+      make: () =>
+        replyRounds(D12, [
+          { id: "cheoeum", say: "처음 뵙겠습니다.", right: "만나서 반갑습니다.", wrong: ["아닙니다.", "고마워요."] },
+          { id: "gamsahamnida", say: "감사합니다.", right: "아닙니다.", wrong: ["안녕하세요?", "실례합니다."] },
+          { id: "gomawoyo", say: "고마워요.", right: "별말씀을요.", wrong: ["반가워요.", "안녕?"] },
+          { id: "gomapseumnida", say: "고맙습니다.", right: "아니에요.", wrong: ["처음 뵙겠습니다.", "감사합니다."] },
+        ]),
+    },
+    { kind: "phrases", title: "Уучлал, хоол, баяр", lead: "Мөр бүрийг дарж сонсоод дагаж хэл.", items: F12_3 },
+    { kind: "phrases", title: "Салах", lead: "Мөр бүрийг дарж сонсоод дагаж хэл.", items: F12_4 },
+    {
+      kind: "game",
+      title: "Хариул",
+      make: () =>
+        replyRounds(D12, [
+          { id: "joesonghamnida", say: "죄송합니다.", right: "괜찮아요.", wrong: ["잘 먹었습니다.", "또 봐요."] },
+          { id: "masitge-meogeoyo", say: "맛있게 먹어요.", right: "잘 먹겠습니다.", wrong: ["잘 먹었습니다.", "안녕히 계세요."] },
+          { id: "masitge-meogeosseoyo", say: "맛있게 먹었어요?", right: "잘 먹었습니다.", wrong: ["잘 먹겠습니다.", "괜찮아요."] },
+          { id: "annyeonghi-gaseyo", say: "안녕히 가세요.", right: "안녕히 계세요.", wrong: ["생일 축하해요.", "죄송합니다."] },
+          { id: "gamsahamnida", say: "감사합니다.", right: "아닙니다.", wrong: ["미안합니다.", "잘 가요."] },
+        ]),
+    },
+    { kind: "game", title: "Бүх хэллэг", make: phraseGame(D12, F12_QUIZ, 7) },
+    {
+      kind: "done",
+      title: "Хангылын хэсгийг дуусгалаа",
+      lead: "Үсгээ уншдаг, мэндэлж чаддаг боллоо. Одоо сурах бичгийн нэгдүгээр хичээлээс жинхэнэ өгүүлбэр бүтээж эхэлнэ.",
+      preview: ["잘", "했", "어", "요"],
     },
   ],
 };
@@ -1451,5 +1676,7 @@ export const HANGUL_LESSONS: Record<string, Lesson> = {
   "8": LESSON_8,
   "9": LESSON_9,
   "10": LESSON_10,
+  "11": LESSON_11,
+  "12": LESSON_12,
 };
 export const HANGUL_LESSON_IDS = Object.keys(HANGUL_LESSONS);

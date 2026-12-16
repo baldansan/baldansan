@@ -251,6 +251,45 @@ export function HangulPlay({ lessonId }: { lessonId: string }) {
           </section>
         )}
 
+        {stage.kind === "phrases" && (
+          <section>
+            <h1 className={s.h1}>{stage.title}</h1>
+            <p className={s.lead}>{stage.lead}</p>
+            <div className={s.phrases}>
+              {stage.items.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  className={`${s.phrase} ${heard.includes(item.id) ? s.phraseHeard : ""}`}
+                  onClick={() => hear(item.id)}
+                >
+                  <span className={s.phraseIcon}>{item.pic ?? "🔊"}</span>
+                  <span className={s.phraseBody}>
+                    <span className={s.phraseKo} lang="ko">
+                      {item.big}
+                    </span>
+                    <span className={s.phraseMn}>{item.hint}</span>
+                    {item.trick && <span className={s.phraseWhen}>{item.trick}</span>}
+                  </span>
+                </button>
+              ))}
+            </div>
+            {stage.note && <p className={s.note}>{stage.note}</p>}
+            <button
+              type="button"
+              className={s.primary}
+              disabled={heard.length < stage.items.length}
+              onClick={() => goTo(step + 1)}
+            >
+              {heard.length < stage.items.length
+                ? "Бүгдийг нь дарж сонс"
+                : stages[step + 1]?.kind === "game"
+                  ? "Тоглоё"
+                  : "Цааш"}
+            </button>
+          </section>
+        )}
+
         {stage.kind === "game" && round && (
           <section>
             <p className={s.gameTitle}>
@@ -259,7 +298,7 @@ export function HangulPlay({ lessonId }: { lessonId: string }) {
             <h1 className={s.h1}>{round.ask}</h1>
             {round.show ? (
               <>
-                <div className={s.show} lang="ko">
+                <div className={`${s.show} ${round.show.length > 6 ? s.showLong : ""}`} lang="ko">
                   {picked && round.reveal ? round.reveal : round.show}
                 </div>
                 {round.hear && (
