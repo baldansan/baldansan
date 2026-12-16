@@ -446,11 +446,13 @@
 .goalBtn { padding: 14px 6px; border-radius: 14px; border: 2px solid var(--app-border); background: var(--app-bg); color: var(--app-text); font-size: 15px; font-weight: 700; cursor: pointer; font-family: inherit; box-shadow: 0 3px 0 var(--app-border); }
 .goalBtn b { display: block; font-size: 26px; color: var(--app-primary); }
 .goalChange { border: 0; background: none; color: var(--app-primary); font-size: 13px; font-weight: 800; cursor: pointer; padding: 4px; }
-.goalList { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; }
+.goalList { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; min-width: 0; }
+.goalList li { min-width: 0; }
 .goalRow { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 14px; background: var(--app-primary-light); color: var(--app-text); text-decoration: none; }
 .goalNum { width: 30px; height: 30px; flex: none; display: grid; place-items: center; border-radius: 99px; background: var(--app-primary); color: #fff; font-weight: 800; font-size: 14px; }
 .goalText { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.goalGlyph { font-size: 17px; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.goalGlyph { display: block; font-size: 17px; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.goalMn { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .goalMn { font-size: 13px; color: var(--app-muted); }
 .goalGo { font-size: 18px; font-weight: 800; color: var(--app-primary); }
 

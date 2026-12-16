@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { MobileCard } from "@/components/mobile/mobile-card";
 import { KoreanDrawSheet } from "./korean-draw-sheet";
 import { KoreanFontPicker, KoreanFontRoot } from "./korean-font-picker";
 import { KOREAN_DICT_QUERY_EVENT, koShard, loadDict as load, naverUrl, takePendingKoreanQuery, type KRow } from "./korean-lookup";
@@ -35,6 +37,20 @@ const POS_MN: Record<string, string> = {
   "보조 형용사": "туслах тэмдэг нэр",
 };
 const SAMPLES = ["학교", "사랑", "먹다", "сургууль", "баярлалаа"];
+const RECENT_KEY = "bs-kdict-recent";
+function readRecent(): string[] {
+  try {
+    const v = JSON.parse(localStorage.getItem(RECENT_KEY) || "[]");
+    return Array.isArray(v) ? v.filter((x) => typeof x === "string").slice(0, 10) : [];
+  } catch {
+    return [];
+  }
+}
+function writeRecent(list: string[]) {
+  try {
+    localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, 10)));
+  } catch {}
+}
 
 function rank(level: number): number {
   return level || 9;
@@ -139,7 +155,9 @@ export function KoreanDict({ embedded = false }: { embedded?: boolean }) {
   const [used, setUsed] = useState("");
   const [state, setState] = useState<"idle" | "loading" | "done">("idle");
   const [draw, setDraw] = useState(false);
+  const [recent, setRecent] = useState<string[]>([]);
   const seq = useRef(0);
+  useEffect(() => setRecent(readRecent()), []);
 
   const run = useCallback((raw: string) => {
     const text = raw.trim().toLowerCase();
@@ -156,6 +174,13 @@ export function KoreanDict({ embedded = false }: { embedded?: boolean }) {
       setHits(res.hits);
       setUsed(res.used);
       setState("done");
+      if (res.hits.length > 0) {
+        setRecent((prev) => {
+          const next = [text, ...prev.filter((x) => x !== text)].slice(0, 10);
+          writeRecent(next);
+          return next;
+        });
+      }
     });
   }, []);
 
@@ -207,15 +232,63 @@ export function KoreanDict({ embedded = false }: { embedded?: boolean }) {
 
       {state === "idle" && (
         <div className={s.empty}>
-          <p className={s.hint}>Солонгос үгээр ч, монгол үгээр ч хайж болно. Гар дээрээ солонгос үсэггүй бол «Зурах» дарж хуруугаараа бич.</p>
-          <div className={s.samples}>
-            {SAMPLES.map((w) => (
-              <button key={w} type="button" className={s.sample} onClick={() => setQ(w)}>
-                {w}
-              </button>
-            ))}
+          {recent.length > 0 && (
+            <div className="mb-3">
+              <div className="flex items-center justify-between">
+                <p className="text-xs font-bold text-[var(--app-muted)]">🕘 Сүүлд хайсан</p>
+                <button
+                  type="button"
+                  className="text-xs font-semibold text-[var(--app-muted)] underline"
+                  onClick={() => {
+                    setRecent([]);
+                    writeRecent([]);
+                  }}
+                >
+                  Арилгах
+                </button>
+              </div>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {recent.map((r) => (
+                  <button key={r} type="button" onClick={() => setQ(r)} className="app-chip" lang="ko" translate="no">
+                    {r}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+          <MobileCard>
+            <p className="text-sm font-semibold text-[var(--app-text)]">Юугаар ч хайж болно:</p>
+            <ul className="mt-2 space-y-1 text-sm text-[var(--app-muted)]">
+              <li>
+                • Солонгосоор — <span lang="ko">학교, 먹다</span>
+              </li>
+              <li>• Монголоор — сургууль, идэх</li>
+              <li>• Үгээ зураад — гар дээрээ солонгос үсэггүй бол «Зурах» дарж хуруугаараа бүтнээр нь бич</li>
+            </ul>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {SAMPLES.map((w) => (
+                <button key={w} type="button" className="app-chip" lang="ko" translate="no" onClick={() => setQ(w)}>
+                  {w}
+                </button>
+              ))}
+            </div>
+            <p className="mt-3 text-xs font-semibold text-[var(--bs-green-700)]">
+              ＋ Олсон үгийнхээ хажуугийн ＋ товчийг дарвал цээжлэх үгсэд чинь нэмэгдэнэ.
+            </p>
+            <div className="mt-4">
+              <KoreanFontPicker sample="한국어" />
+            </div>
+          </MobileCard>
+          <div className="mt-3 grid grid-cols-2 gap-2">
+            <Link href="/korean/davtah" className="bs-lvw-entry !mb-0">
+              <span>⭐ Миний үгс</span>
+              <span className="bs-lvw-entry-sub">Хадгалсан үгээ давтах →</span>
+            </Link>
+            <Link href="/korean/nom" className="bs-lvw-entry !mb-0">
+              <span>📚 Номын үгс</span>
+              <span className="bs-lvw-entry-sub">Хичээлээр үзэх →</span>
+            </Link>
           </div>
-          <KoreanFontPicker sample="한국어" />
         </div>
       )}
       {state === "loading" && <p className={s.hint}>Хайж байна…</p>}
@@ -251,7 +324,7 @@ export function KoreanDict({ embedded = false }: { embedded?: boolean }) {
         солонгосоор.
       </p>
 
-      <KoreanDrawSheet open={draw} onClose={() => setDraw(false)} onPick={(ch) => setQ((v) => v + ch)} />
+      <KoreanDrawSheet open={draw} onClose={() => setDraw(false)} onPick={(word) => setQ(word)} />
     </div>
   );
 }

@@ -2,18 +2,94 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { loadHangulModel, rasterizeStrokes, recognizeHangul } from "./hangul-recog";
+import { koShard, loadDict, type KRow } from "./korean-lookup";
 import s from "./korean-dict.module.css";
 
-const SIZE = 280;
+const W = 340;
+const H = 200;
+const CANDS = 5;
 
-/** Солонгос үеийг хуруугаараа зураад таамаглалаас сонгоно (толь бичгийн «Зурж хайх»). */
-export function KoreanDrawSheet({ open, onClose, onPick }: { open: boolean; onClose: () => void; onPick: (ch: string) => void }) {
+type Group = { strokes: number[][][]; cands: string[]; pick: number };
+type Match = { word: string; mn: string; exact: boolean };
+
+/**
+ * Зураасуудыг үе (үсгийн блок) болгон хуваана: баруун тийш бичдэг тул x-ээр эрэмбэлж, завсар нь бичсэн
+ * үсгийн өндрийн ~¼-ээс их бол шинэ үе. Нэг үеийн дотоод (ㅎ ба ㅏ хоорондох) завсар үүнээс бага байдаг.
+ */
+function splitSyllables(strokes: number[][][]): number[][][][] {
+  if (strokes.length === 0) return [];
+  let minY = Infinity;
+  let maxY = -Infinity;
+  const boxes = strokes.map((st) => {
+    let a = Infinity;
+    let b = -Infinity;
+    for (const [x, y] of st) {
+      a = Math.min(a, x);
+      b = Math.max(b, x);
+      minY = Math.min(minY, y);
+      maxY = Math.max(maxY, y);
+    }
+    return { st, a, b };
+  });
+  const gap = Math.min(40, Math.max(14, (maxY - minY) * 0.25));
+  boxes.sort((p, q) => p.a - q.a);
+  const groups: { st: number[][][]; a: number; b: number }[] = [];
+  for (const bx of boxes) {
+    const g = groups[groups.length - 1];
+    if (g && bx.a <= g.b + gap) {
+      g.st.push(bx.st);
+      g.b = Math.max(g.b, bx.b);
+    } else groups.push({ st: [bx.st], a: bx.a, b: bx.b });
+  }
+  return groups.map((g) => g.st);
+}
+
+/** Үе бүрийн таамаглалаас үг угсарч толиос хайна (яг таарсан нь эхэнд). */
+async function findWords(groups: Group[]): Promise<Match[]> {
+  if (groups.length === 0) return [];
+  // Хослолууд: сонгосон үеийг эхэнд, бусад таамаглалыг жингээр нь
+  let combos: { w: string; sc: number }[] = [{ w: "", sc: 1 }];
+  for (const g of groups) {
+    const next: { w: string; sc: number }[] = [];
+    const order = [g.cands[g.pick], ...g.cands.filter((_, i) => i !== g.pick)];
+    for (const c of combos) order.forEach((ch, i) => next.push({ w: c.w + ch, sc: c.sc * (i === 0 ? 1 : 0.45 / (i + 1)) }));
+    next.sort((a, b) => b.sc - a.sc);
+    combos = next.slice(0, 14);
+  }
+  const shards = [...new Set(combos.map((c) => koShard(c.w)).filter(Boolean))].slice(0, 3) as string[];
+  const rowsByShard = new Map<string, KRow[]>();
+  await Promise.all(shards.map(async (sh) => rowsByShard.set(sh, (await loadDict<KRow[]>(`k/${sh}`)) ?? [])));
+  const out: Match[] = [];
+  const seen = new Set<string>();
+  const push = (r: KRow, exact: boolean) => {
+    if (seen.has(r[1])) return;
+    seen.add(r[1]);
+    out.push({ word: r[1], mn: r[4], exact });
+  };
+  for (const c of combos) {
+    const rows = rowsByShard.get(koShard(c.w) ?? "") ?? [];
+    for (const r of rows) if (r[1] === c.w) push(r, true);
+  }
+  for (const c of combos) {
+    if (out.length >= 12) break;
+    const rows = rowsByShard.get(koShard(c.w) ?? "") ?? [];
+    const pre = rows.filter((r) => r[1].startsWith(c.w) && r[1] !== c.w).sort((a, b) => a[1].length - b[1].length || (a[3] || 9) - (b[3] || 9));
+    for (const r of pre.slice(0, 4)) push(r, false);
+  }
+  return out.slice(0, 12);
+}
+
+/** Солонгос үгийг бүтнээр нь (хэдэн үе ч байсан) зураад таасан үгсээс сонгоно. */
+export function KoreanDrawSheet({ open, onClose, onPick }: { open: boolean; onClose: () => void; onPick: (word: string) => void }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const strokes = useRef<number[][][]>([]);
   const current = useRef<number[][]>([]);
   const drawing = useRef(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const seq = useRef(0);
   const [ready, setReady] = useState<"loading" | "ready" | "failed">("loading");
-  const [candidates, setCandidates] = useState<string[]>([]);
+  const [groups, setGroups] = useState<Group[]>([]);
+  const [matches, setMatches] = useState<Match[]>([]);
   const [count, setCount] = useState(0);
 
   useEffect(() => {
@@ -31,15 +107,13 @@ export function KoreanDrawSheet({ open, onClose, onPick }: { open: boolean; onCl
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext("2d");
     if (!canvas || !ctx) return;
-    ctx.clearRect(0, 0, SIZE, SIZE);
+    ctx.clearRect(0, 0, W, H);
     ctx.strokeStyle = "#e2e8f0";
     ctx.lineWidth = 1;
     ctx.setLineDash([6, 6]);
     ctx.beginPath();
-    ctx.moveTo(SIZE / 2, 0);
-    ctx.lineTo(SIZE / 2, SIZE);
-    ctx.moveTo(0, SIZE / 2);
-    ctx.lineTo(SIZE, SIZE / 2);
+    ctx.moveTo(0, H / 2);
+    ctx.lineTo(W, H / 2);
     ctx.stroke();
     ctx.setLineDash([]);
     ctx.strokeStyle = "#1f1a3a";
@@ -54,22 +128,43 @@ export function KoreanDrawSheet({ open, onClose, onPick }: { open: boolean; onCl
     }
   }, []);
 
-  const lookup = useCallback(() => {
+  const refreshMatches = useCallback((gs: Group[]) => {
+    const my = ++seq.current;
+    void findWords(gs).then((m) => {
+      if (my === seq.current) setMatches(m);
+    });
+  }, []);
+
+  const recognize = useCallback(() => {
     if (strokes.current.length === 0) {
-      setCandidates([]);
+      setGroups([]);
+      setMatches([]);
       return;
     }
     void loadHangulModel().then((model) => {
-      const pixels = rasterizeStrokes(strokes.current);
-      if (!model || !pixels) return;
-      setCandidates(recognizeHangul(model, pixels, 8));
+      if (!model) return;
+      const gs: Group[] = [];
+      for (const st of splitSyllables(strokes.current)) {
+        const pixels = rasterizeStrokes(st);
+        if (!pixels) continue;
+        const cands = recognizeHangul(model, pixels, CANDS);
+        if (cands.length) gs.push({ strokes: st, cands, pick: 0 });
+      }
+      setGroups(gs);
+      refreshMatches(gs);
     });
-  }, []);
+  }, [refreshMatches]);
+
+  const scheduleRecognize = useCallback(() => {
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = setTimeout(recognize, 350);
+  }, [recognize]);
 
   const clearAll = useCallback(() => {
     strokes.current = [];
     current.current = [];
-    setCandidates([]);
+    setGroups([]);
+    setMatches([]);
     setCount(0);
     redraw();
   }, [redraw]);
@@ -82,7 +177,7 @@ export function KoreanDrawSheet({ open, onClose, onPick }: { open: boolean; onCl
 
   const point = (e: React.PointerEvent<HTMLCanvasElement>): number[] => {
     const rect = e.currentTarget.getBoundingClientRect();
-    return [((e.clientX - rect.left) / rect.width) * SIZE, ((e.clientY - rect.top) / rect.height) * SIZE];
+    return [((e.clientX - rect.left) / rect.width) * W, ((e.clientY - rect.top) / rect.height) * H];
   };
   const down = (e: React.PointerEvent<HTMLCanvasElement>) => {
     e.preventDefault();
@@ -104,58 +199,85 @@ export function KoreanDrawSheet({ open, onClose, onPick }: { open: boolean; onCl
     current.current = [];
     setCount(strokes.current.length);
     redraw();
-    lookup();
+    scheduleRecognize();
   };
   const undo = () => {
     strokes.current = strokes.current.slice(0, -1);
     setCount(strokes.current.length);
     redraw();
-    lookup();
+    scheduleRecognize();
+  };
+  const cycle = (i: number) => {
+    const gs = groups.map((g, k) => (k === i ? { ...g, pick: (g.pick + 1) % g.cands.length } : g));
+    setGroups(gs);
+    refreshMatches(gs);
+  };
+  const typed = groups.map((g) => g.cands[g.pick]).join("");
+  const choose = (word: string) => {
+    onPick(word);
+    clearAll();
+    onClose();
   };
 
   return (
     <div className={s.sheetWrap} role="dialog" aria-modal="true" aria-label="Зурж хайх">
       <div className={s.sheet}>
         <div className={s.sheetHead}>
-          <p className={s.sheetTitle}>✍️ Зурж хайх</p>
+          <p className={s.sheetTitle}>✍️ Үгээ бүтнээр нь зур</p>
           <button type="button" className={s.sheetClose} onClick={onClose}>
-            Болсон
+            Хаах
           </button>
         </div>
-        <div className={s.cands}>
-          {ready === "failed" ? (
-            <span className={s.hint}>Таних хэсэг ачаалагдсангүй. Сүлжээгээ шалгаад дахин нээнэ үү.</span>
-          ) : ready === "loading" ? (
-            <span className={s.hint}>Ачаалж байна…</span>
-          ) : candidates.length ? (
-            candidates.map((c) => (
-              <button
-                key={c}
-                type="button"
-                lang="ko"
-                className={s.cand}
-                onClick={() => {
-                  onPick(c);
-                  clearAll();
-                }}
-              >
-                {c}
+
+        {ready === "failed" ? (
+          <p className={s.hint}>Таних хэсэг ачаалагдсангүй. Сүлжээгээ шалгаад дахин нээнэ үү.</p>
+        ) : ready === "loading" ? (
+          <p className={s.hint}>Ачаалж байна…</p>
+        ) : groups.length === 0 ? (
+          <p className={s.hint}>
+            Үгээ (жишээ нь 학교) доор зүүнээс баруун тийш зур — үе бүрийн хооронд бага зэрэг зай үлдээ. Таарсан үгс энд гарна.
+          </p>
+        ) : (
+          <>
+            <div className={s.typedRow}>
+              <span className={s.typedLabel}>Таасан:</span>
+              {groups.map((g, i) => (
+                <button key={i} type="button" lang="ko" className={s.cand} onClick={() => cycle(i)} title="Дарвал өөр таамаглал">
+                  {g.cands[g.pick]}
+                </button>
+              ))}
+              <button type="button" className={s.typedGo} onClick={() => choose(typed)}>
+                Хайх →
               </button>
-            ))
-          ) : (
-            <span className={s.hint}>Нэг үеийг (жишээ нь 학) доор зур. Таамаглал энд гарна, зөвийг нь дар.</span>
-          )}
-        </div>
+            </div>
+            <p className={s.typedTip}>Үе буруу танигдсан бол дээр нь дарж солино.</p>
+            {matches.length > 0 && (
+              <ul className={s.matchList}>
+                {matches.map((m) => (
+                  <li key={m.word}>
+                    <button type="button" className={m.exact ? `${s.match} ${s.matchExact}` : s.match} onClick={() => choose(m.word)}>
+                      <span lang="ko" className={s.matchWord}>
+                        {m.word}
+                      </span>
+                      <span className={s.matchMn}>{m.mn}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </>
+        )}
+
         <canvas
           ref={canvasRef}
-          width={SIZE}
-          height={SIZE}
-          className={s.canvas}
+          width={W}
+          height={H}
+          className={s.canvasWide}
           onPointerDown={down}
           onPointerMove={move}
           onPointerUp={up}
           onPointerCancel={up}
-          aria-label="Үсгээ энд зур"
+          aria-label="Үгээ энд зур"
         />
         <div className={s.sheetRow}>
           <button type="button" className={s.ghost} disabled={count === 0} onClick={undo}>
