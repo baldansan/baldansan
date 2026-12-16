@@ -1,3 +1,4 @@
+import { koreanHrefFromKey, koreanKeyFromLessonId } from "@/lib/korean/keys";
 import { normalizeLessonRouteId } from "@/lib/lesson-id";
 import { unstable_cache } from "next/cache";
 import {
@@ -44,6 +45,8 @@ export function getConfiguredContentMode(): ContentSource {
 }
 
 export function lessonPath(lessonId: string) {
+  const koreanKey = koreanKeyFromLessonId(lessonId);
+  if (koreanKey) return koreanHrefFromKey(koreanKey);
   return `/lessons/${lessonId}`;
 }
 

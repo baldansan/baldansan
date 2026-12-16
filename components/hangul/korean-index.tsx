@@ -8,6 +8,7 @@ import { supabase } from "@/lib/supabase/client";
 import { KoreanFontPicker, KoreanFontRoot } from "./korean-font-picker";
 import { AppShell } from "@/components/app/app-shell";
 import { HomeTopRank } from "@/components/home/home-top-rank";
+import { TeacherAssignmentBanner } from "@/components/home/teacher-assignment-banner";
 import { fetchMyPointsToday } from "@/lib/points/rank";
 import { POINTS_AWARDED_EVENT } from "@/lib/points/award";
 import { setStudyLang } from "@/components/lang/study-lang";
@@ -170,6 +171,9 @@ export function KoreanIndex({
       <KoreanFontRoot />
       <div className={s.home}>
         <LangTabs active="ko" />
+
+        {/* Багшийн өгсөн даалгавар (солонгос хичээл ч орно) — хятад нүүрнийхтэй адил. */}
+        <TeacherAssignmentBanner loggedIn={Boolean(signedIn)} />
 
         <div className={s.stats}>
           <div className={s.stat}>

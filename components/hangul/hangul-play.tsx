@@ -359,7 +359,14 @@ export function HangulPlay({
           lesson.stages[0]?.kind === "intro" ? lesson.stages[0].title : key
         }`,
         lessonId: `ko:${key}`,
+        // Админы «Солонгос хэл» тайланд: анх дуусгахдаа хэдэн од, хэдэн алдаатай байсан.
+        stars,
+        mistakes,
       })
+    );
+    // Багш энэ хичээлийг ангид даалгавар болгож өгсөн бол «дууссан» гэж тэмдэглэнэ.
+    void import("@/lib/classroom/assignment-completion").then(({ completeKoreanLessonAssignments }) =>
+      completeKoreanLessonAssignments(`ko:${key}`, { stars, mistakes })
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [finished, stars, lessonKey]);

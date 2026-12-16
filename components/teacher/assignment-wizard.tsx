@@ -192,20 +192,37 @@ export function AssignmentWizard() {
       .then((list) => {
         if (!alive) return;
         list = list.filter((l) => l.status !== "draft");
-        setLessons(list);
+        setLessons((prev) => [...list, ...prev.filter((l) => l.id.startsWith("ko:"))]);
         const pre = list.find((l) => l.id === preLesson);
         const first =
           pre ??
           [...list].sort((a, b) =>
             courseSortKey(a.courseId).localeCompare(courseSortKey(b.courseId), "en", { numeric: true })
           )[0];
-        if (first) {
+        // Солонгос хичээл урьдчилан сонгогдсон бол (ko:…) түүнийг солонгос жагсаалт тавина — энд дарж бичихгүй.
+        if (first && !(preLesson.startsWith("ko:") && !pre)) {
           setCourse(first.courseId);
           setLessonId((prev) => (prev && pre ? prev : first.id));
         }
       })
       .catch(() => {
         /* жагсаалт татагдаагүй бол доор мэдэгдэнэ */
+      });
+    // Солонгос хэлний хичээлүүд (кодод байдаг) — номын жагсаалтын төгсгөлд «Солонгос · …» гэж нэмэгдэнэ.
+    void fetch("/api/korean/catalog")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((json: { lessons?: AssignableLesson[] } | null) => {
+        if (!alive || !json?.lessons?.length) return;
+        const korean = json.lessons;
+        setLessons((prev) => [...prev.filter((l) => !l.id.startsWith("ko:")), ...korean]);
+        const pre = korean.find((l) => l.id === preLesson);
+        if (pre) {
+          setCourse(pre.courseId);
+          setLessonId(pre.id);
+        }
+      })
+      .catch(() => {
+        /* солонгос жагсаалтгүй ч хятад хичээлээр ажиллана */
       });
     return () => {
       alive = false;
@@ -276,16 +293,19 @@ export function AssignmentWizard() {
     return `«${selectedClass.name}» — ${shown}`;
   }, [selectedClass, everyone, targetIds, students, classes, extraClassIds]);
 
+  // Солонгос хичээл хэсэгчилсэн (үг / тест / давтлага) хэлбэргүй — үргэлж бүтнээр нь өгнө.
+  const koreanLesson = kind !== "custom" && Boolean(lesson?.id.startsWith("ko:"));
+  const kindEff: KindKey = koreanLesson ? "full_lesson" : kind;
   const title =
     kind === "custom"
       ? customTitle.trim()
       : lesson
-        ? `${lesson.title} — ${KIND_TITLE[kind]}`
+        ? `${lesson.title} — ${KIND_TITLE[kindEff]}`
         : "";
   const whatLabel =
     kind === "custom"
       ? customTitle.trim() || "Өөрийн даалгавар"
-      : `${KINDS.find((k) => k.key === kind)?.label} · ${lesson?.title ?? ""}`;
+      : `${KINDS.find((k) => k.key === kindEff)?.label} · ${lesson?.title ?? ""}`;
 
   const step1Ok = Boolean(classroomId) && (everyone || targetIds.length > 0);
   const step2Ok = kind === "custom" ? customTitle.trim().length > 0 : Boolean(lesson);
@@ -320,7 +340,7 @@ export function AssignmentWizard() {
         const { data, error: createError } = await createAssignment({
           classroomId: cid,
           lessonId: kind === "custom" ? null : (lesson?.id ?? lessonId),
-          assignmentType: kind === "custom" ? "review" : kind,
+          assignmentType: kind === "custom" ? "review" : kindEff,
           title,
           instructions,
           dueDate: dueDate || undefined,
@@ -675,6 +695,12 @@ export function AssignmentWizard() {
                   </button>
                 ))}
               </div>
+
+              {koreanLesson && kind !== "full_lesson" ? (
+                <p className="rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-900 ring-1 ring-amber-200">
+                  Солонгос хичээлийг хэсэгчилж өгөх боломжгүй — «Бүтэн хичээл» хэлбэрээр өгөгдөнө.
+                </p>
+              ) : null}
 
               {kind === "custom" ? (
                 <div className="flex flex-col gap-3">

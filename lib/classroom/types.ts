@@ -1,3 +1,4 @@
+import { koreanKeyFromLessonId, koreanLabelFromKey } from "@/lib/korean/keys";
 /** Classroom domain types — Phase 7 Step 8 */
 
 export type TeacherProfile = {
@@ -259,9 +260,9 @@ export function isCustomAssignment(lessonId: string | null | undefined): boolean
 export function assignmentLessonLabel(
   lessonId: string | null | undefined
 ): string {
-  return isCustomAssignment(lessonId)
-    ? "Хичээл хавсаргаагүй"
-    : `Хичээл ${lessonId}`;
+  if (isCustomAssignment(lessonId)) return "Хичээл хавсаргаагүй";
+  const koreanKey = koreanKeyFromLessonId(lessonId);
+  return koreanKey ? koreanLabelFromKey(koreanKey) : `Хичээл ${lessonId}`;
 }
 
 export const ASSIGNMENT_TYPES = [

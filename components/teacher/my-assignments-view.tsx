@@ -13,6 +13,8 @@ import {
   type MyCurriculumClass,
   type StudentAssignment,
 } from "@/lib/classroom/types";
+import { assignmentLessonLabel as lessonLabelFor } from "@/lib/classroom/types";
+import { lessonPath } from "@/lib/content";
 import { getStudentAssignments } from "@/lib/supabase/classrooms";
 import { getMyCurriculum } from "@/lib/supabase/curriculum";
 import { writingListIdFromLessonId } from "@/lib/writing/types";
@@ -160,7 +162,7 @@ export function MyAssignmentsView() {
                       ? "Багшийн дасгал"
                     : custom
                       ? "Багшийн даалгавар"
-                      : `${a.lessonId} хичээл`}{" "}
+                        : lessonLabelFor(a.lessonId)}{" "}
                   ·{" "}
                   {ASSIGNMENT_TYPE_LABELS[a.assignmentType] ?? a.assignmentType}
                 </p>
@@ -215,7 +217,7 @@ export function MyAssignmentsView() {
                   </Link>
                 ) : custom ? null : (
                   <Link
-                    href={`/lessons/${a.lessonId}`}
+                    href={lessonPath(a.lessonId)}
                     className="mt-3 inline-flex rounded-full bg-emerald-500 px-4 py-2 text-sm font-semibold text-white"
                   >
                     {completed ? "Хичээлийг дахин үзэх" : "Даалгаврыг эхлүүлэх"}

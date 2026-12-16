@@ -80,3 +80,45 @@ export async function completeWritingAssignment(
     return false;
   }
 }
+
+/**
+ * Солонгос хичээл (кодод байдаг, lesson_id = "ko:<түлхүүр>") дуусахад тухайн хичээлийн
+ * ангийн даалгавруудыг 'completed' болгоно. Од: 3 = 100%, 2 = 80%, 1 = 60% гэж багшид харагдана.
+ */
+export async function completeKoreanLessonAssignments(
+  lessonId: string,
+  summary: { stars: number; mistakes: number }
+): Promise<void> {
+  try {
+    const { getAuthenticatedUserId, hasSupabaseConfig } = await import(
+      "@/lib/supabase/auth"
+    );
+    if (!hasSupabaseConfig) return;
+
+    const { userId } = await getAuthenticatedUserId();
+    if (!userId) return;
+
+    const { getStudentAssignments, upsertAssignmentResult } = await import(
+      "@/lib/supabase/classrooms"
+    );
+    const { data: assignments, error } = await getStudentAssignments();
+    if (error || !assignments?.length) return;
+
+    const percentage = summary.stars >= 3 ? 100 : summary.stars === 2 ? 80 : 60;
+    await Promise.all(
+      assignments
+        .filter((a) => a.lessonId === lessonId)
+        .map((a) =>
+          upsertAssignmentResult({
+            assignmentId: a.id,
+            studentUserId: userId,
+            status: "completed",
+            quizPercentage: percentage,
+            metadata: { source: "korean_lesson", ...summary },
+          })
+        )
+    );
+  } catch (err) {
+    console.warn("[classroom] Korean assignment sync skipped.", err);
+  }
+}

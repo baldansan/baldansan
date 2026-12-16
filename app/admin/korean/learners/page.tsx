@@ -2,12 +2,20 @@ import Link from "next/link";
 import { AdminPageHeader } from "@/components/admin/admin-page-header";
 import { fmtKoreanAdminTime, KoreanAdminTabs } from "@/components/admin/korean-admin-tabs";
 import { getKoreanCatalog } from "@/lib/korean/catalog";
-import { getKoreanAdminData } from "@/lib/supabase/admin-korean";
+import { getKoreanAdminData, koreanGrade, type KoreanGrade } from "@/lib/supabase/admin-korean";
 import { getLearnerNameMap, learnerDisplayLabel } from "@/lib/supabase/admin-learner-grades";
 
 export const dynamic = "force-dynamic";
 
 export const metadata = { title: "Солонгос хэл — сурагчид" };
+
+const GRADE_STYLE: Record<KoreanGrade, string> = {
+  A: "bg-emerald-100 text-emerald-800",
+  B: "bg-lime-100 text-lime-800",
+  C: "bg-amber-100 text-amber-800",
+  D: "bg-orange-100 text-orange-800",
+  F: "bg-rose-100 text-rose-800",
+};
 
 export default async function AdminKoreanLearnersPage() {
   const catalog = getKoreanCatalog();
@@ -20,16 +28,21 @@ export default async function AdminKoreanLearnersPage() {
     }
   }
 
-  type Row = { userId: string; keys: Set<string>; lastAt: string; lastKey: string };
+  type Row = { userId: string; keys: Set<string>; lastAt: string; lastKey: string; times: string[]; starSum: number; starN: number };
   const byUser = new Map<string, Row>();
   // completions нь шинээс хуучин руу эрэмбэлэгдсэн — эхний таарсан нь хамгийн сүүлийнх.
   for (const c of data.completions) {
     let row = byUser.get(c.userId);
     if (!row) {
-      row = { userId: c.userId, keys: new Set(), lastAt: c.at, lastKey: c.key };
+      row = { userId: c.userId, keys: new Set(), lastAt: c.at, lastKey: c.key, times: [], starSum: 0, starN: 0 };
       byUser.set(c.userId, row);
     }
     row.keys.add(c.key);
+    row.times.push(c.at);
+    if (c.stars != null) {
+      row.starSum += c.stars;
+      row.starN += 1;
+    }
   }
   const rows = [...byUser.values()].sort((a, b) => b.lastAt.localeCompare(a.lastAt));
 
@@ -58,7 +71,9 @@ export default async function AdminKoreanLearnersPage() {
             <thead>
               <tr>
                 <th>Сурагч</th>
+                <th>Үнэлгээ</th>
                 <th className="text-right">Дуусгасан</th>
+                <th className="text-right">Дундаж ★</th>
                 <th>Номоор</th>
                 <th>Сүүлд үзсэн</th>
                 <th>Хэзээ</th>
@@ -81,7 +96,13 @@ export default async function AdminKoreanLearnersPage() {
                         {learnerDisplayLabel(row.userId, name?.displayName, name?.email)}
                       </Link>
                     </td>
+                    <td>
+                      <span className={`inline-flex h-7 w-7 items-center justify-center rounded-full text-sm font-bold ${GRADE_STYLE[koreanGrade(row.times, data.now)]}`}>
+                        {koreanGrade(row.times, data.now)}
+                      </span>
+                    </td>
                     <td className="text-right font-semibold text-slate-900">{row.keys.size}</td>
+                    <td className="text-right text-sm text-amber-600">{row.starN > 0 ? (row.starSum / row.starN).toFixed(1) : "—"}</td>
                     <td>
                       <div className="flex flex-wrap gap-1.5">
                         {perBook.map((b) => (
@@ -102,6 +123,10 @@ export default async function AdminKoreanLearnersPage() {
       )}
 
       <p className="mt-6 text-xs leading-5 text-slate-500">
+        Үнэлгээ = идэвх: сүүлийн 7 хоногт 5-аас дээш хичээл дуусгасан бол A, 3–4 бол B, 1–2 бол C; 8–14 хоног завсарласан бол D, 14
+        хоногоос дээш бол F. Дундаж ★ нь хичээлээ анх дуусгахдаа авсан одны дундаж (2026-12-17-ноос бичигдэнэ).
+      </p>
+      <p className="mt-2 text-xs leading-5 text-slate-500">
         Нэр дээр дарвал тухайн хүний бүх ахиц (хятад хэлнийхтэй хамт) нээгдэнэ. Нэвтрээгүй үзсэн хүн энд гарахгүй.
       </p>
     </div>

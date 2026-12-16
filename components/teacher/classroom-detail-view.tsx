@@ -28,7 +28,7 @@ import {
   type AssignRequest,
 } from "@/components/teacher/class-dashboard/weak-spots-tab";
 import { fetchClassInsights, type ClassInsights } from "@/lib/teacher/class-insights";
-import { isCustomAssignment } from "@/lib/classroom/types";
+import { assignmentLessonLabel, isCustomAssignment } from "@/lib/classroom/types";
 import { writingListIdFromLessonId } from "@/lib/writing/types";
 import { setIdFromLessonId } from "@/lib/teacher-sets/types";
 import { tr } from "@/lib/i18n/translate";
@@ -368,7 +368,7 @@ export function ClassroomDetailView({ classroomId }: Props) {
                           ? "🧩 Миний дасгал"
                         : isCustomAssignment(a.lessonId)
                           ? "Хичээл хавсаргаагүй"
-                          : `Хичээл ${a.lessonId}`}
+                          : assignmentLessonLabel(a.lessonId)}
                       {a.dueDate ? ` · Дуусах ${a.dueDate}` : ""} · {a.completedCount}/{a.totalCount} (
                       {a.completionRate}%)
                       {a.averageQuizPercentage != null ? ` · дундаж ${a.averageQuizPercentage}%` : ""}
