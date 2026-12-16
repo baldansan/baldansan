@@ -57,7 +57,7 @@ export function HangulPlay({ lessonId }: { lessonId: string }) {
         const made = target.make();
         setRounds(made);
         setRoundIndex(0);
-        if (made[0]?.audio && !made[0].show) play(made[0].audio);
+        if (made[0]?.audio && (!made[0].show || made[0].hear)) play(made[0].audio);
       }
       if (target.kind === "chant") {
         setChantMode("listen");
@@ -94,7 +94,7 @@ export function HangulPlay({ lessonId }: { lessonId: string }) {
       setWrong([]);
       setRoundIndex(nextIndex);
       const next = rounds[nextIndex];
-      if (next.audio && !next.show) play(next.audio);
+      if (next.audio && (!next.show || next.hear)) play(next.audio);
     }, 900);
   };
 
@@ -242,7 +242,11 @@ export function HangulPlay({ lessonId }: { lessonId: string }) {
               disabled={heard.length < stage.items.length}
               onClick={() => goTo(step + 1)}
             >
-              {heard.length < stage.items.length ? "Бүгдийг нь дарж сонс" : "Тоглоё"}
+              {heard.length < stage.items.length
+                ? "Бүгдийг нь дарж сонс"
+                : stages[step + 1]?.kind === "game"
+                  ? "Тоглоё"
+                  : "Цааш"}
             </button>
           </section>
         )}
@@ -254,9 +258,16 @@ export function HangulPlay({ lessonId }: { lessonId: string }) {
             </p>
             <h1 className={s.h1}>{round.ask}</h1>
             {round.show ? (
-              <div className={s.show} lang="ko">
-                {round.show}
-              </div>
+              <>
+                <div className={s.show} lang="ko">
+                  {picked && round.reveal ? round.reveal : round.show}
+                </div>
+                {round.hear && (
+                  <button type="button" className={s.replay} onClick={() => round.audio && play(round.audio)}>
+                    🔊 Дахин сонсох
+                  </button>
+                )}
+              </>
             ) : (
               <button type="button" className={s.speaker} onClick={() => round.audio && play(round.audio)}>
                 🔊<span>Дахин сонсох</span>

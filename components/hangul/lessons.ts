@@ -27,7 +27,17 @@ export type Item = {
 };
 
 export type Option = { key: string; big: string; small?: string; text?: boolean };
-export type Round = { audio?: string; show?: string; ask: string; options: Option[]; answer: string };
+export type Round = {
+  audio?: string;
+  show?: string;
+  /** show-тэй асуултад ч дууг нь эхэлж сонсгоно (үе угсрах тоглоом). */
+  hear?: boolean;
+  /** Зөв хариулсны дараа show-ийн оронд харуулах бичвэр (угсарсан үе). */
+  reveal?: string;
+  ask: string;
+  options: Option[];
+  answer: string;
+};
 
 export type Stage =
   | { kind: "intro"; title: string; lead: string; preview: string[] }
@@ -975,6 +985,251 @@ const LESSON_6: Lesson = {
       title: "Бүх эгшгийг сурлаа",
       lead: "Солонгос хэлний хорин нэгэн эгшиг, арван есөн гийгүүлэгчийг чи бүгдийг үзлээ. Дараагийн хичээлд үеийн доор суудаг дэвсгэр үсэг сурна.",
       preview: O_ALL.map((v) => v.say ?? v.big),
+      next: { href: "/hangul/7", label: "Дараагийн хичээл" },
+    },
+  ],
+};
+
+/* ───────────── 7-р хичээл: дэвсгэр үсэг 1 (ㅁ ㅇ ㄴ ㄹ) ───────────── */
+
+const D7 = "/hangul/l7";
+
+/** Үе угсрах: дээд хэсэг + дэвсгэр = бүтэн үе. id нь дууны файл. */
+type Built = { id: string; top: string; under: string; whole: string };
+
+const B7_A: Built[] = [
+  { id: "dam", top: "다", under: "ㅁ", whole: "담" },
+  { id: "gam", top: "가", under: "ㅁ", whole: "감" },
+  { id: "mom", top: "모", under: "ㅁ", whole: "몸" },
+  { id: "gom", top: "고", under: "ㅁ", whole: "곰" },
+  { id: "seong", top: "서", under: "ㅇ", whole: "성" },
+  { id: "sang", top: "사", under: "ㅇ", whole: "상" },
+  { id: "gong", top: "고", under: "ㅇ", whole: "공" },
+];
+const B7_B: Built[] = [
+  { id: "don", top: "도", under: "ㄴ", whole: "돈" },
+  { id: "nun", top: "누", under: "ㄴ", whole: "눈" },
+  { id: "mul", top: "무", under: "ㄹ", whole: "물" },
+  { id: "gil", top: "기", under: "ㄹ", whole: "길" },
+  { id: "pal", top: "파", under: "ㄹ", whole: "팔" },
+  { id: "bal", top: "바", under: "ㄹ", whole: "발" },
+];
+
+/** Сонсоод дээд хэсгийн доор аль дэвсгэрийг суулгахыг ол. */
+function buildRoundsFor(dir: string, pool: Built[], unders: string[], count: number): Round[] {
+  const order = shuffle(pool);
+  return Array.from({ length: count }, (_, i) => order[i % order.length]).map((b) => ({
+    audio: `${dir}/${b.id}.mp3${AUDIO_V}`,
+    hear: true,
+    show: `${b.top} + ?`,
+    reveal: b.whole,
+    ask: "Сонсоод дэвсгэрийг нь ол",
+    options: unders.map((u) => ({ key: u, big: u })),
+    answer: b.under,
+  }));
+}
+
+const P7_1: Item[] = [
+  { id: "gam", art: "m", big: "감", top: "가 + ㅁ", hint: "«м»-ээр төгсөнө", trick: "Уруулаа нийлүүлээд зогсоно" },
+  { id: "seong", art: "ng", big: "성", top: "서 + ㅇ", hint: "хамрын «н»", trick: "Доор орсон ㅇ дуугарна. Хэл юунд ч хүрэхгүй, хамраар гарна" },
+];
+const P7_2: Item[] = [
+  { id: "don", art: "n", big: "돈", top: "도 + ㄴ", hint: "хэлний «н»", trick: "Хэлний үзүүр дээд буйланд хүрээд зогсоно" },
+  { id: "mul", art: "r", big: "물", top: "무 + ㄹ", hint: "«л»-ээр төгсөнө", trick: "Дэвсгэрт орсон ㄹ нь «р» биш «л» болно" },
+];
+
+const W7_1: Item[] = [
+  { id: "gom", big: "곰", hint: "баавгай", pic: "🐻" },
+  { id: "w-geurim", big: "그림", hint: "зураг", pic: "🖼️" },
+  { id: "w-goyangi", big: "고양이", hint: "муур", pic: "🐱" },
+  { id: "w-bihaenggi", big: "비행기", hint: "онгоц", pic: "✈️" },
+];
+const W7_2: Item[] = [
+  { id: "nun", big: "눈", hint: "нүд", pic: "👁️" },
+  { id: "w-usan", big: "우산", hint: "шүхэр", pic: "☂️" },
+  { id: "bal", big: "발", hint: "тавхай", pic: "🦶" },
+  { id: "w-eolgul", big: "얼굴", hint: "нүүр" },
+];
+const W7_3: Item[] = [
+  { id: "mul", big: "물", hint: "ус", pic: "💧" },
+  { id: "don", big: "돈", hint: "мөнгө", pic: "💰" },
+  { id: "gil", big: "길", hint: "зам" },
+  { id: "w-chingu", big: "친구", hint: "найз", pic: "🤝" },
+];
+const W7_ALL = [...W7_1, ...W7_2, ...W7_3];
+
+const LESSON_7: Lesson = {
+  id: "7",
+  audioDir: D7,
+  stages: [
+    {
+      kind: "intro",
+      title: "Дэвсгэр үсэг",
+      lead: "Одоог хүртэл үе бүр гийгүүлэгч, эгшиг хоёроос бүтэж байсан. Одоо доор нь гурав дахь үсэг сууна. Шинэ үсэг байхгүй, мэддэг үсгээ доор нь тавина.",
+      preview: ["ㅁ", "ㅇ", "ㄴ", "ㄹ"],
+    },
+    {
+      kind: "story",
+      title: "Хоёр давхар байшин",
+      panels: [
+        {
+          glyph: "가 + ㅁ → 감",
+          title: "Доод давхарт нэг үсэг",
+          text: "Үеийг байшин гэж бод. Дээд давхарт гийгүүлэгч, эгшиг хоёр суудаг. Доод давхарт дахиад нэг гийгүүлэгч сууж болно. Үүнийг 받침 буюу дэвсгэр гэдэг. Дээрээс доош уншина: г, а, м.",
+        },
+        {
+          glyph: "아 · 앙",
+          title: "ㅇ хоёр үүрэгтэй",
+          text: "Дээр байхдаа ㅇ чимээгүй бөмбөг. Доор орвол дуугарна: «ан, он» гэхэд гардаг хамрын «н». Хэл юунд ч хүрэхгүй.",
+        },
+      ],
+    },
+    {
+      kind: "cards",
+      title: "ㅁ ㅇ",
+      lead: "Дээд хэсгийг уншаад, төгсгөлд нь доод үсгийг нэм. Дарж сонс.",
+      items: P7_1,
+    },
+    { kind: "game", title: "Үе угсар", make: () => buildRoundsFor(D7, B7_A, ["ㅁ", "ㅇ"], 7) },
+    { kind: "cards", title: "Дөрвөн үг", lead: "Эхлээд өөрөө уншаад, дараа нь дарж шалга.", items: W7_1 },
+    { kind: "game", title: "Үгээ тань", make: wordGameIn(D7, W7_1, 4) },
+    {
+      kind: "cards",
+      title: "ㄴ ㄹ",
+      lead: "Хоёулаа хэлний үсэг. Дарж сонс.",
+      items: P7_2,
+      note: "ㄴ, ㅇ хоёрыг ялга: ㄴ-д хэлний үзүүр дээшээ хүрнэ, ㅇ-д хэл хүрэхгүй.",
+    },
+    {
+      kind: "game",
+      title: "Үе угсар",
+      make: () => buildRoundsFor(D7, [...B7_A, ...B7_B], ["ㅁ", "ㅇ", "ㄴ", "ㄹ"], 10),
+    },
+    { kind: "cards", title: "Дахиад дөрвөн үг", lead: "Эхлээд өөрөө уншаад, дараа нь дарж шалга.", items: W7_2 },
+    { kind: "cards", title: "Өдөр тутмын дөрвөн үг", lead: "Эхлээд өөрөө уншаад, дараа нь дарж шалга.", items: W7_3 },
+    { kind: "game", title: "Бүх үг", make: wordGameIn(D7, W7_ALL, 6) },
+    {
+      kind: "done",
+      title: "Дэвсгэр үсгийг эхэллээ",
+      lead: "Чи одоо 곰, 눈, 물, 친구 гэх мэт гурван үсэгтэй үе уншиж чадна. Дараагийн хичээлд огцом таслагддаг дэвсгэр сурна.",
+      preview: ["감", "성", "돈", "물"],
+      next: { href: "/hangul/8", label: "Дараагийн хичээл" },
+    },
+  ],
+};
+
+/* ───────────── 8-р хичээл: дэвсгэр үсэг 2 ([ㄱ] [ㅂ] [ㄷ]) ───────────── */
+
+const D8 = "/hangul/l8";
+
+const P8: Item[] = [
+  { id: "sok", art: "g", big: "속", top: "ㄱ ㅋ ㄲ", hint: "«к» гэж таслана", trick: "Хэлний угаар хоолойгоо таглаад тэндээ зогс. Хий гаргахгүй" },
+  { id: "jip", art: "m", big: "집", top: "ㅂ ㅍ", hint: "«п» гэж таслана", trick: "Уруулаа нийлүүлээд нээлгүй зогс" },
+  { id: "got", art: "d", big: "곧", top: "ㄷ ㅌ ㅅ ㅆ ㅈ ㅊ ㅎ", hint: "«т» гэж таслана", trick: "Хэлээ дээд буйланд наагаад тэндээ зогс" },
+];
+
+const W8_1: Item[] = [
+  { id: "w-chaek", big: "책", hint: "ном", pic: "📚" },
+  { id: "w-subak", big: "수박", hint: "тарвас", pic: "🍉" },
+  { id: "w-bueok", big: "부엌", hint: "гал тогоо" },
+  { id: "w-naksi", big: "낚시", hint: "загасчлал", pic: "🎣" },
+];
+const W8_2: Item[] = [
+  { id: "w-keop", big: "컵", hint: "аяга", pic: "🥤" },
+  { id: "w-mureup", big: "무릎", hint: "өвдөг" },
+  { id: "w-ip", big: "입", hint: "ам", pic: "👄" },
+  { id: "w-ip2", big: "잎", hint: "навч", pic: "🍃" },
+];
+const W8_3: Item[] = [
+  { id: "w-ot", big: "옷", hint: "хувцас", pic: "👕" },
+  { id: "w-kkot", big: "꽃", hint: "цэцэг", pic: "🌸" },
+  { id: "w-beoseot", big: "버섯", hint: "мөөг", pic: "🍄" },
+  { id: "w-sutgarak", big: "숟가락", hint: "халбага", pic: "🥄" },
+];
+const W8_ALL = [...W8_1, ...W8_2, ...W8_3];
+
+/** Үгийн төгсгөл аль авиагаар таслагдахыг ол. */
+const ENDS: { id: string; word: string; end: "k" | "p" | "t" }[] = [
+  { id: "w-chaek", word: "책", end: "k" },
+  { id: "w-bueok", word: "부엌", end: "k" },
+  { id: "sok", word: "속", end: "k" },
+  { id: "w-subak", word: "수박", end: "k" },
+  { id: "w-keop", word: "컵", end: "p" },
+  { id: "w-mureup", word: "무릎", end: "p" },
+  { id: "w-ip2", word: "잎", end: "p" },
+  { id: "jip", word: "집", end: "p" },
+  { id: "w-ot", word: "옷", end: "t" },
+  { id: "w-kkot", word: "꽃", end: "t" },
+  { id: "w-beoseot", word: "버섯", end: "t" },
+  { id: "mit", word: "밑", end: "t" },
+  { id: "got", word: "곧", end: "t" },
+];
+function endRounds(count: number): Round[] {
+  return shuffle(ENDS)
+    .slice(0, count)
+    .map((e) => ({
+      audio: `${D8}/${e.id}.mp3${AUDIO_V}`,
+      hear: true,
+      show: e.word,
+      ask: "Төгсгөл нь аль авиагаар таслагдах вэ?",
+      options: [
+        { key: "k", big: "ㄱ", small: "«к»" },
+        { key: "p", big: "ㅂ", small: "«п»" },
+        { key: "t", big: "ㄷ", small: "«т»" },
+      ],
+      answer: e.end,
+    }));
+}
+
+const LESSON_8: Lesson = {
+  id: "8",
+  audioDir: D8,
+  stages: [
+    {
+      kind: "intro",
+      title: "Огцом таслагддаг дэвсгэр",
+      lead: "Доод давхарт ямар ч гийгүүлэгч сууж болно. Гэхдээ дуудахдаа ердөө гурван янзаар л таслагдана. Өнөөдөр тэр гурвыг сурна.",
+      preview: ["ㄱ", "ㅂ", "ㄷ"],
+    },
+    {
+      kind: "story",
+      title: "Бичихдээ олон, хэлэхдээ долоо",
+      panels: [
+        {
+          glyph: "악 = 앜 = 앆",
+          title: "Доор орвол адилхан сонсогдоно",
+          text: "Дэвсгэрт суусан гийгүүлэгч хий гаргаж амждаггүй, амаа хаагаад тэндээ зогсдог. Тиймээс ㄱ ㅋ ㄲ гурвуулаа доор орвол адилхан «к» гэж таслагдана.",
+        },
+        {
+          glyph: "ㄱ ㄴ ㄷ ㄹ ㅁ ㅂ ㅇ",
+          title: "Долоохон төгсгөл",
+          text: "Дэвсгэрт ердөө долоон авиа л сонсогдоно. Дөрвийг нь өмнөх хичээлд үзсэн: ㅁ ㅇ ㄴ ㄹ. Үлдсэн гурав нь ㄱ, ㅂ, ㄷ.",
+        },
+      ],
+    },
+    {
+      kind: "cards",
+      title: "Гурван төгсгөл",
+      lead: "Карт бүрийн дээд талд тэгж таслагддаг үсгүүд байна. Дарж сонс. Төгсгөлд нь хий гаргахгүй.",
+      items: P8,
+    },
+    {
+      kind: "twins",
+      title: "Бичлэг өөр, дуудлага адил",
+      lead: "Дарж сонс. Хоёр өөр үг дараалж хэлэгдэнэ.",
+      pairs: [{ id: "p-ip-ip", pair: "입 · 잎", tip: "Ам, навч. Бичихдээ ㅂ, ㅍ. Хэлэхдээ яг адилхан." }],
+    },
+    { kind: "cards", title: "ㄱ бүлгийн дөрвөн үг", lead: "Эхлээд өөрөө уншаад, дараа нь дарж шалга.", items: W8_1, note: "낚시 нь [낙씨] гэж дуудагдана." },
+    { kind: "cards", title: "ㅂ бүлгийн дөрвөн үг", lead: "Эхлээд өөрөө уншаад, дараа нь дарж шалга.", items: W8_2 },
+    { kind: "game", title: "Аль төгсгөл вэ", make: () => endRounds(8) },
+    { kind: "cards", title: "ㄷ бүлгийн дөрвөн үг", lead: "Эхлээд өөрөө уншаад, дараа нь дарж шалга.", items: W8_3, note: "숟가락 нь [숟까락] гэж дуудагдана." },
+    { kind: "game", title: "Аль төгсгөл вэ", make: () => endRounds(10) },
+    { kind: "game", title: "Бүх үг", make: wordGameIn(D8, W8_ALL.filter((w) => w.id !== "w-ip2"), 6) },
+    {
+      kind: "done",
+      title: "Долоон төгсгөлийг сурлаа",
+      lead: "Одоо чи ямар ч дэвсгэртэй үеийг уншиж чадна. Дараагийн хичээлд хоёр үсэгтэй давхар дэвсгэр сурна.",
+      preview: ["책", "컵", "옷", "꽃"],
     },
   ],
 };
@@ -986,5 +1241,7 @@ export const HANGUL_LESSONS: Record<string, Lesson> = {
   "4": LESSON_4,
   "5": LESSON_5,
   "6": LESSON_6,
+  "7": LESSON_7,
+  "8": LESSON_8,
 };
 export const HANGUL_LESSON_IDS = Object.keys(HANGUL_LESSONS);
