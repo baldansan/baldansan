@@ -561,11 +561,14 @@ function FreeTextAnswer({
   revealed,
   onAnswer,
   multiline,
+  korean = false,
 }: {
   answer: string | null;
   revealed: boolean;
   onAnswer: (value: string) => void;
   multiline: boolean;
+  /** TOPIK: ханз зурах товч хэрэггүй. */
+  korean?: boolean;
 }) {
   const [draft, setDraft] = useState("");
   // Хятад гаргүй утсан дээр ханз бичих боломжгүй байсан тул гараар зурж оруулах цонх.
@@ -596,10 +599,14 @@ function FreeTextAnswer({
           onChange={(event) => setDraft(event.target.value)}
         />
       )}
-      <button type="button" className="bs-mtp-draw" onClick={() => setDrawOpen(true)}>
-        ✍️ Ханзыг гараар зурж оруулах
-      </button>
-      <p className="bs-mtp-draw-note">Хятад гаргүй бол зураад сонго. Ханз хайрцагт нэмэгдэнэ.</p>
+      {korean ? null : (
+        <>
+          <button type="button" className="bs-mtp-draw" onClick={() => setDrawOpen(true)}>
+            ✍️ Ханзыг гараар зурж оруулах
+          </button>
+          <p className="bs-mtp-draw-note">Хятад гаргүй бол зураад сонго. Ханз хайрцагт нэмэгдэнэ.</p>
+        </>
+      )}
       <button
         type="button"
         className="bs-mtp-check"
@@ -699,6 +706,7 @@ export function MockTestPracticeQuestion({
         revealed={revealed}
         onAnswer={onAnswer}
         multiline={selfGraded}
+        korean={/^K[12]\d{4}/i.test(question.test_id)}
       />
     );
   }

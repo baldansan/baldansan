@@ -3,6 +3,7 @@
  * Шошго ба «дараагийн удаа яах вэ» зөвлөгөө; дүнгийн «зангын дүгнэлт»-д хэрэглэнэ.
  */
 import type { MockTestQuestionRow } from "@/lib/mock-test/types";
+import { isTopikTestId } from "@/lib/mock-test/test-lang";
 
 export type TrapTypeInfo = { label: string; advice: string };
 
@@ -49,6 +50,15 @@ export const TRAP_TYPES: Record<string, TrapTypeInfo> = {
   },
 };
 
+/** TOPIK (солонгос) шалгалтад: хятад жишээтэй зөвлөгөөг солонгос жишээгээр солино. */
+const TRAP_ADVICE_KO: Record<string, string> = {
+  opposite: "Үг нь сонсогдсон, харагдсан ч утга нь эсрэг байж болно. «안», «못», «-지 않다», «별로» зэрэг үгүйсгэлийг анхаар.",
+  time: "«예전에», «지금», «-(으)ㄹ 예정이다» зэрэг цагийн үг, төгсгөлийг тэмдэглэ. Асуулт аль цагийг асууж байгааг шалга.",
+  extreme: "«만», «모두», «반드시», «전혀» орсон сонголтыг хоёр дахин шалга. Эх ихэвчлэн тэгж хатуу хэлдэггүй.",
+  order: "Эхний өгүүлбэр «그», «이», «그래서» зэрэг заасан үгээр эхэлдэггүй. Холбоос үгээр дарааллыг нь тогтоо.",
+  link: "«그래서», «그런데», «하지만», «이러한» зэрэг үг өмнөх өгүүлбэртэй холбодог. Юуг зааж байгааг ол.",
+};
+
 export function trapLabel(type: string | undefined | null): string | null {
   return type ? (TRAP_TYPES[type]?.label ?? null) : null;
 }
@@ -62,12 +72,18 @@ export function summarizeTraps(
 ): TrapSummaryRow[] {
   const wrong = new Set(wrongQuestionIds);
   const counts = new Map<string, number>();
+  const ko = questions.some((q) => isTopikTestId(q.test_id));
   for (const q of questions) {
     const type = q.tutor_note?.trapType;
     if (!type || !TRAP_TYPES[type] || !wrong.has(q.id)) continue;
     counts.set(type, (counts.get(type) ?? 0) + 1);
   }
   return [...counts.entries()]
-    .map(([type, count]) => ({ type, count, ...TRAP_TYPES[type] }))
+    .map(([type, count]) => ({
+      type,
+      count,
+      ...TRAP_TYPES[type],
+      ...(ko && TRAP_ADVICE_KO[type] ? { advice: TRAP_ADVICE_KO[type] } : {}),
+    }))
     .sort((a, b) => b.count - a.count);
 }
