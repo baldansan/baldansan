@@ -658,3 +658,8 @@
 .writeRow .secondary {
   flex: 1;
 }
+
+.h1Long {
+  font-size: 21px;
+  word-break: keep-all;
+}

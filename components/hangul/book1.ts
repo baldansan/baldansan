@@ -19,7 +19,7 @@ import {
   type Lesson,
 } from "./lessons";
 
-import { buildBook1Lesson, type Book1Spec } from "./book1-build";
+import { buildBook1Lesson, buildBook1Review, type Book1Spec } from "./book1-build";
 import l02 from "./book1/l02.json";
 import l03 from "./book1/l03.json";
 import l04 from "./book1/l04.json";
@@ -229,8 +229,47 @@ const LESSON_B1_1: Lesson = {
 
 const SPECS = [l02, l03, l04, l05, l06, l07, l08, l09, l10, l11, l12, l13, l14, l15, l16, l17, l18, l19, l20] as Book1Spec[];
 
+/** Нэгдсэн давтлага: 5, 10, 15, 20-р хичээлийн ард. */
+const REVIEWS = [
+  { id: "r1", after: 5, title: "Давтлага 1" },
+  { id: "r2", after: 10, title: "Давтлага 2" },
+  { id: "r3", after: 15, title: "Давтлага 3" },
+  { id: "r4", after: 20, title: "Давтлага 4" },
+];
+
+const lessonLink = (n: number) => ({ href: `/korean/1/${n}`, label: `${n}-р хичээл` });
+
+function nextAfter(n: number) {
+  const review = REVIEWS.find((r) => r.after === n);
+  if (review) return { href: `/korean/1/${review.id}`, label: review.title };
+  return n < 20 ? lessonLink(n + 1) : undefined;
+}
+
 export const BOOK1_LESSONS: Record<string, Lesson> = {
   "1": LESSON_B1_1,
-  ...Object.fromEntries(SPECS.map((spec) => [String(spec.n), buildBook1Lesson(spec, spec.n < 20)])),
+  ...Object.fromEntries(SPECS.map((spec) => [String(spec.n), buildBook1Lesson(spec, nextAfter(spec.n))])),
+  ...Object.fromEntries(
+    REVIEWS.map((r) => [
+      r.id,
+      buildBook1Review(
+        r.id,
+        r.title,
+        SPECS.filter((spec) => spec.n > r.after - 5 && spec.n <= r.after),
+        r.after < 20 ? lessonLink(r.after + 1) : { href: "/korean", label: "Хичээлийн жагсаалт" }
+      ),
+    ])
+  ),
 };
+
+/** Курсийн нүүрэнд харуулах дараалал (давтлага байрандаа). */
+export const BOOK1_INDEX: { id: string; title: string; mn: string }[] = [
+  { id: "1", title: "저는 한국 사람이에요", mn: "Би солонгос хүн" },
+  ...SPECS.flatMap((spec) => {
+    const review = REVIEWS.find((r) => r.after === spec.n);
+    return [
+      { id: String(spec.n), title: spec.title, mn: spec.mn },
+      ...(review ? [{ id: review.id, title: review.title, mn: `${Math.max(2, review.after - 4)}–${review.after}-р хичээлийн давтлага` }] : []),
+    ];
+  }),
+];
 export const BOOK1_LESSON_IDS = Object.keys(BOOK1_LESSONS);

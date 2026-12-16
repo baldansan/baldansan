@@ -1717,3 +1717,9 @@ export const HANGUL_LESSONS: Record<string, Lesson> = Object.fromEntries(
   Object.entries(RAW_LESSONS).map(([id, lesson]) => [id, withWriting(lesson)])
 );
 export const HANGUL_LESSON_IDS = Object.keys(HANGUL_LESSONS);
+
+/** Курсийн нүүрэнд харуулах хангылын хичээлийн нэрс. */
+export const HANGUL_INDEX: { id: string; title: string }[] = HANGUL_LESSON_IDS.map((id) => {
+  const intro = HANGUL_LESSONS[id].stages[0];
+  return { id, title: intro.kind === "intro" ? intro.title : `Хичээл ${id}` };
+});

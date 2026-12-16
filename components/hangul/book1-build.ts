@@ -12,6 +12,7 @@ import {
   phraseText,
   replyRounds,
   showRounds,
+  shuffle,
   type Item,
   type Lesson,
   type Stage,
@@ -37,7 +38,7 @@ export type Book1Spec = {
   done: { title: string; lead: string };
 };
 
-export function buildBook1Lesson(spec: Book1Spec, hasNext: boolean): Lesson {
+export function buildBook1Lesson(spec: Book1Spec, next?: { href: string; label: string }): Lesson {
   const dir = `/korean1/l${spec.n}`;
   const wordGroups = spec.words.map((g, gi) => ({
     ...g,
@@ -109,7 +110,76 @@ export function buildBook1Lesson(spec: Book1Spec, hasNext: boolean): Lesson {
     title: spec.done.title,
     lead: spec.done.lead,
     preview: ["잘", "했", "어", "요"],
-    next: hasNext ? { href: `/korean/1/${spec.n + 1}`, label: `${spec.n + 1}-р хичээл` } : undefined,
+    next,
   });
   return { id: String(spec.n), audioDir: dir, stages };
+}
+
+/**
+ * Нэгдсэн давтлага: хэдэн хичээлийн үг, өгүүлбэр, дүрмийн дасгал, хариултыг хольж асууна.
+ * Шинэ дуу хэрэггүй — хичээлүүдийн өөрийнх нь клипийг `l<N>/<id>` замаар дуудна.
+ */
+export function buildBook1Review(
+  id: string,
+  title: string,
+  specs: Book1Spec[],
+  next?: { href: string; label: string }
+): Lesson {
+  const dir = "/korean1";
+  const words: Item[] = specs.flatMap((spec) =>
+    spec.words.flatMap((g, gi) =>
+      g.items.map(([big, hint, pic], i): Item => ({ id: `l${spec.n}/w${gi + 1}-${i + 1}`, big, hint, pic }))
+    )
+  );
+  const sentences: Item[] = specs.flatMap((spec) =>
+    spec.sentences.flatMap((g, gi) =>
+      g.items.map(([big, hint], i): Item => ({ id: `l${spec.n}/s${gi + 1}-${i + 1}`, big, hint }))
+    )
+  );
+  const replies = specs.flatMap((spec) =>
+    spec.replies.map(([say, right, ...wrong], i) => ({ id: `l${spec.n}/q${i + 1}`, say, right, wrong }))
+  );
+  const range = `${specs[0].n}–${specs[specs.length - 1].n}`;
+  const stages: Stage[] = [
+    {
+      kind: "intro",
+      title,
+      lead: `${range}-р хичээлд үзсэн үг, дүрэм, өгүүлбэрийг хольж асууна. Шинэ зүйл байхгүй, зөвхөн давтлага.`,
+      preview: ["복", "습"],
+    },
+    {
+      kind: "game",
+      title: "Үгээ сана",
+      make: () => [
+        ...hearRounds({ dir, ask: "Сонсоод утгыг нь ол", pool: words, count: 6, option: meaning }),
+        ...showRounds({ dir, ask: "Уншаад утгаа ол", pool: words, count: 8, option: meaning, show: (w) => w.big }),
+      ],
+    },
+  ];
+  specs.forEach((spec) => {
+    const c = spec.choices?.[0];
+    if (!c) return;
+    const pool = c.rounds.map(([show, answer]) => ({ show, answer, options: c.options }));
+    stages.push({
+      kind: "game",
+      title: `${spec.n}-р хичээлийн дүрэм: ${c.title}`,
+      make: () => choiceRounds(dir, c.ask, pool, Math.min(4, pool.length)),
+    });
+  });
+  stages.push({ kind: "game", title: "Юу гэж хэлэв", make: phraseGame(dir, sentences, 8) });
+  stages.push({ kind: "game", title: "Хариул", make: () => replyRounds(dir, shuffle(replies).slice(0, 6)) });
+  stages.push({
+    kind: "game",
+    title: "Солонгосоор яаж хэлэх вэ",
+    make: () =>
+      showRounds({ dir, ask: "Солонгосоор яаж хэлэх вэ?", pool: sentences, count: 6, choices: 3, option: phraseText, show: (x) => x.hint }),
+  });
+  stages.push({
+    kind: "done",
+    title: `${range}-р хичээлийг давтлаа`,
+    lead: "Алдсан зүйл байвал тэр хичээл рүүгээ буцаж нэг үзээрэй.",
+    preview: ["잘", "했", "어", "요"],
+    next,
+  });
+  return { id, audioDir: dir, stages };
 }

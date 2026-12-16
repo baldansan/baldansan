@@ -1,0 +1,101 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { readProgress } from "./progress";
+import s from "./korean-index.module.css";
+
+type Row = { id: string; title: string; mn?: string };
+
+function Stars({ n }: { n: number }) {
+  if (!n) return <span className={s.todo}>Үзээгүй</span>;
+  return (
+    <span className={s.stars} aria-label={`${n} од`}>
+      {[1, 2, 3].map((i) => (
+        <span key={i} className={i <= n ? s.on : s.off}>
+          ★
+        </span>
+      ))}
+    </span>
+  );
+}
+
+export function KoreanIndex({ hangul, book1 }: { hangul: Row[]; book1: Row[] }) {
+  const [progress, setProgress] = useState<Record<string, number>>({});
+  useEffect(() => {
+    setProgress(readProgress());
+  }, []);
+
+  const total = hangul.length + book1.length;
+  const done = [...hangul.map((r) => `h${r.id}`), ...book1.map((r) => `b${r.id}`)].filter((k) => progress[k]).length;
+  const nextHangul = hangul.find((r) => !progress[`h${r.id}`]);
+  const nextBook = book1.find((r) => !progress[`b${r.id}`]);
+  const next = nextHangul
+    ? { href: `/hangul/${nextHangul.id}`, label: nextHangul.title }
+    : nextBook
+      ? { href: `/korean/1/${nextBook.id}`, label: nextBook.title }
+      : null;
+
+  return (
+    <main className={s.page}>
+      <div className={s.inner}>
+        <Link href="/home" className={s.back}>
+          ← Нүүр
+        </Link>
+        <h1 className={s.h1}>Солонгос хэл</h1>
+        <p className={s.lead}>Эхлээд үсгээ сураад, дараа нь номын хичээл рүү ор. Хичээл бүр 10–15 минут.</p>
+
+        <div className={s.summary}>
+          <div className={s.bar} aria-hidden>
+            <div className={s.barFill} style={{ width: `${Math.round((done / total) * 100)}%` }} />
+          </div>
+          <span className={s.count}>
+            {done}/{total} хичээл
+          </span>
+        </div>
+        {next && (
+          <Link href={next.href} className={s.primary}>
+            {done ? "Үргэлжлүүлэх" : "Эхлэх"}: <span lang="ko">{next.label}</span>
+          </Link>
+        )}
+
+        <h2 className={s.h2}>Хангыл: үсэг сурах</h2>
+        <ol className={s.list}>
+          {hangul.map((row, index) => (
+            <li key={row.id}>
+              <Link href={`/hangul/${row.id}`} className={s.row}>
+                <span className={s.num}>{index + 1}</span>
+                <span className={s.text}>
+                  <span className={s.title}>{row.title}</span>
+                </span>
+                <Stars n={progress[`h${row.id}`] ?? 0} />
+              </Link>
+            </li>
+          ))}
+        </ol>
+
+        <h2 className={s.h2}>1-р ном: 세종학당 한국어 1</h2>
+        <ol className={s.list}>
+          {book1.map((row) => {
+            const review = row.id.startsWith("r");
+            return (
+              <li key={row.id}>
+                <Link href={`/korean/1/${row.id}`} className={review ? `${s.row} ${s.review}` : s.row}>
+                  <span className={s.num}>{review ? "↻" : row.id}</span>
+                  <span className={s.text}>
+                    <span className={s.title} lang={review ? undefined : "ko"}>
+                      {row.title}
+                    </span>
+                    {row.mn && <span className={s.mn}>{row.mn}</span>}
+                  </span>
+                  <Stars n={progress[`b${row.id}`] ?? 0} />
+                </Link>
+              </li>
+            );
+          })}
+        </ol>
+        <p className={s.note}>Явц зөвхөн энэ төхөөрөмж дээр хадгалагдана.</p>
+      </div>
+    </main>
+  );
+}

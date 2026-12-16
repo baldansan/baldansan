@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AUDIO_V, HANGUL_LESSONS, shuffle, type Item, type Round } from "./lessons";
+import { saveStars } from "./progress";
 import { BOOK1_LESSONS } from "./book1";
 import { MouthArt } from "./mouth-art";
 import { HangulWrite } from "./hangul-write";
@@ -163,13 +164,19 @@ export function HangulPlay({ lessonId, book = "hangul" }: { lessonId: string; bo
   };
 
   const stars = mistakes <= 2 ? 3 : mistakes <= 6 ? 2 : 1;
+
+  // Дуусгасан хичээлийн одыг энэ төхөөрөмжид хадгална (курсийн нүүрэнд харагдана).
+  const finished = stage.kind === "done";
+  useEffect(() => {
+    if (finished) saveStars(`${book === "book1" ? "b" : "h"}${lessonId}`, stars);
+  }, [finished, stars, book, lessonId]);
   const percent = Math.round((step / (stages.length - 1)) * 100);
 
   return (
     <main className={s.page}>
       <div className={s.inner}>
         <header className={s.top}>
-          <Link href="/home" className={s.close} aria-label="Гарах">
+          <Link href="/korean" className={s.close} aria-label="Хичээлийн жагсаалт руу гарах">
             ✕
           </Link>
           <div className={s.bar} aria-hidden>
@@ -183,7 +190,7 @@ export function HangulPlay({ lessonId, book = "hangul" }: { lessonId: string; bo
         {stage.kind === "intro" && (
           <section className={s.center}>
             <Image src="/temee/v3/wave.webp" alt="Тэмээ багш даллаж байна" width={180} height={180} priority />
-            <h1 className={s.h1}>{stage.title}</h1>
+            <h1 className={stage.title.length > 14 ? `${s.h1} ${s.h1Long}` : s.h1}>{stage.title}</h1>
             <p className={s.lead}>{stage.lead}</p>
             <div className={s.preview} lang="ko">
               {stage.preview.map((g, index) => (
@@ -508,6 +515,9 @@ export function HangulPlay({ lessonId, book = "hangul" }: { lessonId: string; bo
             >
               Дахин тоглох
             </button>
+            <Link href="/korean" className={s.secondary} style={{ textAlign: "center", textDecoration: "none" }}>
+              Хичээлийн жагсаалт
+            </Link>
           </section>
         )}
       </div>
