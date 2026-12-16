@@ -3,7 +3,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { AUDIO_V, HANGUL_LESSONS, shuffle, type Item, type Lesson, type Round } from "./lessons";
+import {
+  AUDIO_V,
+  HANGUL_LESSONS,
+  shuffle,
+  type Item,
+  type Lesson,
+  type Round,
+} from "./lessons";
 import { saveStars } from "./progress";
 import { BOOK1_LESSONS } from "./book1";
 import { MouthArt } from "./mouth-art";
@@ -12,6 +19,7 @@ import { HangulStrokeWrite } from "./hangul-stroke-write";
 import { hangulCharData } from "./hangul-strokes";
 import { KoreanFontRoot } from "./korean-font-picker";
 import { KoTap, KoreanGlossary } from "./korean-word-tap";
+import { teachStem, teachWord } from "./korean-teach";
 import s from "./hangul-play.module.css";
 
 /** Хангыл — тоглож сурах хичээлийн тоглуулагч. Агуулга: ./lessons.ts */
@@ -27,7 +35,8 @@ export function HangulPlay({
   lesson?: Lesson;
   progressKey?: string;
 }) {
-  const lesson = given ?? (book === "book1" ? BOOK1_LESSONS : HANGUL_LESSONS)[lessonId];
+  const lesson =
+    given ?? (book === "book1" ? BOOK1_LESSONS : HANGUL_LESSONS)[lessonId];
   const stages = lesson.stages;
   // Хичээлийн өөрийн үгс: өгүүлбэр дэх үг дээр дарахад эндээс түрүүлж хайна.
   const glossary = useMemo(() => {
@@ -36,7 +45,8 @@ export function HangulPlay({
       if (st.kind !== "cards") continue;
       for (const item of st.items) {
         const key = item.big.trim();
-        if (/^[\uac00-\ud7a3]{1,8}$/.test(key) && item.hint && !words.has(key)) words.set(key, item.hint);
+        if (/^[\uac00-\ud7a3]{1,8}$/.test(key) && item.hint && !words.has(key))
+          words.set(key, item.hint);
       }
     }
     return words;
@@ -52,20 +62,20 @@ export function HangulPlay({
         st.kind === "intro"
           ? "Энэ хичээл юу өгөх вэ"
           : st.kind === "story"
-            ? "Тэмээ багшийн тайлбар"
-            : st.kind === "cards"
-              ? `${st.items.length} үг · сонсох${hasGame ? ", тоглох" : ""}`
-              : st.kind === "phrases"
-                ? `${st.items.length} өгүүлбэр · сонсох${hasGame ? ", тоглох" : ""}`
-                : st.kind === "write"
-                  ? "Гараар бичих"
-                  : st.kind === "chant"
-                    ? "Дарааллаар нь цээжлэх"
-                    : st.kind === "rules"
-                      ? `Дүрэм${hasGame ? " · тоглох" : ""}`
-                      : st.kind === "twins"
-                        ? "Төстэй авиаг ялгах"
-                        : "Өнөөдрийн олз";
+          ? "Тэмээ багшийн тайлбар"
+          : st.kind === "cards"
+          ? `${st.items.length} үг · сонсох${hasGame ? ", тоглох" : ""}`
+          : st.kind === "phrases"
+          ? `${st.items.length} өгүүлбэр · сонсох${hasGame ? ", тоглох" : ""}`
+          : st.kind === "write"
+          ? "Гараар бичих"
+          : st.kind === "chant"
+          ? "Дарааллаар нь цээжлэх"
+          : st.kind === "rules"
+          ? `Дүрэм${hasGame ? " · тоглох" : ""}`
+          : st.kind === "twins"
+          ? "Төстэй авиаг ялгах"
+          : "Өнөөдрийн олз";
       out.push({ index, title: st.title, sub });
     });
     return out;
@@ -85,6 +95,16 @@ export function HangulPlay({
     return out;
   }, [stages]);
   const [sheet, setSheet] = useState<null | "path" | "words">(null);
+  // «Тэмээ багшийн хичээл»: үгийн картыг нэг нэгээр нь задалж заана.
+  const [teachAt, setTeachAt] = useState(0);
+  const [grid, setGrid] = useState(false);
+  const examples = useMemo(() => {
+    const all: { ko: string; mn: string }[] = [];
+    for (const st of stages)
+      if (st.kind === "phrases")
+        for (const item of st.items) all.push({ ko: item.big, mn: item.hint });
+    return all;
+  }, [stages]);
 
   const [step, setStep] = useState(0);
   const [rounds, setRounds] = useState<Round[]>([]);
@@ -131,7 +151,8 @@ export function HangulPlay({
         const made = target.make();
         setRounds(made);
         setRoundIndex(0);
-        if (made[0]?.audio && (!made[0].show || made[0].hear)) play(made[0].audio);
+        if (made[0]?.audio && (!made[0].show || made[0].hear))
+          play(made[0].audio);
       }
       if (target.kind === "chant") {
         setChantMode("listen");
@@ -139,11 +160,19 @@ export function HangulPlay({
         setOrdered(0);
         setChantWrong(null);
       }
+      setTeachAt(0);
+      setGrid(false);
+      if (target.kind === "cards" && isWordCards(target.items)) {
+        const first = target.items[0];
+        if (first && !first.mute)
+          play(`${lesson.audioDir}/${first.id}.mp3${AUDIO_V}`);
+        if (first) setHeard([first.id]);
+      }
       setStep(next);
       setSheet(null);
       if (typeof window !== "undefined") window.scrollTo({ top: 0 });
     },
-    [play, stages]
+    [play, stages, lesson.audioDir]
   );
 
   const round = stage.kind === "game" ? rounds[roundIndex] : undefined;
@@ -182,7 +211,9 @@ export function HangulPlay({
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = "ko-KR";
     utterance.rate = 0.85;
-    const voice = synth.getVoices().find((v) => v.lang?.toLowerCase().startsWith("ko"));
+    const voice = synth
+      .getVoices()
+      .find((v) => v.lang?.toLowerCase().startsWith("ko"));
     if (voice) utterance.voice = voice;
     synth.speak(utterance);
   };
@@ -245,501 +276,854 @@ export function HangulPlay({
     saveStars(key, stars);
     // Аппын оноо (долоо хоногийн шилдгүүд): хичээл бүр нэг удаа 50 оноо — сервер давхардлыг өөрөө шүүнэ.
     void import("@/lib/points/award").then(({ awardPoints }) =>
-      awardPoints("lesson_complete", `ko:${key}`, 50, { label: `Солонгос: ${lesson.stages[0]?.kind === "intro" ? lesson.stages[0].title : key}`, lessonId: `ko:${key}` })
+      awardPoints("lesson_complete", `ko:${key}`, 50, {
+        label: `Солонгос: ${
+          lesson.stages[0]?.kind === "intro" ? lesson.stages[0].title : key
+        }`,
+        lessonId: `ko:${key}`,
+      })
     );
   }, [finished, stars, book, lessonId, progressKey]);
   const percent = Math.round((step / (stages.length - 1)) * 100);
-  const activePath = Math.max(0, path.findLastIndex((entry) => entry.index <= step));
+  const activePath = Math.max(
+    0,
+    path.findLastIndex((entry) => entry.index <= step)
+  );
   const lessonTitle = stages[0]?.kind === "intro" ? stages[0].title : "Хичээл";
 
   return (
     <main className={s.page}>
       <KoreanFontRoot />
       <KoreanGlossary words={glossary}>
-      <div className={s.shell}>
-      <aside className={`${s.side} ${sheet === "path" ? s.sheetOpen : ""}`} aria-label="Хичээлийн зам">
-        <div className={s.sideHead}>
-          <span className={s.sideKicker}>Солонгос хэл</span>
-          <strong className={s.sideTitle}>{lessonTitle}</strong>
-          <div className={s.sideBar} aria-hidden>
-            <div style={{ width: `${percent}%` }} />
-          </div>
-          <span className={s.sideCount}>
-            {activePath + 1}/{path.length} үе
-          </span>
-          <button type="button" className={s.sheetClose} onClick={() => setSheet(null)} aria-label="Хаах">
-            ✕
-          </button>
-        </div>
-        <ol className={s.pathList}>
-          {path.map((entry, index) => (
-            <li key={entry.index}>
+        <div className={s.shell}>
+          <aside
+            className={`${s.side} ${sheet === "path" ? s.sheetOpen : ""}`}
+            aria-label="Хичээлийн зам"
+          >
+            <div className={s.sideHead}>
+              <span className={s.sideKicker}>Солонгос хэл</span>
+              <strong className={s.sideTitle}>{lessonTitle}</strong>
+              <div className={s.sideBar} aria-hidden>
+                <div style={{ width: `${percent}%` }} />
+              </div>
+              <span className={s.sideCount}>
+                {activePath + 1}/{path.length} үе
+              </span>
               <button
                 type="button"
-                className={`${s.pathRow} ${index === activePath ? s.pathOn : ""}`}
-                onClick={() => goTo(entry.index)}
+                className={s.sheetClose}
+                onClick={() => setSheet(null)}
+                aria-label="Хаах"
               >
-                <span className={`${s.pathNum} ${index < activePath ? s.pathDone : ""}`}>
-                  {index < activePath ? "✓" : index + 1}
-                </span>
-                <span className={s.pathBody}>
-                  <span className={s.pathTitle}>{entry.title}</span>
-                  <span className={s.pathSub}>{entry.sub}</span>
-                </span>
+                ✕
               </button>
-            </li>
-          ))}
-        </ol>
-      </aside>
-      <div className={s.inner}>
-        <header className={s.top}>
-          <Link href="/korean" className={s.close} aria-label="Хичээлийн жагсаалт руу гарах">
-            ✕
-          </Link>
-          <div className={s.bar} aria-hidden>
-            <div className={s.barFill} style={{ width: `${percent}%` }} />
-          </div>
-          <span className={s.count}>
-            {step + 1}/{stages.length}
-          </span>
-          <button type="button" className={s.chip} onClick={() => setSheet("path")}>
-            ☰ Зам
-          </button>
-          {wordList.length > 0 && (
-            <button type="button" className={s.chip} onClick={() => setSheet("words")}>
-              Үгс {wordList.length}
-            </button>
-          )}
-        </header>
-
-        {stage.kind === "intro" && (
-          <section className={s.center}>
-            <Image src="/temee/v3/wave.webp" alt="Тэмээ багш даллаж байна" width={180} height={180} priority />
-            <h1 className={stage.title.length > 14 ? `${s.h1} ${s.h1Long}` : s.h1}>{stage.title}</h1>
-            <p className={s.lead}>{stage.lead}</p>
-            <div className={s.preview} lang="ko">
-              {stage.preview.map((g, index) => (
-                <span key={`${g}-${index}`}>{g}</span>
-              ))}
             </div>
-            <button type="button" className={s.primary} onClick={() => goTo(1)}>
-              Эхлэх
-            </button>
-          </section>
-        )}
-
-        {stage.kind === "story" && (
-          <section>
-            <h1 className={s.h1}>{stage.title}</h1>
-            {stage.lead && <Teach pose="teach">{stage.lead}</Teach>}
-            <div className={s.panels}>
-              {stage.panels.map((panel) => (
-                <div key={panel.title} className={s.panel}>
-                  <div className={`${s.panelGlyph} ${panel.glyph.length > 11 ? s.panelGlyphLong : ""}`} lang="ko">
-                    <KoTap text={panel.glyph} context={`${panel.title} ${panel.text}`} />
-                  </div>
-                  <h2 className={s.panelTitle}>{panel.title}</h2>
-                  <p className={s.panelText}>{panel.text}</p>
-                  {panel.arts && (
-                    <div className={s.panelArts}>
-                      {panel.arts.map((art) => (
-                        <div key={art.label} className={s.panelArt}>
-                          <MouthArt kind={art.kind} />
-                          <span lang="ko">{art.label}</span>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-            <button type="button" className={s.primary} onClick={() => goTo(step + 1)}>
-              Ойлголоо
-            </button>
-          </section>
-        )}
-
-        {stage.kind === "cards" && (
-          <section>
-            <h1 className={s.h1}>{stage.title}</h1>
-            <Teach pose="listen">{stage.lead}</Teach>
-            <div className={s.cards}>
-              {stage.items.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  className={`${s.card} ${heard.includes(item.id) ? s.cardHeard : ""}`}
-                  onClick={() => hear(item.id, item.mute, item.say ?? item.big)}
-                >
-                  {item.top && <span className={s.cardTop}>{item.top}</span>}
-                  {item.art && <MouthArt kind={item.art} />}
-                  {item.pic && <span className={s.wordPic}>{item.pic}</span>}
-                  <span
-                    className={item.big.length > 1 ? s.wordKo : s.cardJamo}
-                    lang="ko"
-                    style={
-                      item.big.length > 6
-                        ? { fontSize: 22, wordBreak: "keep-all" }
-                        : item.big.length > 4
-                          ? { fontSize: 28, wordBreak: "keep-all" }
-                          : undefined
-                    }
-                  >
-                    {item.big}
-                  </span>
-                  <span className={s.cardHint}>{item.hint}</span>
-                  {item.trick && <span className={s.cardTrick}>{item.trick}</span>}
-                  <span className={s.cardPlay}>
-                    {item.mute ? "🤖 Уншигч" : <>🔊 {item.say ? <span lang="ko">{item.say}</span> : "Сонсох"}</>}
-                  </span>
-                </button>
-              ))}
-            </div>
-            {stage.note && <p className={s.note}>{stage.note}</p>}
-            <button
-              type="button"
-              className={s.primary}
-              disabled={heard.length < stage.items.length}
-              onClick={() => goTo(step + 1)}
-            >
-              {heard.length < stage.items.length
-                ? "Бүгдийг нь дарж сонс"
-                : stages[step + 1]?.kind === "game"
-                  ? "Тоглоё"
-                  : "Цааш"}
-            </button>
-          </section>
-        )}
-
-        {stage.kind === "write" && (
-          <section>
-            <h1 className={s.h1}>{stage.title}</h1>
-            <Teach pose="write">{stage.lead}</Teach>
-            {stage.glyphs.every((g) => hangulCharData(g)) ? (
-              <HangulStrokeWrite
-                key={step}
-                glyphs={stage.glyphs}
-                onDone={() => goTo(step + 1)}
-                onMistake={() => {
-                  /* бичих дасгалын алдааг одонд тооцохгүй */
-                }}
-              />
-            ) : (
-              <HangulWrite
-                key={step}
-                glyphs={stage.glyphs}
-                onDone={() => goTo(step + 1)}
-                onMistake={() => {
-                  /* бичих дасгалын алдааг одонд тооцохгүй */
-                }}
-              />
-            )}
-          </section>
-        )}
-
-        {stage.kind === "phrases" && (
-          <section>
-            <h1 className={s.h1}>{stage.title}</h1>
-            <Teach pose="read">{stage.lead}</Teach>
-            <div className={s.phrases}>
-              {stage.items.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  className={`${s.phrase} ${heard.includes(item.id) ? s.phraseHeard : ""}`}
-                  onClick={() => hear(item.id, item.mute, item.say ?? item.big)}
-                >
-                  <span className={s.phraseIcon}>{item.pic ?? (item.mute ? "🤖" : "🔊")}</span>
-                  <span className={s.phraseBody}>
-                    <span className={s.phraseKo} lang="ko">
-                      <KoTap text={item.big} context={item.hint} />
-                    </span>
-                    <span className={s.phraseMn}>{item.hint}</span>
-                    {item.trick && <span className={s.phraseWhen}>{item.trick}</span>}
-                  </span>
-                </button>
-              ))}
-            </div>
-            {stage.note && <p className={s.note}>{stage.note}</p>}
-            <button
-              type="button"
-              className={s.primary}
-              disabled={heard.length < stage.items.length}
-              onClick={() => goTo(step + 1)}
-            >
-              {heard.length < stage.items.length
-                ? "Бүгдийг нь дарж сонс"
-                : stages[step + 1]?.kind === "game"
-                  ? "Тоглоё"
-                  : "Цааш"}
-            </button>
-          </section>
-        )}
-
-        {stage.kind === "game" && round && (
-          <section>
-            <p className={s.gameTitle}>
-              {stage.title} · {roundIndex + 1}/{rounds.length}
-            </p>
-            <h1 className={s.h1}>{round.ask}</h1>
-            {round.show ? (
-              <>
-                <div className={`${s.show} ${round.show.length > 6 ? s.showLong : ""}`} lang="ko">
-                  {picked && round.reveal ? round.reveal : round.show}
-                </div>
-                {round.hear && (
-                  <button type="button" className={s.replay} onClick={() => round.audio && play(round.audio)}>
-                    🔊 Дахин сонсох
-                  </button>
-                )}
-              </>
-            ) : (
-              <button type="button" className={s.speaker} onClick={() => round.audio && play(round.audio)}>
-                🔊<span>Дахин сонсох</span>
-              </button>
-            )}
-            <div
-              className={
-                round.options.some((o) => o.big.length > 22)
-                  ? s.optionsStack
-                  : round.options.length === 3
-                    ? s.options3
-                    : s.options
-              }
-            >
-              {round.options.map((o) => {
-                const isRight = picked === o.key;
-                const isWrong = wrong.includes(o.key);
-                return (
+            <ol className={s.pathList}>
+              {path.map((entry, index) => (
+                <li key={entry.index}>
                   <button
-                    key={o.key}
                     type="button"
-                    className={`${s.option} ${isRight ? s.right : ""} ${isWrong ? s.wrong : ""}`}
-                    disabled={isWrong}
-                    onClick={() => choose(o.key)}
+                    className={`${s.pathRow} ${
+                      index === activePath ? s.pathOn : ""
+                    }`}
+                    onClick={() => goTo(entry.index)}
                   >
                     <span
-                      className={o.text ? s.optionText : o.big.length > 3 ? `${s.optionBig} ${s.longKo}` : s.optionBig}
-                      lang={o.text ? undefined : "ko"}
+                      className={`${s.pathNum} ${
+                        index < activePath ? s.pathDone : ""
+                      }`}
                     >
-                      {o.big}
+                      {index < activePath ? "✓" : index + 1}
                     </span>
-                    {o.small && <span className={s.optionSmall}>{o.small}</span>}
+                    <span className={s.pathBody}>
+                      <span className={s.pathTitle}>{entry.title}</span>
+                      <span className={s.pathSub}>{entry.sub}</span>
+                    </span>
                   </button>
-                );
-              })}
-            </div>
-            <div className={s.cheer} aria-live="polite">
-              {(picked || wrong.length > 0) && (
-                <>
-                  <Image
-                    src={`/temee/v3/${picked ? "thumbsup" : "encourage"}-sm.webp`}
-                    alt=""
-                    width={56}
-                    height={56}
-                  />
-                  <span className={picked ? s.cheerRight : s.cheerTry}>
-                    {picked ? "Зөв! Сайн байна." : "Бараг л боллоо. Дахиад нэг оролд."}
-                  </span>
-                </>
-              )}
-            </div>
-          </section>
-        )}
-
-        {stage.kind === "chant" && (
-          <section>
-            <h1 className={s.h1} lang="ko">
-              {stage.title}
-            </h1>
-            <Teach pose={chantMode === "listen" ? "listen" : "play"}>
-              {chantMode === "listen" ? stage.lead : "Одоо холилдсон байна. Эхнээс нь дараалуулж дар."}
-            </Teach>
-            {chantMode === "order" && (
-              <p className={s.chantLine} lang="ko">
-                {stage.items
-                  .slice(0, ordered)
-                  .map((i) => i.say ?? i.big)
-                  .join("") || "\u00a0"}
-              </p>
-            )}
-            <div className={s.chant}>
-              {(chantMode === "listen" ? stage.items : tiles).map((item, index) => {
-                const done = chantMode === "order" && stage.items.findIndex((i) => i.id === item.id) < ordered;
-                const on = chantMode === "listen" && chantAt === index;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    disabled={done}
-                    className={`${s.chantTile} ${on ? s.chantOn : ""} ${done ? s.chantDone : ""} ${
-                      chantWrong === item.id ? s.wrong : ""
-                    }`}
-                    onClick={() => (chantMode === "listen" ? hear(item.id) : tapOrder(stage.items, item))}
-                  >
-                    <span lang="ko">{item.say ?? item.big}</span>
-                    <small lang="ko">{item.big}</small>
-                  </button>
-                );
-              })}
-            </div>
-            {chantMode === "listen" && stage.tip && <p className={s.note}>{stage.tip}</p>}
-            {chantMode === "listen" ? (
-              <>
-                <button type="button" className={s.primary} onClick={() => playChant(stage.items)}>
-                  ▶ Дараалуулж сонсох
-                </button>
-                <button type="button" className={s.secondary} onClick={() => startOrder(stage.items)}>
-                  Өөрөө дараалуулъя
-                </button>
-              </>
-            ) : (
+                </li>
+              ))}
+            </ol>
+          </aside>
+          <div className={s.inner}>
+            <header className={s.top}>
+              <Link
+                href="/korean"
+                className={s.close}
+                aria-label="Хичээлийн жагсаалт руу гарах"
+              >
+                ✕
+              </Link>
+              <div className={s.bar} aria-hidden>
+                <div className={s.barFill} style={{ width: `${percent}%` }} />
+              </div>
+              <span className={s.count}>
+                {step + 1}/{stages.length}
+              </span>
               <button
                 type="button"
-                className={s.primary}
-                disabled={ordered < stage.items.length}
-                onClick={() => goTo(step + 1)}
+                className={s.chip}
+                onClick={() => setSheet("path")}
               >
-                {ordered < stage.items.length ? `${ordered}/${stage.items.length}` : "Дуусгах"}
+                ☰ Зам
               </button>
-            )}
-          </section>
-        )}
+              {wordList.length > 0 && (
+                <button
+                  type="button"
+                  className={s.chip}
+                  onClick={() => setSheet("words")}
+                >
+                  Үгс {wordList.length}
+                </button>
+              )}
+            </header>
 
-        {stage.kind === "rules" && (
-          <section>
-            <h1 className={s.h1}>{stage.title}</h1>
-            <Teach pose="teach">{stage.lead}</Teach>
-            {stage.rules.map((rule) => (
-              <div key={rule.result} className={s.rule}>
-                <div className={s.ruleRow} lang="ko">
-                  <span className={s.ball}>{rule.row[0]}</span>+<span>{rule.row[1]}</span>=<b>{rule.result}</b>
+            {stage.kind === "intro" && (
+              <section className={s.center}>
+                <Image
+                  src="/temee/v3/wave.webp"
+                  alt="Тэмээ багш даллаж байна"
+                  width={180}
+                  height={180}
+                  priority
+                />
+                <h1
+                  className={
+                    stage.title.length > 14 ? `${s.h1} ${s.h1Long}` : s.h1
+                  }
+                >
+                  {stage.title}
+                </h1>
+                <p className={s.lead}>{stage.lead}</p>
+                <div className={s.preview} lang="ko">
+                  {stage.preview.map((g, index) => (
+                    <span key={`${g}-${index}`}>{g}</span>
+                  ))}
                 </div>
-                <p>{rule.text}</p>
-                <div className={s.sylRow} lang="ko">
-                  {rule.items.map((item) => (
-                    <button key={item.id} type="button" className={s.syl} onClick={() => hear(item.id)}>
-                      {item.say ?? item.big}
+                <button
+                  type="button"
+                  className={s.primary}
+                  onClick={() => goTo(1)}
+                >
+                  Эхлэх
+                </button>
+              </section>
+            )}
+
+            {stage.kind === "story" && (
+              <section>
+                <h1 className={s.h1}>{stage.title}</h1>
+                {stage.lead && <Teach pose="teach">{stage.lead}</Teach>}
+                <div className={s.panels}>
+                  {stage.panels.map((panel) => (
+                    <div key={panel.title} className={s.panel}>
+                      <div
+                        className={`${s.panelGlyph} ${
+                          panel.glyph.length > 11 ? s.panelGlyphLong : ""
+                        }`}
+                        lang="ko"
+                      >
+                        <KoTap
+                          text={panel.glyph}
+                          context={`${panel.title} ${panel.text}`}
+                        />
+                      </div>
+                      <h2 className={s.panelTitle}>{panel.title}</h2>
+                      <p className={s.panelText}>{panel.text}</p>
+                      {panel.arts && (
+                        <div className={s.panelArts}>
+                          {panel.arts.map((art) => (
+                            <div key={art.label} className={s.panelArt}>
+                              <MouthArt kind={art.kind} />
+                              <span lang="ko">{art.label}</span>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  className={s.primary}
+                  onClick={() => goTo(step + 1)}
+                >
+                  Ойлголоо
+                </button>
+              </section>
+            )}
+
+            {stage.kind === "cards" && isWordCards(stage.items) && !grid && (
+              <WordTeach
+                title={stage.title}
+                items={stage.items}
+                at={teachAt}
+                examples={examples}
+                nextLabel={
+                  stages[step + 1]?.kind === "game" ? "Тоглоё →" : "Цааш →"
+                }
+                onHear={(item) =>
+                  hear(item.id, item.mute, item.say ?? item.big)
+                }
+                onMove={(to) => {
+                  const next = stage.items[to];
+                  if (!next) return;
+                  setTeachAt(to);
+                  hear(next.id, next.mute, next.say ?? next.big);
+                }}
+                onDone={() => goTo(step + 1)}
+                onGrid={() => setGrid(true)}
+              />
+            )}
+
+            {stage.kind === "cards" && (!isWordCards(stage.items) || grid) && (
+              <section>
+                <h1 className={s.h1}>{stage.title}</h1>
+                <Teach pose="listen">{stage.lead}</Teach>
+                <div className={s.cards}>
+                  {stage.items.map((item) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      className={`${s.card} ${
+                        heard.includes(item.id) ? s.cardHeard : ""
+                      }`}
+                      onClick={() =>
+                        hear(item.id, item.mute, item.say ?? item.big)
+                      }
+                    >
+                      {item.top && (
+                        <span className={s.cardTop}>{item.top}</span>
+                      )}
+                      {item.art && <MouthArt kind={item.art} />}
+                      {item.pic && (
+                        <span className={s.wordPic}>{item.pic}</span>
+                      )}
+                      <span
+                        className={item.big.length > 1 ? s.wordKo : s.cardJamo}
+                        lang="ko"
+                        style={
+                          item.big.length > 6
+                            ? { fontSize: 22, wordBreak: "keep-all" }
+                            : item.big.length > 4
+                            ? { fontSize: 28, wordBreak: "keep-all" }
+                            : undefined
+                        }
+                      >
+                        {item.big}
+                      </span>
+                      <span className={s.cardHint}>{item.hint}</span>
+                      {item.trick && (
+                        <span className={s.cardTrick}>{item.trick}</span>
+                      )}
+                      <span className={s.cardPlay}>
+                        {item.mute ? (
+                          "🤖 Уншигч"
+                        ) : (
+                          <>
+                            🔊{" "}
+                            {item.say ? (
+                              <span lang="ko">{item.say}</span>
+                            ) : (
+                              "Сонсох"
+                            )}
+                          </>
+                        )}
+                      </span>
                     </button>
                   ))}
                 </div>
-              </div>
-            ))}
-            <button type="button" className={s.primary} onClick={() => goTo(step + 1)}>
-              Тоглоё
-            </button>
-          </section>
-        )}
-
-        {stage.kind === "twins" && (
-          <section>
-            <h1 className={s.h1}>{stage.title}</h1>
-            <Teach pose="think">{stage.lead}</Teach>
-            <div className={s.twins}>
-              {stage.pairs.map((t) => (
-                <button key={t.id} type="button" className={s.twin} onClick={() => hear(t.id)}>
-                  <span className={s.twinPair} lang="ko">
-                    {t.pair}
-                  </span>
-                  <span className={s.twinTip}>{t.tip}</span>
-                  <span className={s.cardPlay}>🔊</span>
-                </button>
-              ))}
-            </div>
-            <button type="button" className={s.primary} onClick={() => goTo(step + 1)}>
-              Цааш
-            </button>
-          </section>
-        )}
-
-        {stage.kind === "done" && (
-          <section className={s.center}>
-            <Image src="/temee/v3/celebrate.webp" alt="Тэмээ багш баярлаж байна" width={180} height={180} />
-            <div className={s.stars} aria-label={`${stars} од`}>
-              {[1, 2, 3].map((n) => (
-                <span key={n} className={n <= stars ? s.starOn : s.starOff}>
-                  ★
-                </span>
-              ))}
-            </div>
-            <h1 className={s.h1}>{stage.title}</h1>
-            <p className={s.lead}>{stage.lead}</p>
-            <div className={s.preview} lang="ko">
-              {stage.preview.map((g, index) => (
-                <span key={`${g}-${index}`}>{g}</span>
-              ))}
-            </div>
-            {stage.next && (
-              <Link href={stage.next.href} className={s.primary}>
-                {stage.next.label}
-              </Link>
-            )}
-            <button
-              type="button"
-              className={stage.next ? s.secondary : s.primary}
-              onClick={() => {
-                setMistakes(0);
-                goTo(0);
-              }}
-            >
-              Дахин тоглох
-            </button>
-            <Link href="/korean" className={s.secondary} style={{ textAlign: "center", textDecoration: "none" }}>
-              Хичээлийн жагсаалт
-            </Link>
-          </section>
-        )}
-        {step > 0 && stage.kind !== "done" && (
-          <button type="button" className={s.prev} onClick={() => goTo(step - 1)}>
-            ← Өмнөх
-          </button>
-        )}
-      </div>
-      {wordList.length > 0 && (
-        <aside className={`${s.wordsPane} ${sheet === "words" ? s.sheetOpen : ""}`} aria-label="Энэ хичээлийн үгс">
-          <div className={s.wordsHead}>
-            <span>Энэ хичээлийн үгс</span>
-            <b>{wordList.length}</b>
-            <button type="button" className={s.sheetClose} onClick={() => setSheet(null)} aria-label="Хаах">
-              ✕
-            </button>
-          </div>
-          <ul className={s.wordRows}>
-            {wordList.map((item) => (
-              <li key={item.id}>
+                {stage.note && <p className={s.note}>{stage.note}</p>}
                 <button
                   type="button"
-                  className={s.wordRow}
-                  onClick={() =>
-                    item.mute ? speakKo(item.say ?? item.big) : play(`${lesson.audioDir}/${item.id}.mp3${AUDIO_V}`)
+                  className={s.primary}
+                  disabled={heard.length < stage.items.length}
+                  onClick={() => goTo(step + 1)}
+                >
+                  {heard.length < stage.items.length
+                    ? "Бүгдийг нь дарж сонс"
+                    : stages[step + 1]?.kind === "game"
+                    ? "Тоглоё"
+                    : "Цааш"}
+                </button>
+              </section>
+            )}
+
+            {stage.kind === "write" && (
+              <section>
+                <h1 className={s.h1}>{stage.title}</h1>
+                <Teach pose="write">{stage.lead}</Teach>
+                {stage.glyphs.every((g) => hangulCharData(g)) ? (
+                  <HangulStrokeWrite
+                    key={step}
+                    glyphs={stage.glyphs}
+                    onDone={() => goTo(step + 1)}
+                    onMistake={() => {
+                      /* бичих дасгалын алдааг одонд тооцохгүй */
+                    }}
+                  />
+                ) : (
+                  <HangulWrite
+                    key={step}
+                    glyphs={stage.glyphs}
+                    onDone={() => goTo(step + 1)}
+                    onMistake={() => {
+                      /* бичих дасгалын алдааг одонд тооцохгүй */
+                    }}
+                  />
+                )}
+              </section>
+            )}
+
+            {stage.kind === "phrases" && (
+              <section>
+                <h1 className={s.h1}>{stage.title}</h1>
+                <Teach pose="read">{stage.lead}</Teach>
+                <div className={s.phrases}>
+                  {stage.items.map((item) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      className={`${s.phrase} ${
+                        heard.includes(item.id) ? s.phraseHeard : ""
+                      }`}
+                      onClick={() =>
+                        hear(item.id, item.mute, item.say ?? item.big)
+                      }
+                    >
+                      <span className={s.phraseIcon}>
+                        {item.pic ?? (item.mute ? "🤖" : "🔊")}
+                      </span>
+                      <span className={s.phraseBody}>
+                        <span className={s.phraseKo} lang="ko">
+                          <KoTap text={item.big} context={item.hint} />
+                        </span>
+                        <span className={s.phraseMn}>{item.hint}</span>
+                        {item.trick && (
+                          <span className={s.phraseWhen}>{item.trick}</span>
+                        )}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+                {stage.note && <p className={s.note}>{stage.note}</p>}
+                <button
+                  type="button"
+                  className={s.primary}
+                  disabled={heard.length < stage.items.length}
+                  onClick={() => goTo(step + 1)}
+                >
+                  {heard.length < stage.items.length
+                    ? "Бүгдийг нь дарж сонс"
+                    : stages[step + 1]?.kind === "game"
+                    ? "Тоглоё"
+                    : "Цааш"}
+                </button>
+              </section>
+            )}
+
+            {stage.kind === "game" && round && (
+              <section>
+                <p className={s.gameTitle}>
+                  {stage.title} · {roundIndex + 1}/{rounds.length}
+                </p>
+                <h1 className={s.h1}>{round.ask}</h1>
+                {round.show ? (
+                  <>
+                    <div
+                      className={`${s.show} ${
+                        round.show.length > 6 ? s.showLong : ""
+                      }`}
+                      lang="ko"
+                    >
+                      {picked && round.reveal ? round.reveal : round.show}
+                    </div>
+                    {round.hear && (
+                      <button
+                        type="button"
+                        className={s.replay}
+                        onClick={() => round.audio && play(round.audio)}
+                      >
+                        🔊 Дахин сонсох
+                      </button>
+                    )}
+                  </>
+                ) : (
+                  <button
+                    type="button"
+                    className={s.speaker}
+                    onClick={() => round.audio && play(round.audio)}
+                  >
+                    🔊<span>Дахин сонсох</span>
+                  </button>
+                )}
+                <div
+                  className={
+                    round.options.some((o) => o.big.length > 22)
+                      ? s.optionsStack
+                      : round.options.length === 3
+                      ? s.options3
+                      : s.options
                   }
                 >
-                  <span className={s.wordRowKo} lang="ko">
-                    {item.big}
-                  </span>
-                  <span className={s.wordRowMn}>{item.hint}</span>
-                  <span className={s.wordRowPlay} aria-hidden>
-                    🔊
-                  </span>
+                  {round.options.map((o) => {
+                    const isRight = picked === o.key;
+                    const isWrong = wrong.includes(o.key);
+                    return (
+                      <button
+                        key={o.key}
+                        type="button"
+                        className={`${s.option} ${isRight ? s.right : ""} ${
+                          isWrong ? s.wrong : ""
+                        }`}
+                        disabled={isWrong}
+                        onClick={() => choose(o.key)}
+                      >
+                        <span
+                          className={
+                            o.text
+                              ? s.optionText
+                              : o.big.length > 3
+                              ? `${s.optionBig} ${s.longKo}`
+                              : s.optionBig
+                          }
+                          lang={o.text ? undefined : "ko"}
+                        >
+                          {o.big}
+                        </span>
+                        {o.small && (
+                          <span className={s.optionSmall}>{o.small}</span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+                <div className={s.cheer} aria-live="polite">
+                  {(picked || wrong.length > 0) && (
+                    <>
+                      <Image
+                        src={`/temee/v3/${
+                          picked ? "thumbsup" : "encourage"
+                        }-sm.webp`}
+                        alt=""
+                        width={56}
+                        height={56}
+                      />
+                      <span className={picked ? s.cheerRight : s.cheerTry}>
+                        {picked
+                          ? "Зөв! Сайн байна."
+                          : "Бараг л боллоо. Дахиад нэг оролд."}
+                      </span>
+                    </>
+                  )}
+                </div>
+              </section>
+            )}
+
+            {stage.kind === "chant" && (
+              <section>
+                <h1 className={s.h1} lang="ko">
+                  {stage.title}
+                </h1>
+                <Teach pose={chantMode === "listen" ? "listen" : "play"}>
+                  {chantMode === "listen"
+                    ? stage.lead
+                    : "Одоо холилдсон байна. Эхнээс нь дараалуулж дар."}
+                </Teach>
+                {chantMode === "order" && (
+                  <p className={s.chantLine} lang="ko">
+                    {stage.items
+                      .slice(0, ordered)
+                      .map((i) => i.say ?? i.big)
+                      .join("") || "\u00a0"}
+                  </p>
+                )}
+                <div className={s.chant}>
+                  {(chantMode === "listen" ? stage.items : tiles).map(
+                    (item, index) => {
+                      const done =
+                        chantMode === "order" &&
+                        stage.items.findIndex((i) => i.id === item.id) <
+                          ordered;
+                      const on = chantMode === "listen" && chantAt === index;
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          disabled={done}
+                          className={`${s.chantTile} ${on ? s.chantOn : ""} ${
+                            done ? s.chantDone : ""
+                          } ${chantWrong === item.id ? s.wrong : ""}`}
+                          onClick={() =>
+                            chantMode === "listen"
+                              ? hear(item.id)
+                              : tapOrder(stage.items, item)
+                          }
+                        >
+                          <span lang="ko">{item.say ?? item.big}</span>
+                          <small lang="ko">{item.big}</small>
+                        </button>
+                      );
+                    }
+                  )}
+                </div>
+                {chantMode === "listen" && stage.tip && (
+                  <p className={s.note}>{stage.tip}</p>
+                )}
+                {chantMode === "listen" ? (
+                  <>
+                    <button
+                      type="button"
+                      className={s.primary}
+                      onClick={() => playChant(stage.items)}
+                    >
+                      ▶ Дараалуулж сонсох
+                    </button>
+                    <button
+                      type="button"
+                      className={s.secondary}
+                      onClick={() => startOrder(stage.items)}
+                    >
+                      Өөрөө дараалуулъя
+                    </button>
+                  </>
+                ) : (
+                  <button
+                    type="button"
+                    className={s.primary}
+                    disabled={ordered < stage.items.length}
+                    onClick={() => goTo(step + 1)}
+                  >
+                    {ordered < stage.items.length
+                      ? `${ordered}/${stage.items.length}`
+                      : "Дуусгах"}
+                  </button>
+                )}
+              </section>
+            )}
+
+            {stage.kind === "rules" && (
+              <section>
+                <h1 className={s.h1}>{stage.title}</h1>
+                <Teach pose="teach">{stage.lead}</Teach>
+                {stage.rules.map((rule) => (
+                  <div key={rule.result} className={s.rule}>
+                    <div className={s.ruleRow} lang="ko">
+                      <span className={s.ball}>{rule.row[0]}</span>+
+                      <span>{rule.row[1]}</span>=<b>{rule.result}</b>
+                    </div>
+                    <p>{rule.text}</p>
+                    <div className={s.sylRow} lang="ko">
+                      {rule.items.map((item) => (
+                        <button
+                          key={item.id}
+                          type="button"
+                          className={s.syl}
+                          onClick={() => hear(item.id)}
+                        >
+                          {item.say ?? item.big}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+                <button
+                  type="button"
+                  className={s.primary}
+                  onClick={() => goTo(step + 1)}
+                >
+                  Тоглоё
                 </button>
-              </li>
-            ))}
-          </ul>
-        </aside>
-      )}
-      {sheet && <button type="button" className={s.scrim} aria-label="Хаах" onClick={() => setSheet(null)} />}
-      </div>
+              </section>
+            )}
+
+            {stage.kind === "twins" && (
+              <section>
+                <h1 className={s.h1}>{stage.title}</h1>
+                <Teach pose="think">{stage.lead}</Teach>
+                <div className={s.twins}>
+                  {stage.pairs.map((t) => (
+                    <button
+                      key={t.id}
+                      type="button"
+                      className={s.twin}
+                      onClick={() => hear(t.id)}
+                    >
+                      <span className={s.twinPair} lang="ko">
+                        {t.pair}
+                      </span>
+                      <span className={s.twinTip}>{t.tip}</span>
+                      <span className={s.cardPlay}>🔊</span>
+                    </button>
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  className={s.primary}
+                  onClick={() => goTo(step + 1)}
+                >
+                  Цааш
+                </button>
+              </section>
+            )}
+
+            {stage.kind === "done" && (
+              <section className={s.center}>
+                <Image
+                  src="/temee/v3/celebrate.webp"
+                  alt="Тэмээ багш баярлаж байна"
+                  width={180}
+                  height={180}
+                />
+                <div className={s.stars} aria-label={`${stars} од`}>
+                  {[1, 2, 3].map((n) => (
+                    <span key={n} className={n <= stars ? s.starOn : s.starOff}>
+                      ★
+                    </span>
+                  ))}
+                </div>
+                <h1 className={s.h1}>{stage.title}</h1>
+                <p className={s.lead}>{stage.lead}</p>
+                <div className={s.preview} lang="ko">
+                  {stage.preview.map((g, index) => (
+                    <span key={`${g}-${index}`}>{g}</span>
+                  ))}
+                </div>
+                {stage.next && (
+                  <Link href={stage.next.href} className={s.primary}>
+                    {stage.next.label}
+                  </Link>
+                )}
+                <button
+                  type="button"
+                  className={stage.next ? s.secondary : s.primary}
+                  onClick={() => {
+                    setMistakes(0);
+                    goTo(0);
+                  }}
+                >
+                  Дахин тоглох
+                </button>
+                <Link
+                  href="/korean"
+                  className={s.secondary}
+                  style={{ textAlign: "center", textDecoration: "none" }}
+                >
+                  Хичээлийн жагсаалт
+                </Link>
+              </section>
+            )}
+            {step > 0 && stage.kind !== "done" && (
+              <button
+                type="button"
+                className={s.prev}
+                onClick={() => goTo(step - 1)}
+              >
+                ← Өмнөх
+              </button>
+            )}
+          </div>
+          {wordList.length > 0 && (
+            <aside
+              className={`${s.wordsPane} ${
+                sheet === "words" ? s.sheetOpen : ""
+              }`}
+              aria-label="Энэ хичээлийн үгс"
+            >
+              <div className={s.wordsHead}>
+                <span>Энэ хичээлийн үгс</span>
+                <b>{wordList.length}</b>
+                <button
+                  type="button"
+                  className={s.sheetClose}
+                  onClick={() => setSheet(null)}
+                  aria-label="Хаах"
+                >
+                  ✕
+                </button>
+              </div>
+              <ul className={s.wordRows}>
+                {wordList.map((item) => (
+                  <li key={item.id}>
+                    <button
+                      type="button"
+                      className={s.wordRow}
+                      onClick={() =>
+                        item.mute
+                          ? speakKo(item.say ?? item.big)
+                          : play(`${lesson.audioDir}/${item.id}.mp3${AUDIO_V}`)
+                      }
+                    >
+                      <span className={s.wordRowKo} lang="ko">
+                        {item.big}
+                      </span>
+                      <span className={s.wordRowMn}>{item.hint}</span>
+                      <span className={s.wordRowPlay} aria-hidden>
+                        🔊
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </aside>
+          )}
+          {sheet && (
+            <button
+              type="button"
+              className={s.scrim}
+              aria-label="Хаах"
+              onClick={() => setSheet(null)}
+            />
+          )}
+        </div>
       </KoreanGlossary>
     </main>
   );
 }
 
+/** Үгийн карт уу (үсэг, ганц үе заах карт биш): талаас илүү нь 2-оос дээш үетэй солонгос үг. */
+function isWordCards(items: Item[]): boolean {
+  if (items.length === 0) return false;
+  const words = items.filter((i) => /[\uac00-\ud7a3]{2}/.test(i.big)).length;
+  return words * 2 > items.length;
+}
+
 /** Тэмээ багш хажууд нь зогсоод тайлбарлана (хятад хичээлийн «Тэмээ багшийн хичээл»-тэй адил хэв). */
-function Teach({ pose, children }: { pose: "teach" | "listen" | "read" | "write" | "think" | "play"; children: React.ReactNode }) {
+function Teach({
+  pose,
+  children,
+}: {
+  pose: "teach" | "listen" | "read" | "write" | "think" | "play" | "point";
+  children: React.ReactNode;
+}) {
   return (
     <div className={s.teach}>
-      <Image src={`/temee/v3/${pose}-sm.webp`} alt="Тэмээ багш" width={64} height={64} className={s.teachImg} />
-      <p className={s.teachBubble}>{children}</p>
+      <Image
+        src={`/temee/v3/${pose}-sm.webp`}
+        alt="Тэмээ багш"
+        width={64}
+        height={64}
+        className={s.teachImg}
+      />
+      <div className={s.teachBubble}>{children}</div>
     </div>
+  );
+}
+
+/** Нэг үгийг Тэмээ багш үе үеэр нь задалж заана. */
+function WordTeach({
+  title,
+  items,
+  at,
+  examples,
+  nextLabel,
+  onHear,
+  onMove,
+  onDone,
+  onGrid,
+}: {
+  title: string;
+  items: Item[];
+  at: number;
+  examples: { ko: string; mn: string }[];
+  nextLabel: string;
+  onHear: (item: Item) => void;
+  onMove: (to: number) => void;
+  onDone: () => void;
+  onGrid: () => void;
+}) {
+  const item = items[Math.min(at, items.length - 1)];
+  const tw = teachWord(item.big);
+  const stem = teachStem(item.big);
+  const example =
+    stem.length >= 2 ? examples.find((e) => e.ko.includes(stem)) : undefined;
+  const last = at >= items.length - 1;
+  const sylCount = tw.syls.filter((x) => x.mn).length;
+  return (
+    <section>
+      <p className={s.gameTitle}>
+        Тэмээ багшийн хичээл · {title} · {at + 1}/{items.length}
+      </p>
+      <h1 className={s.h1}>
+        <span lang="ko">{item.big}</span> гэж яаж хэлэх вэ
+      </h1>
+      <div className={s.board}>
+        {item.pic && <span className={s.boardPic}>{item.pic}</span>}
+        <div
+          className={`${s.boardWord} ${
+            item.big.length > 7 ? s.boardWordLong : ""
+          }`}
+          lang="ko"
+        >
+          {item.big}
+        </div>
+        <div className={s.boardMn}>{item.hint}</div>
+        <div className={s.syls}>
+          {tw.syls.map((x, index) =>
+            x.mn ? (
+              <span
+                key={index}
+                className={`${s.sylTile} ${x.changed ? s.sylChanged : ""}`}
+              >
+                <b lang="ko">{x.ko}</b>
+                <small>{x.mn}</small>
+              </span>
+            ) : (
+              <span key={index} className={s.sylGap} />
+            )
+          )}
+        </div>
+      </div>
+      <button type="button" className={s.sayBtn} onClick={() => onHear(item)}>
+        🔊 <span lang="ko">{item.big}</span> <em>дагаж хэл</em>
+      </button>
+      <Teach pose={tw.rules.length ? "point" : example ? "read" : "teach"}>
+        <span className={s.teachLine}>
+          {sylCount > 1
+            ? `${sylCount} үе. Үе үеэр нь удаан хэлээд, дараа нь нийлүүлж хэл: ${tw.syls
+                .map((x) => x.mn || " ")
+                .join("·")
+                .replace(/·?\s·?/g, "  ")}.`
+            : "Нэг үетэй үг. Сонсоод дагаж хэл."}
+        </span>
+        {tw.rules.map((rule) => (
+          <span key={rule.kind + rule.from} className={s.teachLine}>
+            <b lang="ko">
+              {rule.from} → [{rule.to}]
+            </b>{" "}
+            {rule.text}
+          </span>
+        ))}
+        {item.trick && <span className={s.teachLine}>{item.trick}</span>}
+        {example && (
+          <span className={s.teachLine}>
+            Өгүүлбэрт:{" "}
+            <span lang="ko" className={s.teachKo}>
+              <KoTap text={example.ko} context={example.mn} />
+            </span>{" "}
+            {example.mn}
+          </span>
+        )}
+      </Teach>
+      <div className={s.teachNav}>
+        <button
+          type="button"
+          className={s.navPrev}
+          disabled={at === 0}
+          onClick={() => onMove(at - 1)}
+        >
+          ← Өмнөх үг
+        </button>
+        <button
+          type="button"
+          className={s.primary}
+          onClick={() => (last ? onDone() : onMove(at + 1))}
+        >
+          {last ? nextLabel : "Дараах үг →"}
+        </button>
+      </div>
+      <button type="button" className={s.linkBtn} onClick={onGrid}>
+        Бүх үгийг нэг дор харах
+      </button>
+    </section>
   );
 }
