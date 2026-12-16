@@ -35,7 +35,7 @@ for e in d:
     n += 1
     uid = n  # эх id давхцдаг (хэлц үг эх үгийнхээ id-г авдаг) тул өөрийн дугаар
     lv = code(LV, e["lv"])
-    mn = "; ".join(s["mn"] for s in senses[:3])
+    mn = "; ".join(dict.fromkeys(s["mn"] for s in senses[:3]))
     K.setdefault(shard(w), []).append([uid, w, code(POS, e["pos"]), lv, mn])
     seen = set()
     for s in senses:

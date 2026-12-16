@@ -3,13 +3,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { KoreanDrawSheet } from "./korean-draw-sheet";
 import { KoreanFontPicker, KoreanFontRoot } from "./korean-font-picker";
+import { KOREAN_DICT_QUERY_EVENT, koShard, loadDict as load, naverUrl, takePendingKoreanQuery, type KRow } from "./korean-lookup";
 import s from "./korean-dict.module.css";
 
 /**
  * Солонгос-монгол толь. Өгөгдөл: public/korean-dict (국립국어원 한국어기초사전, CC BY-SA 2.0 KR;
  * scripts/korean/build_dict.py). Хайлтын файл эхний үсгээр хуваагдсан — бичсэн үсгийнх л татагдана.
  */
-type KRow = [id: number, word: string, pos: number, level: number, mn: string];
 type MRow = [term: string, id: number, word: string, level: number];
 type Detail = [word: string, pos: string, level: number, pron: string, unit: string, senses: [mn: string, def: string, ex: string[]][]];
 type Hit = { id: number; word: string; level: number; mn: string; pos?: number };
@@ -34,30 +34,6 @@ const POS_MN: Record<string, string> = {
   "보조 형용사": "туслах тэмдэг нэр",
 };
 const SAMPLES = ["학교", "사랑", "먹다", "сургууль", "баярлалаа"];
-
-const cache = new Map<string, Promise<unknown>>();
-function load<T>(path: string): Promise<T | null> {
-  let p = cache.get(path);
-  if (!p) {
-    p = fetch(`/korean-dict/${path}.json`)
-      .then((r) => (r.ok ? r.json() : null))
-      .catch(() => {
-        cache.delete(path);
-        return null;
-      });
-    cache.set(path, p);
-  }
-  return p as Promise<T | null>;
-}
-
-function koShard(q: string): string | null {
-  for (const ch of q) {
-    const c = ch.charCodeAt(0);
-    if (c >= 0xac00 && c <= 0xd7a3) return String(Math.floor((c - 0xac00) / 588));
-    if (c >= 0x3131 && c <= 0x318e) return "x";
-  }
-  return null;
-}
 
 function rank(level: number): number {
   return level || 9;
@@ -93,10 +69,6 @@ async function searchMn(q: string): Promise<{ hits: Hit[]; used: string }> {
     if (hits.length >= 40) break;
   }
   return { hits, used: q };
-}
-
-function naverUrl(word: string): string {
-  return `https://dict.naver.com/mnkodict/#/search?query=${encodeURIComponent(word)}`;
 }
 
 function Entry({ hit }: { hit: Hit }) {
@@ -181,6 +153,19 @@ export function KoreanDict({ embedded = false }: { embedded?: boolean }) {
       setUsed(res.used);
       setState("done");
     });
+  }, []);
+
+  // Хичээлийн үгийн цонхноос «Толинд дэлгэрэнгүй» дарахад тэр үгээр нээгдэнэ.
+  useEffect(() => {
+    const pending = takePendingKoreanQuery();
+    if (pending) setQ(pending);
+    const onQuery = (event: Event) => {
+      const word = (event as CustomEvent<string>).detail;
+      if (word) setQ(word);
+      takePendingKoreanQuery();
+    };
+    window.addEventListener(KOREAN_DICT_QUERY_EVENT, onQuery);
+    return () => window.removeEventListener(KOREAN_DICT_QUERY_EVENT, onQuery);
   }, []);
 
   useEffect(() => {

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AUDIO_V, HANGUL_LESSONS, shuffle, type Item, type Lesson, type Round } from "./lessons";
 import { saveStars } from "./progress";
 import { BOOK1_LESSONS } from "./book1";
@@ -11,6 +11,7 @@ import { HangulWrite } from "./hangul-write";
 import { HangulStrokeWrite } from "./hangul-stroke-write";
 import { hangulCharData } from "./hangul-strokes";
 import { KoreanFontRoot } from "./korean-font-picker";
+import { KoTap, KoreanGlossary } from "./korean-word-tap";
 import s from "./hangul-play.module.css";
 
 /** Хангыл — тоглож сурах хичээлийн тоглуулагч. Агуулга: ./lessons.ts */
@@ -28,6 +29,18 @@ export function HangulPlay({
 }) {
   const lesson = given ?? (book === "book1" ? BOOK1_LESSONS : HANGUL_LESSONS)[lessonId];
   const stages = lesson.stages;
+  // Хичээлийн өөрийн үгс: өгүүлбэр дэх үг дээр дарахад эндээс түрүүлж хайна.
+  const glossary = useMemo(() => {
+    const words = new Map<string, string>();
+    for (const st of stages) {
+      if (st.kind !== "cards") continue;
+      for (const item of st.items) {
+        const key = item.big.trim();
+        if (/^[\uac00-\ud7a3]{1,8}$/.test(key) && item.hint && !words.has(key)) words.set(key, item.hint);
+      }
+    }
+    return words;
+  }, [stages]);
 
   const [step, setStep] = useState(0);
   const [rounds, setRounds] = useState<Round[]>([]);
@@ -189,6 +202,7 @@ export function HangulPlay({
   return (
     <main className={s.page}>
       <KoreanFontRoot />
+      <KoreanGlossary words={glossary}>
       <div className={s.inner}>
         <header className={s.top}>
           <Link href="/korean" className={s.close} aria-label="Хичээлийн жагсаалт руу гарах">
@@ -226,7 +240,7 @@ export function HangulPlay({
               {stage.panels.map((panel) => (
                 <div key={panel.title} className={s.panel}>
                   <div className={`${s.panelGlyph} ${panel.glyph.length > 11 ? s.panelGlyphLong : ""}`} lang="ko">
-                    {panel.glyph}
+                    <KoTap text={panel.glyph} />
                   </div>
                   <h2 className={s.panelTitle}>{panel.title}</h2>
                   <p className={s.panelText}>{panel.text}</p>
@@ -332,7 +346,7 @@ export function HangulPlay({
                   <span className={s.phraseIcon}>{item.pic ?? (item.mute ? "🤖" : "🔊")}</span>
                   <span className={s.phraseBody}>
                     <span className={s.phraseKo} lang="ko">
-                      {item.big}
+                      <KoTap text={item.big} />
                     </span>
                     <span className={s.phraseMn}>{item.hint}</span>
                     {item.trick && <span className={s.phraseWhen}>{item.trick}</span>}
@@ -547,6 +561,7 @@ export function HangulPlay({
           </section>
         )}
       </div>
+      </KoreanGlossary>
     </main>
   );
 }
