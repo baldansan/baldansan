@@ -16,6 +16,7 @@ durs = json.load(open(f"{WORK}/src/{tid}/audio/durations.json")) if os.path.exis
 KEYS = ["①", "②", "③", "④"]
 for q in qs:
     n = q.get("q_no"); sk = q.get("skill")
+    if q.get("omit"): continue
     if sk not in ("listening", "reading", "writing"): errs.append(f"q{n}: skill {sk}")
     if lvl == 1:
         want = "listening" if n <= 30 else "reading"

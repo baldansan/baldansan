@@ -1,0 +1,4 @@
+# Blind solve (independent answer check) — TOPIK
+For each TID given: read `/home/claude/work/topik/out/<TID>/blind.json` (TOPIK questions WITHOUT answers; do NOT open extract.json, explain.json, ans files, or anything under src/ — that would defeat the check). Each item has instruction (Korean), stem, passage (shared text), options with keys ①②③④, and for listening a `script` (what is said) — solve from the script. Image options/stems: look at the webp under `/home/claude/work/topik/out/<TID>/` with Read.
+Solve every question yourself, carefully, as a TOPIK expert. Write `/home/claude/work/topik/out/<TID>/solved.json` as {"1":"①","2":"③",…} covering every q_no in blind.json. Also add key "_doubt": {"q_no":"short reason"} for questions where the text is ambiguous, seems to contain a transcription error, or two answers fit.
+Final reply: one line per TID with the number solved. Nothing else.

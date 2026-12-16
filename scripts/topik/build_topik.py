@@ -3,6 +3,8 @@
 Импорт: /admin/import/mock-test (zip) — аудио, зураг Storage (test-assets)-д, асуултууд mock_tests-д.
 """
 import json, os, shutil, sys, zipfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from instr_mn import desc as instr_desc
 WORK = "/home/claude/work/topik"
 tid = sys.argv[1]; d = f"{WORK}/out/{tid}"; src = f"{WORK}/src/{tid}"
 x = json.load(open(f"{d}/extract.json", encoding="utf-8"))
@@ -11,7 +13,10 @@ level = int(x["level"]); rnd = int(x["round"])
 roman = "II" if level == 2 else "I"
 SEC_MIN = {1: {"listening": 40, "reading": 60}, 2: {"listening": 60, "writing": 50, "reading": 70}}[level]
 
-qs = x["questions"]
+qs = [q for q in x["questions"] if not q.get("omit")]  # omit = 저작권 비공개 эхгүй асуулт
+import subprocess as _sp
+durs0 = json.load(open(f"{src}/audio/durations.json")) if os.path.exists(f"{src}/audio/durations.json") else {}
+HAS_AUDIO = bool(durs0) or os.path.exists(f"{src}/audio/cues.json")
 # sections / parts
 sections = []
 for skill in ("listening", "writing", "reading"):
@@ -19,12 +24,15 @@ for skill in ("listening", "writing", "reading"):
     if not sq: continue
     parts = {}
     for q in sq:
-        p = parts.setdefault(q["part"], {"part": q["part"], "q_type": q.get("q_type", "choice"), "range": [q["q_no"], q["q_no"]], "desc": q.get("instruction") or ""})
+        p = parts.setdefault(q["part"], {"part": q["part"], "q_type": q.get("q_type", "choice"), "range": [q["q_no"], q["q_no"]], "desc": instr_desc(q.get("instruction") or "")})
         p["range"][0] = min(p["range"][0], q["q_no"]); p["range"][1] = max(p["range"][1], q["q_no"])
-    sections.append({"skill": skill, "time_min": SEC_MIN[skill], "parts": [parts[k] for k in sorted(parts)]})
+    sec = {"skill": skill, "time_min": SEC_MIN[skill], "parts": [parts[k] for k in sorted(parts)]}
+    if skill == "listening" and HAS_AUDIO: sec["audio_url"] = "audio/listening.mp3"
+    sections.append(sec)
 
 def tags(q):
-    return [f"ko.{q['skill']}.part{q['part']}", f"topik{level}"]
+    # Түр хоосон: skill_tags-д монгол нэргүй тул аппд «ko.listening.part5» мэт түүхий чип гардаг байсан.
+    return []
 
 def tutor(q, e):
     tn = (e or {}).get("tutor_note")
@@ -37,6 +45,27 @@ def tutor(q, e):
     if tn.get("words"):
         out["words"] = [{"zh": w["ko"], "pinyin": "", "mn": w["mn"]} for w in tn["words"]]
     return out
+
+# Сонсголын бүтэн бичлэг: intro + q01..qNN дарааллаар нийлүүлж listening.mp3; асуулт бүрийн эхлэх/дуусах сек.
+import subprocess
+durs = json.load(open(f"{src}/audio/durations.json")) if os.path.exists(f"{src}/audio/durations.json") else {}
+order = (["intro.mp3"] if "intro.mp3" in durs else []) + [f"q{n:02d}.mp3" for n in range(1, 200) if f"q{n:02d}.mp3" in durs]
+cue = {}
+LISTEN = f"{src}/audio/listening.mp3"
+if order:
+    t = 0.0
+    for f in order:
+        cue[f] = (round(t, 2), round(t + durs[f], 2)); t += durs[f]
+    if not os.path.exists(LISTEN) or os.path.getmtime(LISTEN) < max(os.path.getmtime(f"{src}/audio/{f}") for f in order):
+        lst = f"{src}/audio/concat.txt"
+        open(lst, "w").write("".join(f"file '{src}/audio/{f}'\n" for f in order))
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", LISTEN], check=True)
+elif os.path.exists(f"{src}/audio/cues.json"):
+    # Бүтэн бичлэг + whisper/align цаг (align.py)
+    cj = json.load(open(f"{src}/audio/cues.json"))
+    cue = {k: tuple(v) for k, v in cj["cues"].items()}
+    order = sorted(cue)
+    shutil.copy(f"{src}/audio/full.mp3", LISTEN)
 
 assets = set()
 rows = []
@@ -53,14 +82,15 @@ for q in qs:
             if o.get("image"):
                 item["image_url"] = "images/" + os.path.basename(o["image"]); assets.add(o["image"])
             opts.append(item)
-    audio_url = None
-    if q["skill"] == "listening":
+    audio_url = None; a_start = a_end = None
+    if q["skill"] == "listening" and order:
         af = q.get("audio")
-        if q.get("audio_pair_first"):
-            first = next(p for p in qs if p["q_no"] == q["audio_pair_first"])
-            af = first.get("audio")
-        if af:
-            audio_url = "audio/" + af; assets.add("audio/" + af)
+        audio_url = "audio/listening.mp3"; assets.add("audio/listening.mp3")
+        if af in cue:
+            a_start, a_end = cue[af]
+            if q.get("audio_pair_first"):
+                first = next(p for p in qs if p["q_no"] == q["audio_pair_first"])
+                if first.get("audio") in cue: a_start = cue[first["audio"]][0]
     image_url = None
     if q.get("stem_image"):
         image_url = "images/" + os.path.basename(q["stem_image"]); assets.add(q["stem_image"])
@@ -73,7 +103,7 @@ for q in qs:
         "audio_url": audio_url, "image_url": image_url, "needs_image": bool(image_url),
         "tags": tags(q), "target_lesson_id": None,
         "explanation_mn": e.get("explanation_mn"),
-        "audio_start_sec": None, "audio_end_sec": None,
+        "audio_start_sec": a_start, "audio_end_sec": a_end,
         "audio_transcript": transcript, "tutor_note": tutor(q, e),
     })
 

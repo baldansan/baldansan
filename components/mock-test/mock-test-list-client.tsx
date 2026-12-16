@@ -275,7 +275,7 @@ export function MockTestListClient({
                           <Link href={href} className="bs-mt-row-main">
                             <span className="bs-mt-row-title">
                               {topik
-                                ? `Жинхэнэ шалгалт · ${topik.label}`
+                                ? `Жинхэнэ ${topik.label}`
                                 : meta?.isSample
                                 ? "Албан загвар (样卷)"
                                 : meta

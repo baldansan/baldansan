@@ -10,6 +10,7 @@ TRAPS = {"opposite", "who", "time", "sameword", "guess", "literal", "extreme", "
 RU = re.compile(r"\b(магазин|стол|больница|остановка|вокзал|подъезд|пока|ладно|конечно|остановк|пакет|аптек)", re.I)
 HANGUL = re.compile(r"[가-힣]")
 for q in x["questions"]:
+    if q.get("omit"): continue
     n = str(q["q_no"]); e = ex.get(n)
     if not e: errs.append(f"q{n}: explain байхгүй"); continue
     if not (e.get("explanation_mn") or "").strip(): errs.append(f"q{n}: explanation_mn хоосон")

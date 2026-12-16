@@ -18,8 +18,8 @@ def classify(name):
     n = name
     if "答案" in n or "评分" in n: return "ans"
     if "文本" in n or "原文" in n or "听力文本" in n: return "script"
-    if "阅读" in n: return "exam2"          # TOPIK II: 읽기 тусдаа дэвтэр
-    if "听力" in n or "试卷" in n or "写作" in n: return "exam"
+    if "阅读" in n and "听力" not in n: return "exam2"   # TOPIK II: 읽기 тусдаа дэвтэр
+    if "听力" in n or "试卷" in n or "写作" in n or "阅读" in n: return "exam"
     return None
 
 def main():
@@ -39,11 +39,19 @@ def main():
             subprocess.run(["pdftoppm", "-r", "110", "-png", f"{d}/{k}.pdf", f"{d}/pages/{k}"], check=True)
     # аудио: хавтас доторх NN.mp3 / 1-NN.mp3 / 2-NN.mp3
     mp3s = sorted(glob.glob(f"{src}/**/*.mp3", recursive=True))
-    per_q = [m for m in mp3s if re.search(r"(?:^|[-_ ])(\d{2})\.mp3$", os.path.basename(m))]
+    def qnum(m):
+        """Файлын нэрний эхний 2 оронтой тоо: 1-07.mp3 → 7, 07.mp3 → 7, «01 트랙 1.mp3» → 1."""
+        g = re.search(r"(?<!\d)(\d{2})(?!\d)", os.path.basename(m))
+        return int(g.group(1)) if g else None
+    per_q = [m for m in mp3s if qnum(m) is not None]
     full = [m for m in mp3s if m not in per_q]
     durs = {}
+    nums = sorted(qnum(m) for m in per_q)
+    # Зарим багц 01..31 / 01..51 гэж дугаарласан (01 = оршил) → нэгээр шилжүүлнэ.
+    shift = 1 if (nums and nums[0] == 1 and len(nums) in (31, 51)) else 0
+    if shift: print("audio numbering starts at 01 with", len(nums), "files -> treating 01 as intro")
     for m in per_q:
-        n = int(re.search(r"(\d{2})\.mp3$", os.path.basename(m)).group(1))
+        n = qnum(m) - shift
         out = f"{d}/audio/{'intro' if n == 0 else f'q{n:02d}'}.mp3"
         if not os.path.exists(out):
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", m, "-ac", "1", "-ar", "32000", "-b:a", "48k", out], check=True)
