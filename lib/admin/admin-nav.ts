@@ -352,6 +352,42 @@ export const ADMIN_NAV_OTHER: AdminNavItem[] = [
   },
 ];
 
+/** Солонгос хэл — хятад хэлнийхтэй адил бүтэц: хичээл, сурагч, алдаа. Зөвхөн эзэмшигчид. */
+export const ADMIN_NAV_KOREAN: AdminNavItem[] = [
+  {
+    href: "/admin/korean",
+    label: "Хичээлүүд",
+    icon: "🇰🇷",
+    hint: "Солонгос хэлний бүх ном, хичээл; хэдэн хүн дуусгасан.",
+    match: (p) => p === "/admin/korean",
+    adminOnly: true,
+  },
+  {
+    href: "/admin/korean/learners",
+    label: "Сурагчид",
+    icon: "🎓",
+    hint: "Солонгос хэл сурч буй хүн бүрийн ахиц.",
+    match: (p) => p.startsWith("/admin/korean/learners"),
+    adminOnly: true,
+  },
+  {
+    href: "/korean/shalgah",
+    label: "Хичээл шалгах",
+    icon: "✅",
+    hint: "Бичвэр, дуу, орчуулгыг нэг нэгээр гүйлгэж шалгаад алдаатайг тэмдэглэх.",
+    match: () => false,
+    adminOnly: true,
+  },
+  {
+    href: "/admin/feedback?stage=ko-review",
+    label: "Алдааны жагсаалт",
+    icon: "🐞",
+    hint: "Шалгагчийн тэмдэглэсэн солонгос хичээлийн алдаа.",
+    match: () => false,
+    adminOnly: true,
+  },
+];
+
 /** Цэс 3 бүлэгт: Багшийн ажил → Хичээлийн сан → Бусад. «Систем» тусдаа, хураалттай. */
 export const ADMIN_NAV_SECTIONS: AdminNavSection[] = [
   {
@@ -363,6 +399,11 @@ export const ADMIN_NAV_SECTIONS: AdminNavSection[] = [
     title: "Хичээлийн сан",
     description: "Бэлэн хичээл, шалгалт, бичлэг",
     items: ADMIN_NAV_LIBRARY,
+  },
+  {
+    title: "Солонгос хэл",
+    description: "Хичээл, сурагч, алдаа",
+    items: ADMIN_NAV_KOREAN,
   },
   {
     title: "Бусад",
@@ -392,6 +433,7 @@ export const ADMIN_NAV_ALL: AdminNavItem[] = [
   ...ADMIN_NAV_TEACHER,
   ...ADMIN_NAV_LIBRARY,
   ...ADMIN_NAV_OTHER,
+  ...ADMIN_NAV_KOREAN,
   ...ADMIN_NAV_PRIMARY,
   ...ADMIN_NAV_INSIGHTS,
   ...ADMIN_NAV_ADVANCED,
@@ -408,6 +450,8 @@ export function resolveAdminPageTitle(pathname: string): string {
   if (/^\/teacher\/assignments\/[^/]+$/.test(pathname)) {
     return "Даалгаврын үр дүн";
   }
+  if (pathname.startsWith("/admin/korean/learners")) return "Солонгос хэл — сурагчид";
+  if (pathname.startsWith("/admin/korean")) return "Солонгос хэл";
   if (pathname.startsWith("/admin/lessons")) return "Хичээлүүд (засвар)";
   if (pathname.startsWith("/admin/learner")) return "Сурагчид";
   if (pathname.startsWith("/admin/analytics")) return "Сурах тайлан";

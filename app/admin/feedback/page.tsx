@@ -45,7 +45,17 @@ const STAGE_LABEL: Record<string, string> = {
   report: "🐞 Алдаа",
   question: "👍👎 Асуулт",
   lesson_feedback: "📊 Хичээлийн хүндрэл",
+  "ko-review": "🇰🇷 Солонгос хичээлийн алдаа",
 };
+
+/** Солонгос шалгах дэлгэцийн мөр: `ko:<ном>:<хичээл>` → «Солонгос · 3A ном · 5-р хичээл». */
+function koreanLessonLabel(id: string): string | null {
+  const m = /^ko:([^:]+):(.+)$/.exec(id);
+  if (!m) return null;
+  const book = m[1] === "hangul" ? "Хангыл" : /^\d+$/.test(m[1]) ? `${m[1]}-р ном` : `${m[1].toUpperCase()} ном`;
+  const lesson = /^r\d+$/.test(m[2]) ? `давтлага ${m[2].slice(1)}` : `${m[2]}-р хичээл`;
+  return `Солонгос · ${book} · ${lesson}`;
+}
 
 function fmt(iso: string) {
   try {
@@ -106,6 +116,7 @@ export default async function AdminFeedbackPage({
           ["report", "🐞 Алдаа"],
           ["question", "👍👎 Асуулт"],
           ["lesson_feedback", "📊 Хүндрэл"],
+          ["ko-review", "🇰🇷 Солонгос"],
           ["all", "Бүгд"],
         ].map(([key, label]) => {
           const on = (activeStage ?? "all") === key;
@@ -186,14 +197,14 @@ export default async function AdminFeedbackPage({
                   <span className="min-w-0 flex-1">
                     <span className="block truncate font-semibold text-slate-900">
                       {isLesson
-                        ? `${info ? `${prettyCourseTitle(info.courseId)} · ${info.title}` : `Хичээл ${id}`}`
+                        ? `${info ? `${prettyCourseTitle(info.courseId)} · ${info.title}` : koreanLessonLabel(id) ?? `Хичээл ${id}`}`
                         : `Хуудас: ${id}`}
                     </span>
                     <span className="text-xs text-slate-500">
                       {list.length} мэдээлэл · сүүлийнх {fmt(list[0].createdAt)}
                     </span>
                   </span>
-                  {isLesson ? (
+                  {isLesson && !id.startsWith("ko:") ? (
                     <Link
                       href={`/admin/lessons/${id}/edit`}
                       className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-slate-700 ring-1 ring-slate-200 hover:bg-slate-100"
