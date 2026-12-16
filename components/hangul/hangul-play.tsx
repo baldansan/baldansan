@@ -42,6 +42,50 @@ export function HangulPlay({
     return words;
   }, [stages]);
 
+  // Хичээлийн зам (зүүн багана): тоглоомоос бусад үе бүр нэг мөр, тоглоом нь өмнөх үедээ багтана.
+  const path = useMemo(() => {
+    const out: { index: number; title: string; sub: string }[] = [];
+    stages.forEach((st, index) => {
+      if (st.kind === "game") return;
+      const hasGame = stages[index + 1]?.kind === "game";
+      const sub =
+        st.kind === "intro"
+          ? "Энэ хичээл юу өгөх вэ"
+          : st.kind === "story"
+            ? "Тэмээ багшийн тайлбар"
+            : st.kind === "cards"
+              ? `${st.items.length} үг · сонсох${hasGame ? ", тоглох" : ""}`
+              : st.kind === "phrases"
+                ? `${st.items.length} өгүүлбэр · сонсох${hasGame ? ", тоглох" : ""}`
+                : st.kind === "write"
+                  ? "Гараар бичих"
+                  : st.kind === "chant"
+                    ? "Дарааллаар нь цээжлэх"
+                    : st.kind === "rules"
+                      ? `Дүрэм${hasGame ? " · тоглох" : ""}`
+                      : st.kind === "twins"
+                        ? "Төстэй авиаг ялгах"
+                        : "Өнөөдрийн олз";
+      out.push({ index, title: st.title, sub });
+    });
+    return out;
+  }, [stages]);
+  // Энэ хичээлийн үгс (баруун багана): картаар заасан бүх үг, давхардалгүй.
+  const wordList = useMemo(() => {
+    const seen = new Set<string>();
+    const out: Item[] = [];
+    for (const st of stages) {
+      if (st.kind !== "cards") continue;
+      for (const item of st.items) {
+        if (!item.hint || seen.has(item.big)) continue;
+        seen.add(item.big);
+        out.push(item);
+      }
+    }
+    return out;
+  }, [stages]);
+  const [sheet, setSheet] = useState<null | "path" | "words">(null);
+
   const [step, setStep] = useState(0);
   const [rounds, setRounds] = useState<Round[]>([]);
   const [roundIndex, setRoundIndex] = useState(0);
@@ -96,6 +140,7 @@ export function HangulPlay({
         setChantWrong(null);
       }
       setStep(next);
+      setSheet(null);
       if (typeof window !== "undefined") window.scrollTo({ top: 0 });
     },
     [play, stages]
@@ -204,11 +249,48 @@ export function HangulPlay({
     );
   }, [finished, stars, book, lessonId, progressKey]);
   const percent = Math.round((step / (stages.length - 1)) * 100);
+  const activePath = Math.max(0, path.findLastIndex((entry) => entry.index <= step));
+  const lessonTitle = stages[0]?.kind === "intro" ? stages[0].title : "Хичээл";
 
   return (
     <main className={s.page}>
       <KoreanFontRoot />
       <KoreanGlossary words={glossary}>
+      <div className={s.shell}>
+      <aside className={`${s.side} ${sheet === "path" ? s.sheetOpen : ""}`} aria-label="Хичээлийн зам">
+        <div className={s.sideHead}>
+          <span className={s.sideKicker}>Солонгос хэл</span>
+          <strong className={s.sideTitle}>{lessonTitle}</strong>
+          <div className={s.sideBar} aria-hidden>
+            <div style={{ width: `${percent}%` }} />
+          </div>
+          <span className={s.sideCount}>
+            {activePath + 1}/{path.length} үе
+          </span>
+          <button type="button" className={s.sheetClose} onClick={() => setSheet(null)} aria-label="Хаах">
+            ✕
+          </button>
+        </div>
+        <ol className={s.pathList}>
+          {path.map((entry, index) => (
+            <li key={entry.index}>
+              <button
+                type="button"
+                className={`${s.pathRow} ${index === activePath ? s.pathOn : ""}`}
+                onClick={() => goTo(entry.index)}
+              >
+                <span className={`${s.pathNum} ${index < activePath ? s.pathDone : ""}`}>
+                  {index < activePath ? "✓" : index + 1}
+                </span>
+                <span className={s.pathBody}>
+                  <span className={s.pathTitle}>{entry.title}</span>
+                  <span className={s.pathSub}>{entry.sub}</span>
+                </span>
+              </button>
+            </li>
+          ))}
+        </ol>
+      </aside>
       <div className={s.inner}>
         <header className={s.top}>
           <Link href="/korean" className={s.close} aria-label="Хичээлийн жагсаалт руу гарах">
@@ -220,6 +302,14 @@ export function HangulPlay({
           <span className={s.count}>
             {step + 1}/{stages.length}
           </span>
+          <button type="button" className={s.chip} onClick={() => setSheet("path")}>
+            ☰ Зам
+          </button>
+          {wordList.length > 0 && (
+            <button type="button" className={s.chip} onClick={() => setSheet("words")}>
+              Үгс {wordList.length}
+            </button>
+          )}
         </header>
 
         {stage.kind === "intro" && (
@@ -241,7 +331,7 @@ export function HangulPlay({
         {stage.kind === "story" && (
           <section>
             <h1 className={s.h1}>{stage.title}</h1>
-            {stage.lead && <p className={s.lead}>{stage.lead}</p>}
+            {stage.lead && <Teach pose="teach">{stage.lead}</Teach>}
             <div className={s.panels}>
               {stage.panels.map((panel) => (
                 <div key={panel.title} className={s.panel}>
@@ -272,7 +362,7 @@ export function HangulPlay({
         {stage.kind === "cards" && (
           <section>
             <h1 className={s.h1}>{stage.title}</h1>
-            <p className={s.lead}>{stage.lead}</p>
+            <Teach pose="listen">{stage.lead}</Teach>
             <div className={s.cards}>
               {stage.items.map((item) => (
                 <button
@@ -324,7 +414,7 @@ export function HangulPlay({
         {stage.kind === "write" && (
           <section>
             <h1 className={s.h1}>{stage.title}</h1>
-            <p className={s.lead}>{stage.lead}</p>
+            <Teach pose="write">{stage.lead}</Teach>
             {stage.glyphs.every((g) => hangulCharData(g)) ? (
               <HangulStrokeWrite
                 key={step}
@@ -350,7 +440,7 @@ export function HangulPlay({
         {stage.kind === "phrases" && (
           <section>
             <h1 className={s.h1}>{stage.title}</h1>
-            <p className={s.lead}>{stage.lead}</p>
+            <Teach pose="read">{stage.lead}</Teach>
             <div className={s.phrases}>
               {stage.items.map((item) => (
                 <button
@@ -439,9 +529,21 @@ export function HangulPlay({
                 );
               })}
             </div>
-            <p className={s.feedback} aria-live="polite">
-              {picked ? "Зөв!" : wrong.length > 0 ? "Дахиад оролд" : " "}
-            </p>
+            <div className={s.cheer} aria-live="polite">
+              {(picked || wrong.length > 0) && (
+                <>
+                  <Image
+                    src={`/temee/v3/${picked ? "thumbsup" : "encourage"}-sm.webp`}
+                    alt=""
+                    width={56}
+                    height={56}
+                  />
+                  <span className={picked ? s.cheerRight : s.cheerTry}>
+                    {picked ? "Зөв! Сайн байна." : "Бараг л боллоо. Дахиад нэг оролд."}
+                  </span>
+                </>
+              )}
+            </div>
           </section>
         )}
 
@@ -450,9 +552,9 @@ export function HangulPlay({
             <h1 className={s.h1} lang="ko">
               {stage.title}
             </h1>
-            <p className={s.lead}>
+            <Teach pose={chantMode === "listen" ? "listen" : "play"}>
               {chantMode === "listen" ? stage.lead : "Одоо холилдсон байна. Эхнээс нь дараалуулж дар."}
-            </p>
+            </Teach>
             {chantMode === "order" && (
               <p className={s.chantLine} lang="ko">
                 {stage.items
@@ -507,7 +609,7 @@ export function HangulPlay({
         {stage.kind === "rules" && (
           <section>
             <h1 className={s.h1}>{stage.title}</h1>
-            <p className={s.lead}>{stage.lead}</p>
+            <Teach pose="teach">{stage.lead}</Teach>
             {stage.rules.map((rule) => (
               <div key={rule.result} className={s.rule}>
                 <div className={s.ruleRow} lang="ko">
@@ -532,7 +634,7 @@ export function HangulPlay({
         {stage.kind === "twins" && (
           <section>
             <h1 className={s.h1}>{stage.title}</h1>
-            <p className={s.lead}>{stage.lead}</p>
+            <Teach pose="think">{stage.lead}</Teach>
             <div className={s.twins}>
               {stage.pairs.map((t) => (
                 <button key={t.id} type="button" className={s.twin} onClick={() => hear(t.id)}>
@@ -587,8 +689,57 @@ export function HangulPlay({
             </Link>
           </section>
         )}
+        {step > 0 && stage.kind !== "done" && (
+          <button type="button" className={s.prev} onClick={() => goTo(step - 1)}>
+            ← Өмнөх
+          </button>
+        )}
+      </div>
+      {wordList.length > 0 && (
+        <aside className={`${s.wordsPane} ${sheet === "words" ? s.sheetOpen : ""}`} aria-label="Энэ хичээлийн үгс">
+          <div className={s.wordsHead}>
+            <span>Энэ хичээлийн үгс</span>
+            <b>{wordList.length}</b>
+            <button type="button" className={s.sheetClose} onClick={() => setSheet(null)} aria-label="Хаах">
+              ✕
+            </button>
+          </div>
+          <ul className={s.wordRows}>
+            {wordList.map((item) => (
+              <li key={item.id}>
+                <button
+                  type="button"
+                  className={s.wordRow}
+                  onClick={() =>
+                    item.mute ? speakKo(item.say ?? item.big) : play(`${lesson.audioDir}/${item.id}.mp3${AUDIO_V}`)
+                  }
+                >
+                  <span className={s.wordRowKo} lang="ko">
+                    {item.big}
+                  </span>
+                  <span className={s.wordRowMn}>{item.hint}</span>
+                  <span className={s.wordRowPlay} aria-hidden>
+                    🔊
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      )}
+      {sheet && <button type="button" className={s.scrim} aria-label="Хаах" onClick={() => setSheet(null)} />}
       </div>
       </KoreanGlossary>
     </main>
+  );
+}
+
+/** Тэмээ багш хажууд нь зогсоод тайлбарлана (хятад хичээлийн «Тэмээ багшийн хичээл»-тэй адил хэв). */
+function Teach({ pose, children }: { pose: "teach" | "listen" | "read" | "write" | "think" | "play"; children: React.ReactNode }) {
+  return (
+    <div className={s.teach}>
+      <Image src={`/temee/v3/${pose}-sm.webp`} alt="Тэмээ багш" width={64} height={64} className={s.teachImg} />
+      <p className={s.teachBubble}>{children}</p>
+    </div>
   );
 }

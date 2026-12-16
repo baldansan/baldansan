@@ -699,3 +699,315 @@
   min-height: 64px;
   padding: 12px 14px;
 }
+
+/* ── Гурван багана: хичээлийн зам · хичээл · энэ хичээлийн үгс (хятад хичээлийн дэлгэцтэй адил) ── */
+.shell {
+  position: relative;
+}
+.side,
+.wordsPane {
+  display: none;
+  background: var(--app-card);
+  border: 1px solid var(--app-border);
+  border-radius: 22px;
+  padding: 18px 14px;
+}
+.sideHead {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 6px 14px;
+  border-bottom: 1px solid var(--app-border);
+  margin-bottom: 10px;
+}
+.sideKicker {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--app-primary);
+}
+.sideTitle {
+  font-size: 18px;
+  line-height: 1.3;
+  font-weight: 800;
+}
+.sideBar {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--app-border);
+  overflow: hidden;
+  margin-top: 8px;
+}
+.sideBar > div {
+  height: 100%;
+  background: var(--app-primary);
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+.sideCount {
+  font-size: 12px;
+  color: var(--app-muted);
+}
+.pathList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.pathRow {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 8px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--app-text);
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+.pathRow:hover {
+  background: var(--app-primary-light);
+}
+.pathOn {
+  background: var(--app-primary-light);
+}
+.pathNum {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid var(--app-border);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--app-muted);
+}
+.pathOn .pathNum {
+  border-color: var(--app-primary);
+  color: var(--app-primary);
+}
+.pathDone {
+  background: var(--app-primary);
+  border-color: var(--app-primary);
+  color: #fff;
+}
+.pathBody {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.pathTitle {
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.pathSub {
+  font-size: 12px;
+  color: var(--app-muted);
+  line-height: 1.35;
+}
+.wordsHead {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 6px 12px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--app-muted);
+}
+.wordsHead b {
+  min-width: 26px;
+  height: 26px;
+  padding: 0 7px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--app-primary-light);
+  color: var(--app-text);
+  font-size: 12px;
+}
+.wordRows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.wordRow {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 36px;
+  column-gap: 8px;
+  align-items: center;
+  padding: 8px 6px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--app-text);
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+.wordRow:hover {
+  background: var(--app-primary-light);
+}
+.wordRowKo {
+  grid-column: 1;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+  word-break: keep-all;
+}
+.wordRowMn {
+  grid-column: 1;
+  font-size: 13px;
+  color: var(--app-muted);
+  line-height: 1.35;
+}
+.wordRowPlay {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  border: 1px solid var(--app-border);
+  font-size: 15px;
+}
+.chip {
+  flex: none;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--app-border);
+  background: var(--app-card);
+  color: var(--app-text);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.sheetClose {
+  position: absolute;
+  top: -6px;
+  right: 0;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--app-muted);
+  font-size: 16px;
+  cursor: pointer;
+}
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  border: 0;
+  background: rgba(0, 0, 0, 0.45);
+}
+/* Утсан дээр: зам, үгс нь доороос гарч ирдэг хуудас. */
+.sheetOpen {
+  display: block;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 61;
+  max-height: 78dvh;
+  overflow-y: auto;
+  border-radius: 22px 22px 0 0;
+  padding-bottom: calc(18px + env(safe-area-inset-bottom));
+}
+.prev {
+  display: block;
+  margin: 14px auto 0;
+  padding: 8px 14px;
+  border: 0;
+  background: transparent;
+  color: var(--app-muted);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+/* Тэмээ багш ярьж байна */
+.teach {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  margin: 4px 0 18px;
+}
+.teachImg {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+}
+.teachBubble {
+  position: relative;
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 18px 18px 18px 6px;
+  background: var(--app-card);
+  border: 1px solid var(--app-border);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--app-text);
+}
+.cheer {
+  min-height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 16px;
+  font-weight: 800;
+}
+.cheerRight {
+  color: var(--app-primary);
+}
+.cheerTry {
+  color: var(--app-muted);
+}
+@media (min-width: 1100px) {
+  .shell {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 620px) 300px;
+    justify-content: center;
+    align-items: start;
+    gap: 28px;
+    padding: 84px 24px 48px;
+  }
+  .side,
+  .wordsPane {
+    display: block;
+    position: sticky;
+    top: 84px;
+    max-height: calc(100dvh - 108px);
+    overflow-y: auto;
+  }
+  .inner {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+  .chip,
+  .sheetClose,
+  .scrim {
+    display: none;
+  }
+}
