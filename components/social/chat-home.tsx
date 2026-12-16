@@ -28,6 +28,8 @@ import {
   type ChatRoom,
   type OwnProfile,
 } from "@/lib/social/types";
+import { getStudyLang } from "@/components/lang/study-lang";
+import { readTopikLevel } from "@/components/hangul/korean-level";
 import { SocialAvatar } from "./avatar";
 import { ChatGate } from "./chat-gate";
 
@@ -71,10 +73,22 @@ function ChatHomeInner({ userId }: { userId: string }) {
   const [busyId, setBusyId] = useState<string | null>(null);
   const [creating, setCreating] = useState(false);
 
+  // Суралцаж буй хэл: хятад сонгосон хүүхдэд хятадын, солонгос сонгосонд солонгосын группууд л харагдана.
+  const [lang, setLang] = useState<"zh" | "ko">("zh");
+
   const load = useCallback(async () => {
     setError(null);
-    setMyLevel(readMyLevel());
-    void listLevelRooms().then((lv) => setLevelRooms(lv.data ?? []));
+    const lang: "zh" | "ko" = getStudyLang() === "ko" ? "ko" : "zh";
+    setLang(lang);
+    // Хувийн мессеж, ангийн чат хэлээс үл хамаарна.
+    const mineLang = (r: ChatRoom) => r.kind === "dm" || r.kind === "class" || (r.language || "zh") === lang;
+    if (lang === "ko") {
+      const topik = readTopikLevel();
+      setMyLevel(topik ? `TOPIK ${topik}` : null);
+    } else {
+      setMyLevel(readMyLevel());
+    }
+    void listLevelRooms().then((lv) => setLevelRooms((lv.data ?? []).filter(mineLang)));
     const [m, o, tm, a, p] = await Promise.all([
       listMyRooms(),
       listOpenTopicRooms(),
@@ -84,11 +98,11 @@ function ChatHomeInner({ userId }: { userId: string }) {
     ]);
     const firstError = m.error ?? o.error ?? tm.error ?? a.error;
     if (firstError) setError(firstError);
-    const myRooms = m.data ?? [];
+    const myRooms = (m.data ?? []).filter(mineLang);
     setMine(myRooms);
-    setOpen(o.data ?? []);
-    setTeams(tm.data ?? []);
-    setAgeRooms(a.data ?? []);
+    setOpen((o.data ?? []).filter(mineLang));
+    setTeams((tm.data ?? []).filter(mineLang));
+    setAgeRooms(lang === "zh" ? (a.data ?? []) : []);
     setProfile(p.data);
     void fetchUnreadCounts(
       myRooms.map((r) => r.id),
@@ -151,7 +165,7 @@ function ChatHomeInner({ userId }: { userId: string }) {
     { key: "mine", label: t("Миний өрөөнүүд") + unreadSuffix(Object.values(unread).reduce((a, b) => a + b, 0)) },
     { key: "open", label: t("Нээлттэй өрөөнүүд") },
     { key: "teams", label: t("Багууд") },
-    { key: "age", label: t("Хятадаар ярилцъя") },
+    ...(lang === "zh" ? [{ key: "age" as TabKey, label: t("Хятадаар ярилцъя") }] : []),
   ];
 
   const mineSorted = useMemo(
@@ -168,6 +182,9 @@ function ChatHomeInner({ userId }: { userId: string }) {
         <div className="mb-3 flex items-center justify-between">
           <h1 className="text-xl font-extrabold text-[var(--app-text)]">
             💬 {t("Чат")}
+            <span className="ml-2 align-middle text-xs font-bold text-[var(--app-muted)]">
+              {lang === "ko" ? "한국어 · Солонгос хэл" : "中文 · Хятад хэл"}
+            </span>
           </h1>
           <Link
             href="/profile#chat-profile"
@@ -519,7 +536,7 @@ function CreateRoomSheet({
     if (!title.trim()) return;
     setBusy(true);
     setError(null);
-    const input = { title, topic, description };
+    const input = { title, topic, description, language: (getStudyLang() === "ko" ? "ko" : "zh") as "zh" | "ko" };
     const res =
       kind === "topic" ? await createTopicRoom(userId, input) : await createTeamRoom(userId, input);
     setBusy(false);

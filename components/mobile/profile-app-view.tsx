@@ -21,6 +21,8 @@ import { ProfileStatsRail } from "@/components/profile/profile-stats-rail";
 import { MobileCard } from "@/components/mobile/mobile-card";
 import { useActiveHskLevel } from "@/components/providers/active-hsk-level-provider";
 import { formatActiveHskLevel } from "@/lib/hsk/active-hsk-level";
+import { formatTopikLevel, readTopikLevel } from "@/components/hangul/korean-level";
+import { getStudyLang } from "@/components/lang/study-lang";
 import { features } from "@/lib/features";
 import { isCurrentUserAdmin } from "@/lib/supabase/admin";
 import { hasSupabaseConfig, signOut } from "@/lib/supabase/auth";
@@ -123,6 +125,12 @@ export function ProfileAppView() {
   const [isAdmin, setIsAdmin] = useState(false);
   const [completedLessons, setCompletedLessons] = useState(0);
   const [streak, setStreak] = useState(0);
+  const [koLevel, setKoLevel] = useState<number | null>(null);
+  const [koLang, setKoLang] = useState(false);
+  useEffect(() => {
+    setKoLevel(readTopikLevel());
+    setKoLang(getStudyLang() === "ko");
+  }, []);
   const [streakFreeze, setStreakFreeze] = useState<{
     usedThisMonth: number;
     total: number;
@@ -412,6 +420,8 @@ export function ProfileAppView() {
     );
   }
 
+  // Солонгос хэл сонгосон, хятад хичээл огт үзээгүй хүнд зөвхөн TOPIK түвшин; хоёуланг сурдаг бол хоёуланг нь.
+  const koOnly = koLang && completedLessons === 0;
   const emailName = user.email?.split("@")[0] ?? tr(locale, "Хэрэглэгч");
   const displayName = ownProfile.name ?? emailName;
   const freezeLeft = streakFreeze ? streakFreeze.total - streakFreeze.usedThisMonth : 0;
@@ -426,7 +436,11 @@ export function ProfileAppView() {
         <ProfileAvatar displayName={displayName} emoji={ownProfile.avatar} />
         <h1 className="bs-tm-pname" translate="no">{displayName}</h1>
         <p className="bs-tm-prank">
-          {hydrated ? formatActiveHskLevel(activeLevel) : tr(locale, "Суралцагч")}
+          {hydrated
+            ? [koLevel && koOnly ? null : formatActiveHskLevel(activeLevel), koLevel ? formatTopikLevel(koLevel) : null]
+                .filter(Boolean)
+                .join(" · ")
+            : tr(locale, "Суралцагч")}
           {streak > 0 ? ` · 🔥 ${streak} ${tr(locale, "өдөр")}` : ""}
           {streakFreeze && freezeLeft > 0 ? ` · 🧊 ${freezeLeft}` : ""}
         </p>

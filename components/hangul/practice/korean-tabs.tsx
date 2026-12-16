@@ -1,5 +1,6 @@
 "use client";
 
+import { formatTopikLevel, readTopikLevel } from "@/components/hangul/korean-level";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AppShell } from "@/components/app/app-shell";
@@ -713,14 +714,27 @@ export function KoreanProfileTab({ shelf }: { shelf: { id: string; name: string;
   const [email, setEmail] = useState<string | null | undefined>(undefined);
   const [today, setToday] = useState<number | null>(null);
   const [placement, setPlacement] = useState<PlacementResult | null>(null);
+  const [koLevel, setKoLevel] = useState<number | null>(null);
+  // Хятад хэл ч сурдаг хүнд (түвшнээ сонгосон бол) HSK түвшнийг зэрэгцүүлж харуулна.
+  const [hskLevel, setHskLevel] = useState<number | null>(null);
   const savedCount = useSavedWords()?.length ?? 0;
   useEffect(() => {
     let alive = true;
     setStudyLang("ko");
     setProgress(readProgress());
     setPlacement(readPlacement());
+    setKoLevel(readTopikLevel());
+    try {
+      const n = Number(window.localStorage.getItem("activeHskLevel"));
+      if (Number.isInteger(n) && n >= 1 && n <= 9) setHskLevel(n);
+    } catch {
+      /* ignore */
+    }
     void syncProgress().then((merged) => {
-      if (alive) setProgress(merged);
+      if (alive) {
+        setProgress(merged);
+        setKoLevel(readTopikLevel());
+      }
     });
     void supabase?.auth.getSession().then(({ data }) => {
       if (!alive) return;
@@ -745,7 +759,7 @@ export function KoreanProfileTab({ shelf }: { shelf: { id: string; name: string;
           </span>
           <span>
             <b className={s.name}>{email === undefined ? "…" : (name ?? "Зочин")}</b>
-            <small className={s.muted}>{email === null ? "Нэвтрээгүй — явц зөвхөн энэ утсанд хадгалагдана" : "Солонгос хэл сурч байна"}</small>
+            <small className={s.muted}>{email === null ? "Нэвтрээгүй — явц зөвхөн энэ утсанд хадгалагдана" : [koLevel ? formatTopikLevel(koLevel) : null, hskLevel ? `HSK ${hskLevel}` : null].filter(Boolean).join(" · ") || "Солонгос хэл сурч байна"}</small>
           </span>
         </div>
         {email === null && (
@@ -777,6 +791,14 @@ export function KoreanProfileTab({ shelf }: { shelf: { id: string; name: string;
         <span>
           <b>Цээжлэх үгс: {savedCount}</b>
           <small>Өөрөө нэмсэн үгсээ давтах, шинээр нэмэх</small>
+        </span>
+      </Link>
+
+      <Link href="/chat" className={s.link}>
+        <span aria-hidden>💬</span>
+        <span>
+          <b>Групп чат</b>
+          <small>Солонгос хэл сурч буй нэг түвшнийхэнтэйгээ асууж, хамт суралц</small>
         </span>
       </Link>
 

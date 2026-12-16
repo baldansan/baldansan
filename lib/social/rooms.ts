@@ -100,6 +100,8 @@ export async function getRoom(roomId: string): Promise<SocialResult<ChatRoom | n
 }
 
 export type CreateRoomInput = {
+  /** Суралцаж буй хэл: өрөө тэр хэлний хүүхдүүдэд л харагдана. */
+  language?: "zh" | "ko";
   title: string;
   topic?: string;
   description?: string;
@@ -120,7 +122,7 @@ export async function createTopicRoom(
         description: input.description?.trim().slice(0, 500) || null,
         owner_user_id: userId,
         is_open: true,
-        language: "zh",
+        language: input.language ?? "zh",
       })
       .select("id")
       .single();
@@ -147,7 +149,7 @@ export async function createTeamRoom(
         owner_user_id: userId,
         is_open: true,
         max_members: TEAM_MAX_MEMBERS,
-        language: "zh",
+        language: input.language ?? "zh",
       })
       .select("id")
       .single();
