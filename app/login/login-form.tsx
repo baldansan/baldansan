@@ -218,7 +218,7 @@ export function LoginForm() {
                 }
                 className="flex min-h-[48px] w-full items-center justify-center rounded-full border-2 border-[var(--app-primary)] px-6 py-3 text-base font-semibold text-[var(--app-primary)]"
               >
-                {tr(locale, "Шинээр бүртгүүлэх (үнэгүй)")}
+                {tr(locale, "Шинээр бүртгүүлэх")}
               </Link>
             </div>
 
