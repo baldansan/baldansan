@@ -24,8 +24,21 @@ export function FloatingDictionary() {
   const [open, setOpen] = useState(false);
   // Нэг нээсний дараа хайлт хадгалагдахын тулд цонхыг устгахгүй, нууна.
   const [loaded, setLoaded] = useState(false);
-  // Солонгос хэлний хуудсанд «Толь» товч солонгос-монгол толийг нээнэ.
-  const korean = /^\/(korean|hangul)(\/|$)/.test(pathname);
+  // Хоёр толь: хятад-монгол, солонгос-монгол. Солонгос хэлний хуудсанд солонгос нь түрүүлж нээгдэнэ;
+  // сурагч дээд талын хоёр товчоор хэзээ ч сольж болно.
+  const koreanPage = /^\/(korean|hangul)(\/|$)/.test(pathname);
+  const [picked, setPicked] = useState<"zh" | "ko" | null>(null);
+  const korean = picked ? picked === "ko" : koreanPage;
+  const [seen, setSeen] = useState<{ zh: boolean; ko: boolean }>({ zh: false, ko: false });
+  useEffect(() => {
+    if (open) setSeen((v) => (korean ? (v.ko ? v : { ...v, ko: true }) : v.zh ? v : { ...v, zh: true }));
+  }, [open, korean]);
+  // Хичээлийн үгийн цонхны «Дэлгэрэнгүй» солонгос толийг тэр үгээр нээнэ.
+  useEffect(() => {
+    const onKorean = () => setPicked("ko");
+    window.addEventListener("bs:korean-dict-query", onKorean);
+    return () => window.removeEventListener("bs:korean-dict-query", onKorean);
+  }, []);
 
   // Компьютерийн дээд цэсний «Толь» товч энэ үйл явдлаар цонхыг нээнэ.
   useEffect(() => {
@@ -90,19 +103,32 @@ export function FloatingDictionary() {
           <button type="button" className="bs-fdict-backdrop" aria-label="Хаах" onClick={() => setOpen(false)} />
           <div className="bs-fdict-sheet" role="dialog" aria-modal="true" aria-label="Толь бичиг">
             <div className="bs-fdict-head">
-              <p className="bs-fdict-title">{korean ? "📖 Солонгос-монгол толь" : "📖 Толь бичиг"}</p>
+              <p className="bs-fdict-title">📖 Толь бичиг</p>
               <button type="button" className="bs-fdict-close" aria-label="Хаах" onClick={() => setOpen(false)}>
                 ✕
               </button>
             </div>
+            <div className="bs-fdict-langs" role="tablist" aria-label="Толь сонгох">
+              <button type="button" role="tab" aria-selected={!korean} className={`bs-fdict-lang${korean ? "" : " is-on"}`} onClick={() => setPicked("zh")}>
+                <span lang="zh">中文</span> Хятад
+              </button>
+              <button type="button" role="tab" aria-selected={korean} className={`bs-fdict-lang${korean ? " is-on" : ""}`} onClick={() => setPicked("ko")}>
+                <span lang="ko">한국어</span> Солонгос
+              </button>
+            </div>
             <div className="bs-fdict-body">
-              {korean ? (
-                <KoreanDict embedded />
-              ) : (
-                <Suspense fallback={null}>
-                  <DictionaryClient embedded />
-                </Suspense>
-              )}
+              {seen.ko || korean ? (
+                <div hidden={!korean}>
+                  <KoreanDict embedded />
+                </div>
+              ) : null}
+              {seen.zh || !korean ? (
+                <div hidden={korean}>
+                  <Suspense fallback={null}>
+                    <DictionaryClient embedded />
+                  </Suspense>
+                </div>
+              ) : null}
             </div>
           </div>
         </div>

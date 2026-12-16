@@ -96,3 +96,28 @@
   text-decoration: none;
   cursor: pointer;
 }
+.warn {
+  margin: 6px 0 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: #b45309;
+}
+.alts {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed #e6defa;
+}
+.altsTitle {
+  margin: 0 0 2px;
+  font-size: 11px;
+  opacity: 0.6;
+}
+.alt {
+  margin: 2px 0 0;
+  font-size: 13px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.altWord {
+  font-weight: 800;
+}

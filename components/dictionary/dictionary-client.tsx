@@ -477,6 +477,13 @@ export function DictionaryClient({ embedded = false }: { embedded?: boolean } = 
           subtitle={tr(locale, "Ханз · пиньинь · монгол · англиар хайх")}
         />
       )}
+      {embedded ? null : (
+        <Link href="/korean/toli" className="bs-dict-kolink">
+          <span lang="ko">한국어</span>
+          <span>{tr(locale, "Солонгос-монгол толь")}</span>
+          <span aria-hidden>›</span>
+        </Link>
+      )}
 
       <div className="bs-dict-searchbar">
         <div className="bs-dict-inputwrap">

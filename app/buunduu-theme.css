@@ -2139,6 +2139,11 @@ html[data-theme="dark"] .bs-hz-role--pho{background:#232a52;color:#a9b6ff;border
 .bs-fdict-sheet{position:absolute;inset:max(28px,env(safe-area-inset-top)) 0 0 0;display:flex;flex-direction:column;border-radius:22px 22px 0 0;background:var(--bs-bg,#f6f2ff);box-shadow:0 -8px 30px rgba(20,10,50,.25);overflow:hidden}
 .bs-fdict-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px 8px 18px}
 .bs-fdict-title{margin:0;font-size:18px;font-weight:900;color:var(--bs-ink)}
+.bs-fdict-langs{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 14px 10px}
+.bs-fdict-lang{min-height:40px;border-radius:12px;border:2px solid var(--bs-line,#e6defa);background:var(--bs-card,#fff);color:var(--bs-ink);font-size:14px;font-weight:800;cursor:pointer}
+.bs-fdict-lang.is-on{border-color:var(--app-primary,#7a4bdb);background:rgba(122,75,219,.1);color:var(--app-primary,#7a4bdb)}
+.bs-dict-kolink{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:10px 14px;border-radius:14px;border:2px solid var(--bs-line,#e6defa);background:var(--bs-card,#fff);color:var(--bs-ink);font-size:14px;font-weight:800;text-decoration:none}
+.bs-dict-kolink span:last-child{margin-left:auto}
 .bs-fdict-close{width:40px;height:40px;border-radius:999px;border:0;background:var(--bs-card);color:var(--bs-ink);font-size:18px;font-weight:900;box-shadow:0 1px 4px rgba(0,0,0,.12)}
 .bs-fdict-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 14px calc(24px + env(safe-area-inset-bottom))}
 .bs-fdict-loading{padding:24px 4px;font-size:14px;color:var(--bs-muted)}

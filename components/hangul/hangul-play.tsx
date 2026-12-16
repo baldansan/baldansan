@@ -240,7 +240,7 @@ export function HangulPlay({
               {stage.panels.map((panel) => (
                 <div key={panel.title} className={s.panel}>
                   <div className={`${s.panelGlyph} ${panel.glyph.length > 11 ? s.panelGlyphLong : ""}`} lang="ko">
-                    <KoTap text={panel.glyph} />
+                    <KoTap text={panel.glyph} context={`${panel.title} ${panel.text}`} />
                   </div>
                   <h2 className={s.panelTitle}>{panel.title}</h2>
                   <p className={s.panelText}>{panel.text}</p>
@@ -356,7 +356,7 @@ export function HangulPlay({
                   <span className={s.phraseIcon}>{item.pic ?? (item.mute ? "🤖" : "🔊")}</span>
                   <span className={s.phraseBody}>
                     <span className={s.phraseKo} lang="ko">
-                      <KoTap text={item.big} />
+                      <KoTap text={item.big} context={item.hint} />
                     </span>
                     <span className={s.phraseMn}>{item.hint}</span>
                     {item.trick && <span className={s.phraseWhen}>{item.trick}</span>}

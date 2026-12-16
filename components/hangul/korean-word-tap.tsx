@@ -21,7 +21,7 @@ export function KoreanGlossary({ words, children }: { words: Map<string, string>
 
 type Open = { token: string; rect: DOMRect };
 
-function Popover({ open, onClose }: { open: Open; onClose: () => void }) {
+function Popover({ open, context, onClose }: { open: Open; context?: string; onClose: () => void }) {
   const glossary = useContext(GlossaryContext);
   const ref = useRef<HTMLDivElement>(null);
   const [hit, setHit] = useState<KoreanHit | null | "loading">("loading");
@@ -30,13 +30,13 @@ function Popover({ open, onClose }: { open: Open; onClose: () => void }) {
   useEffect(() => {
     let alive = true;
     setHit("loading");
-    void lookupKoreanWord(open.token, glossary).then((res) => {
+    void lookupKoreanWord(open.token, glossary, context).then((res) => {
       if (alive) setHit(res);
     });
     return () => {
       alive = false;
     };
-  }, [open.token, glossary]);
+  }, [open.token, glossary, context]);
 
   useLayoutEffect(() => {
     const width = Math.min(340, window.innerWidth - 16);
@@ -73,6 +73,20 @@ function Popover({ open, onClose }: { open: Open; onClose: () => void }) {
           <>
             <p className={s.mn}>{found.mn}</p>
             {POS[found.pos] && <p className={s.muted}>{POS[found.pos]}</p>}
+            {found.approx && <p className={s.warn}>Яг энэ үг толинд алга. Ойролцоо үгийг үзүүлэв.</p>}
+            {found.alts && found.alts.length > 0 && (
+              <div className={s.alts}>
+                <p className={s.altsTitle}>Өгүүлбэрээсээ хамаараад энэ үг ч байж болно:</p>
+                {found.alts.map((alt) => (
+                  <p key={alt.head} className={s.alt}>
+                    <span lang="ko" className={s.altWord}>
+                      {alt.head}
+                    </span>{" "}
+                    {alt.mn}
+                  </p>
+                ))}
+              </div>
+            )}
           </>
         )}
         {hit === null && <p className={s.muted}>Энэ үг толинд олдсонгүй.</p>}
@@ -99,8 +113,11 @@ function Popover({ open, onClose }: { open: Open; onClose: () => void }) {
   );
 }
 
-/** Солонгос бичвэрийг үг үгээр нь дарж болдог болгоно. */
-export function KoTap({ text }: { text: string }) {
+/**
+ * Солонгос бичвэрийг үг үгээр нь дарж болдог болгоно.
+ * `context` — тэр мөрийн монгол орчуулга: ижил бичлэгтэй хоёр үгээс (들다 / 듣다) зөвийг нь сонгоход хэрэглэнэ.
+ */
+export function KoTap({ text, context }: { text: string; context?: string }) {
   const [open, setOpen] = useState<Open | null>(null);
   const tokens = text.split(/(\s+)/);
   return (
@@ -129,7 +146,7 @@ export function KoTap({ text }: { text: string }) {
           token
         )
       )}
-      {open && <Popover open={open} onClose={() => setOpen(null)} />}
+      {open && <Popover open={open} context={context} onClose={() => setOpen(null)} />}
     </>
   );
 }
