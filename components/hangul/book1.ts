@@ -3,7 +3,7 @@
  * Үг, дүрэм, харилцан ярианы хүрээ нь номынх. Тайлбар, жишээ, дасгал нь өөрсдийнх:
  * солонгос өгүүлбэрийн дарааллыг монгол хэлтэй зэрэгцүүлж заана.
  * Дуу: бүгд scripts/korean/tts.py-аар (Supertonic) үүсгэсэн (эзний шийдвэр, 2026-12-16) — public/korean1/l<N>.
- * Бичлэггүй үг, өгүүлбэрийн дууг scripts/korean/tts.py-аар (Supertonic, төлбөргүй) үүсгэж mp3 болгон хадгалсан (эзний шийдвэр, 2026-12-16).
+ * 2–20-р хичээл: book1/lNN.json → book1-build.ts; дуу scripts/korean/tts_book1.py.
  */
 import {
   choiceRounds,
@@ -18,6 +18,27 @@ import {
   type Item,
   type Lesson,
 } from "./lessons";
+
+import { buildBook1Lesson, type Book1Spec } from "./book1-build";
+import l02 from "./book1/l02.json";
+import l03 from "./book1/l03.json";
+import l04 from "./book1/l04.json";
+import l05 from "./book1/l05.json";
+import l06 from "./book1/l06.json";
+import l07 from "./book1/l07.json";
+import l08 from "./book1/l08.json";
+import l09 from "./book1/l09.json";
+import l10 from "./book1/l10.json";
+import l11 from "./book1/l11.json";
+import l12 from "./book1/l12.json";
+import l13 from "./book1/l13.json";
+import l14 from "./book1/l14.json";
+import l15 from "./book1/l15.json";
+import l16 from "./book1/l16.json";
+import l17 from "./book1/l17.json";
+import l18 from "./book1/l18.json";
+import l19 from "./book1/l19.json";
+import l20 from "./book1/l20.json";
 
 const K1 = "/korean1/l1";
 
@@ -201,9 +222,15 @@ const LESSON_B1_1: Lesson = {
       title: "Өөрийгөө танилцуулж чадна",
       lead: "«안녕하세요? 저는 …예요. 몽골 사람이에요.» гэж одоо хэлж чадна. 이에요 / 예요, 은 / 는 хоёр дүрмийг дараагийн хичээл бүрд хэрэглэнэ.",
       preview: ["잘", "했", "어", "요"],
+      next: { href: "/korean/1/2", label: "2-р хичээл" },
     },
   ],
 };
 
-export const BOOK1_LESSONS: Record<string, Lesson> = { "1": LESSON_B1_1 };
+const SPECS = [l02, l03, l04, l05, l06, l07, l08, l09, l10, l11, l12, l13, l14, l15, l16, l17, l18, l19, l20] as Book1Spec[];
+
+export const BOOK1_LESSONS: Record<string, Lesson> = {
+  "1": LESSON_B1_1,
+  ...Object.fromEntries(SPECS.map((spec) => [String(spec.n), buildBook1Lesson(spec, spec.n < 20)])),
+};
 export const BOOK1_LESSON_IDS = Object.keys(BOOK1_LESSONS);
