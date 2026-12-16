@@ -12,6 +12,7 @@ import { fetchMyPointsToday } from "@/lib/points/rank";
 import { POINTS_AWARDED_EVENT } from "@/lib/points/award";
 import { setStudyLang } from "@/components/lang/study-lang";
 import { LangTabs } from "@/components/lang/lang-tabs";
+import { ZEROTH_SETS } from "./zeroth-dictation";
 import s from "./korean-index.module.css";
 
 type Row = { id: string; title: string; mn?: string };
@@ -100,6 +101,9 @@ export function KoreanIndex({ hangul, book1, books = [] }: { hangul: Row[]; book
     if (progress[r.key]) lastDone = i;
   });
   const next = all.slice(lastDone + 1).find((r) => !progress[r.key]) ?? all.find((r) => !progress[r.key]) ?? null;
+  // Сонсголын нэмэлт хэсэг зөвхөн ахисан шатныханд (4-р номоос дээш хичээл үзсэн, эсвэл дараагийн хичээл нь тэнд байгаа).
+  const levelOf = (section: string) => (section.startsWith("6") ? 6 : section.startsWith("5") ? 5 : section.startsWith("4") ? 4 : 0);
+  const listenLevel = Math.max(levelOf(next?.section ?? ""), ...all.filter((r) => progress[r.key]).map((r) => levelOf(r.section)), 0);
   const [openId, setOpenId] = useState<string | null>(null);
   const shownOpen = openId ?? next?.section ?? "hangul";
 
@@ -165,14 +169,42 @@ export function KoreanIndex({ hangul, book1, books = [] }: { hangul: Row[]; book
             <span className={s.toolTitle}>TOPIK</span>
             <span className={s.toolSub}>Загвар шалгалт</span>
           </Link>
-          <Link href="/korean/sonsgol" className={s.tool}>
+          <Link href="/hangul/1" className={s.tool}>
             <span aria-hidden className={s.toolIcon}>
-              🎧
+              ✍️
             </span>
-            <span className={s.toolTitle}>Жинхэнэ яриа</span>
-            <span className={s.toolSub}>Сонсоод угсар</span>
+            <span className={s.toolTitle}>Хангыл</span>
+            <span className={s.toolSub}>Үсгээс эхлэх</span>
           </Link>
         </div>
+
+        {listenLevel > 0 && (
+          <section className={s.listen}>
+            <h2 className={s.h2}>
+              Сонсголоо сайжруулах <span className={s.optional}>сонголтоор</span>
+            </h2>
+            <p className={s.listenLead}>
+              Солонгос хүмүүсийн жинхэнэ яриа. Чиний одоогийн түвшинд ({listenLevel}-р ном) тохирох багцууд:
+            </p>
+            <div className={s.listenSets}>
+              {ZEROTH_SETS.filter((z) => z.level === listenLevel).map((z) => (
+                <Link key={z.n} href={`/korean/sonsgol?set=${z.n}`} className={s.listenSet}>
+                  <span aria-hidden className={s.toolIcon}>
+                    🎧
+                  </span>
+                  <span className={s.toolTitle}>{z.n}-р багц</span>
+                  <span className={s.toolSub}>
+                    {z.count} өгүүлбэр · {z.maxWords} хүртэл үг
+                  </span>
+                  <Stars n={progress[`kz-${z.n}`] ?? 0} />
+                </Link>
+              ))}
+            </div>
+            <Link href="/korean/sonsgol" className={s.listenAll}>
+              Бүх багцыг харах ›
+            </Link>
+          </section>
+        )}
 
         <h2 className={s.h2}>Миний номууд</h2>
         <div className={s.books}>

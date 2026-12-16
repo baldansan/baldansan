@@ -37,3 +37,4 @@
 .right { margin: 0 0 6px; font-size: 18px; font-weight: 800; color: #1a9d55; }
 .mn { margin: 0 0 16px; font-size: 16px; line-height: 1.5; }
 .primary { display: block; width: 100%; padding: 15px 16px; border-radius: 18px; border: 0; background: var(--app-primary, #7a4bdb); color: #fff; font-size: 16px; font-weight: 800; box-shadow: 0 4px 0 rgba(0, 0, 0, 0.18); cursor: pointer; font-family: inherit; }
+.level { margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: rgba(122, 75, 219, 0.12); color: var(--app-primary, #7a4bdb); font-size: 11px; font-weight: 800; white-space: nowrap; }

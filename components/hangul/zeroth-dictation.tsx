@@ -17,6 +17,14 @@ const ALL = ITEMS as Item[];
 const PER_ROUND = 8;
 const ROUNDS = Array.from({ length: Math.ceil(ALL.length / PER_ROUND) }, (_, i) => ALL.slice(i * PER_ROUND, (i + 1) * PER_ROUND));
 
+/** Багц бүр аль номын түвшинд тохирохыг заана (өгүүлбэрийн урт, үгийн хүндээр): 1–2 → 4-р ном, 3–4 → 5-р ном, 5–6 → 6-р ном. */
+export const ZEROTH_SETS = ROUNDS.map((r, i) => ({
+  n: i + 1,
+  level: (i < 2 ? 4 : i < 4 ? 5 : 6) as 4 | 5 | 6,
+  count: r.length,
+  maxWords: Math.max(...r.map((it) => it.ko.split(" ").length)),
+}));
+
 type Tile = { key: number; word: string };
 
 function shuffled<T>(list: T[]): T[] {
@@ -43,6 +51,12 @@ export function ZerothDictation() {
   useEffect(() => {
     setStars(readProgress());
   }, [finished]);
+
+  // Нүүрнээс «?set=3» гэж ирвэл тэр багцыг шууд эхлүүлнэ.
+  useEffect(() => {
+    const n = Number(new URLSearchParams(window.location.search).get("set"));
+    if (n >= 1 && n <= ROUNDS.length) setRound(n - 1);
+  }, []);
 
   const items = round === null ? [] : ROUNDS[round];
   const item = items[idx];
@@ -135,7 +149,9 @@ export function ZerothDictation() {
                   <button type="button" className={s.round} onClick={() => start(i)}>
                     <span className={s.num}>{i + 1}</span>
                     <span className={s.roundText}>
-                      <span className={s.roundTitle}>{i + 1}-р багц</span>
+                      <span className={s.roundTitle}>
+                        {i + 1}-р багц <span className={s.level}>{ZEROTH_SETS[i].level}-р номын түвшин</span>
+                      </span>
                       <span className={s.roundSub}>
                         {r.length} өгүүлбэр · {Math.max(...r.map((it) => it.ko.split(" ").length))} хүртэл үгтэй
                       </span>
