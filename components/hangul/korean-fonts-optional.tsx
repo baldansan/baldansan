@@ -1,12 +1,13 @@
 "use client";
 
-import { Gamja_Flower, Noto_Serif_KR } from "next/font/google";
+import { Gaegu, Noto_Serif_KR } from "next/font/google";
 import { useEffect } from "react";
 import { KOREAN_FONT_EVENT } from "./korean-font";
 
 /** «Сурах бичиг» / «Гар бичлэг» солонгос фонт — зөвхөн солонгос хуудсанд, динамикаар ачаалагдана. */
 const serif = Noto_Serif_KR({ variable: "--font-ko-serif", subsets: ["latin"], weight: ["400", "700"], display: "swap", preload: false });
-const hand = Gamja_Flower({ variable: "--font-ko-hand", subsets: ["latin"], weight: "400", display: "swap", preload: false });
+// Gaegu: том, тод гар бичмэл (Gamja Flower хэт жижиг, нарийн харагдаж байсан)
+const hand = Gaegu({ variable: "--font-ko-hand", subsets: ["latin"], weight: ["400", "700"], display: "swap", preload: false });
 
 export default function KoreanFontsOptional() {
   useEffect(() => {

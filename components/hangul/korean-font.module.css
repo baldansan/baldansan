@@ -28,7 +28,8 @@
 }
 .on {
   border-color: var(--app-primary, #7a4bdb);
-  background: rgba(122, 75, 219, 0.08);
+  background: var(--app-primary, #7a4bdb);
+  color: #fff;
 }
 .sample {
   font-size: 22px;

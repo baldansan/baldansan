@@ -31,7 +31,9 @@ function splitSyllables(strokes: number[][][]): number[][][][] {
     }
     return { st, a, b };
   });
-  const gap = Math.min(40, Math.max(14, (maxY - minY) * 0.25));
+  const height = Math.max(20, maxY - minY);
+  // 1) Тодорхой завсраар хуваана (үеийн доторх ㅎ–ㅏ завсар өндрийн ~5–8%, үе хоорондох нь ихэвчлэн 10%+)
+  const gap = Math.max(6, height * 0.08);
   boxes.sort((p, q) => p.a - q.a);
   const groups: { st: number[][][]; a: number; b: number }[] = [];
   for (const bx of boxes) {
@@ -41,7 +43,58 @@ function splitSyllables(strokes: number[][][]): number[][][][] {
       g.b = Math.max(g.b, bx.b);
     } else groups.push({ st: [bx.st], a: bx.a, b: bx.b });
   }
-  return groups.map((g) => g.st);
+  // 2) Нэг үе ойролцоогоор дөрвөлжин (өргөн ≈ өндөр). Хэт өргөн бүлэг = наалдсан хэд хэдэн үе →
+  //    бэхний баганын нягт хамгийн бага газраар (ойролцоо тэнцүү хэсгүүдэд) хуваана.
+  const out: number[][][][] = [];
+  for (const g of groups) {
+    const width = g.b - g.a;
+    const n = Math.round(width / (height * 0.9));
+    if (n < 2 || width < height * 1.3) {
+      out.push(g.st);
+      continue;
+    }
+    const cols = new Float32Array(Math.ceil(width) + 1);
+    for (const st of g.st) {
+      for (let i = 1; i < st.length; i++) {
+        const [x1] = st[i - 1];
+        const [x2] = st[i];
+        const lo = Math.floor(Math.min(x1, x2) - g.a);
+        const hi = Math.ceil(Math.max(x1, x2) - g.a);
+        for (let c = Math.max(0, lo); c <= Math.min(cols.length - 1, hi); c++) cols[c] += 1;
+      }
+    }
+    const cuts: number[] = [];
+    const seg = width / n;
+    for (let k = 1; k < n; k++) {
+      const center = k * seg;
+      let best = center;
+      let bestV = Infinity;
+      for (let c = Math.floor(center - seg * 0.3); c <= Math.ceil(center + seg * 0.3); c++) {
+        if (c < 0 || c >= cols.length) continue;
+        const v = cols[c] + Math.abs(c - center) / seg; // нягт бага, төвд ойр
+        if (v < bestV) {
+          bestV = v;
+          best = c;
+        }
+      }
+      cuts.push(g.a + best);
+    }
+    const parts: number[][][][] = Array.from({ length: n }, () => []);
+    for (const st of g.st) {
+      let a = Infinity;
+      let b = -Infinity;
+      for (const [x] of st) {
+        a = Math.min(a, x);
+        b = Math.max(b, x);
+      }
+      const cx = (a + b) / 2;
+      let idx = cuts.findIndex((c) => cx < c);
+      if (idx < 0) idx = n - 1;
+      parts[idx].push(st);
+    }
+    for (const p of parts) if (p.length) out.push(p);
+  }
+  return out;
 }
 
 /** Үе бүрийн таамаглалаас үг угсарч толиос хайна (яг таарсан нь эхэнд). */
