@@ -165,12 +165,12 @@ export function KoreanIndex({ hangul, book1, books = [] }: { hangul: Row[]; book
             <span className={s.toolTitle}>TOPIK</span>
             <span className={s.toolSub}>Загвар шалгалт</span>
           </Link>
-          <Link href="/hangul/1" className={s.tool}>
+          <Link href="/korean/sonsgol" className={s.tool}>
             <span aria-hidden className={s.toolIcon}>
-              ✍️
+              🎧
             </span>
-            <span className={s.toolTitle}>Хангыл</span>
-            <span className={s.toolSub}>Үсгээс эхлэх</span>
+            <span className={s.toolTitle}>Жинхэнэ яриа</span>
+            <span className={s.toolSub}>Сонсоод угсар</span>
           </Link>
         </div>
 
