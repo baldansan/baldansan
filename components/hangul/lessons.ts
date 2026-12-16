@@ -1230,6 +1230,212 @@ const LESSON_8: Lesson = {
       title: "Долоон төгсгөлийг сурлаа",
       lead: "Одоо чи ямар ч дэвсгэртэй үеийг уншиж чадна. Дараагийн хичээлд хоёр үсэгтэй давхар дэвсгэр сурна.",
       preview: ["책", "컵", "옷", "꽃"],
+      next: { href: "/hangul/9", label: "Дараагийн хичээл" },
+    },
+  ],
+};
+
+/* ───────────── 9-р хичээл: давхар дэвсгэр ───────────── */
+
+const D9 = "/hangul/l9";
+
+/** Үгийг харуулаад сонсгож, өгсөн сонголтоос зөвийг олуулна. */
+type Choice = { id: string; show: string; options: string[]; answer: string };
+function choiceRounds(dir: string, ask: string, pool: Choice[], count: number): Round[] {
+  return shuffle(pool)
+    .slice(0, count)
+    .map((c) => ({
+      audio: `${dir}/${c.id}.mp3${AUDIO_V}`,
+      hear: true,
+      show: c.show,
+      ask,
+      options: shuffle(c.options).map((o) => ({ key: o, big: o })),
+      answer: c.answer,
+    }));
+}
+
+const P9_1: Item[] = [
+  { id: "dak", big: "닭", top: "ㄹ + ㄱ", hint: "[닥] гэж уншина", trick: "ㄺ: баруун талын ㄱ дуугарна" },
+  { id: "yeodeol", big: "여덟", top: "ㄹ + ㅂ", hint: "[여덜] гэж уншина", trick: "ㄼ: зүүн талын ㄹ дуугарна" },
+  { id: "kkeulta", big: "끓다", top: "ㄹ + ㅎ", hint: "[끌타] гэж уншина", trick: "ㅀ: ㄹ дуугарна, ㅎ нь дараагийн ㄷ-г хийтэй болгоно" },
+];
+const P9_2: Item[] = [
+  { id: "gap", big: "값", top: "ㅂ + ㅅ", hint: "[갑] гэж уншина", trick: "ㅄ: зүүн талын ㅂ дуугарна" },
+  { id: "anda", big: "앉다", top: "ㄴ + ㅈ", hint: "[안따] гэж уншина", trick: "ㄵ: зүүн талын ㄴ дуугарна" },
+  { id: "manta", big: "많다", top: "ㄴ + ㅎ", hint: "[만타] гэж уншина", trick: "ㄶ: ㄴ дуугарна, ㅎ нь дараагийн ㄷ-г хийтэй болгоно" },
+];
+
+const WHICH9: Choice[] = [
+  { id: "dak", show: "닭", options: ["ㄹ", "ㄱ"], answer: "ㄱ" },
+  { id: "heuk", show: "흙", options: ["ㄹ", "ㄱ"], answer: "ㄱ" },
+  { id: "ikda", show: "읽다", options: ["ㄹ", "ㄱ"], answer: "ㄱ" },
+  { id: "yeodeol", show: "여덟", options: ["ㄹ", "ㅂ"], answer: "ㄹ" },
+  { id: "jjalda", show: "짧다", options: ["ㄹ", "ㅂ"], answer: "ㄹ" },
+  { id: "kkeulta", show: "끓다", options: ["ㄹ", "ㅎ"], answer: "ㄹ" },
+  { id: "silta", show: "싫다", options: ["ㄹ", "ㅎ"], answer: "ㄹ" },
+  { id: "gap", show: "값", options: ["ㅂ", "ㅅ"], answer: "ㅂ" },
+  { id: "eopda", show: "없다", options: ["ㅂ", "ㅅ"], answer: "ㅂ" },
+  { id: "anda", show: "앉다", options: ["ㄴ", "ㅈ"], answer: "ㄴ" },
+  { id: "eonda", show: "얹다", options: ["ㄴ", "ㅈ"], answer: "ㄴ" },
+  { id: "manta", show: "많다", options: ["ㄴ", "ㅎ"], answer: "ㄴ" },
+  { id: "kkeunta", show: "끊다", options: ["ㄴ", "ㅎ"], answer: "ㄴ" },
+];
+
+const W9_1: Item[] = [
+  { id: "dak", big: "닭", hint: "тахиа", pic: "🐔" },
+  { id: "ikda", big: "읽다", hint: "унших", pic: "📖" },
+  { id: "yeodeol", big: "여덟", hint: "найм", pic: "8" },
+  { id: "jjalda", big: "짧다", hint: "богино" },
+  { id: "kkeulta", big: "끓다", hint: "буцлах", pic: "♨️" },
+  { id: "silta", big: "싫다", hint: "дургүй" },
+];
+const W9_2: Item[] = [
+  { id: "gap", big: "값", hint: "үнэ", pic: "🏷️" },
+  { id: "eopda", big: "없다", hint: "байхгүй" },
+  { id: "anda", big: "앉다", hint: "суух", pic: "🪑" },
+  { id: "eonda", big: "얹다", hint: "дээр нь тавих" },
+  { id: "manta", big: "많다", hint: "их, олон" },
+  { id: "kkeunta", big: "끊다", hint: "таслах", pic: "✂️" },
+];
+const W9_ALL = [...W9_1, ...W9_2];
+
+const LESSON_9: Lesson = {
+  id: "9",
+  audioDir: D9,
+  stages: [
+    {
+      kind: "intro",
+      title: "Давхар дэвсгэр",
+      lead: "Зарим үеийн доод давхарт хоёр гийгүүлэгч зэрэг суудаг. Бичихдээ хоёуланг бичнэ, хэлэхдээ нэгийг нь л хэлнэ. Өнөөдөр зургаан хос.",
+      preview: ["ㄺ", "ㄼ", "ㅀ", "ㅄ", "ㄵ", "ㄶ"],
+    },
+    {
+      kind: "story",
+      title: "Хоёр суугаад нэг нь дуугарна",
+      panels: [
+        {
+          glyph: "다 + ㄺ → 닭",
+          title: "Нэг нь л дуугарна",
+          text: "Доод давхарт хоёр үсэг багтсан ч нэг амьсгаагаар хоёуланг хэлж болдоггүй. Тиймээс нэг нь л сонсогдоно. 닭 гэж бичээд [닥] гэж уншина.",
+        },
+        {
+          glyph: "ㄺ   ㄼ ㅀ ㅄ ㄵ ㄶ",
+          title: "Аль нь дуугарах вэ",
+          text: "Өнөөдрийн зургаагаас ганц ㄺ-д баруун талынх нь дуугарна. Бусад тавд нь зүүн талынх нь дуугарна. Нөгөө үсэг нь алга болдоггүй: дараагийн хичээлд эргэж гарч ирнэ.",
+        },
+      ],
+    },
+    { kind: "cards", title: "ㄺ ㄼ ㅀ", lead: "Карт дээр яаж уншихыг хаалтанд бичсэн. Дарж сонс.", items: P9_1 },
+    { kind: "game", title: "Аль нь дуугарав", make: () => choiceRounds(D9, "Аль үсэг нь дуугарч байна вэ?", WHICH9.slice(0, 7), 7) },
+    { kind: "cards", title: "Зургаан үг", lead: "Эхлээд өөрөө уншаад, дараа нь дарж шалга.", items: W9_1 },
+    { kind: "game", title: "Үгээ тань", make: wordGameIn(D9, W9_1, 4) },
+    { kind: "cards", title: "ㅄ ㄵ ㄶ", lead: "Гурвууланд нь зүүн талынх нь дуугарна. Дарж сонс.", items: P9_2 },
+    { kind: "game", title: "Аль нь дуугарав", make: () => choiceRounds(D9, "Аль үсэг нь дуугарч байна вэ?", WHICH9, 10) },
+    { kind: "cards", title: "Дахиад зургаан үг", lead: "Эхлээд өөрөө уншаад, дараа нь дарж шалга.", items: W9_2 },
+    { kind: "game", title: "Бүх үг", make: wordGameIn(D9, W9_ALL, 6) },
+    {
+      kind: "done",
+      title: "Давхар дэвсгэрийг сурлаа",
+      lead: "Чи одоо 닭, 값, 여덟, 없다 гэх мэт үгийг зөв уншиж чадна. Дараагийн хичээлд дэвсгэр үсэг дараагийн үе рүү нүүдгийг сурна.",
+      preview: ["닭", "값", "앉다", "많다"],
+      next: { href: "/hangul/10", label: "Дараагийн хичээл" },
+    },
+  ],
+};
+
+/* ───────────── 10-р хичээл: дэвсгэр дараагийн үе рүү нүүнэ ───────────── */
+
+const D10 = "/hangul/l10";
+
+const W10_1: Item[] = [
+  { id: "hangugeo", big: "한국어", top: "[한구거]", hint: "солонгос хэл", pic: "🇰🇷" },
+  { id: "eumak", big: "음악", top: "[으막]", hint: "хөгжим", pic: "🎵" },
+  { id: "joreop", big: "졸업", top: "[조럽]", hint: "төгсөлт", pic: "🎓" },
+  { id: "woryoil", big: "월요일", top: "[워료일]", hint: "даваа гараг" },
+];
+const W10_2: Item[] = [
+  { id: "useoyo", big: "웃어요", top: "[우서요]", hint: "инээж байна", pic: "😄" },
+  { id: "ibeoyo", big: "입어요", top: "[이버요]", hint: "өмсөж байна", pic: "👕" },
+  { id: "meogeoyo", big: "먹어요", top: "[머거요]", hint: "идэж байна", pic: "🍚" },
+  { id: "masisseoyo", big: "맛있어요", top: "[마시써요]", hint: "амттай", pic: "😋" },
+];
+const W10_3: Item[] = [
+  { id: "ilgeoyo", big: "읽어요", top: "[일거요]", hint: "уншиж байна", pic: "📖" },
+  { id: "jjalbayo", big: "짧아요", top: "[짤바요]", hint: "богино" },
+  { id: "eopseoyo", big: "없어요", top: "[업써요]", hint: "байхгүй" },
+  { id: "anjayo", big: "앉아요", top: "[안자요]", hint: "сууж байна", pic: "🪑" },
+];
+const W10_4: Item[] = [
+  { id: "joayo", big: "좋아요", top: "[조아요]", hint: "сайн, таалагдаж байна", pic: "👍" },
+  { id: "manayo", big: "많아요", top: "[마나요]", hint: "их байна" },
+  { id: "sireoyo", big: "싫어요", top: "[시러요]", hint: "дургүй" },
+  { id: "kkeureoyo", big: "끓어요", top: "[끄러요]", hint: "буцалж байна", pic: "♨️" },
+];
+const W10_ALL = [...W10_1, ...W10_2, ...W10_3, ...W10_4];
+
+/** Бичсэнийг хараад яаж дуудагдахыг ол. Буруу сонголт нь түгээмэл буруу уншлага (нүүлгээгүй, эсвэл буруу үсгийг нүүлгэсэн). */
+const SAY10: Choice[] = [
+  { id: "hangugeo", show: "한국어", options: ["한구거", "한국어"], answer: "한구거" },
+  { id: "eumak", show: "음악", options: ["으막", "음악"], answer: "으막" },
+  { id: "joreop", show: "졸업", options: ["조럽", "졸업"], answer: "조럽" },
+  { id: "woryoil", show: "월요일", options: ["워료일", "월요일"], answer: "워료일" },
+  { id: "useoyo", show: "웃어요", options: ["우서요", "우더요"], answer: "우서요" },
+  { id: "ibeoyo", show: "입어요", options: ["이버요", "입어요"], answer: "이버요" },
+  { id: "meogeoyo", show: "먹어요", options: ["머거요", "먹어요"], answer: "머거요" },
+  { id: "masisseoyo", show: "맛있어요", options: ["마시써요", "마디더요"], answer: "마시써요" },
+  { id: "ilgeoyo", show: "읽어요", options: ["일거요", "익어요"], answer: "일거요" },
+  { id: "jjalbayo", show: "짧아요", options: ["짤바요", "짤아요"], answer: "짤바요" },
+  { id: "eopseoyo", show: "없어요", options: ["업써요", "업어요"], answer: "업써요" },
+  { id: "anjayo", show: "앉아요", options: ["안자요", "안아요"], answer: "안자요" },
+  { id: "joayo", show: "좋아요", options: ["조아요", "조하요"], answer: "조아요" },
+  { id: "manayo", show: "많아요", options: ["마나요", "만하요"], answer: "마나요" },
+  { id: "sireoyo", show: "싫어요", options: ["시러요", "실허요"], answer: "시러요" },
+  { id: "kkeureoyo", show: "끓어요", options: ["끄러요", "끌허요"], answer: "끄러요" },
+];
+
+const LESSON_10: Lesson = {
+  id: "10",
+  audioDir: D10,
+  stages: [
+    {
+      kind: "intro",
+      title: "Дэвсгэр нүүнэ",
+      lead: "Солонгос үг бичсэнээсээ өөр сонсогддог гол шалтгаан энэ. Дэвсгэр үсэг дараагийн үе рүү гулсаж ордог. Нэг дүрэм, арван зургаан үг.",
+      preview: ["음", "악", "→", "으", "막"],
+    },
+    {
+      kind: "story",
+      title: "Хоосон суудал руу нүүнэ",
+      panels: [
+        {
+          glyph: "음악 → [으막]",
+          title: "Чимээгүй ㅇ бол хоосон суудал",
+          text: "Дараагийн үе чимээгүй ㅇ-ээр эхэлж байвал тэр суудал хоосон гэсэн үг. Өмнөх үеийн дэвсгэр тийш нүүж суугаад эгшигтэй нь хамт дуугарна.",
+        },
+        {
+          glyph: "읽어요 → [일거요]",
+          title: "Давхар дэвсгэрээс нэг нь нүүнэ",
+          text: "Өмнөх хичээлд дуугараагүй үлдсэн үсэг энд гарч ирнэ. Хоёр үсгийн баруун талынх нь нүүж, зүүн талынх нь байрандаа үлдэнэ.",
+        },
+        {
+          glyph: "좋아요 → [조아요]",
+          title: "ㅎ бол алга болно",
+          text: "Дэвсгэрийн ㅎ эгшгийн өмнө дуугардаггүй. 좋아요 нь [조아요], 많아요 нь [마나요] болно.",
+        },
+      ],
+    },
+    { kind: "cards", title: "Дөрвөн нэр үг", lead: "Хаалтанд яаж дуудагдахыг бичсэн. Эхлээд өөрөө уншаад, дараа нь дарж шалга.", items: W10_1 },
+    { kind: "cards", title: "Дөрвөн үйл үг", lead: "어요 бол «…ж байна» гэсэн эелдэг төгсгөл. Дарж сонс.", items: W10_2 },
+    { kind: "game", title: "Яаж дуудах вэ", make: () => choiceRounds(D10, "Сонсоод яаж дуудагдахыг ол", SAY10.slice(0, 8), 8) },
+    { kind: "cards", title: "Давхар дэвсгэртэй дөрөв", lead: "Баруун талын үсэг нь нүүнэ. Дарж сонс.", items: W10_3 },
+    { kind: "cards", title: "ㅎ-тэй дөрөв", lead: "ㅎ дуугарахгүй. Дарж сонс.", items: W10_4 },
+    { kind: "game", title: "Яаж дуудах вэ", make: () => choiceRounds(D10, "Сонсоод яаж дуудагдахыг ол", SAY10, 12) },
+    { kind: "game", title: "Бүх үг", make: wordGameIn(D10, W10_ALL, 6) },
+    {
+      kind: "done",
+      title: "Хангылыг уншиж сурлаа",
+      lead: "Үсэг, дэвсгэр, нүүх дүрэм гурвыг мэдэж авлаа. Одоо чи солонгос бичвэрийг өөрөө уншиж чадна. Дараагийн хичээлд ангид хэрэглэдэг хэллэг сурна.",
+      preview: ["한", "국", "어"],
     },
   ],
 };
@@ -1243,5 +1449,7 @@ export const HANGUL_LESSONS: Record<string, Lesson> = {
   "6": LESSON_6,
   "7": LESSON_7,
   "8": LESSON_8,
+  "9": LESSON_9,
+  "10": LESSON_10,
 };
 export const HANGUL_LESSON_IDS = Object.keys(HANGUL_LESSONS);

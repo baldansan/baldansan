@@ -168,8 +168,8 @@ export function HangulPlay({ lessonId }: { lessonId: string }) {
             <h1 className={s.h1}>{stage.title}</h1>
             <p className={s.lead}>{stage.lead}</p>
             <div className={s.preview} lang="ko">
-              {stage.preview.map((g) => (
-                <span key={g}>{g}</span>
+              {stage.preview.map((g, index) => (
+                <span key={`${g}-${index}`}>{g}</span>
               ))}
             </div>
             <button type="button" className={s.primary} onClick={() => goTo(1)}>
@@ -417,8 +417,8 @@ export function HangulPlay({ lessonId }: { lessonId: string }) {
             <h1 className={s.h1}>{stage.title}</h1>
             <p className={s.lead}>{stage.lead}</p>
             <div className={s.preview} lang="ko">
-              {stage.preview.map((g) => (
-                <span key={g}>{g}</span>
+              {stage.preview.map((g, index) => (
+                <span key={`${g}-${index}`}>{g}</span>
               ))}
             </div>
             {stage.next && (
