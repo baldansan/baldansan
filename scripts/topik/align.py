@@ -109,6 +109,8 @@ for n in range(1, N + 1):
         starts[n] = starts[n - 1]; how[n] = how[n - 1]; continue
     lo = prev + 4
     hi0 = lo + (420 if (n in PAIR_FIRST or n - 2 in PAIR_FIRST or n - 1 in PAIR_FIRST) else 150) + (400 if n - 2 in PAIR_FIRST else 0)
+    if n == 1: hi0 = 420   # оршил, заавар урт
+    hi0 += 150 * sum(1 for k in range(1, n) if how.get(k) == "GUESS")   # өмнөх таамаг бол цонхыг тэлнэ
     if n in ex and n not in PAIR_FIRST:
         # Блокийн шошго (эхний 4.5с) нь энэ асуултын эхний мөртэй таарвал тэр блокоос эхэлнэ (хамгийн найдвартай)
         gb = bigrams(ex[n]); hit = None
@@ -123,7 +125,7 @@ for n in range(1, N + 1):
         starts[n] = block_of_num[n]; how[n] = "label"; prev = starts[n]
         used_blocks[next(i for i, (b, e) in enumerate(blocks) if b == starts[n])] = starts[n]; continue
     # Өмнөх асуултаас хэт хол сегментийг авахгүй (нэг асуулт ≤150с, хос ≤420с, өмнөх нь хос бол түүний уртыг нэмнэ)
-    hi = lo + (420 if (n in PAIR_FIRST or n - 2 in PAIR_FIRST or n - 1 in PAIR_FIRST) else 150) + (400 if n - 2 in PAIR_FIRST else 0)
+    hi = hi0
     st = None
     if n in ex:
         gb = bigrams(ex[n])
