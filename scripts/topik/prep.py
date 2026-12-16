@@ -17,9 +17,9 @@ WORK = "/home/claude/work/topik"
 def classify(name):
     n = name
     if "答案" in n or "评分" in n: return "ans"
+    if "阅读" in n and "听力" not in n: return "exam2"   # TOPIK II: 읽기 тусдаа дэвтэр («阅读文本» ч мөн)
     if "文本" in n or "原文" in n or "听力文本" in n: return "script"
-    if "阅读" in n and "听力" not in n: return "exam2"   # TOPIK II: 읽기 тусдаа дэвтэр
-    if "听力" in n or "试卷" in n or "写作" in n or "阅读" in n: return "exam"
+    if "听力" in n or "试卷" in n or "写作" in n or "阅读" in n or "真题" in n: return "exam"
     return None
 
 def main():
@@ -31,7 +31,10 @@ def main():
     for p in pdfs:
         k = classify(os.path.basename(p))
         if not k: print("?? skip", p); continue
-        if k in kinds: print("!! duplicate kind", k, p); continue
+        if k in kinds:  # хоёр дахь хариу/дэвтэр → ans2, exam2 …
+            i = 2
+            while f"{k}{i}" in kinds: i += 1
+            k = f"{k}{i}"
         kinds[k] = p
         shutil.copy(p, f"{d}/{k}.pdf")
     for k in kinds:
@@ -43,7 +46,8 @@ def main():
         """Файлын нэрний эхний 2 оронтой тоо: 1-07.mp3 → 7, 07.mp3 → 7, «01 트랙 1.mp3» → 1."""
         g = re.search(r"(?<!\d)(\d{2})(?!\d)", os.path.basename(m))
         return int(g.group(1)) if g else None
-    per_q = [m for m in mp3s if qnum(m) is not None]
+    # Ганц mp3 = бүтэн бичлэг (нэрэнд нь 35/41 г.м. шалгалтын дугаар байсан ч асуултын дугаар биш).
+    per_q = [m for m in mp3s if qnum(m) is not None] if len(mp3s) > 1 else []
     full = [m for m in mp3s if m not in per_q]
     durs = {}
     nums = sorted(qnum(m) for m in per_q)

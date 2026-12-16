@@ -55,3 +55,16 @@ H41329.zip
 - Сонсголын асуулт бүрт `audio_start_sec`/`audio_end_sec` (бүтэн бичлэг дотор) — апп тэр хэсгийг тоглуулна.
 - Монгол тайлбарт ө/ү заавал зөв; орос галиг хориотой.
 - Patch горим: `{"test_id":"H41327","questions":[{"q_no":42,"explanation_mn":"…"}]}` — зөвхөн өгсөн талбар солигдоно.
+
+## TOPIK (солонгос) багц
+
+Ижил формат, ялгаа нь:
+
+- `test_id`: `K1xxxx` = TOPIK I, `K2xxxx` = TOPIK II, xxxx = шалгалтын дугаар (K10102 = TOPIK I 102-р). Толгойд `language: "ko"` (ID-ээс ч автоматаар танина).
+- Сонголтын `key` = `①②③④` (яг энэ тэмдэгтүүд), `correct_answer` = key.
+- TOPIK I: 듣기 1–30, 읽기 31–70 (оноо 2/3/4 холимог, нийт 100+100). TOPIK II: 듣기 1–50, 쓰기 51–54 (`q_type: "essay"`, `autograde: "manual"`, оноо 10/10/30/50, `correct_answer` = 모범 답안), 읽기 q_no 55–104 (эх дэвтрийн 1–50). Зохиогчийн эрхээр нуусан (저작권 비공개) эх бичвэртэй асуултыг багцад оруулдаггүй.
+- Сонсгол: `audio/listening.mp3` (бүтэн), асуулт бүрт `audio_start_sec/end_sec`. Хос асуулт (21–22 г.м.) нэг бичлэгтэй — хоёр дахь асуултын cue эхнийхээс эхэлнэ.
+- `tutor_note.transcript[].zh` талбарт солонгос эх (pinyin хоосон), `words[].zh` = солонгос үг.
+- Бичих даалгаврын AI дүгнэлт: `/api/mock-test/grade-writing` TOPIK II 51–54-ийн шалгуураар (TOPIK-ийн 쓰기 채점 기준) солонгос/монголоор дүгнэнэ.
+- Үр дүн: хэсэг бүр ×100, TOPIK I 80→1급, 140→2급; TOPIK II 120→3급, 150→4급, 190→5급, 230→6급 (`lib/mock-test/test-lang.ts`).
+- Бүтээх pipeline: `scripts/topik/` (prep → RUN-ONE agent → check → blind → transcribe/align → build_topik → validator). Дэлгэрэнгүй `docs/mock-test/TOPIK-HANDOFF-2026-12-17.md`.

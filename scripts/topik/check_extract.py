@@ -13,6 +13,9 @@ if len(qs) != exp: errs.append(f"асуулт {len(qs)} (хүлээсэн {exp})
 nos = [q.get("q_no") for q in qs]
 if nos != list(range(1, len(qs) + 1)): errs.append("q_no 1..N дараалал биш")
 durs = json.load(open(f"{WORK}/src/{tid}/audio/durations.json")) if os.path.exists(f"{WORK}/src/{tid}/audio/durations.json") else {}
+if "full.mp3" in durs:   # бүтэн бичлэг → cues.json-ийн түлхүүрүүд (align.py), эсвэл qNN.mp3 бүгд зөвшөөрөгдөнө
+    cp = f"{WORK}/src/{tid}/audio/cues.json"
+    durs = json.load(open(cp))["cues"] if os.path.exists(cp) else {f"q{i:02d}.mp3": None for i in range(1, 51)}
 KEYS = ["①", "②", "③", "④"]
 for q in qs:
     n = q.get("q_no"); sk = q.get("skill")
