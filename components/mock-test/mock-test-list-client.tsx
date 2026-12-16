@@ -10,6 +10,7 @@ import { SKILL_LABELS_MN, type MockTestRow } from "@/lib/mock-test/types";
 import type { MockTestLatestScore } from "@/lib/supabase/mock-tests-server";
 import { fetchCompletedLessonCountForLevelClient } from "@/lib/supabase/mock-tests-client";
 import { temeePoseSrc } from "@/lib/temee/poses";
+import { getStudyLang } from "@/components/lang/study-lang";
 
 /** Анхан шатныхан (HSK 1–3) шалгалтад орохоос өмнө ядаж хэдэн хичээл үзсэн байвал зохих вэ. */
 const READY_LESSONS = 5;
@@ -108,6 +109,12 @@ export function MockTestListClient({
   const hasKo = tests.some((t) => t.language === "ko");
   const hasZh = tests.some((t) => t.language !== "ko");
   const [lang, setLang] = useState<MockTestLanguage>(hasZh ? "zh" : "ko");
+  // Солонгос нүүрнээс (/test?lang=ko) эсвэл солонгос сурдаг хүн → TOPIK таб нээлттэй эхэлнэ.
+  useEffect(() => {
+    if (!hasKo || !hasZh) return;
+    const q = new URLSearchParams(window.location.search).get("lang");
+    if (q === "ko" || (q !== "zh" && getStudyLang() === "ko")) setLang("ko");
+  }, [hasKo, hasZh]);
   const isKo = lang === "ko";
   const langTests = tests.filter((t) => (t.language === "ko") === isKo);
 

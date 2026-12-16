@@ -302,7 +302,7 @@ export function KoreanIndex({
             <span className={s.toolTitle}>Толь</span>
             <span className={s.toolSub}>50 000 үг, зурж хайна</span>
           </Link>
-          <Link href="/mock-tests" className={s.tool}>
+          <Link href="/test?lang=ko" className={s.tool}>
             <span aria-hidden className={s.toolIcon}>
               📝
             </span>
