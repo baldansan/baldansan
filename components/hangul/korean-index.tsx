@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { readProgress } from "./progress";
+import { readProgress, syncProgress } from "./progress";
+import { supabase } from "@/lib/supabase/client";
 import s from "./korean-index.module.css";
 
 type Row = { id: string; title: string; mn?: string };
@@ -22,8 +23,19 @@ function Stars({ n }: { n: number }) {
 
 export function KoreanIndex({ hangul, book1 }: { hangul: Row[]; book1: Row[] }) {
   const [progress, setProgress] = useState<Record<string, number>>({});
+  const [signedIn, setSignedIn] = useState<boolean | null>(null);
   useEffect(() => {
+    let alive = true;
     setProgress(readProgress());
+    void syncProgress().then((merged) => {
+      if (alive) setProgress(merged);
+    });
+    void supabase?.auth.getSession().then(({ data }) => {
+      if (alive) setSignedIn(Boolean(data.session));
+    });
+    return () => {
+      alive = false;
+    };
   }, []);
 
   const total = hangul.length + book1.length;
@@ -94,7 +106,16 @@ export function KoreanIndex({ hangul, book1 }: { hangul: Row[]; book1: Row[] }) 
             );
           })}
         </ol>
-        <p className={s.note}>Явц зөвхөн энэ төхөөрөмж дээр хадгалагдана.</p>
+        <p className={s.note}>
+          {signedIn === false ? (
+            <>
+              Явц одоо зөвхөн энэ төхөөрөмж дээр хадгалагдаж байна. <Link href="/login">Нэвтэрвэл</Link> бүртгэлд чинь
+              хадгалагдаж, өөр төхөөрөмжөөс ч үргэлжлүүлж болно.
+            </>
+          ) : signedIn ? (
+            "Явц бүртгэлд чинь хадгалагдана. Өөр төхөөрөмжөөс нэвтрээд үргэлжлүүлж болно."
+          ) : null}
+        </p>
       </div>
     </main>
   );
