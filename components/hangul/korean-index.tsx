@@ -8,7 +8,10 @@ import { supabase } from "@/lib/supabase/client";
 import { KoreanFontPicker, KoreanFontRoot } from "./korean-font-picker";
 import { AppShell } from "@/components/app/app-shell";
 import { HomeTopRank } from "@/components/home/home-top-rank";
+import { readDailyStreak } from "@/lib/mock-test/daily-streak";
+import { dueSavedWords, readSavedWords, syncSavedWords, type SavedWord } from "./practice/saved-words";
 import { HomeHelloStatus } from "@/components/home/home-hello-status";
+import { KoreanStart } from "./korean-start";
 import { InstallAppGuide } from "@/components/intro/install-app-guide";
 import { PushAfterInstallPrompt } from "@/components/pwa/push-after-install-prompt";
 import { OpenClassQuizBanner } from "@/components/student/open-class-quiz-banner";
@@ -65,15 +68,21 @@ export function KoreanIndex({
   const [signedIn, setSignedIn] = useState<boolean | null>(null);
   const [today, setToday] = useState<number | null>(null);
   const [placement, setPlacement] = useState<PlacementResult | null>(null);
+  /** Бүртгэл дээрх явцыг татаж дууссан эсэх — эхлэх тохиргоог хуучин хэрэглэгчид андуурч харуулахгүй. */
+  const [synced, setSynced] = useState(false);
   useEffect(() => {
     let alive = true;
     setStudyLang("ko");
     setProgress(readProgress());
     setPlacement(readPlacement());
     setDaily(readDaily());
-    void syncProgress().then((merged) => {
-      if (alive) setProgress(merged);
-    });
+    void syncProgress()
+      .then((merged) => {
+        if (alive) setProgress(merged);
+      })
+      .finally(() => {
+        if (alive) setSynced(true);
+      });
     void supabase?.auth.getSession().then(({ data }) => {
       if (alive) setSignedIn(Boolean(data.session));
     });
@@ -164,6 +173,25 @@ export function KoreanIndex({
   const atLesson = grammarSteps.findIndex((g) => g.lessonKey === next?.key);
   const startAt = Math.max(0, atLesson >= 0 ? atLesson : grammarSteps.findIndex((g) => g.section === (next?.section ?? "")));
   const todo = [...grammarSteps.slice(startAt), ...grammarSteps.slice(0, startAt)].filter((g) => !progress[g.id]);
+  // Өнөөдрийн төлөвлөгөөнд: давтах хугацаа болсон үгс, өдрийн 5 TOPIK асуулт хийсэн эсэх.
+  const [wordsDue, setWordsDue] = useState(0);
+  const [wordsTotal, setWordsTotal] = useState(0);
+  const [topikDaily, setTopikDaily] = useState<{ count: number; doneToday: boolean }>({ count: 0, doneToday: false });
+  useEffect(() => {
+    let alive = true;
+    const apply = (words: SavedWord[]) => {
+      if (!alive) return;
+      setWordsTotal(words.length);
+      setWordsDue(dueSavedWords(words, 999).length);
+    };
+    apply(readSavedWords());
+    void syncSavedWords().then(apply);
+    setTopikDaily(readDailyStreak("ko"));
+    return () => {
+      alive = false;
+    };
+  }, []);
+  const freshStart = synced && view === "home" && Object.keys(progress).length === 0 && !placement;
   const doneToday = daily?.done.length ?? 0;
   const goal = daily?.goal ?? 0;
   const showGoal = next?.section !== "hangul" && todo.length > 0;
@@ -291,6 +319,8 @@ export function KoreanIndex({
         {view === "home" && (
           <>
         {/* Хятад нүүртэй адил: мэндчилгээ, 🔥 дараалсан өдөр · ⭐ оноо · 🏆 ангийн байр */}
+        {/* Анх удаа: мэдлэгээ сонгох эхлэх тохиргоо (хятадын StartWizard-тай адил) */}
+        <KoreanStart fresh={freshStart} />
         <HomeHelloStatus />
         <InstallAppGuide />
 
@@ -391,9 +421,51 @@ export function KoreanIndex({
           </p>
         )}
 
+        {/* Хятад нүүрний «Өнөөдрийн үг · Ном солих · Өдрийн 5 асуулт · Өнөөдрийн бүтэн төлөвлөгөө»-тэй адил мөрүүд */}
+        <div className={s.quickRow}>
+          <Link href="/korean/davtah" className={s.dailyBtn}>
+            <span aria-hidden>🧠</span> Өнөөдрийн үг{wordsDue > 0 ? ` (${wordsDue})` : ""}
+          </Link>
+          <Link href="/korean/nom" className={s.dailyBtn}>
+            <span aria-hidden>📚</span> Ном солих
+          </Link>
+        </div>
         <Link href="/korean/topik/daily" className={s.dailyBtn}>
           <span aria-hidden>🎯</span> Өдрийн 5 TOPIK асуулт
         </Link>
+        <details className={s.plan}>
+          <summary className={s.planHead}>
+            Өнөөдрийн бүтэн төлөвлөгөө
+            <span aria-hidden>▾</span>
+          </summary>
+          <ul className={s.planList}>
+            {showGoal && (
+              <li className={goal > 0 && doneToday >= goal ? s.planDone : undefined}>
+                <span aria-hidden>{goal > 0 && doneToday >= goal ? "✓" : "1"}</span>
+                <Link href={resume?.href ?? "/korean/nom"}>
+                  <b>Шинэ дүрэм үзэх</b>
+                  <small>{goal > 0 ? `${Math.min(doneToday, goal)}/${goal} дүрэм` : "Дээрээс өдрийн зорилгоо сонго"}</small>
+                </Link>
+              </li>
+            )}
+            <li className={wordsTotal > 0 && wordsDue === 0 ? s.planDone : undefined}>
+              <span aria-hidden>{wordsTotal > 0 && wordsDue === 0 ? "✓" : showGoal ? "2" : "1"}</span>
+              <Link href="/korean/davtah">
+                <b>Үгээ давтах</b>
+                <small>
+                  {wordsTotal === 0 ? "Хичээлээс үг нэмбэл энд давтана" : wordsDue > 0 ? `${wordsDue} үг давтах хугацаа болсон` : "Өнөөдрийн үгээ давтсан"}
+                </small>
+              </Link>
+            </li>
+            <li className={topikDaily.doneToday ? s.planDone : undefined}>
+              <span aria-hidden>{topikDaily.doneToday ? "✓" : showGoal ? "3" : "2"}</span>
+              <Link href="/korean/topik/daily">
+                <b>Өдрийн 5 TOPIK асуулт</b>
+                <small>{topikDaily.doneToday ? `Хийсэн · 🔥 ${topikDaily.count} өдөр дараалан` : "5 минут · жинхэнэ шалгалтын асуулт"}</small>
+              </Link>
+            </li>
+          </ul>
+        </details>
         <Link href="/join" className={s.joinRow}>
           <span aria-hidden>👥</span>
           <span className={s.joinText}>
