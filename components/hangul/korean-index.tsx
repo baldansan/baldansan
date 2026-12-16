@@ -391,6 +391,9 @@ export function KoreanIndex({
           </p>
         )}
 
+        <Link href="/korean/topik/daily" className={s.dailyBtn}>
+          <span aria-hidden>🎯</span> Өдрийн 5 TOPIK асуулт
+        </Link>
         <Link href="/join" className={s.joinRow}>
           <span aria-hidden>👥</span>
           <span className={s.joinText}>

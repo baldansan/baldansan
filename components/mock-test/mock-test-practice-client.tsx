@@ -118,6 +118,12 @@ export function MockTestPracticeClient({ test, questions, lessonTitles, guide = 
     if (plan && plan.chunks[plan.i]?.testId === test.id) setTopikPlan(plan);
   }, [test.id]);
   const topikOn = Boolean(topikPlan) && hasDrill;
+  // «Өдрийн 5 TOPIK асуулт»-аас ирсэн бол (?daily=ko) гарчиг, буцах зам солонгос тал руу.
+  const [koDaily, setKoDaily] = useState(false);
+  useEffect(() => {
+    setKoDaily(/[?&]daily=ko/.test(window.location.search));
+  }, []);
+  const koDailyOn = koDaily && hasDrill;
   const lessonTitleById = useMemo(
     () => new Map(lessonTitles.map((row) => [row.id, row.title])),
     [lessonTitles]
@@ -308,6 +314,7 @@ export function MockTestPracticeClient({ test, questions, lessonTitles, guide = 
       }
       // «Өдрийн 5 асуулт»-аас ирсэн бол тасралтгүй өдрийн тоонд тэмдэглэнэ.
       if (typeof window !== "undefined" && /[?&]daily=1/.test(window.location.search)) markDailyDone();
+      if (typeof window !== "undefined" && /[?&]daily=ko/.test(window.location.search)) markDailyDone("ko");
       if (topikPlan && groupKey === DRILL_KEY) markTopikDone(topikPlan.type, topikPlan.chunks[topikPlan.i]?.ids ?? []);
       setPhase("done");
       return;
@@ -488,9 +495,9 @@ export function MockTestPracticeClient({ test, questions, lessonTitles, guide = 
     return (
       <MobileAppShell activeTab="study" showBottomNav>
         <div className="bs-mtp-wrap">
-          <h1 className="bs-mtp-title">{topikOn && activeGroup.key === DRILL_KEY ? topikPlan!.title : activeGroup.desc}</h1>
+          <h1 className="bs-mtp-title">{topikOn && activeGroup.key === DRILL_KEY ? topikPlan!.title : koDailyOn && activeGroup.key === DRILL_KEY ? "Өдрийн 5 TOPIK асуулт" : activeGroup.desc}</h1>
           <p className="bs-mtp-sub">
-            {SKILL_LABELS_MN[activeGroup.skill] ?? (activeGroup.key === DRILL_KEY ? (topikOn ? `TOPIK II · ${describeTopikId(test.id)?.label ?? ""}` : "Давталт") : activeGroup.skill)} ·{" "}
+            {SKILL_LABELS_MN[activeGroup.skill] ?? (activeGroup.key === DRILL_KEY ? (topikOn || koDailyOn ? `TOPIK · ${describeTopikId(test.id)?.label ?? ""}` : "Давталт") : activeGroup.skill)} ·{" "}
             {activeQuestions.length} асуулт
           </p>
 
@@ -574,6 +581,18 @@ export function MockTestPracticeClient({ test, questions, lessonTitles, guide = 
                 Эдгээрийг дахин хийх
               </button>
             </div>
+          ) : koDailyOn && activeGroup.key === DRILL_KEY ? (
+            <div className="bs-mtp-done-actions">
+              <Link href="/korean" className="bs-mtp-primary">
+                Нүүр рүү буцах
+              </Link>
+              <Link href="/korean/topik" className="bs-mtp-secondary">
+                TOPIK II материалаар үргэлжлүүлэх
+              </Link>
+              <button type="button" className="bs-mtp-secondary" onClick={() => startGroup(activeGroup.key)}>
+                Эдгээрийг дахин хийх
+              </button>
+            </div>
           ) : (
           <div className="bs-mtp-done-actions">
             <button
@@ -622,6 +641,10 @@ export function MockTestPracticeClient({ test, questions, lessonTitles, guide = 
                 window.location.href = `/korean/topik?s=${topikPlan.skill}`;
                 return;
               }
+              if (koDailyOn) {
+                window.location.href = "/korean/topik/daily";
+                return;
+              }
               setPhase("pick");
               setGroupKey(null);
             }}
@@ -643,8 +666,8 @@ export function MockTestPracticeClient({ test, questions, lessonTitles, guide = 
         </div>
 
         <p className="bs-mtp-group-line">
-          {SKILL_LABELS_MN[activeGroup.skill] ?? (activeGroup.key === DRILL_KEY ? (topikOn ? `TOPIK II · ${describeTopikId(test.id)?.label ?? ""}` : "Давталт") : activeGroup.skill)} ·{" "}
-          {topikOn && activeGroup.key === DRILL_KEY ? topikPlan!.title : activeGroup.desc}
+          {SKILL_LABELS_MN[activeGroup.skill] ?? (activeGroup.key === DRILL_KEY ? (topikOn || koDailyOn ? `TOPIK · ${describeTopikId(test.id)?.label ?? ""}` : "Давталт") : activeGroup.skill)} ·{" "}
+          {topikOn && activeGroup.key === DRILL_KEY ? topikPlan!.title : koDailyOn && activeGroup.key === DRILL_KEY ? "Өдрийн 5 TOPIK асуулт" : activeGroup.desc}
         </p>
 
         {sharedAudioUrl ? (
