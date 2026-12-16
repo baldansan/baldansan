@@ -1,6 +1,8 @@
 "use client";
 
 import { markDailyDone } from "@/lib/mock-test/daily-streak";
+import { describeTopikId } from "@/lib/mock-test/test-lang";
+import { chunkHref, markTopikDone, readTopikPlan, saveTopikPlan, type TopikPlan } from "@/lib/topik/material";
 import { PaceChip, readingTargetSec } from "@/components/mock-test/pace-chip";
 import { displayTestTitle } from "@/lib/mock-test/test-id-meta";
 import { useAutoAdvance } from "@/lib/hooks/use-auto-advance";
@@ -108,6 +110,14 @@ export function MockTestPracticeClient({ test, questions, lessonTitles, guide = 
     ];
   }, [test, questions, drillKey]);
   const hasDrill = groups[0]?.key === DRILL_KEY;
+  // «TOPIK II материал»-аас ирсэн бол (?topik=1) төрлийн нэр, дараагийн хэсгийг төлөвлөгөөнөөс авна.
+  const [topikPlan, setTopikPlan] = useState<TopikPlan | null>(null);
+  useEffect(() => {
+    if (!/[?&]topik=1/.test(window.location.search)) return;
+    const plan = readTopikPlan();
+    if (plan && plan.chunks[plan.i]?.testId === test.id) setTopikPlan(plan);
+  }, [test.id]);
+  const topikOn = Boolean(topikPlan) && hasDrill;
   const lessonTitleById = useMemo(
     () => new Map(lessonTitles.map((row) => [row.id, row.title])),
     [lessonTitles]
@@ -298,6 +308,7 @@ export function MockTestPracticeClient({ test, questions, lessonTitles, guide = 
       }
       // «Өдрийн 5 асуулт»-аас ирсэн бол тасралтгүй өдрийн тоонд тэмдэглэнэ.
       if (typeof window !== "undefined" && /[?&]daily=1/.test(window.location.search)) markDailyDone();
+      if (topikPlan && groupKey === DRILL_KEY) markTopikDone(topikPlan.type, topikPlan.chunks[topikPlan.i]?.ids ?? []);
       setPhase("done");
       return;
     }
@@ -477,9 +488,9 @@ export function MockTestPracticeClient({ test, questions, lessonTitles, guide = 
     return (
       <MobileAppShell activeTab="study" showBottomNav>
         <div className="bs-mtp-wrap">
-          <h1 className="bs-mtp-title">{activeGroup.desc}</h1>
+          <h1 className="bs-mtp-title">{topikOn && activeGroup.key === DRILL_KEY ? topikPlan!.title : activeGroup.desc}</h1>
           <p className="bs-mtp-sub">
-            {SKILL_LABELS_MN[activeGroup.skill] ?? (activeGroup.key === DRILL_KEY ? "Давталт" : activeGroup.skill)} ·{" "}
+            {SKILL_LABELS_MN[activeGroup.skill] ?? (activeGroup.key === DRILL_KEY ? (topikOn ? `TOPIK II · ${describeTopikId(test.id)?.label ?? ""}` : "Давталт") : activeGroup.skill)} ·{" "}
             {activeQuestions.length} асуулт
           </p>
 
@@ -541,6 +552,29 @@ export function MockTestPracticeClient({ test, questions, lessonTitles, guide = 
             </p>
           )}
 
+          {topikOn && activeGroup.key === DRILL_KEY ? (
+            <div className="bs-mtp-done-actions">
+              {topikPlan!.chunks[topikPlan!.i + 1] ? (
+                <button
+                  type="button"
+                  className="bs-mtp-primary"
+                  onClick={() => {
+                    const nextPlan = { ...topikPlan!, i: topikPlan!.i + 1 };
+                    saveTopikPlan(nextPlan);
+                    window.location.href = chunkHref(nextPlan.chunks[nextPlan.i]);
+                  }}
+                >
+                  Үргэлжлүүлэх: дараагийн шалгалтын асуулт
+                </button>
+              ) : null}
+              <Link href={`/korean/topik?s=${topikPlan!.skill}`} className={topikPlan!.chunks[topikPlan!.i + 1] ? "bs-mtp-secondary" : "bs-mtp-primary"}>
+                TOPIK II материал руу буцах
+              </Link>
+              <button type="button" className="bs-mtp-secondary" onClick={() => startGroup(activeGroup.key)}>
+                Эдгээрийг дахин хийх
+              </button>
+            </div>
+          ) : (
           <div className="bs-mtp-done-actions">
             <button
               type="button"
@@ -560,6 +594,7 @@ export function MockTestPracticeClient({ test, questions, lessonTitles, guide = 
               Өөр хэсэг сонгох
             </button>
           </div>
+          )}
         </div>
       </MobileAppShell>
     );
@@ -583,6 +618,10 @@ export function MockTestPracticeClient({ test, questions, lessonTitles, guide = 
             type="button"
             className="bs-mtp-back"
             onClick={() => {
+              if (topikOn && topikPlan) {
+                window.location.href = `/korean/topik?s=${topikPlan.skill}`;
+                return;
+              }
               setPhase("pick");
               setGroupKey(null);
             }}
@@ -604,8 +643,8 @@ export function MockTestPracticeClient({ test, questions, lessonTitles, guide = 
         </div>
 
         <p className="bs-mtp-group-line">
-          {SKILL_LABELS_MN[activeGroup.skill] ?? (activeGroup.key === DRILL_KEY ? "Давталт" : activeGroup.skill)} ·{" "}
-          {activeGroup.desc}
+          {SKILL_LABELS_MN[activeGroup.skill] ?? (activeGroup.key === DRILL_KEY ? (topikOn ? `TOPIK II · ${describeTopikId(test.id)?.label ?? ""}` : "Давталт") : activeGroup.skill)} ·{" "}
+          {topikOn && activeGroup.key === DRILL_KEY ? topikPlan!.title : activeGroup.desc}
         </p>
 
         {sharedAudioUrl ? (

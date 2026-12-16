@@ -170,6 +170,109 @@ export function KoreanIndex({
   const [openId, setOpenId] = useState<string | null>(null);
   const shownOpen = openId ?? next?.section ?? "hangul";
 
+  const sectionBody = (sec: Section) => {
+    const lessons = sec.rows.filter((r) => !r.review);
+    return (
+      <>
+                    {sec.overview && sec.overview.grammar.length > 0 && (
+                      <div className={s.over}>
+                        <p className={s.overLine}>
+                          Энэ номоор <b>{sec.overview.grammar.length} дүрэм</b>, <b>{sec.overview.words} шинэ үг</b> сурна.
+                        </p>
+                        <button
+                          type="button"
+                          className={s.overBtn}
+                          aria-expanded={grammarOpen === sec.id}
+                          onClick={() => setGrammarOpen(grammarOpen === sec.id ? null : sec.id)}
+                        >
+                          {grammarOpen === sec.id ? "Дүрмүүдийг хураах ▴" : `Ямар дүрмүүд вэ? (${sec.overview.grammar.length}) ▾`}
+                        </button>
+                        {grammarOpen === sec.id && (
+                          <ol className={s.overList}>
+                            {sec.overview.grammar.map((g, gi) => {
+                              const ok = Boolean(g.part && progress[`${sec.prefix}${g.lesson}#${g.part}`]) || Boolean(progress[`${sec.prefix}${g.lesson}`]);
+                              return (
+                                <li key={`${g.lesson}-${gi}`}>
+                                  <Link href={`${sec.base}${g.lesson}`} className={s.overRow}>
+                                    <span className={ok ? s.overOk : s.overNum}>{ok ? "✓" : g.lesson}</span>
+                                    <span className={s.overText}>
+                                      <span className={s.overGlyph} lang="ko">
+                                        {g.glyph}
+                                      </span>
+                                      <span className={s.overMn}>{g.title}</span>
+                                    </span>
+                                  </Link>
+                                </li>
+                              );
+                            })}
+                          </ol>
+                        )}
+                      </div>
+                    )}
+                    <ol className={s.list}>
+                      {sec.rows.map((row) => (
+                        <li key={row.key}>
+                          <Link href={row.href} className={row.review ? `${s.row} ${s.review}` : s.row}>
+                            <span className={s.num}>{row.review ? "↻" : row.id}</span>
+                            <span className={s.text}>
+                              <span className={s.title} lang={row.review || sec.id === "hangul" ? undefined : "ko"}>
+                                {row.title}
+                              </span>
+                              {row.mn && <span className={s.mn}>{row.mn}</span>}
+                            </span>
+                            <Stars n={progress[row.key] ?? 0} />
+                          </Link>
+                        </li>
+                      ))}
+                    </ol>
+                    {lessons.length < sec.total && (
+                      <p className={s.soon}>
+                        {sec.total} хичээлээс {lessons.length} нь бэлэн. Үлдсэн нь удахгүй нэмэгдэнэ.
+                      </p>
+                    )}
+      </>
+    );
+  };
+  // «Ном» таб: хятад номын тавиур шиг хавтастай. Хавтас дээр дарахад тэр номын хичээлүүд доор нээгдэнэ.
+  const coverOf = (sec: Section) => {
+    const lessons = sec.rows.filter((r) => !r.review);
+    const secDone = lessons.filter((r) => progress[r.key]).length;
+    const big = sec.id === "hangul" ? "한글" : sec.id.toUpperCase();
+    const on = view === "books" && shownOpen === sec.id;
+    return (
+      <button
+        key={sec.id}
+        type="button"
+        className={on ? `${s.cover} ${s.coverOn}` : s.cover}
+        aria-pressed={on}
+        onClick={() => {
+          setOpenId(sec.id);
+          window.setTimeout(() => document.getElementById("ko-book-panel")?.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+        }}
+      >
+        <span className={`${s.coverArt} ${s[`tone${sec.id === "hangul" ? "0" : sec.id.charAt(0)}`] ?? ""}`}>
+          <span className={s.coverBrand} lang="ko">
+            {sec.id === "hangul" ? "한국어 첫걸음" : "세종학당 한국어"}
+          </span>
+          <span className={sec.id === "hangul" ? `${s.coverBig} ${s.coverBigKo}` : s.coverBig} lang={sec.id === "hangul" ? "ko" : undefined}>
+            {big}
+          </span>
+          <span className={s.coverFoot}>{sec.id === "hangul" ? "Үсэг" : sec.id === "6" ? "6A · 6B" : `${lessons.length} хичээл`}</span>
+        </span>
+        <span className={s.coverName}>{sec.id === "hangul" ? "Хангыл" : `${sec.id.toUpperCase()}${/^\d+$/.test(sec.id) ? "-р" : ""} ном`}</span>
+        <span className={s.coverBar} aria-hidden>
+          <i style={{ width: `${lessons.length ? Math.round((secDone / lessons.length) * 100) : 0}%` }} />
+        </span>
+        <span className={s.coverCount}>
+          {secDone}/{lessons.length}
+        </span>
+      </button>
+    );
+  };
+  const basics = sections.filter((sec) => ["hangul", "1", "2"].includes(sec.id));
+  const upper = sections.filter((sec) => !["hangul", "1", "2"].includes(sec.id));
+  const openSec = sections.find((sec) => sec.id === shownOpen) ?? null;
+
   return (
     <AppShell activeTab={view === "books" ? "books" : "home"}>
       <KoreanFontRoot />
@@ -357,97 +460,106 @@ export function KoreanIndex({
           </>
         )}
 
-        <h2 className={s.h2}>{view === "books" ? "Солонгос номууд" : "Миний номууд"}</h2>
-        <div className={s.books}>
-          {sections.map((sec) => {
-            const lessons = sec.rows.filter((r) => !r.review);
-            const secDone = lessons.filter((r) => progress[r.key]).length;
-            const open = shownOpen === sec.id;
-            return (
-              <section key={sec.id} className={`${s.book} ${open ? s.bookOpen : ""}`}>
-                <button
-                  type="button"
-                  className={s.bookHead}
-                  aria-expanded={open}
-                  onClick={() => setOpenId(open ? "" : sec.id)}
-                >
-                  <span className={s.bookText}>
-                    <span className={s.bookName}>{sec.name}</span>
-                    <span className={s.bookBar} aria-hidden>
-                      <span className={s.bookBarFill} style={{ width: `${lessons.length ? Math.round((secDone / lessons.length) * 100) : 0}%` }} />
-                    </span>
+        {view === "books" ? (
+          <>
+            <h1 className={s.shelfH1}>Ном</h1>
+            {resume && (
+              <Link href={resume.href} className={s.shelfResume}>
+                <span className={s.shelfResumeText}>
+                  <span className={s.shelfResumeKicker}>Үргэлжлүүлэх</span>
+                  <span className={s.shelfResumeTitle} lang="ko">
+                    {resume.label}
                   </span>
-                  <span className={s.bookCount}>
-                    {secDone}/{lessons.length}
+                </span>
+                <span className={s.shelfResumeGo} aria-hidden>
+                  ▶
+                </span>
+              </Link>
+            )}
+
+            <div className={s.shelfHead}>
+              <h2 className={s.shelfTitle}>Суурь</h2>
+              <p className={s.shelfSub}>Үсгээс эхлээд 1, 2-р түвшин</p>
+            </div>
+            <div className={s.shelfGrid}>{basics.map(coverOf)}</div>
+
+            <div className={s.shelfHead}>
+              <h2 className={s.shelfTitle}>TOPIK II материал</h2>
+              <p className={s.shelfSub}>3-р түвшнээс: жинхэнэ шалгалтын асуултаар шууд ажиллана</p>
+            </div>
+            <div className={s.topik}>
+              <p className={s.topikLead}>Юун дээрээ ажиллах вэ? Сонгоод шууд даалгавраа хий.</p>
+              <div className={s.topikSkills}>
+                <Link href="/korean/topik?s=reading" className={s.topikSkill}>
+                  <span className={s.topikKo} lang="ko">
+                    읽기
                   </span>
-                  <span className={s.chev} aria-hidden>
-                    {open ? "▾" : "›"}
+                  <span className={s.topikMn}>Унших</span>
+                </Link>
+                <Link href="/korean/topik?s=listening" className={s.topikSkill}>
+                  <span className={s.topikKo} lang="ko">
+                    듣기
                   </span>
-                </button>
-                {open && (
-                  <>
-                    {sec.overview && sec.overview.grammar.length > 0 && (
-                      <div className={s.over}>
-                        <p className={s.overLine}>
-                          Энэ номоор <b>{sec.overview.grammar.length} дүрэм</b>, <b>{sec.overview.words} шинэ үг</b> сурна.
-                        </p>
-                        <button
-                          type="button"
-                          className={s.overBtn}
-                          aria-expanded={grammarOpen === sec.id}
-                          onClick={() => setGrammarOpen(grammarOpen === sec.id ? null : sec.id)}
-                        >
-                          {grammarOpen === sec.id ? "Дүрмүүдийг хураах ▴" : `Ямар дүрмүүд вэ? (${sec.overview.grammar.length}) ▾`}
-                        </button>
-                        {grammarOpen === sec.id && (
-                          <ol className={s.overList}>
-                            {sec.overview.grammar.map((g, gi) => {
-                              const ok = Boolean(g.part && progress[`${sec.prefix}${g.lesson}#${g.part}`]) || Boolean(progress[`${sec.prefix}${g.lesson}`]);
-                              return (
-                                <li key={`${g.lesson}-${gi}`}>
-                                  <Link href={`${sec.base}${g.lesson}`} className={s.overRow}>
-                                    <span className={ok ? s.overOk : s.overNum}>{ok ? "✓" : g.lesson}</span>
-                                    <span className={s.overText}>
-                                      <span className={s.overGlyph} lang="ko">
-                                        {g.glyph}
-                                      </span>
-                                      <span className={s.overMn}>{g.title}</span>
-                                    </span>
-                                  </Link>
-                                </li>
-                              );
-                            })}
-                          </ol>
-                        )}
-                      </div>
-                    )}
-                    <ol className={s.list}>
-                      {sec.rows.map((row) => (
-                        <li key={row.key}>
-                          <Link href={row.href} className={row.review ? `${s.row} ${s.review}` : s.row}>
-                            <span className={s.num}>{row.review ? "↻" : row.id}</span>
-                            <span className={s.text}>
-                              <span className={s.title} lang={row.review || sec.id === "hangul" ? undefined : "ko"}>
-                                {row.title}
-                              </span>
-                              {row.mn && <span className={s.mn}>{row.mn}</span>}
-                            </span>
-                            <Stars n={progress[row.key] ?? 0} />
-                          </Link>
-                        </li>
-                      ))}
-                    </ol>
-                    {lessons.length < sec.total && (
-                      <p className={s.soon}>
-                        {sec.total} хичээлээс {lessons.length} нь бэлэн. Үлдсэн нь удахгүй нэмэгдэнэ.
-                      </p>
-                    )}
-                  </>
-                )}
+                  <span className={s.topikMn}>Сонсох</span>
+                </Link>
+                <Link href="/korean/topik?s=writing" className={s.topikSkill}>
+                  <span className={s.topikKo} lang="ko">
+                    쓰기
+                  </span>
+                  <span className={s.topikMn}>Бичих</span>
+                </Link>
+              </div>
+            </div>
+
+            <div className={s.shelfHead}>
+              <h2 className={s.shelfTitle}>Нэмэлт: Сэжун ном</h2>
+              <p className={s.shelfSub}>3A–6: дүрэм, үгээ бататгахад</p>
+            </div>
+            <div className={s.shelfGrid}>{upper.map(coverOf)}</div>
+
+            {openSec && (
+              <section id="ko-book-panel" className={s.panel}>
+                <h2 className={s.panelTitle}>{openSec.name}</h2>
+                {sectionBody(openSec)}
               </section>
-            );
-          })}
-        </div>
+            )}
+          </>
+        ) : (
+          <>
+          <h2 className={s.h2}>Миний номууд</h2>
+          <div className={s.books}>
+            {sections.map((sec) => {
+              const lessons = sec.rows.filter((r) => !r.review);
+              const secDone = lessons.filter((r) => progress[r.key]).length;
+              const open = shownOpen === sec.id;
+              return (
+                <section key={sec.id} className={`${s.book} ${open ? s.bookOpen : ""}`}>
+                  <button
+                    type="button"
+                    className={s.bookHead}
+                    aria-expanded={open}
+                    onClick={() => setOpenId(open ? "" : sec.id)}
+                  >
+                    <span className={s.bookText}>
+                      <span className={s.bookName}>{sec.name}</span>
+                      <span className={s.bookBar} aria-hidden>
+                        <span className={s.bookBarFill} style={{ width: `${lessons.length ? Math.round((secDone / lessons.length) * 100) : 0}%` }} />
+                      </span>
+                    </span>
+                    <span className={s.bookCount}>
+                      {secDone}/{lessons.length}
+                    </span>
+                    <span className={s.chev} aria-hidden>
+                      {open ? "▾" : "›"}
+                    </span>
+                  </button>
+                  {open && sectionBody(sec)}
+                </section>
+              );
+            })}
+          </div>
+          </>
+        )}
 
         <KoreanFontPicker sample="한국어" />
         <p className={s.note}>

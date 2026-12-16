@@ -467,3 +467,43 @@
 .overText { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .overGlyph { font-size: 15px; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .overMn { font-size: 13px; color: var(--app-muted); }
+
+/* «Ном» таб: хятад номын тавиуртай ижил хавтастай тавиур. */
+.shelfH1 { font-size: 26px; font-weight: 900; margin: 6px 0 12px; color: var(--app-text, #241b3a); }
+.shelfResume { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 18px; background: linear-gradient(135deg, #7c4ddb, #4b2a9e); color: #fff; margin-bottom: 6px; }
+.shelfResumeText { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.shelfResumeKicker { font-size: 12px; font-weight: 700; opacity: 0.85; }
+.shelfResumeTitle { font-size: 16px; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.shelfResumeGo { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, 0.22); font-size: 13px; }
+.shelfHead { margin: 22px 2px 10px; }
+.shelfTitle { font-size: 18px; font-weight: 900; margin: 0; color: var(--app-text, #241b3a); }
+.shelfSub { font-size: 12.5px; margin: 2px 0 0; color: var(--app-muted, #6f6788); }
+.shelfGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.cover { display: flex; flex-direction: column; gap: 5px; text-align: left; background: none; border: 0; padding: 0; color: var(--app-text, #241b3a); min-width: 0; }
+.coverArt { position: relative; display: flex; flex-direction: column; justify-content: space-between; aspect-ratio: 300 / 420; border-radius: 14px; padding: 10px 9px 9px 14px; color: #fff; overflow: hidden; box-shadow: 0 6px 14px rgba(40, 20, 90, 0.22); background: linear-gradient(150deg, #94a3b8, #334155); }
+.coverArt::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 7px; background: rgba(0, 0, 0, 0.18); }
+.coverOn .coverArt { outline: 3px solid var(--app-primary, #7c4ddb); outline-offset: 2px; }
+.tone0 { background: linear-gradient(150deg, #f472b6, #9d174d); }
+.tone1 { background: linear-gradient(150deg, #a383f0, #361372); }
+.tone2 { background: linear-gradient(150deg, #60a5fa, #1e40af); }
+.tone3 { background: linear-gradient(150deg, #f59e0b, #b45309); }
+.tone4 { background: linear-gradient(150deg, #34d399, #047857); }
+.tone5 { background: linear-gradient(150deg, #fb7185, #9f1239); }
+.tone6 { background: linear-gradient(150deg, #22d3ee, #0e7490); }
+.coverBrand { font-size: 9.5px; font-weight: 700; opacity: 0.9; line-height: 1.2; }
+.coverBig { font-size: 40px; font-weight: 900; line-height: 1; letter-spacing: -1px; }
+.coverBigKo { font-size: 30px; letter-spacing: 0; }
+.coverFoot { font-size: 10.5px; font-weight: 700; opacity: 0.9; }
+.coverName { font-size: 13px; font-weight: 800; line-height: 1.2; }
+.coverBar { display: block; height: 4px; border-radius: 99px; background: color-mix(in srgb, var(--app-muted, #6f6788) 20%, transparent); overflow: hidden; }
+.coverBar i { display: block; height: 100%; border-radius: 99px; background: #10b981; }
+.coverCount { font-size: 11px; font-weight: 700; color: var(--app-muted, #6f6788); }
+.topik { border-radius: 20px; padding: 14px; background: linear-gradient(135deg, #1e1b4b, #4c1d95); color: #fff; }
+.topikLead { margin: 0 0 10px; font-size: 13.5px; font-weight: 600; opacity: 0.92; }
+.topikSkills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.topikSkill { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 14px 4px 12px; border-radius: 16px; background: rgba(255, 255, 255, 0.14); color: #fff; }
+.topikSkill:active { background: rgba(255, 255, 255, 0.24); }
+.topikKo { font-size: 24px; font-weight: 900; line-height: 1.1; }
+.topikMn { font-size: 14px; font-weight: 800; }
+.panel { margin-top: 26px; scroll-margin-top: 12px; }
+.panelTitle { font-size: 17px; font-weight: 900; margin: 0 0 10px; color: var(--app-text, #241b3a); }
