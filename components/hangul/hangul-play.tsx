@@ -278,7 +278,17 @@ export function HangulPlay({
                   {item.top && <span className={s.cardTop}>{item.top}</span>}
                   {item.art && <MouthArt kind={item.art} />}
                   {item.pic && <span className={s.wordPic}>{item.pic}</span>}
-                  <span className={item.big.length > 1 ? s.wordKo : s.cardJamo} lang="ko">
+                  <span
+                    className={item.big.length > 1 ? s.wordKo : s.cardJamo}
+                    lang="ko"
+                    style={
+                      item.big.length > 6
+                        ? { fontSize: 22, wordBreak: "keep-all" }
+                        : item.big.length > 4
+                          ? { fontSize: 28, wordBreak: "keep-all" }
+                          : undefined
+                    }
+                  >
                     {item.big}
                   </span>
                   <span className={s.cardHint}>{item.hint}</span>
