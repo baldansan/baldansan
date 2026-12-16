@@ -2,7 +2,7 @@
  * Хангыл — тоглож сурах хичээлүүдийн агуулга.
  * Эх: «세종학당 한국어 입문» (үсэг, үг, дуу). Заах арга нь номоор яг биш:
  * үсэг бүрийг анх яаж үүссэн язгуураар нь тайлбарлаж, тоглоомоор бататгана.
- * Дуу: номын жинхэнэ бичлэгээс тайрсан (public/hangul/l<N>). Зохиомол дуу байхгүй.
+ * Дуу: бүгд scripts/korean/tts.py-аар (Supertonic) үүсгэсэн — эзний шийдвэр 2026-12-16 (public/hangul/l<N>).
  */
 
 import type { MouthArtKind } from "./mouth-art";
@@ -71,7 +71,7 @@ export type Stage =
 export type Lesson = { id: string; audioDir: string; stages: Stage[] };
 
 /** Дууны файлыг сольсон бол энэ тоог ахиулна — утасны хуучин хадгалсан хувилбарыг алгасуулна. */
-export const AUDIO_V = "?v=2";
+export const AUDIO_V = "?v=3";
 
 export function shuffle<T>(list: T[]): T[] {
   const out = [...list];
@@ -903,7 +903,7 @@ const LESSON_5: Lesson = {
 const D6 = "/hangul/l6";
 
 const O_1: Item[] = [
-  { id: "wa", big: "ㅘ", say: "과", top: "ㅗ + ㅏ", hint: "«уа» шиг", trick: "ㅗ хэлээд тэр дороо ㅏ руу шилжинэ" },
+  { id: "wa", big: "ㅘ", say: "와", top: "ㅗ + ㅏ", hint: "«уа» шиг", trick: "ㅗ хэлээд тэр дороо ㅏ руу шилжинэ" },
   { id: "wo", big: "ㅝ", say: "워", top: "ㅜ + ㅓ", hint: "«үо» шиг", trick: "ㅜ хэлээд тэр дороо ㅓ руу шилжинэ" },
   { id: "wae", big: "ㅙ", say: "왜", top: "ㅗ + ㅐ", hint: "«уэ» шиг", trick: "ㅗ хэлээд тэр дороо ㅐ руу шилжинэ" },
   { id: "we", big: "ㅞ", say: "웨", top: "ㅜ + ㅔ", hint: "«үэ» шиг", trick: "ㅜ хэлээд тэр дороо ㅔ руу шилжинэ" },
@@ -969,7 +969,7 @@ const LESSON_6: Lesson = {
       title: "ㅘ ㅝ ㅙ ㅞ",
       lead: "Эхний эгшгээр уруулаа дугуйлаад шууд хоёр дахь руу шилж. Дарж сонс.",
       items: O_1,
-      note: "ㅘ-г номын бичлэгт ㄱ-тэй нь (과) уншсан. ㅙ ㅞ хоёр бараг адилхан дуудагддаг.",
+      note: "ㅙ ㅞ хоёр бараг адилхан дуудагддаг.",
     },
     {
       kind: "game",
