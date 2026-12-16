@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { readProgress, syncProgress } from "./progress";
 import { supabase } from "@/lib/supabase/client";
+import { KoreanFontPicker, KoreanFontRoot } from "./korean-font-picker";
 import s from "./korean-index.module.css";
 
 type Row = { id: string; title: string; mn?: string };
@@ -58,6 +59,7 @@ export function KoreanIndex({ hangul, book1, books = [] }: { hangul: Row[]; book
 
   return (
     <main className={s.page}>
+      <KoreanFontRoot />
       <div className={s.inner}>
         <Link href="/home" className={s.back}>
           ← Нүүр
@@ -78,6 +80,16 @@ export function KoreanIndex({ hangul, book1, books = [] }: { hangul: Row[]; book
             {done ? "Үргэлжлүүлэх" : "Эхлэх"}: <span lang="ko">{next.label}</span>
           </Link>
         )}
+
+        <Link href="/korean/toli" className={s.dict}>
+          <span aria-hidden>📖</span>
+          <span className={s.text}>
+            <span className={s.title}>Солонгос-монгол толь</span>
+            <span className={s.mn}>50 000 үг · бичиж эсвэл зурж хай</span>
+          </span>
+          <span aria-hidden>›</span>
+        </Link>
+        <KoreanFontPicker sample="한국어" />
 
         <h2 className={s.h2}>Хангыл: үсэг сурах</h2>
         <ol className={s.list}>

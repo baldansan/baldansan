@@ -1,4 +1,5 @@
 .page {
+  font-family: var(--bs-ko);
   min-height: 100dvh;
   background: var(--app-bg, #f6f2ff);
   color: var(--app-text, #1f1a3a);
@@ -145,4 +146,17 @@
   margin: 10px 4px 0;
   font-size: 13px;
   opacity: 0.65;
+}
+.dict {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 14px 0 14px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--app-card, #fff);
+  border: 2px solid var(--app-border, #e6defa);
+  color: inherit;
+  text-decoration: none;
+  font-size: 20px;
 }

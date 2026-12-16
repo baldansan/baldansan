@@ -1,6 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { KOREAN_FONT_EVENT, koreanCanvasFamily } from "./korean-font";
+import { KoreanFontPicker } from "./korean-font-picker";
 import s from "./hangul-play.module.css";
 
 /**
@@ -10,12 +12,13 @@ import s from "./hangul-play.module.css";
  */
 const SIZE = 600; // дотоод цэг (дэлгэц дээр 300px)
 const GRID = 60;
-const FONT = '700 380px "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", sans-serif';
+/** Сонгосон донжоор (Энгийн / Сурах бичиг / Гар бичлэг) загвар үсгийг зурна. */
+const canvasFont = () => `700 380px ${koreanCanvasFamily()}`;
 
 type Point = { x: number; y: number };
 
 function drawGlyph(ctx: CanvasRenderingContext2D, glyph: string, color: string) {
-  ctx.font = FONT;
+  ctx.font = canvasFont();
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.fillStyle = color;
@@ -147,6 +150,24 @@ export function HangulWrite({
     paint();
   }, [paint]);
 
+  // Донж солигдох, эсвэл нэмэлт фонт татагдаж дуусахад загварыг дахин зурна.
+  useEffect(() => {
+    let alive = true;
+    const refresh = () => {
+      const done = () => {
+        if (alive) paint();
+      };
+      if (document.fonts?.load) void document.fonts.load(canvasFont(), glyph).then(done, done);
+      else done();
+    };
+    refresh();
+    window.addEventListener(KOREAN_FONT_EVENT, refresh);
+    return () => {
+      alive = false;
+      window.removeEventListener(KOREAN_FONT_EVENT, refresh);
+    };
+  }, [paint, glyph]);
+
   const point = (event: React.PointerEvent<HTMLCanvasElement>): Point => {
     const rect = event.currentTarget.getBoundingClientRect();
     return {
@@ -204,6 +225,7 @@ export function HangulWrite({
 
   return (
     <div className={s.write}>
+      <KoreanFontPicker compact sample={glyph} />
       <div className={s.writeDots} aria-hidden>
         {glyphs.map((g, i) => (
           <span key={`${g}-${i}`} lang="ko" className={i < index ? s.writeDotDone : i === index ? s.writeDotOn : s.writeDot}>

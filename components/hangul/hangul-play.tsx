@@ -10,6 +10,7 @@ import { MouthArt } from "./mouth-art";
 import { HangulWrite } from "./hangul-write";
 import { HangulStrokeWrite } from "./hangul-stroke-write";
 import { hangulCharData } from "./hangul-strokes";
+import { KoreanFontRoot } from "./korean-font-picker";
 import s from "./hangul-play.module.css";
 
 /** Хангыл — тоглож сурах хичээлийн тоглуулагч. Агуулга: ./lessons.ts */
@@ -187,6 +188,7 @@ export function HangulPlay({
 
   return (
     <main className={s.page}>
+      <KoreanFontRoot />
       <div className={s.inner}>
         <header className={s.top}>
           <Link href="/korean" className={s.close} aria-label="Хичээлийн жагсаалт руу гарах">

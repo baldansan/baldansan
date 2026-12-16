@@ -9,6 +9,11 @@ const DictionaryClient = dynamic(
   { ssr: false, loading: () => <p className="bs-fdict-loading">Толь бичиг нээж байна…</p> }
 );
 
+const KoreanDict = dynamic(() => import("@/components/hangul/korean-dict").then((mod) => mod.KoreanDict), {
+  ssr: false,
+  loading: () => <p className="bs-fdict-loading">Толь бичиг нээж байна…</p>,
+});
+
 /**
  * Хаанаас ч нээгддэг толь бичиг: баруун дээд буланд тогтмол «📖 Толь» товч.
  * Хичээл, тест дундуур дарахад цонх нээгдэж, ✕ дарахад хаагдана — үзэж байсан хуудас хэвээрээ.
@@ -19,6 +24,8 @@ export function FloatingDictionary() {
   const [open, setOpen] = useState(false);
   // Нэг нээсний дараа хайлт хадгалагдахын тулд цонхыг устгахгүй, нууна.
   const [loaded, setLoaded] = useState(false);
+  // Солонгос хэлний хуудсанд «Толь» товч солонгос-монгол толийг нээнэ.
+  const korean = /^\/(korean|hangul)(\/|$)/.test(pathname);
 
   // Компьютерийн дээд цэсний «Толь» товч энэ үйл явдлаар цонхыг нээнэ.
   useEffect(() => {
@@ -53,6 +60,7 @@ export function FloatingDictionary() {
     pathname.startsWith("/teacher/") ||
     pathname.startsWith("/organization") ||
     pathname.startsWith("/dictionary") ||
+    pathname.startsWith("/korean/toli") ||
     pathname.startsWith("/login") ||
     pathname.startsWith("/signup") ||
     /^\/bichleg\/[^/]+/.test(pathname) ||
@@ -82,15 +90,19 @@ export function FloatingDictionary() {
           <button type="button" className="bs-fdict-backdrop" aria-label="Хаах" onClick={() => setOpen(false)} />
           <div className="bs-fdict-sheet" role="dialog" aria-modal="true" aria-label="Толь бичиг">
             <div className="bs-fdict-head">
-              <p className="bs-fdict-title">📖 Толь бичиг</p>
+              <p className="bs-fdict-title">{korean ? "📖 Солонгос-монгол толь" : "📖 Толь бичиг"}</p>
               <button type="button" className="bs-fdict-close" aria-label="Хаах" onClick={() => setOpen(false)}>
                 ✕
               </button>
             </div>
             <div className="bs-fdict-body">
-              <Suspense fallback={null}>
-                <DictionaryClient embedded />
-              </Suspense>
+              {korean ? (
+                <KoreanDict embedded />
+              ) : (
+                <Suspense fallback={null}>
+                  <DictionaryClient embedded />
+                </Suspense>
+              )}
             </div>
           </div>
         </div>
