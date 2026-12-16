@@ -272,7 +272,7 @@ export function ProfileAppView() {
     await signOut();
     setUser(null);
     setSigningOut(false);
-    router.push("/home");
+    router.push("/login");
     router.refresh();
   }
 

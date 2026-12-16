@@ -104,7 +104,7 @@ export function SignupForm() {
                 href={nextPath}
                 className="inline-flex min-h-[44px] w-full items-center justify-center rounded-full bg-emerald-500 px-6 py-3 text-sm font-semibold text-white"
               >
-                {tr(locale, "Профайл руу →")}
+                {tr(locale, "Үргэлжлүүлэх")} →
               </Link>
             ) : (
               <Link

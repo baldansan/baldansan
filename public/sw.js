@@ -390,7 +390,8 @@ async function handleNavigation(event) {
   const cache = await caches.open(PAGES_CACHE);
   try {
     const response = await fetch(request);
-    if (response && response.ok) {
+    // Нэвтрээгүй үед /login руу шилжүүлсэн хариуг тухайн хуудасны нэрээр хадгалахгүй.
+    if (response && response.ok && !response.redirected) {
       cache
         .put(request, response.clone())
         .then(() => trimCache(PAGES_CACHE, PAGES_MAX_ENTRIES));

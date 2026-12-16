@@ -208,17 +208,23 @@ export function LoginForm() {
               </Link>
             </p>
 
-            <p className="text-center text-sm text-[var(--app-muted)]">
-              {tr(locale, "Бүртгэл байхгүй юу?")}{" "}
+            <div className="border-t border-[var(--app-border)] pt-4">
+              <p className="mb-2 text-center text-sm text-[var(--app-muted)]">{tr(locale, "Бүртгэл байхгүй юу?")}</p>
               <Link
                 href={
                   searchParams.get("next")
                     ? `/signup?next=${encodeURIComponent(searchParams.get("next")!)}`
                     : "/signup"
                 }
-                className="font-medium text-emerald-700"
+                className="flex min-h-[48px] w-full items-center justify-center rounded-full border-2 border-[var(--app-primary)] px-6 py-3 text-base font-semibold text-[var(--app-primary)]"
               >
-                {tr(locale, "Бүртгүүлэх")}
+                {tr(locale, "Шинээр бүртгүүлэх (үнэгүй)")}
+              </Link>
+            </div>
+
+            <p className="text-center text-sm">
+              <Link href="/suulgah" className="font-medium text-[var(--app-muted)] underline">
+                {tr(locale, "Утсандаа апп болгож суулгах заавар")}
               </Link>
             </p>
 

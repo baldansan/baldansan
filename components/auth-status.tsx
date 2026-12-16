@@ -70,7 +70,7 @@ export function AuthStatus() {
     await signOut();
     setUser(null);
     setSigningOut(false);
-    router.push("/");
+    router.push("/login");
     router.refresh();
   }
 

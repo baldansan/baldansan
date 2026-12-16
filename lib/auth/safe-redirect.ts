@@ -11,7 +11,7 @@ export function isSafeInternalPath(path: string | null | undefined): path is str
 
 export function getSafeRedirectPath(
   next: string | null | undefined,
-  fallback = "/profile"
+  fallback = "/home"
 ): string {
   return isSafeInternalPath(next) ? next : fallback;
 }
