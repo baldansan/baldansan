@@ -663,3 +663,19 @@
   font-size: 21px;
   word-break: keep-all;
 }
+
+.strokeBox {
+  box-sizing: content-box;
+  width: 300px;
+  height: 300px;
+  aspect-ratio: auto;
+  overflow: hidden;
+  background-image: linear-gradient(var(--app-border), var(--app-border)), linear-gradient(var(--app-border), var(--app-border));
+  background-size: 1px 100%, 100% 1px;
+  background-position: center, center;
+  background-repeat: no-repeat;
+  background-color: var(--app-card);
+}
+.strokeBox svg {
+  display: block;
+}

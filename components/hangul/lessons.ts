@@ -1692,7 +1692,7 @@ function withWriting(lesson: Lesson): Lesson {
     stages.push({
       kind: "write",
       title: "Бичиж үз",
-      lead: "Бүдэг үсгийг хуруугаараа дагаж бич. Зураасыг дээрээс доош, зүүнээс баруун тийш татна.",
+      lead: "Эхлээд зурлагын дарааллыг хар. Дараа нь бүдэг үсгийг хуруугаараа яг тэр дарааллаар дагаж бич.",
       glyphs: stage.items.map((item) => item.big),
     });
   }

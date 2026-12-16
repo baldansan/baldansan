@@ -38,8 +38,8 @@ export type Book1Spec = {
   done: { title: string; lead: string };
 };
 
-export function buildBook1Lesson(spec: Book1Spec, next?: { href: string; label: string }): Lesson {
-  const dir = `/korean1/l${spec.n}`;
+export function buildBook1Lesson(spec: Book1Spec, next?: { href: string; label: string }, book = "1"): Lesson {
+  const dir = `/korean${book}/l${spec.n}`;
   const wordGroups = spec.words.map((g, gi) => ({
     ...g,
     list: g.items.map(([big, hint, pic], i): Item => ({ id: `w${gi + 1}-${i + 1}`, big, hint, pic })),
@@ -123,9 +123,10 @@ export function buildBook1Review(
   id: string,
   title: string,
   specs: Book1Spec[],
-  next?: { href: string; label: string }
+  next?: { href: string; label: string },
+  book = "1"
 ): Lesson {
-  const dir = "/korean1";
+  const dir = `/korean${book}`;
   const words: Item[] = specs.flatMap((spec) =>
     spec.words.flatMap((g, gi) =>
       g.items.map(([big, hint, pic], i): Item => ({ id: `l${spec.n}/w${gi + 1}-${i + 1}`, big, hint, pic }))
@@ -182,4 +183,37 @@ export function buildBook1Review(
     next,
   });
   return { id, audioDir: dir, stages };
+}
+
+export type BookIndexRow = { id: string; title: string; mn: string };
+
+/**
+ * 2-р номоос хойшхи номыг JSON жагсаалтаас бүтнээр нь угсарна: хичээлүүд + `reviewEvery` хичээл тутмын давтлага.
+ * key = замын нэр (/korean/<key>/<n>), дууны хавтас (/korean<key>/l<n>).
+ */
+export function makeBook(key: string, specs: Book1Spec[], reviewEvery: number) {
+  // Давтлага зөвхөн бүтэн бүлэг (reviewEvery хичээл) бэлэн болсон үед гарна — ном хэсэгчлэн нэмэгдэж болно.
+  const reviews = specs
+    .filter((spec) => spec.n % reviewEvery === 0)
+    .map((spec) => ({ id: `r${spec.n / reviewEvery}`, after: spec.n, title: `Давтлага ${spec.n / reviewEvery}` }));
+  const link = (n: number) => ({ href: `/korean/${key}/${n}`, label: `${n}-р хичээл` });
+  const home = { href: "/korean", label: "Хичээлийн жагсаалт" };
+  const lessons: Record<string, Lesson> = {};
+  const index: BookIndexRow[] = [];
+  specs.forEach((spec, i) => {
+    const review = reviews.find((r) => r.after === spec.n);
+    const following = specs[i + 1] ? link(specs[i + 1].n) : home;
+    lessons[String(spec.n)] = buildBook1Lesson(
+      spec,
+      review ? { href: `/korean/${key}/${review.id}`, label: review.title } : following,
+      key
+    );
+    index.push({ id: String(spec.n), title: spec.title, mn: spec.mn });
+    if (review) {
+      const group = specs.filter((x) => x.n > spec.n - reviewEvery && x.n <= spec.n);
+      lessons[review.id] = buildBook1Review(review.id, review.title, group, following, key);
+      index.push({ id: review.id, title: review.title, mn: `${group[0].n}–${spec.n}-р хичээлийн давтлага` });
+    }
+  });
+  return { key, lessons, index, ids: Object.keys(lessons) };
 }

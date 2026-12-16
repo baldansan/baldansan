@@ -3,16 +3,29 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AUDIO_V, HANGUL_LESSONS, shuffle, type Item, type Round } from "./lessons";
+import { AUDIO_V, HANGUL_LESSONS, shuffle, type Item, type Lesson, type Round } from "./lessons";
 import { saveStars } from "./progress";
 import { BOOK1_LESSONS } from "./book1";
 import { MouthArt } from "./mouth-art";
 import { HangulWrite } from "./hangul-write";
+import { HangulStrokeWrite } from "./hangul-stroke-write";
+import { hangulCharData } from "./hangul-strokes";
 import s from "./hangul-play.module.css";
 
 /** Хангыл — тоглож сурах хичээлийн тоглуулагч. Агуулга: ./lessons.ts */
-export function HangulPlay({ lessonId, book = "hangul" }: { lessonId: string; book?: "hangul" | "book1" }) {
-  const lesson = (book === "book1" ? BOOK1_LESSONS : HANGUL_LESSONS)[lessonId];
+export function HangulPlay({
+  lessonId,
+  book = "hangul",
+  lesson: given,
+  progressKey,
+}: {
+  lessonId: string;
+  book?: "hangul" | "book1";
+  /** 2-р номоос хойш: хичээлийг гаднаас өгнө (ном бүр тусдаа багц болж ачаалагдана). */
+  lesson?: Lesson;
+  progressKey?: string;
+}) {
+  const lesson = given ?? (book === "book1" ? BOOK1_LESSONS : HANGUL_LESSONS)[lessonId];
   const stages = lesson.stages;
 
   const [step, setStep] = useState(0);
@@ -168,8 +181,8 @@ export function HangulPlay({ lessonId, book = "hangul" }: { lessonId: string; bo
   // Дуусгасан хичээлийн одыг энэ төхөөрөмжид хадгална (курсийн нүүрэнд харагдана).
   const finished = stage.kind === "done";
   useEffect(() => {
-    if (finished) saveStars(`${book === "book1" ? "b" : "h"}${lessonId}`, stars);
-  }, [finished, stars, book, lessonId]);
+    if (finished) saveStars(progressKey ?? `${book === "book1" ? "b" : "h"}${lessonId}`, stars);
+  }, [finished, stars, book, lessonId, progressKey]);
   const percent = Math.round((step / (stages.length - 1)) * 100);
 
   return (
@@ -280,14 +293,25 @@ export function HangulPlay({ lessonId, book = "hangul" }: { lessonId: string; bo
           <section>
             <h1 className={s.h1}>{stage.title}</h1>
             <p className={s.lead}>{stage.lead}</p>
-            <HangulWrite
-              key={step}
-              glyphs={stage.glyphs}
-              onDone={() => goTo(step + 1)}
-              onMistake={() => {
-                /* бичих дасгалын алдааг одонд тооцохгүй */
-              }}
-            />
+            {stage.glyphs.every((g) => hangulCharData(g)) ? (
+              <HangulStrokeWrite
+                key={step}
+                glyphs={stage.glyphs}
+                onDone={() => goTo(step + 1)}
+                onMistake={() => {
+                  /* бичих дасгалын алдааг одонд тооцохгүй */
+                }}
+              />
+            ) : (
+              <HangulWrite
+                key={step}
+                glyphs={stage.glyphs}
+                onDone={() => goTo(step + 1)}
+                onMistake={() => {
+                  /* бичих дасгалын алдааг одонд тооцохгүй */
+                }}
+              />
+            )}
           </section>
         )}
 

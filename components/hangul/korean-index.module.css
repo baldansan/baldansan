@@ -140,3 +140,9 @@
   opacity: 0.55;
   text-align: center;
 }
+
+.soon {
+  margin: 10px 4px 0;
+  font-size: 13px;
+  opacity: 0.65;
+}
