@@ -5,7 +5,169 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { TeacherShell } from "@/components/teacher/teacher-shell";
 import { curriculumCourseLabel, type Classroom } from "@/lib/classroom/types";
-import { getTeacherClassrooms } from "@/lib/supabase/classrooms";
+import {
+  deleteClassroom,
+  getTeacherClassrooms,
+  updateClassroom,
+} from "@/lib/supabase/classrooms";
+import { useWorkspaceRole } from "@/components/workspace/workspace-context";
+
+const CLASSES_CACHE_KEY = "bs.teacher.classes.cache.v1";
+
+function clearClassesCache() {
+  try {
+    window.localStorage.removeItem(CLASSES_CACHE_KEY);
+  } catch {
+    /* noop */
+  }
+}
+
+/**
+ * Зөвхөн админд: ангийн карт дээрээс нэрийг засах, ангийг устгах.
+ * Устгах нь хоёр алхамтай (эхлээд «Устгах» → дараа нь «Тийм, устга»).
+ */
+function AdminClassTools({
+  cls,
+  onRenamed,
+  onDeleted,
+}: {
+  cls: Classroom;
+  onRenamed: (name: string) => void;
+  onDeleted: () => void;
+}) {
+  const [mode, setMode] = useState<"idle" | "rename" | "delete">("idle");
+  const [name, setName] = useState(cls.name);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const students = cls.studentCount ?? 0;
+  const trimmed = name.trim();
+
+  const close = () => {
+    setMode("idle");
+    setName(cls.name);
+    setError(null);
+  };
+
+  const saveName = async () => {
+    if (!trimmed || busy) return;
+    if (trimmed === cls.name.trim()) return close();
+    setBusy(true);
+    setError(null);
+    const { error: err } = await updateClassroom(cls.id, { name: trimmed });
+    setBusy(false);
+    if (err) return setError(`Нэрийг хадгалж чадсангүй: ${err}`);
+    clearClassesCache();
+    onRenamed(trimmed);
+    setMode("idle");
+  };
+
+  const remove = async () => {
+    if (busy) return;
+    setBusy(true);
+    setError(null);
+    const { error: err } = await deleteClassroom(cls.id);
+    if (err) {
+      setBusy(false);
+      return setError(`Устгаж чадсангүй: ${err}`);
+    }
+    clearClassesCache();
+    onDeleted();
+  };
+
+  if (mode === "rename") {
+    return (
+      <form
+        className="mt-3 border-t border-slate-100 pt-3"
+        onSubmit={(e) => {
+          e.preventDefault();
+          void saveName();
+        }}
+      >
+        <label className="block text-xs font-semibold text-slate-600" htmlFor={`rename-${cls.id}`}>
+          Ангийн шинэ нэр
+        </label>
+        <input
+          id={`rename-${cls.id}`}
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          maxLength={80}
+          autoFocus
+          autoComplete="off"
+          className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900"
+        />
+        <div className="mt-2 flex flex-wrap gap-2">
+          <button
+            type="submit"
+            disabled={!trimmed || busy}
+            className="rounded-full bg-emerald-600 px-4 py-1.5 text-sm font-semibold text-white disabled:opacity-40"
+          >
+            {busy ? "Хадгалж байна…" : "Хадгалах"}
+          </button>
+          <button
+            type="button"
+            onClick={close}
+            className="rounded-full bg-white px-4 py-1.5 text-sm font-semibold text-slate-700 ring-1 ring-slate-200"
+          >
+            Болих
+          </button>
+        </div>
+        {error ? <p className="mt-2 text-sm text-rose-700">{error}</p> : null}
+      </form>
+    );
+  }
+
+  if (mode === "delete") {
+    return (
+      <div className="mt-3 rounded-xl border border-rose-200 bg-rose-50 p-3">
+        <p className="text-sm leading-6 text-rose-900">
+          «<span translate="no" className="font-bold">{cls.name}</span>» ангийг устгах уу? Даалгавар,
+          ирц, шалгалтын бүртгэл нь хамт устана, буцаах боломжгүй.
+          {students > 0
+            ? ` Энэ ангид ${students} сурагч байна — тэдний хувийн ахиц устахгүй, зөвхөн ангиас гарна.`
+            : ""}
+        </p>
+        <div className="mt-2 flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => void remove()}
+            disabled={busy}
+            className="rounded-full bg-rose-600 px-4 py-1.5 text-sm font-semibold text-white disabled:opacity-40"
+          >
+            {busy ? "Устгаж байна…" : "Тийм, устга"}
+          </button>
+          <button
+            type="button"
+            onClick={close}
+            disabled={busy}
+            className="rounded-full bg-white px-4 py-1.5 text-sm font-semibold text-slate-700 ring-1 ring-slate-200"
+          >
+            Болих
+          </button>
+        </div>
+        {error ? <p className="mt-2 text-sm text-rose-700">{error}</p> : null}
+      </div>
+    );
+  }
+
+  return (
+    <div className="mt-3 flex flex-wrap items-center gap-4 border-t border-slate-100 pt-3 text-sm">
+      <button
+        type="button"
+        onClick={() => setMode("rename")}
+        className="font-semibold text-slate-600 hover:text-slate-900"
+      >
+        ✏️ Нэр засах
+      </button>
+      <button
+        type="button"
+        onClick={() => setMode("delete")}
+        className="font-semibold text-rose-600 hover:text-rose-700"
+      >
+        🗑 Устгах
+      </button>
+    </div>
+  );
+}
 
 function CopyCode({ code }: { code: string }) {
   const [copied, setCopied] = useState(false);
@@ -38,6 +200,7 @@ export function TeacherClassesList() {
   const [error, setError] = useState<string | null>(null);
   // Админы «Хятад | Солонгос» солигч: зөвхөн тэр хэлний ангиуд (багшид шүүхгүй).
   const adminLang = useAdminLangFilter();
+  const isAdmin = useWorkspaceRole() === "admin";
   const classrooms = allClassrooms ? filterByAdminLang(allClassrooms, adminLang) : null;
 
   useEffect(() => {
@@ -156,6 +319,20 @@ export function TeacherClassesList() {
                   Даалгавар өгөх
                 </Link>
               </div>
+
+              {isAdmin ? (
+                <AdminClassTools
+                  cls={cls}
+                  onRenamed={(name) =>
+                    setClassrooms((prev) =>
+                      (prev ?? []).map((c) => (c.id === cls.id ? { ...c, name } : c))
+                    )
+                  }
+                  onDeleted={() =>
+                    setClassrooms((prev) => (prev ?? []).filter((c) => c.id !== cls.id))
+                  }
+                />
+              ) : null}
             </article>
           ))}
         </div>
