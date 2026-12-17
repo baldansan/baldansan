@@ -70,7 +70,8 @@ export function TopikPrepPanel({ tests, done }: { tests: TopikTestLite[]; done: 
       if (seen[rec.key] && seen[rec.key] >= rec.last) return false;
       if (progress[rec.key] && rec.count < 2) return false;
       // 1–2-р номын суурь дүрэм, үгийн хэсгийг ганц алдаагаар гаргахгүй (3-р түвшнээс дээш сурагчид)
-      if (rec.t === "g" && rec.book !== "1" && rec.book !== "2") return true;
+      // Дүрэм: Тэмээ багшийн шошгоор баттай холбогдсон бол 1 алдаагаар; эх бичвэрээс таньсан (сул) бол 2+ алдаагаар.
+      if (rec.t === "g" && rec.strong >= 1 && rec.book !== "1" && rec.book !== "2") return true;
       return rec.count >= 2;
     });
     return list;
@@ -124,8 +125,8 @@ export function TopikPrepPanel({ tests, done }: { tests: TopikTestLite[]; done: 
           {doneToday
             ? "Дахин нэг багц хийх ›"
             : focus.length > 0
-              ? `10–15 асуулт · түлхүү: ${focus.map((f) => f.type.title).join(", ")}`
-              : "10–15 асуулт · сонсох, унших холимог"}
+              ? `30 асуулт · түлхүү: ${focus.map((f) => f.type.title).join(", ")}`
+              : "30 асуулт · сонсох, унших холимог"}
         </span>
       </button>
       {failed && <p className={s.prepNote}>Гүйцэтгэлийг уншиж чадсангүй. Даалгавар ерөнхий байдлаар бүрдэнэ.</p>}

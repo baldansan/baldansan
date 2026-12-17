@@ -16,7 +16,7 @@ export const PREP_STAGES: { n: 1 | 2 | 3; label: string; types: string[] }[] = [
 ];
 
 export const PREP_PASS = { minAnswered: 20, accuracy: 0.8, window: 30 };
-export const PREP_DAILY = { target: 12, max: 15 };
+export const PREP_DAILY = { target: 30, max: 33 };
 
 export type TypeStat = { n: number; right: number };
 export type PrepRec = {
@@ -30,6 +30,8 @@ export type PrepRec = {
   href: string;
   /** Энэ хэсэгтэй холбоотой алдсан асуултын тоо. */
   count: number;
+  /** Үүнээс баттай (Тэмээ багшийн шошготой) нь хэд. */
+  strong: number;
   /** Хамгийн сүүлд алдсан цаг (ISO). */
   last: string;
 };
@@ -73,7 +75,7 @@ export function dailyTypes(data: Pick<PrepData, "stage" | "stats">): { type: Top
   return out.sort((a, b) => b.weight - a.weight);
 }
 
-/** Өнөөдрийн 10–15 асуулт: сул төрлөөс түлхүү, хийгээгүй багцаас, аль болох цөөн шалгалтаас. */
+/** Өнөөдрийн 30 орчим асуулт: сул төрлөөс түлхүү, хийгээгүй багцаас, аль болох цөөн шалгалтаас. */
 export function buildDailyPlan(
   data: Pick<PrepData, "stage" | "stats">,
   tests: TopikTestLite[],
@@ -101,7 +103,7 @@ export function buildDailyPlan(
     total += size;
     return true;
   };
-  for (let round = 0; round < 6 && total < PREP_DAILY.target; round += 1) {
+  for (let round = 0; round < 12 && total < PREP_DAILY.target; round += 1) {
     let any = false;
     for (const { type, weight } of types) {
       if (total >= PREP_DAILY.target) break;

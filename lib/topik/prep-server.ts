@@ -109,14 +109,19 @@ export async function loadPrepData(): Promise<PrepData> {
   }
 
   // Алдсан асуулт → номын дүрэм, үгийн хэсэг.
-  const score = new Map<number, { count: number; last: string }>();
+  const score = new Map<number, { count: number; strong: number; last: string }>();
   for (const row of latest) {
     if (row.ok) continue;
-    for (const ref of LINKS.tests[row.meta.testId]?.[String(row.meta.qNo)] ?? []) {
+    const pairs = LINKS.tests[row.meta.testId]?.[String(row.meta.qNo)] ?? [];
+    for (let n = 0; n + 1 < pairs.length; n += 2) {
+      const ref = pairs[n];
+      // хүч 3 = Тэмээ багшийн шошго (баттай), 2 = үг, 1 = эх бичвэрээс таньсан (сул)
+      const strong = pairs[n + 1] >= 3 ? 1 : 0;
       const cur = score.get(ref);
-      if (!cur) score.set(ref, { count: 1, last: row.at });
+      if (!cur) score.set(ref, { count: 1, strong, last: row.at });
       else {
         cur.count += 1;
+        cur.strong += strong;
         if (row.at > cur.last) cur.last = row.at;
       }
     }
@@ -128,15 +133,16 @@ export async function loadPrepData(): Promise<PrepData> {
     const cur = byKey.get(meta.key);
     if (cur) {
       cur.count += value.count;
+      cur.strong += value.strong;
       if (value.last > cur.last) cur.last = value.last;
       if (meta.glyph && !cur.glyph.includes(meta.glyph)) cur.glyph = cur.glyph ? `${cur.glyph} · ${meta.glyph}` : meta.glyph;
     } else {
-      byKey.set(meta.key, { key: meta.key, t: meta.t, book: meta.book, lesson: meta.lesson, part: meta.part, glyph: meta.glyph, title: meta.title, href: meta.href, count: value.count, last: value.last });
+      byKey.set(meta.key, { key: meta.key, t: meta.t, book: meta.book, lesson: meta.lesson, part: meta.part, glyph: meta.glyph, title: meta.title, href: meta.href, count: value.count, strong: value.strong, last: value.last });
     }
   }
   const recs = [...byKey.values()]
     // дүрэм эхэнд (ижил тоотой бол), дараа нь олон алдсан нь
-    .sort((a, b) => b.count - a.count || (a.t === b.t ? 0 : a.t === "g" ? -1 : 1) || b.last.localeCompare(a.last))
+    .sort((a, b) => b.strong - a.strong || b.count - a.count || (a.t === b.t ? 0 : a.t === "g" ? -1 : 1) || b.last.localeCompare(a.last))
     .slice(0, 40);
 
   return { signedIn: true, answered: latest.length, stage, stageStat, stats, recs };
