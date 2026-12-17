@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { VoiceCompare } from "@/components/speech/voice-compare";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -918,6 +919,21 @@ export function HangulPlay({
                     </button>
                   ))}
                 </div>
+                {/* Дуудлага: сүүлд сонссон өгүүлбэрээ өөрөө хэлж бичээд багшийнхтай зэрэгцүүлж сонсоно (хятад талынхтай адил, заавал биш). */}
+                {(() => {
+                  const spoken = stage.items.filter((item) => !item.mute);
+                  if (spoken.length === 0) return null;
+                  const last = [...heard].reverse().find((id) => spoken.some((item) => item.id === id));
+                  const item = spoken.find((x) => x.id === last) ?? spoken[0];
+                  return (
+                    <div style={{ margin: "14px 0 4px" }}>
+                      <VoiceCompare
+                        key={`voice-${item.id}`}
+                        targets={[{ label: item.big, urls: [`${lesson.audioDir}/${item.id}.mp3${AUDIO_V}`] }]}
+                      />
+                    </div>
+                  );
+                })()}
                 {stage.note && <p className={s.note}>{stage.note}</p>}
                 <button
                   type="button"

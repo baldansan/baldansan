@@ -12,6 +12,7 @@ import {
   buildPlan,
   chunkHref,
   readTopikDone,
+  syncTopikDone,
   saveTopikPlan,
   setId,
   type TopikSkill,
@@ -35,6 +36,7 @@ export function TopikMaterial({ tests }: { tests: TopikTestLite[] }) {
   useEffect(() => {
     setStudyLang("ko");
     setDone(readTopikDone());
+    void syncTopikDone().then(setDone);
     try {
       const params = new URLSearchParams(window.location.search);
       const fromUrl = params.get("s");

@@ -143,8 +143,16 @@ export async function fetchRankOrganization(
 export async function fetchRankGlobal(
   period: PointsPeriod,
   limit = 50,
-  includeDemo = false
+  includeDemo = false,
+  /** Суралцаж буй хэл: өгвөл зөвхөн тэр хэлний оноогоор жагсаана (migration 136). */
+  lang?: "zh" | "ko"
 ): Promise<RankRow[]> {
+  if (lang && hasSupabaseConfig && supabase) {
+    const { data, error } = await supabase.rpc("rank_global_lang", { p_period: period, p_limit: limit, p_lang: lang });
+    if (!error) return ((data ?? []) as Row[]).map(mapRank);
+    // 136 ажиллаагүй бол: хятад талд хуучин нийт жагсаалт; солонгос талд хоосон (хятадын оноо холихгүй).
+    if (lang === "ko") return [];
+  }
   return (
     await rpcRows("rank_global", {
       p_period: period,

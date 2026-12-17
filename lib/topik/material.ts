@@ -3,6 +3,8 @@
  * Багцын дугаарлалт (scripts/topik): 듣기 1–50, 쓰기 51–54, 읽기 55–104 (읽기 N = q_no − 54).
  * Нэг «багц» = хамт явдаг асуултууд (нэг бичлэг, нэг эхтэй 2–3 асуулт салахгүй).
  */
+import { mirrorLocalState, pullLocalState } from "@/lib/resume/local-state-sync";
+
 export type TopikSkill = "listening" | "reading" | "writing";
 
 export type TopikType = {
@@ -64,7 +66,8 @@ export type TopikChunk = { testId: string; qNos: number[]; ids: string[] };
 export type TopikPlan = { type: string; skill: TopikSkill; title: string; chunks: TopikChunk[]; i: number };
 
 export const TOPIK_PLAN_KEY = "bs:topik2:plan";
-export const TOPIK_DONE_KEY = "bs:topik2:done:v1";
+export const TOPIK_DONE_KEY = "bs:progress:topik2:done";
+const TOPIK_DONE_LEGACY_KEY = "bs:topik2:done:v1";
 export const TOPIK_COUNT_KEY = "bs:topik2:count";
 
 export function setId(testId: string, set: [number, number]): string {
@@ -105,24 +108,60 @@ export function chunkHref(chunk: TopikChunk): string {
   return `/review/practice/${chunk.testId}?q=${chunk.qNos.join(",")}&topik=1`;
 }
 
-export function readTopikDone(): Record<string, string[]> {
+/** Хийсэн багцууд: `{updatedAt, items:{төрөл:[багцын id]}}` — `bs:progress:` угтвартай тул бүртгэлд хадгалагдана. */
+function parseDone(raw: string | null): Record<string, string[]> {
+  if (!raw) return {};
   try {
-    const raw = window.localStorage.getItem(TOPIK_DONE_KEY);
-    const parsed = raw ? (JSON.parse(raw) as Record<string, string[]>) : {};
-    return parsed && typeof parsed === "object" ? parsed : {};
+    const parsed = JSON.parse(raw) as { items?: unknown } | Record<string, string[]>;
+    const items = parsed && typeof parsed === "object" && "items" in parsed ? (parsed as { items?: unknown }).items : parsed;
+    return items && typeof items === "object" ? (items as Record<string, string[]>) : {};
   } catch {
     return {};
   }
 }
 
-export function markTopikDone(typeKey: string, ids: string[]): void {
+function mergeDone(a: Record<string, string[]>, b: Record<string, string[]>): Record<string, string[]> {
+  const out: Record<string, string[]> = { ...a };
+  for (const [type, ids] of Object.entries(b)) {
+    if (Array.isArray(ids)) out[type] = Array.from(new Set([...(out[type] ?? []), ...ids]));
+  }
+  return out;
+}
+
+export function readTopikDone(): Record<string, string[]> {
   try {
-    const all = readTopikDone();
-    all[typeKey] = Array.from(new Set([...(all[typeKey] ?? []), ...ids]));
-    window.localStorage.setItem(TOPIK_DONE_KEY, JSON.stringify(all));
+    // Хуучин (зөвхөн төхөөрөмж дээрх) түлхүүрийг нэгтгэнэ.
+    return mergeDone(parseDone(window.localStorage.getItem(TOPIK_DONE_KEY)), parseDone(window.localStorage.getItem(TOPIK_DONE_LEGACY_KEY)));
+  } catch {
+    return {};
+  }
+}
+
+function writeTopikDone(items: Record<string, string[]>): void {
+  try {
+    const raw = JSON.stringify({ updatedAt: new Date().toISOString(), items });
+    window.localStorage.setItem(TOPIK_DONE_KEY, raw);
+    mirrorLocalState(TOPIK_DONE_KEY, raw);
   } catch {
     /* ignore */
   }
+}
+
+export function markTopikDone(typeKey: string, ids: string[]): void {
+  writeTopikDone(mergeDone(readTopikDone(), { [typeKey]: ids }));
+}
+
+/** Бүртгэл дээрх явцыг татаж энэ төхөөрөмжийнхтэй нэгтгэнэ (өөр утаснаас хийсэн нь ч тоологдоно). */
+export async function syncTopikDone(): Promise<Record<string, string[]>> {
+  const before = readTopikDone();
+  try {
+    await pullLocalState();
+  } catch {
+    return before;
+  }
+  const merged = mergeDone(readTopikDone(), before);
+  if (JSON.stringify(merged) !== JSON.stringify(readTopikDone()) || Object.keys(before).length > 0) writeTopikDone(merged);
+  return merged;
 }
 
 export function readTopikPlan(): TopikPlan | null {

@@ -91,6 +91,8 @@ export async function saveCheckpointAttempt(
     label: testId,
     testId,
     percent: Math.round(percent),
+    // Шилдгийн жагсаалт хэлээр тусдаа: TOPIK шалгалт солонгос талд тоологдоно.
+    ...(/^K[12]\d{4}/i.test(testId) ? { lang: "ko" } : {}),
   });
 
   return { ok: true };

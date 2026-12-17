@@ -728,7 +728,7 @@ export function HomeAppView({
       ) : null}
 
       {/* Долоо хоногийн шилдгүүд: эхний 3 + миний байр (нууж болно) */}
-      <HomeTopRank loggedIn={loggedIn} />
+      <HomeTopRank loggedIn={loggedIn} lang="zh" />
 
       {/* Хүүхдийн горим эсвэл зам эхэлсэн бол — хамгийн эхний карт */}
       <KidPathHomeCard />

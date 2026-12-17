@@ -7,6 +7,7 @@ import { MobileAppShell } from "@/components/mobile/mobile-app-shell";
 import { RankAvatar, formatPoints, gapToTopTen } from "@/components/points/rank-avatar";
 import type { PointsPeriod } from "@/lib/points/points-config";
 import { fetchMyRanks, fetchRankGlobal, type RankRow } from "@/lib/points/rank";
+import { getStudyLang } from "@/components/lang/study-lang";
 
 const PERIODS: { id: PointsPeriod; label: string }[] = [
   { id: "7d", label: "7 хоног" },
@@ -20,20 +21,27 @@ export function TopTenView() {
   const [rows, setRows] = useState<RankRow[]>([]);
   const [participants, setParticipants] = useState(0);
   const [state, setState] = useState<"loading" | "ready">("loading");
+  // Хэл тус бүр тусдаа жагсаалт: ?lang=ko эсвэл суралцаж буй хэл.
+  const [lang, setLang] = useState<"zh" | "ko" | null>(null);
+  useEffect(() => {
+    const fromUrl = new URLSearchParams(window.location.search).get("lang");
+    setLang(fromUrl === "ko" || (fromUrl !== "zh" && getStudyLang() === "ko") ? "ko" : "zh");
+  }, []);
 
   useEffect(() => {
+    if (!lang) return;
     let alive = true;
     setState("loading");
-    void Promise.all([fetchRankGlobal(period, 10), fetchMyRanks(period)]).then(([list, mine]) => {
+    void Promise.all([fetchRankGlobal(period, 10, false, lang), fetchMyRanks(period)]).then(([list, mine]) => {
       if (!alive) return;
       setRows(list);
-      setParticipants(mine.find((r) => r.scope === "global")?.participants ?? 0);
+      setParticipants(lang === "ko" ? 0 : (mine.find((r) => r.scope === "global")?.participants ?? 0));
       setState("ready");
     });
     return () => {
       alive = false;
     };
-  }, [period]);
+  }, [period, lang]);
 
   const top = rows.filter((row) => row.rank <= 10).slice(0, 10);
   const me = rows.find((row) => row.isMe) ?? null;
@@ -52,10 +60,13 @@ export function TopTenView() {
         <header className="bs-top10-head">
           <span className="bs-htr-sp" style={{ left: "52%", top: 28 }} aria-hidden>✦</span>
           <span className="bs-htr-sp" style={{ left: "64%", top: 96, fontSize: 9 }} aria-hidden>✦</span>
-          <Link href="/home" className="bs-top10-back">‹ Нүүр</Link>
+          <Link href={lang === "ko" ? "/korean" : "/home"} className="bs-top10-back">‹ Нүүр</Link>
           <Image className="bs-top10-cam" src="/temee/v3/trophy.webp" alt="" width={120} height={120} />
           <h1>Шилдэг 10</h1>
-          <p>{participants > 0 ? `Нийт ${formatPoints(participants)} сурагчаас` : "Оноогоороо тэргүүлж буй сурагчид"}</p>
+          <p>
+            {lang === "ko" ? "Солонгос хэл · " : lang === "zh" ? "Хятад хэл · " : ""}
+            {participants > 0 ? `нийт ${formatPoints(participants)} сурагчаас` : "оноогоороо тэргүүлж буй сурагчид"}
+          </p>
           <div className="bs-top10-seg" role="tablist">
             {PERIODS.map((p) => (
               <button

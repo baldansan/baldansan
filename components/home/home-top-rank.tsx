@@ -8,6 +8,7 @@ import { fetchRankGlobal, type RankRow } from "@/lib/points/rank";
 
 const HIDE_KEY = "bs-home-rank-hidden";
 const SNAPSHOT_KEY = "bs-home-rank.v1";
+const snapshotKey = (lang: "zh" | "ko") => (lang === "ko" ? "bs-home-rank-ko.v1" : SNAPSHOT_KEY);
 
 function readHidden(): boolean {
   try {
@@ -17,9 +18,9 @@ function readHidden(): boolean {
   }
 }
 
-function readSnapshot(): RankRow[] {
+function readSnapshot(lang: "zh" | "ko"): RankRow[] {
   try {
-    const raw = window.localStorage.getItem(SNAPSHOT_KEY);
+    const raw = window.localStorage.getItem(snapshotKey(lang));
     const parsed = raw ? (JSON.parse(raw) as unknown) : null;
     return Array.isArray(parsed) ? (parsed as RankRow[]) : [];
   } catch {
@@ -31,16 +32,16 @@ function readSnapshot(): RankRow[] {
  * Нүүрийн «Долоо хоногийн шилдгүүд»: сүүлийн 7 хоногийн оноогоор эхний 3 индэр дээр,
  * доор нь миний байр. Дарвал /rank/top (шилдэг 10). «Нуух» дарвал нэг мөр болж хураагдана.
  */
-export function HomeTopRank({ loggedIn }: { loggedIn: boolean }) {
+export function HomeTopRank({ loggedIn, lang = "zh" }: { loggedIn: boolean; /** Аль хэлний жагсаалт вэ (хэл тус бүр тусдаа). */ lang?: "zh" | "ko" }) {
   const [rows, setRows] = useState<RankRow[]>([]);
   const [hidden, setHidden] = useState(false);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
     setHidden(readHidden());
-    setRows(readSnapshot());
+    setRows(readSnapshot(lang));
     setReady(true);
-  }, []);
+  }, [lang]);
 
   // Оноо амьд тоологддог ч энэ карт өмнө нь зөвхөн апп шинээр нээгдэхэд л татдаг байсан:
   // утсанд суулгасан апп цаанаа нээлттэй үлддэг тул хэдэн өдөр хуучин тоо харагддаг байв.
@@ -54,13 +55,13 @@ export function HomeTopRank({ loggedIn }: { loggedIn: boolean }) {
       if (busy || document.visibilityState === "hidden") return;
       if (Date.now() - lastAt < 60_000) return;
       busy = true;
-      void fetchRankGlobal("7d", 10)
+      void fetchRankGlobal("7d", 10, false, lang)
         .then((list) => {
           if (!alive || list.length === 0) return;
           lastAt = Date.now();
           setRows(list);
           try {
-            window.localStorage.setItem(SNAPSHOT_KEY, JSON.stringify(list));
+            window.localStorage.setItem(snapshotKey(lang), JSON.stringify(list));
           } catch {
             // хадгалж чадаагүй ч зүгээр
           }
@@ -79,7 +80,7 @@ export function HomeTopRank({ loggedIn }: { loggedIn: boolean }) {
       window.removeEventListener("focus", load);
       window.removeEventListener("pageshow", load);
     };
-  }, [loggedIn, ready, hidden]);
+  }, [loggedIn, ready, hidden, lang]);
 
   const setHide = (next: boolean) => {
     setHidden(next);
@@ -137,7 +138,7 @@ export function HomeTopRank({ loggedIn }: { loggedIn: boolean }) {
       <span className="bs-htr-sp" style={{ right: "30%", top: 132, fontSize: 10 }} aria-hidden>✦</span>
       <Image className="bs-htr-cam" src="/temee/v3/trophy.webp" alt="" width={112} height={112} />
       <h2 className="bs-htr-h">Долоо хоногийн шилдгүүд</h2>
-      <span className="bs-htr-tm">⭐ Сүүлийн 7 хоногийн оноогоор</span>
+      <span className="bs-htr-tm">⭐ {lang === "ko" ? "Солонгос хэл · сүүлийн 7 хоногийн оноогоор" : "Сүүлийн 7 хоногийн оноогоор"}</span>
 
       <div className="bs-htr-pod">
         {order.map((row) => {
@@ -156,7 +157,7 @@ export function HomeTopRank({ loggedIn }: { loggedIn: boolean }) {
         })}
       </div>
 
-      <Link href="/rank/top" className="bs-htr-me">
+      <Link href={lang === "ko" ? "/rank/top?lang=ko" : "/rank/top"} className="bs-htr-me">
         <span className="bs-htr-rn">{me ? me.rank : "?"}</span>
         <span className="bs-htr-me-body">
           <span className="bs-htr-me-top">
@@ -173,7 +174,7 @@ export function HomeTopRank({ loggedIn }: { loggedIn: boolean }) {
       </Link>
 
       <div className="bs-htr-foot">
-        <Link href="/rank/top">Шилдэг 10-ыг харах</Link>
+        <Link href={lang === "ko" ? "/rank/top?lang=ko" : "/rank/top"}>Шилдэг 10-ыг харах</Link>
         <button type="button" onClick={() => setHide(true)}>Нуух</button>
       </div>
     </section>

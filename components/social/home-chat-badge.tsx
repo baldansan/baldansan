@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { getStudyLang } from "@/components/lang/study-lang";
 import { listMyRooms } from "@/lib/social/rooms";
 import { fetchUnreadTotal, formatUnread } from "@/lib/social/unread";
 import { getAuthenticatedUserId } from "@/lib/supabase/auth";
@@ -15,7 +16,11 @@ export function HomeChatBadge() {
       if (!userId) return;
       const total = await fetchUnreadTotal(userId, async () => {
         const res = await listMyRooms();
-        return (res.data ?? []).map((r) => r.id);
+        // Чатын жагсаалттай адил: суралцаж буй хэлний өрөөнүүд (хувийн мессеж, ангийн чат үргэлж орно).
+        const lang = getStudyLang() === "ko" ? "ko" : "zh";
+        return (res.data ?? [])
+          .filter((r) => r.kind === "dm" || r.kind === "class" || (r.language || "zh") === lang)
+          .map((r) => r.id);
       });
       if (alive) setN(total);
     })();

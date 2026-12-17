@@ -12,6 +12,7 @@ import { readDailyStreak } from "@/lib/mock-test/daily-streak";
 import { dueSavedWords, readSavedWords, syncSavedWords, type SavedWord } from "./practice/saved-words";
 import { HomeHelloStatus } from "@/components/home/home-hello-status";
 import { KoreanStart } from "./korean-start";
+import { readTopikLevel } from "./korean-level";
 import { InstallAppGuide } from "@/components/intro/install-app-guide";
 import { PushAfterInstallPrompt } from "@/components/pwa/push-after-install-prompt";
 import { OpenClassQuizBanner } from "@/components/student/open-class-quiz-banner";
@@ -174,6 +175,7 @@ export function KoreanIndex({
   const startAt = Math.max(0, atLesson >= 0 ? atLesson : grammarSteps.findIndex((g) => g.section === (next?.section ?? "")));
   const todo = [...grammarSteps.slice(startAt), ...grammarSteps.slice(0, startAt)].filter((g) => !progress[g.id]);
   // Өнөөдрийн төлөвлөгөөнд: давтах хугацаа болсон үгс, өдрийн 5 TOPIK асуулт хийсэн эсэх.
+  const [topikLevel, setTopikLevel] = useState<number | null>(null);
   const [wordsDue, setWordsDue] = useState(0);
   const [wordsTotal, setWordsTotal] = useState(0);
   const [topikDaily, setTopikDaily] = useState<{ count: number; doneToday: boolean }>({ count: 0, doneToday: false });
@@ -187,6 +189,7 @@ export function KoreanIndex({
     apply(readSavedWords());
     void syncSavedWords().then(apply);
     setTopikDaily(readDailyStreak("ko"));
+    setTopikLevel(readTopikLevel());
     return () => {
       alive = false;
     };
@@ -421,6 +424,19 @@ export function KoreanIndex({
           </p>
         )}
 
+        {/* 3-р түвшнээс: жинхэнэ шалгалтын материал гол зүйл (эзний шийдвэр 2026-12-17) */}
+        {topikLevel !== null && topikLevel >= 3 && (
+          <Link href="/korean/topik" className={`${s.path} ${s.pathMain}`} style={{ marginTop: 10 }}>
+            <span className={s.pathIcon} aria-hidden>
+              📝
+            </span>
+            <span className={s.pathText}>
+              <span className={s.pathTitle}>TOPIK II материал</span>
+              <span className={s.pathSub}>Унших · Сонсох · Бичих — жинхэнэ шалгалтын асуултаар</span>
+            </span>
+            <span aria-hidden>›</span>
+          </Link>
+        )}
         {/* Хятад нүүрний «Өнөөдрийн үг · Ном солих · Өдрийн 5 асуулт · Өнөөдрийн бүтэн төлөвлөгөө»-тэй адил мөрүүд */}
         <div className={s.quickRow}>
           <Link href="/korean/davtah" className={s.dailyBtn}>
@@ -476,7 +492,7 @@ export function KoreanIndex({
         </Link>
         <OpenClassQuizBanner />
 
-        <HomeTopRank loggedIn={Boolean(signedIn)} />
+        <HomeTopRank loggedIn={Boolean(signedIn)} lang="ko" />
         <PushAfterInstallPrompt loggedIn={Boolean(signedIn)} />
 
         <div className={s.tools}>
