@@ -229,7 +229,9 @@ for (const file of fs.readdirSync(dir).filter((f) => /^K2\d{4}\.json$/.test(f)).
         let matched = false;
         // Шошго нь зөвхөн БУРУУ сонголтод байгаа дүрэм бол (зөв хариулт, эхэд байхгүй) холбохгүй.
         const tagVars = textVariants(w).map((v) => new RegExp(esc(v).replace(/ /g, "\\s*")));
-        if (tagVars.length > 0 && !tagVars.some((re) => re.test(mainText)) && tagVars.some((re) => re.test(wrongText))) {
+        const lit = w.replace(/^-|\(으\)|\(이\)/g, "").trim();
+        const litOnlyWrong = /^[\uAC00-\uD7A3]{2,}$/.test(lit) && wrongText.includes(lit.normalize("NFD")) && !mainText.includes(lit.normalize("NFD"));
+        if (litOnlyWrong || (tagVars.length > 0 && !tagVars.some((re) => re.test(mainText)) && tagVars.some((re) => re.test(wrongText)))) {
           auditTag.set(`(буруу сонголтын дүрэм, алгассан) ${w}`, (auditTag.get(`(буруу сонголтын дүрэм, алгассан) ${w}`) ?? 0) + 1);
           continue;
         }
@@ -243,7 +245,7 @@ for (const file of fs.readdirSync(dir).filter((f) => /^K2\d{4}\.json$/.test(f)).
           if (/^-?(\(으\))?ㄹ까$/.test(w) && where !== "1-10") continue;
           if (/^-?(는|ㄴ)?다면$/.test(w) && where !== "4b-13") continue; // -는다면서 (4A-1) биш
           if (g.keys.some((k) => keys.some((x) => x === k || (Math.min(x.length, k.length) >= 3 && Math.abs(x.length - k.length) <= 1 && (x.startsWith(k) || k.startsWith(x)))))) {
-            add(g.ref, 3);
+            score.set(g.ref, 10);
             matched = true;
             stat.tag += 1;
             const k = `${w}  =>  ${refs[g.ref].book}-${refs[g.ref].lesson} ${refs[g.ref].title}`;
@@ -290,13 +292,13 @@ for (const file of fs.readdirSync(dir).filter((f) => /^K2\d{4}\.json$/.test(f)).
 const NOISY = 45;
 for (const { tid, qNo, score } of pending) {
   for (const [i, w] of [...score.entries()]) {
-    if (w === 1 && (textHits.get(i) ?? 0) > NOISY) score.delete(i);
+    if (w === 1 && refs[i].t === "g" && (textHits.get(i) ?? 0) > NOISY) score.delete(i);
     else if (w === 1) stat.text += 1;
   }
   const top = [...score.entries()].sort((a, b) => b[1] - a[1] || a[0] - b[0]).slice(0, 5);
   if (top.length) {
     // [ref, хүч]: 1 = эх бичвэрээс таньсан (сул), 2 = үг, 3 = Тэмээ багшийн шошго (баттай)
-    (tests[tid] ??= {})[qNo] = top.flatMap(([i, w]) => [i, Math.min(3, w)]);
+    (tests[tid] ??= {})[qNo] = top.flatMap(([i, w]) => [i, w >= 10 ? 3 : w >= 2 ? 2 : 1]);
     stat.linked += 1;
     top.forEach(([i]) => used.add(i));
   }
