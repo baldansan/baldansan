@@ -11,6 +11,8 @@ import { NeedsAttentionCard } from "@/components/teacher/needs-attention-card";
 import { ReportExportCard } from "@/components/teacher/report-export-card";
 import { ClassJoinCodeCard } from "@/components/teacher/class-join-code-card";
 import { DeleteClassCard } from "@/components/teacher/delete-class-card";
+import { useWorkspaceRole } from "@/components/workspace/workspace-context";
+import { getAuthenticatedUserId } from "@/lib/supabase/auth";
 import { ClassCurriculumEditor } from "@/components/teacher/class-curriculum-editor";
 import { ClassKidsSection } from "@/components/teacher/class-kids-section";
 import { ClassWritingHomework } from "@/components/teacher/class-writing-homework";
@@ -65,6 +67,17 @@ const TOOL_CARDS = [
 ] as const;
 
 export function ClassroomDetailView({ classroomId }: Props) {
+  const isAdmin = useWorkspaceRole() === "admin";
+  const [myUserId, setMyUserId] = useState<string | null>(null);
+  useEffect(() => {
+    let alive = true;
+    void getAuthenticatedUserId().then(({ userId }) => {
+      if (alive) setMyUserId(userId ?? null);
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
   const locale = useUiLocale();
   const [analytics, setAnalytics] = useState<ClassroomProgressAnalytics | null>(
     null
@@ -475,11 +488,14 @@ export function ClassroomDetailView({ classroomId }: Props) {
               <ClassKidsSection classroomId={classroomId} onChanged={() => void load()} />
             </div>
           </div>
-          <DeleteClassCard
-            classroomId={classroomId}
-            className={classroom.name}
-            studentCount={students.length}
-          />
+          {/* Устгах: зөвхөн ангийг нээсэн хүн ба админд (байгууллагын бусад багшид үгүй). */}
+          {isAdmin || (myUserId !== null && classroom.teacherUserId === myUserId) ? (
+            <DeleteClassCard
+              classroomId={classroomId}
+              className={classroom.name}
+              studentCount={students.length}
+            />
+          ) : null}
         </section>
       ) : null}
     </TeacherShell>
