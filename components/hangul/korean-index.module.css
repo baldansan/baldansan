@@ -528,3 +528,6 @@
 .planDone > span { background: #10b981 !important; color: #fff !important; }
 .planDone b { text-decoration: line-through; opacity: 0.7; }
 .topikDaily { display: block; text-align: center; padding: 13px; margin-bottom: 12px; border-radius: 16px; background: #fff; color: #4c1d95; font-size: 16px; font-weight: 900; }
+
+/* Хичээлийн нэрийн ард: тэр хичээлд сурах дүрмүүд */
+.pats { display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.4; font-weight: 700; color: var(--app-primary, #7a4bdb); word-break: keep-all; }

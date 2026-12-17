@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { readDaily, readProgress, saveDailyGoal, syncProgress, type KoreanDaily } from "./progress";
-import type { BookOverview } from "./overview";
+import { lessonPatterns, type BookOverview } from "./overview";
 import { supabase } from "@/lib/supabase/client";
 import { KoreanFontPicker, KoreanFontRoot } from "./korean-font-picker";
 import { AppShell } from "@/components/app/app-shell";
@@ -253,6 +253,14 @@ export function KoreanIndex({
                                 {row.title}
                               </span>
                               {row.mn && <span className={s.mn}>{row.mn}</span>}
+                              {!row.review && (() => {
+                                const pats = lessonPatterns(sec.overview, row.id, sec.id);
+                                return pats.length ? (
+                                  <span className={s.pats} lang="ko">
+                                    ({pats.join(" · ")})
+                                  </span>
+                                ) : null;
+                              })()}
                             </span>
                             <Stars n={progress[row.key] ?? 0} />
                           </Link>
