@@ -4,6 +4,8 @@ import "@/components/lesson/lesson-player.css";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CharacterWriter } from "@/components/hanzi/CharacterWriter";
+import { HangulStrokeWrite } from "@/components/hangul/hangul-stroke-write";
+import { hangulCharData } from "@/components/hangul/hangul-strokes";
 import { MobileAppShell } from "@/components/mobile/mobile-app-shell";
 import { MobileCard } from "@/components/mobile/mobile-card";
 import { MobilePageHeader } from "@/components/mobile/mobile-page-header";
@@ -434,13 +436,43 @@ function WriteStep({
   const [finished, setFinished] = useState(false);
   const word = item.words[index]!;
   const last = index === item.words.length - 1;
+  // Солонгос үг үү: зурлагын өгөгдөлтэй хангыл үеүд (бусад тэмдэгтийг алгасна).
+  const hangulMistakes = useRef(0);
+  const hangulGlyphs = useMemo(() => {
+    const g = [...word].filter((ch) => /[가-힣ㄱ-ㅣ]/.test(ch) && hangulCharData(ch));
+    return g.length > 0 ? g : null;
+  }, [word]);
 
   return (
     <>
       <p className="text-sm font-bold text-[var(--app-muted)]">
-        Ханзыг гараар бич · {index + 1} / {item.words.length}
+        {hangulGlyphs ? "Солонгос үсгийг гараар бич" : "Ханзыг гараар бич"} · {index + 1} / {item.words.length}
       </p>
       <div className="mt-3">
+        {hangulGlyphs ? (
+          // Солонгос үг: үе бүрийг зурлагын дарааллаар нь үзүүлээд дагуулж бичүүлнэ (хичээлийнхтэй адил).
+          <div key={`${item.id}-${index}`}>
+            <p className="mb-2 text-center text-2xl font-extrabold text-[var(--app-text)]" translate="no" lang="ko">
+              {word}
+            </p>
+            {finished ? null : (
+              <HangulStrokeWrite
+                glyphs={hangulGlyphs}
+                onMistake={() => {
+                  hangulMistakes.current += 1;
+                }}
+                onDone={() => {
+                  // Үе бүрд дунджаар 2-оос цөөн алдвал «бичиж чадсан» гэж тооцно.
+                  const ok = hangulMistakes.current <= hangulGlyphs.length * 2;
+                  hangulMistakes.current = 0;
+                  if (ok) setCorrect((n) => n + 1);
+                  log(index, ok, ok ? word : "олон алдсан");
+                  setFinished(true);
+                }}
+              />
+            )}
+          </div>
+        ) : (
         <CharacterWriter
           key={`${item.id}-${index}`}
           character={{ hanzi: word, pinyin: [], practice: "write" }}
@@ -453,6 +485,7 @@ function WriteStep({
             setFinished(true);
           }}
         />
+        )}
       </div>
       <div className="mt-4 flex gap-2">
         {!finished ? (
@@ -479,7 +512,7 @@ function WriteStep({
               }
             }}
           >
-            {last ? "Дараах" : "Дараагийн ханз"}
+            {last ? "Дараах" : hangulGlyphs ? "Дараагийн үг" : "Дараагийн ханз"}
           </button>
         )}
       </div>

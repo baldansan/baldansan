@@ -89,7 +89,54 @@ export async function deleteSet(id: string): Promise<{ error: string | null }> {
 export type LessonOption = { id: string; title: string; courseId: string };
 export type LessonWord = { chinese: string; pinyin: string | null; mongolian: string | null };
 
-export async function listLessonsForPicker(): Promise<LessonOption[]> {
+/** Солонгос хичээлүүд (кодод байдаг) — /api/korean/catalog. */
+async function listKoreanLessonsForPicker(): Promise<LessonOption[]> {
+  try {
+    const res = await fetch("/api/korean/catalog");
+    if (!res.ok) return [];
+    const json = (await res.json()) as { lessons?: { id: string; title: string; courseId: string; courseTitle: string | null }[] };
+    return (json.lessons ?? []).map((l) => ({
+      id: l.id,
+      title: l.courseTitle ? `${l.courseTitle} · ${l.title}` : l.title,
+      courseId: l.courseId,
+    }));
+  } catch {
+    return [];
+  }
+}
+
+/** Солонгос хичээлийн үгс: номын өгөгдлөөс (үг + монгол утга). */
+async function getKoreanLessonWords(lessonId: string): Promise<LessonWord[]> {
+  const key = lessonId.slice(3).split("#")[0];
+  const m = /^(?:h(.+)|b(.+)|k([0-9]+[ab]?)-(.+))$/.exec(key);
+  if (!m) return [];
+  const book = m[1] ? "hangul" : m[2] ? "1" : m[3];
+  const id = m[1] ?? m[2] ?? m[4];
+  const { REVIEW_BOOKS } = await import("@/components/hangul/review/extract");
+  const loader = REVIEW_BOOKS.find((b) => b.key === book);
+  if (!loader) return [];
+  const data = await loader.load();
+  const seen = new Set<string>();
+  const out: LessonWord[] = [];
+  for (const item of data.items) {
+    if (item.lesson !== id || item.kind !== "Үг, өгүүлбэр" || !item.ko || !item.mn) continue;
+    const ko = item.ko.split("  (")[0].trim();
+    const mn = item.mn.split("\n")[0].trim();
+    if (!/^[가-힣]{1,8}$/.test(ko) || !mn || mn.length > 40 || seen.has(ko)) continue;
+    seen.add(ko);
+    out.push({ chinese: ko, pinyin: null, mongolian: mn });
+  }
+  return out;
+}
+
+/** lang: "zh" = зөвхөн хятад, "ko" = зөвхөн солонгос, null = хоёулаа (хятад эхэндээ). */
+export async function listLessonsForPicker(lang: "zh" | "ko" | null = null): Promise<LessonOption[]> {
+  if (lang === "ko") return listKoreanLessonsForPicker();
+  const zh = await listChineseLessonsForPicker();
+  return lang === "zh" ? zh : [...zh, ...(await listKoreanLessonsForPicker())];
+}
+
+async function listChineseLessonsForPicker(): Promise<LessonOption[]> {
   const { getSupabaseAssignableLessons } = await import("@/lib/supabase/content");
   const res = await getSupabaseAssignableLessons();
   const list = (Array.isArray(res) ? res : ((res as { data?: unknown }).data ?? [])) as {
@@ -106,6 +153,7 @@ export async function listLessonsForPicker(): Promise<LessonOption[]> {
 }
 
 export async function getLessonWords(lessonId: string): Promise<LessonWord[]> {
+  if (lessonId.startsWith("ko:")) return getKoreanLessonWords(lessonId);
   if (!supabase) return [];
   const { data } = await supabase
     .from("vocabulary_words")

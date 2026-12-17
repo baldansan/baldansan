@@ -118,7 +118,11 @@ function translateTextNode(node: Text) {
 }
 
 function translateAttrs(el: Element) {
-  if (isSkipped(el)) return;
+  // input/textarea өөрөө SKIP_TAGS-д байдаг (дотор текстийг нь хөндөхгүй) ч placeholder-ийг нь
+  // орчуулна — тиймээс эцэг элементээс нь эхэлж шалгана.
+  const self = el.tagName === "INPUT" || el.tagName === "TEXTAREA";
+  if (isSkipped(self ? el.parentElement : el)) return;
+  if (self && (el.getAttribute("translate") === "no" || el.classList.contains("notranslate"))) return;
   for (const a of ATTRS) {
     const v = el.getAttribute(a);
     if (v === null || !CYR.test(v)) continue;

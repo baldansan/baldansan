@@ -16,10 +16,15 @@ import type { ExamTestOption } from "@/lib/classroom/exam-types";
 type Props = {
   classroomId: string;
   onCreated?: () => void;
+  /** Ангийн хэл: "ko" бол TOPIK шалгалтууд. */
+  lang?: "zh" | "ko";
 };
 
-export function ClassExamComposer({ classroomId, onCreated }: Props) {
-  const [tests, setTests] = useState<ExamTestOption[]>([]);
+export function ClassExamComposer({ classroomId, onCreated, lang = "zh" }: Props) {
+  const korean = lang === "ko";
+  const [allTests, setTests] = useState<ExamTestOption[]>([]);
+  // Солонгос ангид зөвхөн TOPIK, хятад ангид зөвхөн HSK шалгалт.
+  const tests = useMemo(() => allTests.filter((t) => (t.language ?? "zh") === lang), [allTests, lang]);
   const [testsError, setTestsError] = useState<string | null>(null);
   const [testId, setTestId] = useState("");
   const [title, setTitle] = useState("");
@@ -42,13 +47,14 @@ export function ClassExamComposer({ classroomId, onCreated }: Props) {
       }
       const list = data ?? [];
       setTests(list);
-      setTestId((prev) => prev || list[0]?.id || "");
+      const own = list.filter((t) => (t.language ?? "zh") === lang);
+      setTestId((prev) => (prev && own.some((t) => t.id === prev) ? prev : own[0]?.id || ""));
     }
     void load();
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [lang]);
 
   const groupedTests = useMemo(() => {
     const groups = new Map<number, ExamTestOption[]>();
@@ -129,10 +135,10 @@ export function ClassExamComposer({ classroomId, onCreated }: Props) {
           className="rounded-lg border border-slate-200 px-3 py-2"
         >
           {tests.length === 0 ? (
-            <option value="">Шалгалт олдсонгүй</option>
+            <option value="">{korean ? "TOPIK шалгалт хараахан оруулаагүй байна" : "Шалгалт олдсонгүй"}</option>
           ) : null}
           {groupedTests.map(([level, items]) => (
-            <optgroup key={level} label={`HSK ${level}`}>
+            <optgroup key={level} label={korean ? `TOPIK ${level === 1 ? "I" : level === 2 ? "II" : level}` : `HSK ${level}`}>
               {items.map((test) => (
                 <option key={test.id} value={test.id}>
                   {test.title} ({test.id})
@@ -157,7 +163,7 @@ export function ClassExamComposer({ classroomId, onCreated }: Props) {
             setTitle(e.target.value);
             setTitleTouched(true);
           }}
-          placeholder="Жишээ: Намрын улирлын HSK 4 шалгалт"
+          placeholder={korean ? "Жишээ: Намрын улирлын TOPIK I шалгалт" : "Жишээ: Намрын улирлын HSK 4 шалгалт"}
           className="rounded-lg border border-slate-200 px-3 py-2"
         />
       </label>

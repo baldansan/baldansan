@@ -54,6 +54,8 @@ export type ExamTestOption = {
   hskLevel: number;
   totalQuestions: number;
   timeLimitMin: number;
+  /** "zh" = HSK, "ko" = TOPIK. */
+  language?: "zh" | "ko";
 };
 
 /**

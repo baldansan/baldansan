@@ -1,5 +1,6 @@
 "use client";
 
+import { classLang } from "@/lib/admin/admin-lang";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 
@@ -68,7 +69,7 @@ export function ClassExamView({ classroomId }: Props) {
         </h1>
         <p className="mt-2 text-sm text-slate-600">
           {classroom?.name ? `${classroom.name} — ` : ""}
-          HSK загвар шалгалтыг ангиараа товлож, хэн өгсөн, ангийн дундаж хэд,
+          {classroom && classLang(classroom) === "ko" ? "TOPIK" : "HSK"} загвар шалгалтыг ангиараа товлож, хэн өгсөн, ангийн дундаж хэд,
           тэнцсэн хувь хэд болохыг нэг дэлгэцээс харна.
         </p>
         {error ? (
@@ -91,6 +92,7 @@ export function ClassExamView({ classroomId }: Props) {
           <ClassExamComposer
             classroomId={classroomId}
             onCreated={reload}
+            lang={classroom ? classLang(classroom) : "zh"}
           />
         </div>
       </section>

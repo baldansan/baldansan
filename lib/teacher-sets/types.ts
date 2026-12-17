@@ -115,9 +115,9 @@ export const KIND_META: Record<SetItemKind, { label: string; icon: string; hint:
   tf: { label: "Зөв / буруу", icon: "✔️", hint: "Өгүүлбэр зөв үү, буруу юу" },
   fill: { label: "Үг нөхөх", icon: "🧩", hint: "Үгийн сангаас сонгож өгүүлбэрт нөхнө" },
   order: { label: "Өгүүлбэр эвлүүлэх", icon: "🔀", hint: "Холилдсон үгсийг зөв дараалалд оруулна" },
-  write: { label: "Ханз бичих", icon: "✍️", hint: "Ханзыг гараар, санаж бичнэ" },
+  write: { label: "Гараар бичих", icon: "✍️", hint: "Ханз эсвэл солонгос үсгийг гараар, санаж бичнэ" },
   match: { label: "Хос тааруулах", icon: "🔗", hint: "Үг ба утгыг хооронд нь холбоно" },
-  input: { label: "Бичиж хариулах", icon: "⌨️", hint: "Пиньинь, ханз эсвэл орчуулгыг шивнэ" },
+  input: { label: "Бичиж хариулах", icon: "⌨️", hint: "Үг, дуудлага эсвэл орчуулгыг шивнэ" },
 };
 
 export function newItemId(): string {

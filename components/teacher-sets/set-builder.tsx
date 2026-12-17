@@ -1,5 +1,6 @@
 "use client";
 
+import { useAdminLangFilter } from "@/lib/admin/admin-lang";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
@@ -50,7 +51,13 @@ const ghostBtn =
 /* Номын хичээлээс үг сонгох                                           */
 /* ------------------------------------------------------------------ */
 
+/** Админы солигч «Солонгос хэл» дээр байвал жишээ, номын хичээлүүд солонгосоор. */
+function useKoreanSide(): boolean {
+  return useAdminLangFilter() === "ko";
+}
+
 function LessonWordPicker({ onPick }: { onPick: (words: string[]) => void }) {
+  const pickerLang = useAdminLangFilter();
   const [open, setOpen] = useState(false);
   const [lessons, setLessons] = useState<LessonOption[] | null>(null);
   const [lessonId, setLessonId] = useState("");
@@ -60,13 +67,13 @@ function LessonWordPicker({ onPick }: { onPick: (words: string[]) => void }) {
   useEffect(() => {
     if (!open || lessons) return;
     let alive = true;
-    void listLessonsForPicker().then((l) => {
+    void listLessonsForPicker(pickerLang).then((l) => {
       if (alive) setLessons(l);
     });
     return () => {
       alive = false;
     };
-  }, [open, lessons]);
+  }, [open, lessons, pickerLang]);
 
   useEffect(() => {
     if (!lessonId) return;
@@ -242,13 +249,14 @@ function WordListInput({
 /* ------------------------------------------------------------------ */
 
 function ChoiceEditor({ item, onChange }: { item: ChoiceItem; onChange: (i: ChoiceItem) => void }) {
+  const ko = useKoreanSide();
   return (
     <div className="flex flex-col gap-2">
       <textarea
         value={item.question}
         onChange={(e) => onChange({ ...item, question: e.target.value })}
         rows={2}
-        placeholder="Асуулт. Жишээ: «尽管» гэдэг үгийн утга аль нь вэ?"
+        placeholder={ko ? "Асуулт. Жишээ: «그래서» гэдэг үгийн утга аль нь вэ?" : "Асуулт. Жишээ: «尽管» гэдэг үгийн утга аль нь вэ?"}
         className={input}
       />
       <p className="text-xs text-slate-500">Хариултуудаа бичээд зөвийг нь дугуйгаар сонгоно.</p>
@@ -303,13 +311,14 @@ function ChoiceEditor({ item, onChange }: { item: ChoiceItem; onChange: (i: Choi
 }
 
 function TfEditor({ item, onChange }: { item: TfItem; onChange: (i: TfItem) => void }) {
+  const ko = useKoreanSide();
   return (
     <div className="flex flex-col gap-2">
       <textarea
         value={item.statement}
         onChange={(e) => onChange({ ...item, statement: e.target.value })}
         rows={2}
-        placeholder="Өгүүлбэр. Жишээ: «他把书放在桌子上了» — зөв өгүүлбэр мөн үү?"
+        placeholder={ko ? "Өгүүлбэр. Жишээ: «저는 학교에 가요» — зөв өгүүлбэр мөн үү?" : "Өгүүлбэр. Жишээ: «他把书放在桌子上了» — зөв өгүүлбэр мөн үү?"}
         className={input}
       />
       <div className="flex items-center gap-2 text-sm">
@@ -337,6 +346,7 @@ function TfEditor({ item, onChange }: { item: TfItem; onChange: (i: TfItem) => v
 }
 
 function FillEditor({ item, onChange }: { item: FillItem; onChange: (i: FillItem) => void }) {
+  const ko = useKoreanSide();
   const setSentence = (i: number, patch: Partial<FillItem["sentences"][number]>) => {
     const sentences = item.sentences.map((s, j) => (j === i ? { ...s, ...patch } : s));
     onChange({ ...item, sentences });
@@ -361,7 +371,7 @@ function FillEditor({ item, onChange }: { item: FillItem; onChange: (i: FillItem
           <input
             value={s.text}
             onChange={(e) => setSentence(i, { text: e.target.value })}
-            placeholder={`Өгүүлбэр. Жишээ: 我每天 ${BLANK} 七点起床。`}
+            placeholder={ko ? `Өгүүлбэр. Жишээ: 저는 매일 ${BLANK} 일곱 시에 일어나요.` : `Өгүүлбэр. Жишээ: 我每天 ${BLANK} 七点起床。`}
             translate="no"
             className={input}
           />
@@ -414,6 +424,7 @@ function FillEditor({ item, onChange }: { item: FillItem; onChange: (i: FillItem
 }
 
 function OrderEditor({ item, onChange }: { item: OrderItem; onChange: (i: OrderItem) => void }) {
+  const ko = useKoreanSide();
   const [text, setText] = useState(item.tokens.join(" "));
   return (
     <div className="flex flex-col gap-2">
@@ -423,12 +434,12 @@ function OrderEditor({ item, onChange }: { item: OrderItem; onChange: (i: OrderI
           setText(e.target.value);
           onChange({ ...item, tokens: tokenizeSentence(e.target.value) });
         }}
-        placeholder="Зөв өгүүлбэрээ хэсэг хэсгээр, зайгаар тусгаарлаж бичнэ: 他 毕竟 是 你的 老板"
+        placeholder={ko ? "Зөв өгүүлбэрээ хэсэг хэсгээр, зайгаар тусгаарлаж бичнэ: 저는 주말에 친구를 만나요" : "Зөв өгүүлбэрээ хэсэг хэсгээр, зайгаар тусгаарлаж бичнэ: 他 毕竟 是 你的 老板"}
         translate="no"
         className={input}
       />
       <p className="text-xs text-slate-500">
-        Зай эсвэл «/» тавьсан газраар хэсэг болно. Зайгүй бичвэл ханз бүр тусдаа хэсэг болно.
+        Зай эсвэл «/» тавьсан газраар хэсэг болно. Зайгүй бичвэл үсэг (ханз) бүр тусдаа хэсэг болно.
       </p>
       {item.tokens.length > 0 ? (
         <ul className="flex flex-wrap gap-1.5" aria-label="Хэсгүүд">
@@ -454,22 +465,24 @@ function OrderEditor({ item, onChange }: { item: OrderItem; onChange: (i: OrderI
 }
 
 function WriteEditor({ item, onChange }: { item: WriteItem; onChange: (i: WriteItem) => void }) {
+  const ko = useKoreanSide();
   return (
     <div className="flex flex-col gap-2">
       <p className="text-xs leading-5 text-slate-500">
-        Сурагч ханз бүрийг эхлээд дагаж, дараа нь санаж гараар бичнэ. Хэдийг бичсэн, хэдийг
+        Сурагч {ko ? "үсэг" : "ханз"} бүрийг эхлээд дагаж, дараа нь санаж гараар бичнэ. Хэдийг бичсэн, хэдийг
         цээжилсэн нь таны самбарт гарна.
       </p>
       <WordListInput
         words={item.words}
         onChange={(words) => onChange({ ...item, words })}
-        placeholder="Бичүүлэх ханз, үгсээ буулгана: 蹄 显示 逐渐"
+        placeholder={ko ? "Бичүүлэх үсэг, үгсээ буулгана: 학교 친구 한국어" : "Бичүүлэх ханз, үгсээ буулгана: 蹄 显示 逐渐"}
       />
     </div>
   );
 }
 
 function MatchEditor({ item, onChange }: { item: MatchItem; onChange: (i: MatchItem) => void }) {
+  const ko = useKoreanSide();
   const [bulk, setBulk] = useState("");
   const setPair = (i: number, patch: Partial<MatchItem["pairs"][number]>) =>
     onChange({ ...item, pairs: item.pairs.map((p, j) => (j === i ? { ...p, ...patch } : p)) });
@@ -486,14 +499,14 @@ function MatchEditor({ item, onChange }: { item: MatchItem; onChange: (i: MatchI
   return (
     <div className="flex flex-col gap-2">
       <p className="text-xs leading-5 text-slate-500">
-        Зүүн талд үг (жишээ нь ханз), баруун талд утга нь. Сурагчид баруун тал холилдож харагдана.
+        Зүүн талд үг, баруун талд утга нь. Сурагчид баруун тал холилдож харагдана.
       </p>
       {item.pairs.map((p, i) => (
         <div key={i} className="flex items-center gap-2">
           <input
             value={p.left}
             onChange={(e) => setPair(i, { left: e.target.value })}
-            placeholder="Үг. Жишээ: 逐渐"
+            placeholder={ko ? "Үг. Жишээ: 천천히" : "Үг. Жишээ: 逐渐"}
             className={input}
           />
           <span className="text-slate-400" aria-hidden>
@@ -527,7 +540,7 @@ function MatchEditor({ item, onChange }: { item: MatchItem; onChange: (i: MatchI
           value={bulk}
           onChange={(e) => setBulk(e.target.value)}
           rows={2}
-          placeholder={"Олноор буулгах (мөр бүрт нэг хос):\n逐渐 - аажмаар"}
+          placeholder={ko ? "Олноор буулгах (мөр бүрт нэг хос):\n천천히 - аажмаар" : "Олноор буулгах (мөр бүрт нэг хос):\n逐渐 - аажмаар"}
           className={input}
         />
         <button type="button" className={ghostBtn} disabled={!bulk.trim()} onClick={addBulk}>
@@ -539,13 +552,14 @@ function MatchEditor({ item, onChange }: { item: MatchItem; onChange: (i: MatchI
 }
 
 function InputEditor({ item, onChange }: { item: InputItem; onChange: (i: InputItem) => void }) {
+  const ko = useKoreanSide();
   return (
     <div className="flex flex-col gap-2">
       <textarea
         value={item.prompt}
         onChange={(e) => onChange({ ...item, prompt: e.target.value })}
         rows={2}
-        placeholder="Даалгавар. Жишээ: «逐渐» — пиньинийг бич.  /  Хятадаар орчуул: Би аажмаар дассан."
+        placeholder={ko ? "Даалгавар. Жишээ: «학교» — монголоор бич.  /  Солонгосоор орчуул: Би сургууль руу явна." : "Даалгавар. Жишээ: «逐渐» — пиньинийг бич.  /  Хятадаар орчуул: Би аажмаар дассан."}
         className={input}
       />
       <input
@@ -553,7 +567,7 @@ function InputEditor({ item, onChange }: { item: InputItem; onChange: (i: InputI
         onChange={(e) =>
           onChange({ ...item, answers: e.target.value.split(/\s*[/／]\s*/u) })
         }
-        placeholder="Зөв хариулт. Хэд хэдэн хувилбар бол « / »-ээр тусгаарлана: zhújiàn / zhu2jian4"
+        placeholder={ko ? "Зөв хариулт. Хэд хэдэн хувилбар бол « / »-ээр тусгаарлана: сургууль / дунд сургууль" : "Зөв хариулт. Хэд хэдэн хувилбар бол « / »-ээр тусгаарлана: zhújiàn / zhu2jian4"}
         className={input}
       />
       <p className="text-xs leading-5 text-slate-500">
@@ -719,6 +733,7 @@ function AssignPanel({ setId, title }: { setId: string; title: string }) {
 /* ------------------------------------------------------------------ */
 
 export function SetBuilder({ setId }: { setId: string | null }) {
+  const ko = useKoreanSide();
   const router = useRouter();
   const [loading, setLoading] = useState(Boolean(setId));
   const [missing, setMissing] = useState(false);
@@ -860,7 +875,7 @@ export function SetBuilder({ setId }: { setId: string | null }) {
               setTitle(e.target.value);
               setDirty(true);
             }}
-            placeholder="Жишээ: 5-р хичээл — шинэ үг, 把 бүтэц"
+            placeholder={ko ? "Жишээ: 5-р хичээл — шинэ үг, -아요/어요 төгсгөл" : "Жишээ: 5-р хичээл — шинэ үг, 把 бүтэц"}
             className={input}
           />
         </label>

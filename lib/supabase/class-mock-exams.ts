@@ -8,6 +8,7 @@
  *   public.classroom_students  — 011_classroom_roles_assignments.sql
  */
 
+import { parseMockTestLanguage } from "@/lib/mock-test/test-lang";
 import {
   resolvePassThreshold,
   scoreFromAttempt,
@@ -70,7 +71,7 @@ export async function getExamTestOptions(): Promise<
 
   const { data, error } = await supabase
     .from("mock_tests")
-    .select("id, title, hsk_level, total_questions, time_limit_min")
+    .select("*")
     .order("hsk_level", { ascending: true })
     .order("id", { ascending: true });
 
@@ -83,6 +84,7 @@ export async function getExamTestOptions(): Promise<
       hskLevel: Number(row.hsk_level),
       totalQuestions: Number(row.total_questions),
       timeLimitMin: Number(row.time_limit_min),
+      language: parseMockTestLanguage((row as Record<string, unknown>).language, String(row.id)),
     })),
     error: null,
   };
