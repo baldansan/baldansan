@@ -1,0 +1,58 @@
+/* Солонгос «Тоглож сурах» — тохиргоо ба шинэ тоглоомын төрлүүд. Үндсэн товч, карт нь korean-tabs.module.css. */
+.backLink { border: 0; background: none; padding: 0; font: inherit; font-size: 12px; font-weight: 700; color: var(--app-primary, #7a4bdb); cursor: pointer; }
+.pick { border: 1px solid var(--app-border, #e6defa); background: transparent; }
+.pickOn { border: 2px solid var(--app-primary, #7a4bdb); background: rgba(122, 75, 219, 0.14); }
+.chip { border: 1px solid var(--app-border, #e6defa); background: transparent; color: var(--app-muted, #6b6880); }
+.chipOn { border: 1px solid var(--app-primary, #7a4bdb); background: var(--app-primary, #7a4bdb); color: #fff; }
+.chipN { font-weight: 500; opacity: 0.7; font-size: 12px; }
+.bar { height: 6px; margin-top: 12px; border-radius: 99px; background: rgba(122, 75, 219, 0.16); overflow: hidden; }
+.bar span { display: block; height: 100%; border-radius: 99px; background: var(--app-primary, #7a4bdb); transition: width 0.3s; }
+.listLink, .link { border: 0; background: none; padding: 0; font: inherit; font-weight: 700; color: var(--app-primary, #7a4bdb); cursor: pointer; }
+.link { display: block; margin: 4px auto 0; padding: 8px; font-size: 13px; }
+.list { list-style: none; margin: 10px 0 0; padding: 0; max-height: 320px; overflow-y: auto; border-top: 1px solid var(--app-border, #e6defa); }
+.list li { display: grid; grid-template-columns: 44px minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 8px; align-items: baseline; padding: 7px 0; border-bottom: 1px solid var(--app-border, #e6defa); font-size: 14px; }
+.list li b { overflow-wrap: anywhere; }
+.list li span:last-child { color: var(--app-muted, #6b6880); overflow-wrap: anywhere; }
+.dots { font-size: 10px; letter-spacing: 1px; color: var(--app-primary, #7a4bdb); white-space: nowrap; }
+.exam { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; width: 100%; padding: 14px 16px; border-radius: 22px; border: 2px solid #f59e0b; background: rgba(245, 158, 11, 0.12); color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.exam b { display: block; font-size: 16px; }
+.exam small { display: block; font-size: 12px; opacity: 0.75; }
+.start { min-height: 56px; border: 0; border-radius: 99px; background: var(--app-primary, #7a4bdb); color: #fff; font: inherit; font-size: 16px; font-weight: 800; cursor: pointer; box-shadow: 0 8px 20px rgba(122, 75, 219, 0.28); }
+.start:disabled { opacity: 0.5; }
+
+.hint { margin: 0; font-size: 13px; color: var(--app-muted, #6b6880); text-align: center; }
+.tag { margin: 0; align-self: center; padding: 3px 10px; border-radius: 99px; background: rgba(245, 158, 11, 0.18); font-size: 12px; font-weight: 800; text-align: center; }
+.gain { margin: 0; padding: 10px 12px; border-radius: 14px; background: rgba(22, 163, 74, 0.14); font-size: 14px; font-weight: 700; }
+.missed { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; text-align: left; }
+.missed li { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--app-border, #e6defa); font-size: 14px; }
+.missed li > span { min-width: 0; overflow-wrap: anywhere; }
+
+.input { width: 100%; min-height: 60px; padding: 8px 14px; border-radius: 16px; border: 2px solid var(--app-border, #e6defa); background: transparent; color: inherit; font: inherit; font-size: 28px; font-weight: 800; text-align: center; }
+.input:focus { outline: none; border-color: var(--app-primary, #7a4bdb); }
+.answerLine { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 60px; padding: 8px 12px; border-radius: 16px; border: 2px dashed var(--app-border, #e6defa); background: transparent; color: inherit; font: inherit; font-size: 26px; font-weight: 800; }
+.ph { font-size: 13px; font-weight: 600; color: var(--app-muted, #6b6880); }
+.back { margin-left: 8px; font-size: 16px; opacity: 0.6; }
+.tiles { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.tile, .token { min-width: 48px; min-height: 48px; padding: 6px 12px; border-radius: 14px; border: 2px solid var(--app-border, #e6defa); background: var(--app-card, transparent); color: inherit; font: inherit; font-size: 22px; font-weight: 800; cursor: pointer; box-shadow: 0 3px 0 rgba(0, 0, 0, 0.12); }
+.token { font-size: 18px; min-height: 44px; }
+.tile:disabled, .token:disabled { opacity: 0.25; box-shadow: none; }
+.answerLine .token:disabled { opacity: 1; }
+.verdict { margin: 0; text-align: center; font-size: 18px; font-weight: 800; }
+.good { color: #16a34a; }
+.bad { color: #dc2626; }
+
+.match { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 10px; }
+.match > div { display: grid; gap: 8px; align-content: start; }
+.cell { min-height: 54px; padding: 8px 10px; border-radius: 14px; border: 2px solid var(--app-border, #e6defa); background: transparent; color: inherit; font: inherit; font-size: 18px; font-weight: 800; cursor: pointer; overflow-wrap: anywhere; }
+.cellMn { font-size: 14px; font-weight: 700; }
+.cellOn { border-color: var(--app-primary, #7a4bdb); background: rgba(122, 75, 219, 0.16); }
+.cellNo { border-color: #dc2626; background: rgba(220, 38, 38, 0.13); }
+.cellDone { border-color: #16a34a; background: rgba(22, 163, 74, 0.12); opacity: 0.4; }
+.pairMn { font-size: 13px; font-weight: 600; opacity: 0.8; }
+
+/* Гар бичмэл фонтын ерөнхий «1.22em» дүрэм том үсгийг жижигрүүлдэг тул хэмжээг буцаана. */
+:global(:root[data-korean-font="hand"]) .input[lang="ko"]:not(#\9) { font-size: 32px; }
+:global(:root[data-korean-font="hand"]) .answerLine[lang="ko"]:not(#\9) { font-size: 30px; }
+:global(:root[data-korean-font="hand"]) .tile[lang="ko"]:not(#\9) { font-size: 26px; }
+:global(:root[data-korean-font="hand"]) .token[lang="ko"]:not(#\9) { font-size: 21px; }
+:global(:root[data-korean-font="hand"]) .cell[lang="ko"]:not(#\9) { font-size: 21px; }

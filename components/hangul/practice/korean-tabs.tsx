@@ -29,6 +29,8 @@ import {
   type SavedWord,
 } from "./saved-words";
 import { BOOK_LABEL, loadPractice, shuffle, type GrammarQ, type Practice, type PracticeWord } from "./words";
+import { KoreanPlay, PLAY_MODES, type PlayMode } from "./korean-play";
+import { MASTERY_EVENT, dueExamWords, gradeWord, readMastery, type MasteryMap } from "./word-mastery";
 import s from "./korean-tabs.module.css";
 
 /**
@@ -573,11 +575,6 @@ export function KoreanReviewTab() {
 /* ───────────────────────── Тоглоом ───────────────────────── */
 
 type Mode = "meaning" | "korean" | "listen";
-const MODES: { id: Mode; icon: string; title: string; sub: string }[] = [
-  { id: "meaning", icon: "🔤", title: "Утгыг нь ол", sub: "Солонгос үг → монгол утга" },
-  { id: "korean", icon: "✍️", title: "Солонгосоор нь ол", sub: "Монгол утга → солонгос үг" },
-  { id: "listen", icon: "👂", title: "Сонсоод ол", sub: "Дуу → солонгос үг" },
-];
 const ROUNDS = 10;
 
 type GameWord = { key: string; ko: string; mn: string; audio?: string };
@@ -650,6 +647,7 @@ function Game({ words, mode, signedIn, onExit }: { words: GameWord[]; mode: Mode
     if (ok) setRight((n) => n + 1);
     // Зөвхөн сурагчийн өөрөө нэмсэн үгийн давталтын хугацаанд нөлөөлнө (шинээр үг нэмэхгүй).
     gradeSavedWord(round.answer.ko, ok);
+    gradeWord(round.answer, ok);
     if (mode === "korean") say(round.answer.audio);
   };
   return (
@@ -712,19 +710,29 @@ export function KoreanGamesTab() {
   const data = useWords();
   const saved = useSavedWords();
   const signedIn = useSignedIn();
-  const [mode, setMode] = useState<Mode | null>(null);
-  const [source, setSource] = useState<"lessons" | "saved">("lessons");
+  // null = тоглоомын нүүр; бусад үед «Тоглож сурах» (тохиргоо → тоглоом). Товчлолоор орвол тэр ганц төрөл сонгогдоно.
+  const [open, setOpen] = useState<PlayMode | "all" | "exam" | null>(null);
+  const mastery = useMasteryMap();
   const mine: GameWord[] = (saved ?? []).map((w) => ({ key: w.ko, ko: w.ko, mn: w.mn, audio: w.audio }));
-  const canMine = mine.length >= 4;
-  const words: GameWord[] = source === "saved" && canMine ? mine : (data?.words ?? []);
-  if (mode && words.length >= 4)
-    return (
-      <Shell tab="games" title="Тоглоом">
-        <Game key={`${mode}-${source}`} words={words} mode={mode} signedIn={signedIn} onExit={() => setMode(null)} />
-      </Shell>
-    );
+  const examDue = dueExamWords(mastery).length;
   // ↓ Хятадын «Тоглоом» (components/mobile/games-app-view.tsx)-той ижил бүтэц, ижил классууд.
   const tile = "rounded-[20px] border border-[var(--app-border)] bg-[var(--app-card)] px-3.5 py-3 text-left shadow-[var(--app-shadow)] transition active:scale-[0.98] disabled:opacity-50";
+  if (open)
+    return (
+      <AppShell activeTab="games" desktopWidth="wide">
+        <KoreanFontRoot />
+        <div className={s.page}>
+          <KoreanPlay
+            key={open}
+            lessonWords={data ? data.words : null}
+            savedWords={mine}
+            starter={!!data?.starter}
+            preset={open === "all" ? null : open}
+            onBack={() => setOpen(null)}
+          />
+        </div>
+      </AppShell>
+    );
   return (
     <AppShell activeTab="games" desktopWidth="wide">
       <KoreanFontRoot />
@@ -740,57 +748,52 @@ export function KoreanGamesTab() {
           className="pointer-events-none float-right -mr-2 -mt-3 ml-2 h-28 w-28 select-none object-contain drop-shadow-[0_6px_12px_rgba(0,0,0,0.2)]"
         />
         <h2 className="mt-1 text-2xl font-extrabold leading-tight">Тоглож сурах</h2>
-        <p className="mt-1 text-sm leading-5 text-emerald-50">Өөрийн үгс эсвэл үзсэн хичээлийн үгсээр · 3 минут</p>
+        <p className="mt-1 text-sm leading-5 text-emerald-50">Түвшиндээ тохирсон үгсээр · цээжилсэн үг дахин гарахгүй · 3 минут</p>
         <button
           type="button"
-          disabled={words.length < 4}
-          onClick={() => setMode("meaning")}
+          onClick={() => setOpen("all")}
           className="mt-4 inline-flex w-full items-center justify-center rounded-full bg-white px-6 py-3.5 text-base font-extrabold text-emerald-700 shadow-md transition active:scale-[0.98] disabled:opacity-60 sm:w-auto"
         >
           ▶ Эхлэх
         </button>
       </section>
 
-      <p className="bs-tm-sec">Өөр горим</p>
+      {examDue > 0 && (
+        <button type="button" className={`${tile} mt-3 w-full`} onClick={() => setOpen("exam")}>
+          <p className="text-[15px] font-extrabold text-[var(--app-text)]">📝 Шалгалт: {examDue} үг</p>
+          <p className="text-xs text-[var(--app-muted)]">Цээжилсэн үгсээ шалгах цаг боллоо</p>
+        </button>
+      )}
+
+      <p className="bs-tm-sec">Нэг төрлөөр тоглох</p>
       <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-        {MODES.map((m) => (
-          <button key={m.id} type="button" className={tile} disabled={words.length < 4} onClick={() => setMode(m.id)}>
+        {PLAY_MODES.map((m) => (
+          <button key={m.id} type="button" className={tile} onClick={() => setOpen(m.id)}>
             <p className="text-2xl" aria-hidden>{m.icon}</p>
-            <p className="mt-1 text-[15px] font-extrabold text-[var(--app-text)]">{m.title}</p>
+            <p className="mt-1 text-[15px] font-extrabold text-[var(--app-text)]">{m.label}</p>
             <p className="text-xs text-[var(--app-muted)]">{m.sub}</p>
           </button>
         ))}
         <Link href="/korean/sonsgol" className={tile}>
-          <p className="text-2xl" aria-hidden>🎧</p>
+          <p className="text-2xl" aria-hidden>🎙️</p>
           <p className="mt-1 text-[15px] font-extrabold text-[var(--app-text)]">Диктант</p>
-          <p className="text-xs text-[var(--app-muted)]">Сонсоод угсар</p>
+          <p className="text-xs text-[var(--app-muted)]">Өгүүлбэр сонсоод угсар</p>
         </Link>
       </div>
-
-      <p className="bs-tm-sec">Аль үгсээр тоглох вэ</p>
-      <div className={s.seg} role="radiogroup" aria-label="Аль үгсээр тоглох вэ">
-        <button type="button" role="radio" aria-checked={source === "lessons"} className={source === "lessons" ? `${s.segBtn} ${s.segOn}` : s.segBtn} onClick={() => setSource("lessons")}>
-          Үзсэн хичээлийн үгс{data ? ` (${data.words.length})` : ""}
-        </button>
-        <button
-          type="button"
-          role="radio"
-          aria-checked={source === "saved"}
-          disabled={!canMine}
-          className={source === "saved" && canMine ? `${s.segBtn} ${s.segOn}` : s.segBtn}
-          onClick={() => setSource("saved")}
-        >
-          Миний нэмсэн үгс ({mine.length})
-        </button>
-      </div>
-      {!data ? (
-        <p className={s.muted}>Үгсийг бэлдэж байна…</p>
-      ) : data.starter && source !== "saved" ? (
-        <p className={s.note}>Чи хараахан хичээл дуусгаагүй тул 1-р номын эхний 3 хичээлийн үгсээр тоглоно.</p>
-      ) : null}
       <PointsLine earned={0} signedIn={signedIn} />
     </AppShell>
   );
+}
+
+function useMasteryMap(): MasteryMap {
+  const [map, setMap] = useState<MasteryMap>({});
+  useEffect(() => {
+    const load = () => setMap(readMastery());
+    load();
+    window.addEventListener(MASTERY_EVENT, load);
+    return () => window.removeEventListener(MASTERY_EVENT, load);
+  }, []);
+  return map;
 }
 
 /* ───────────────────────── Профайл ───────────────────────── */
