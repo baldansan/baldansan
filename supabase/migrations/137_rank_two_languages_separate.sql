@@ -3,8 +3,9 @@
 --   солонгос хэлээр авсан оноо → зөвхөн солонгосын жагсаалтад
 -- Өмнө (136): өдрийн идэвхийн бонус хоёр жагсаалтад хоёуланд нь нэмэгддэг байсан тул хятад хэл сурдаг хүн
 -- нэг солонгос хичээл үзэхэд бонустайгаа солонгосын жагсаалтын дээгүүр орчихдог байв.
--- Одоо өдрийн бонус тухайн өдөр аль хэлээр илүү оноо авсан тэр хэлд л тооцогдоно
--- (тэнцүү бол тухайн хугацаанд илүү оноотой хэлд). Оноо өгөх дүрэм, нийт оноо өөрчлөгдөхгүй.
+-- Одоо өдрийн идэвхийн бонус тухайн өдөр идэвхтэй байсан хэл бүрд тооцогдоно (эзний сонголт):
+-- тэр өдөр солонгосоор хичээллэсэн бол солонгост, хятадаар хичээллэсэн бол хятадад, хоёуланд нь бол хоёуланд.
+-- Оноо өгөх дүрэм, нийт оноо өөрчлөгдөхгүй.
 -- Дахин ажиллуулахад аюулгүй.
 
 create or replace function public.rank_global_lang(
@@ -32,21 +33,17 @@ begin
     where l.day >= coalesce(public.points_period_start(p_period), date '1970-01-01')
       and not public.points_is_demo(l.user_id)
     group by l.user_id, l.day
-  ), d2 as (
-    select d.*, sum(d.ko) over (partition by d.uid) as ko_all, sum(d.zh) over (partition by d.uid) as zh_all from d
   ), p as (
-    select d2.uid,
+    select d.uid,
            sum(
-             case when p_lang = 'ko' then
-               d2.ko + case when d2.ko > d2.zh or (d2.ko = d2.zh and d2.ko_all > d2.zh_all) then d2.st else 0 end
-             else
-               d2.zh + case when d2.zh > d2.ko or (d2.ko = d2.zh and d2.zh_all >= d2.ko_all) then d2.st else 0 end
+             case when p_lang = 'ko' then d.ko + case when d.ko > 0 then d.st else 0 end
+                  else d.zh + case when d.zh > 0 or d.ko = 0 then d.st else 0 end
              end
            )::bigint as pts
-    from d2
-    group by d2.uid
+    from d
+    group by d.uid
     -- тэр хэлээр юу ч хийгээгүй хүнийг жагсаахгүй
-    having sum(case when p_lang = 'ko' then d2.ko else d2.zh end) > 0
+    having sum(case when p_lang = 'ko' then d.ko else d.zh end) > 0
   ), r as (
     select p.uid, p.pts, rank() over (order by p.pts desc) as rk from p
   ), shown as (
