@@ -8,7 +8,7 @@
  *   public.classroom_students  — 011_classroom_roles_assignments.sql
  */
 
-import { parseMockTestLanguage } from "@/lib/mock-test/test-lang";
+import { mockTestLanguageFromId, parseMockTestLanguage } from "@/lib/mock-test/test-lang";
 import {
   resolvePassThreshold,
   scoreFromAttempt,
@@ -278,7 +278,7 @@ export async function getClassroomExamSummaries(
   if (attemptsError) warnings.push(attemptsError);
 
   const summaries = exams.map((exam) => {
-    const threshold = resolvePassThreshold(exam.hskLevel);
+    const threshold = resolvePassThreshold(exam.hskLevel, null, mockTestLanguageFromId(exam.testId));
 
     // finished_at буурахаар эрэмбэлэгдсэн тул эхний тохирох нь хамгийн сүүлийнх.
     const latestByStudent = new Map<string, ExamAttemptRow>();
@@ -387,7 +387,7 @@ export async function getLearnerClassExams(): Promise<
   );
 
   const withScores: LearnerClassExam[] = exams.map((exam) => {
-    const threshold = resolvePassThreshold(exam.hskLevel);
+    const threshold = resolvePassThreshold(exam.hskLevel, null, mockTestLanguageFromId(exam.testId));
     const attempt = attempts.find(
       (row) =>
         row.testId === exam.testId &&

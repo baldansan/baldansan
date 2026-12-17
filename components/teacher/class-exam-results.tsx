@@ -1,5 +1,6 @@
 "use client";
 
+import { topikGrade } from "@/lib/mock-test/test-lang";
 import { useState } from "react";
 
 import { TeacherMetricCard } from "@/components/teacher/teacher-metric-card";
@@ -23,6 +24,11 @@ type Props = {
 
 function thresholdSentence(summary: ClassroomExamSummary): string {
   const { threshold } = summary;
+  if (threshold.source === "topik") {
+    const roman = threshold.topikLevel === 2 ? "II" : "I";
+    const grades = threshold.topikLevel === 2 ? "3-р түвшин 120, 4-р 150, 5-р 190, 6-р 230" : "1-р түвшин 80, 2-р түвшин 140";
+    return `Тэнцэх босго: ${threshold.score}/${threshold.maxScore} оноо — TOPIK ${roman}-ийн албан ёсны босго (${grades} онооноос).`;
+  }
   if (threshold.source === "hsk") {
     return `Тэнцэх босго: ${threshold.score}/${threshold.maxScore} оноо (${threshold.percent}%) — аппын HSK оноолтын дагуу.`;
   }
@@ -71,7 +77,11 @@ export function ClassExamResults({ summary, onChanged }: Props) {
             {examDisplayTitle(exam)}
           </h3>
           <p className="mt-1 text-xs text-slate-500">
-            {exam.hskLevel != null ? `HSK ${exam.hskLevel} · ` : ""}
+            {summary.threshold.source === "topik"
+              ? `TOPIK ${summary.threshold.topikLevel === 2 ? "II" : "I"} · `
+              : exam.hskLevel != null
+                ? `HSK ${exam.hskLevel} · `
+                : ""}
             {exam.testId}
             {exam.scheduledFor ? ` · Шалгалтын өдөр ${exam.scheduledFor}` : ""}
             {exam.dueDate ? ` · Дуусах ${exam.dueDate}` : ""}
@@ -115,7 +125,7 @@ export function ClassExamResults({ summary, onChanged }: Props) {
 
       <p
         className={`rounded-lg px-3 py-2 text-xs ${
-          summary.threshold.source === "hsk"
+          summary.threshold.source !== "fallback"
             ? "bg-slate-50 text-slate-600"
             : "bg-amber-50 text-amber-900"
         }`}
@@ -168,6 +178,9 @@ export function ClassExamResults({ summary, onChanged }: Props) {
                       {row.passed === true ? (
                         <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-800">
                           Тэнцсэн
+                          {summary.threshold.source === "topik" && summary.threshold.topikLevel && row.score != null
+                            ? ` · ${topikGrade(summary.threshold.topikLevel, row.score)}-р түвшин`
+                            : ""}
                         </span>
                       ) : row.passed === false ? (
                         <span className="rounded-full bg-rose-100 px-2.5 py-0.5 text-xs font-semibold text-rose-800">

@@ -8,6 +8,7 @@
  * Энд байгаа функцууд цэвэр (pure) — Supabase-гүйгээр шалгаж болно.
  */
 
+import { topikPassThreshold } from "@/lib/mock-test/test-lang";
 import {
   hskMaxTotal,
   hskPassThreshold,
@@ -88,9 +89,12 @@ export type ExamPassThreshold = {
   percent: number;
   /**
    * hsk       — аппын HSK оноолтын босго (lib/mock-test/hsk-scoring).
+   * topik     — TOPIK-ийн албан ёсны босго (I: 80/200, II: 120/300 — хамгийн доод түвшин).
    * fallback  — шалгалтын HSK түвшин олдоогүй тул 60%-иар тооцов.
    */
-  source: "hsk" | "fallback";
+  source: "hsk" | "topik" | "fallback";
+  /** TOPIK шалгалтын төрөл (1 = TOPIK I, 2 = TOPIK II) — түвшин (급) тооцоход. */
+  topikLevel?: 1 | 2;
 };
 
 export type ClassroomExamSummary = {
@@ -123,8 +127,16 @@ export const FALLBACK_PASS_PERCENT = 60;
  */
 export function resolvePassThreshold(
   hskLevel: number | null | undefined,
-  maxScoreHint?: number | null
+  maxScoreHint?: number | null,
+  /** "ko" бол TOPIK-ийн босго (hskLevel: 1 = TOPIK I, 2 = TOPIK II). */
+  language: "zh" | "ko" = "zh"
 ): ExamPassThreshold {
+  if (language === "ko") {
+    const topikLevel: 1 | 2 = hskLevel != null && hskLevel >= 2 ? 2 : 1;
+    const maxScore = topikLevel === 2 ? 300 : 200;
+    const score = topikPassThreshold(topikLevel);
+    return { score, maxScore, percent: Math.round((score / maxScore) * 100), source: "topik", topikLevel };
+  }
   if (hskLevel != null && Number.isFinite(hskLevel) && hskLevel > 0) {
     const maxScore = hskMaxTotal(hskLevel);
     const score = hskPassThreshold(hskLevel);

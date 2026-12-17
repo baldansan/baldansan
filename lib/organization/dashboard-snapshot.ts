@@ -1,3 +1,4 @@
+import { mockTestLanguageFromId } from "@/lib/mock-test/test-lang";
 import { isDemoId } from "@/lib/demo-data";
 import {
   computeLearnerScore,
@@ -251,7 +252,7 @@ export function buildSnapshot(raw: DashboardRaw, includeDemo: boolean): DashSnap
     const pool = examPool.get(cid) ?? { pcts: [], passed: 0, failed: 0 };
     list.forEach((e, idx) => {
       const testId = s(e.test_id) ?? "";
-      const th = resolvePassThreshold(raw.testLevels.get(testId) ?? null);
+      const th = resolvePassThreshold(raw.testLevels.get(testId) ?? null, null, mockTestLanguageFromId(testId));
       const pcts: number[] = [];
       let passed = 0;
       let failed = 0;
