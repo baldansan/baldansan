@@ -19,6 +19,7 @@ import {
   type TopikTestLite,
   type TopikType,
 } from "@/lib/topik/material";
+import { TopikPrepPanel } from "./topik-prep-panel";
 import s from "./topik-material.module.css";
 
 const COUNTS = [5, 10, 20];
@@ -73,10 +74,14 @@ export function TopikMaterial({ tests }: { tests: TopikTestLite[] }) {
         <Link href="/korean/nom" className={s.back}>
           ‹ Ном
         </Link>
-        <h1 className={s.h1}>TOPIK II материал</h1>
+        <h1 className={s.h1}>TOPIK-т бэлдэх</h1>
         <p className={s.lead}>
-          Жинхэнэ шалгалтын асуултаар шууд ажиллана. Ур чадвараа сонгоод, асуултын төрлөөр нь нухна. Хариулах бүрд Тэмээ багш монголоор тайлбарлана.
+          Жинхэнэ TOPIK II шалгалтын асуултаар өдөр бүр ажиллана. Алдсан зүйл дээр чинь тулгуурлан даалгаврыг тааруулж, хэрэгтэй дүрэм, үгийн хичээлийг л түүж өгнө.
         </p>
+
+        <TopikPrepPanel tests={tests} done={done} />
+
+        <h2 className={s.h2}>Төрлөөр нь сонгож ажиллах</h2>
 
         <div className={s.skills} role="tablist" aria-label="Ур чадвар">
           {TOPIK_SKILLS.map((item) => (

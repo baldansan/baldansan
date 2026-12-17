@@ -62,8 +62,22 @@ export const TOPIK_SKILLS: Array<{ key: TopikSkill; ko: string; mn: string; sub:
 
 export type TopikTestLite = { id: string; round: number; skills: TopikSkill[] };
 
-export type TopikChunk = { testId: string; qNos: number[]; ids: string[] };
-export type TopikPlan = { type: string; skill: TopikSkill; title: string; chunks: TopikChunk[]; i: number };
+export type TopikChunk = {
+  testId: string;
+  qNos: number[];
+  ids: string[];
+  /** Өдрийн даалгавар: олон төрөл холилдсон тул багцуудыг төрлөөр нь (хийснийг төрөл бүрд тэмдэглэнэ). */
+  typed?: Record<string, string[]>;
+};
+export type TopikPlan = {
+  type: string;
+  skill: TopikSkill;
+  title: string;
+  chunks: TopikChunk[];
+  i: number;
+  /** «TOPIK-т бэлдэх»-ийн өдрийн даалгавар. */
+  daily?: boolean;
+};
 
 export const TOPIK_PLAN_KEY = "bs:topik2:plan";
 export const TOPIK_DONE_KEY = "bs:progress:topik2:done";
@@ -149,6 +163,12 @@ function writeTopikDone(items: Record<string, string[]>): void {
 
 export function markTopikDone(typeKey: string, ids: string[]): void {
   writeTopikDone(mergeDone(readTopikDone(), { [typeKey]: ids }));
+}
+
+/** Төлөвлөгөөний нэг хэсгийг дуусгахад: төрөл бүрд нь хийсэн багцыг тэмдэглэнэ. */
+export function markChunkDone(plan: TopikPlan, chunk: TopikChunk | undefined): void {
+  if (!chunk) return;
+  writeTopikDone(mergeDone(readTopikDone(), chunk.typed ?? { [plan.type]: chunk.ids }));
 }
 
 /** Бүртгэл дээрх явцыг татаж энэ төхөөрөмжийнхтэй нэгтгэнэ (өөр утаснаас хийсэн нь ч тоологдоно). */

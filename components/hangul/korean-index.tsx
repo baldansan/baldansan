@@ -428,8 +428,8 @@ export function KoreanIndex({
               📝
             </span>
             <span className={s.pathText}>
-              <span className={s.pathTitle}>TOPIK II материал</span>
-              <span className={s.pathSub}>Унших · Сонсох · Бичих — жинхэнэ шалгалтын асуултаар</span>
+              <span className={s.pathTitle}>TOPIK-т бэлдэх</span>
+              <span className={s.pathSub}>Өнөөдрийн даалгавар · алдаан дээр чинь тулгуурласан хичээл</span>
             </span>
             <span aria-hidden>›</span>
           </Link>
@@ -571,11 +571,14 @@ export function KoreanIndex({
             <div className={s.shelfGrid}>{basics.map(coverOf)}</div>
 
             <div className={s.shelfHead}>
-              <h2 className={s.shelfTitle}>TOPIK II материал</h2>
-              <p className={s.shelfSub}>3-р түвшнээс: жинхэнэ шалгалтын асуултаар шууд ажиллана</p>
+              <h2 className={s.shelfTitle}>TOPIK-т бэлдэх</h2>
+              <p className={s.shelfSub}>3-р түвшнээс: жинхэнэ шалгалтын асуултаар өдөр бүр, алдаан дээрээ тулгуурлан</p>
             </div>
             <div className={s.topik}>
-              <p className={s.topikLead}>Юун дээрээ ажиллах вэ? Сонгоод шууд даалгавраа хий.</p>
+              <Link href="/korean/topik" className={s.topikDaily}>
+                Өнөөдрийн даалгавар ›
+              </Link>
+              <p className={s.topikLead}>Эсвэл юун дээрээ ажиллахаа өөрөө сонго:</p>
               <div className={s.topikSkills}>
                 <Link href="/korean/topik?s=reading" className={s.topikSkill}>
                   <span className={s.topikKo} lang="ko">

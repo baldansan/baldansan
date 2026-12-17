@@ -2,7 +2,9 @@
 
 import { markDailyDone } from "@/lib/mock-test/daily-streak";
 import { describeTopikId } from "@/lib/mock-test/test-lang";
-import { chunkHref, markTopikDone, readTopikPlan, saveTopikPlan, type TopikPlan } from "@/lib/topik/material";
+import { chunkHref, markChunkDone, readTopikPlan, saveTopikPlan, type TopikPlan } from "@/lib/topik/material";
+import { PREP_DAY_KEY, todayKey } from "@/lib/topik/prep";
+import { mirrorLocalState } from "@/lib/resume/local-state-sync";
 import { PaceChip, readingTargetSec } from "@/components/mock-test/pace-chip";
 import { displayTestTitle } from "@/lib/mock-test/test-id-meta";
 import { useAutoAdvance } from "@/lib/hooks/use-auto-advance";
@@ -315,7 +317,20 @@ export function MockTestPracticeClient({ test, questions, lessonTitles, guide = 
       // «Өдрийн 5 асуулт»-аас ирсэн бол тасралтгүй өдрийн тоонд тэмдэглэнэ.
       if (typeof window !== "undefined" && /[?&]daily=1/.test(window.location.search)) markDailyDone();
       if (typeof window !== "undefined" && /[?&]daily=ko/.test(window.location.search)) markDailyDone("ko");
-      if (topikPlan && groupKey === DRILL_KEY) markTopikDone(topikPlan.type, topikPlan.chunks[topikPlan.i]?.ids ?? []);
+      if (topikPlan && groupKey === DRILL_KEY) {
+        markChunkDone(topikPlan, topikPlan.chunks[topikPlan.i]);
+        // Өдрийн даалгаврын сүүлийн хэсэг дуусахад өнөөдрийг «хийсэн» гэж тэмдэглэнэ.
+        if (topikPlan.daily && !topikPlan.chunks[topikPlan.i + 1]) {
+          try {
+            const count = topikPlan.chunks.reduce((n, c) => n + c.qNos.length, 0);
+            const raw = JSON.stringify({ updatedAt: new Date().toISOString(), date: todayKey(), count });
+            window.localStorage.setItem(PREP_DAY_KEY, raw);
+            mirrorLocalState(PREP_DAY_KEY, raw);
+          } catch {
+            /* ignore */
+          }
+        }
+      }
       setPhase("done");
       return;
     }
@@ -571,11 +586,11 @@ export function MockTestPracticeClient({ test, questions, lessonTitles, guide = 
                     window.location.href = chunkHref(nextPlan.chunks[nextPlan.i]);
                   }}
                 >
-                  Үргэлжлүүлэх: дараагийн шалгалтын асуулт
+                  Үргэлжлүүлэх: дараагийн хэсэг
                 </button>
               ) : null}
-              <Link href={`/korean/topik?s=${topikPlan!.skill}`} className={topikPlan!.chunks[topikPlan!.i + 1] ? "bs-mtp-secondary" : "bs-mtp-primary"}>
-                TOPIK II материал руу буцах
+              <Link href={topikPlan!.daily ? "/korean/topik" : `/korean/topik?s=${topikPlan!.skill}`} className={topikPlan!.chunks[topikPlan!.i + 1] ? "bs-mtp-secondary" : "bs-mtp-primary"}>
+                «TOPIK-т бэлдэх» рүү буцах
               </Link>
               <button type="button" className="bs-mtp-secondary" onClick={() => startGroup(activeGroup.key)}>
                 Эдгээрийг дахин хийх
@@ -587,7 +602,7 @@ export function MockTestPracticeClient({ test, questions, lessonTitles, guide = 
                 Нүүр рүү буцах
               </Link>
               <Link href="/korean/topik" className="bs-mtp-secondary">
-                TOPIK II материалаар үргэлжлүүлэх
+                «TOPIK-т бэлдэх»-ээр үргэлжлүүлэх
               </Link>
               <button type="button" className="bs-mtp-secondary" onClick={() => startGroup(activeGroup.key)}>
                 Эдгээрийг дахин хийх

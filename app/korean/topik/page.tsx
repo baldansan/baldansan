@@ -7,7 +7,7 @@ import type { TopikSkill, TopikTestLite } from "@/lib/topik/material";
 export const revalidate = 120;
 
 export const metadata: Metadata = {
-  title: "TOPIK II материал — Бөөндөө Сурцгаая",
+  title: "TOPIK-т бэлдэх — Бөөндөө Сурцгаая",
   description: "Жинхэнэ TOPIK II шалгалтын асуултыг унших, сонсох, бичих гэж ангилан төрлөөр нь ажиллана.",
 };
 
