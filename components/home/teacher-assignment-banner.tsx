@@ -138,7 +138,7 @@ export function TeacherAssignmentBanner({ loggedIn, lang = "zh" }: { loggedIn: b
   if (!loggedIn) return null;
   if (pending.length === 0) {
     return pushPrompt || standingLink ? (
-      <section className="flex flex-col gap-2">
+      <section className="mb-3 flex flex-col gap-2">
         {standingLink}
         {pushPrompt}
       </section>

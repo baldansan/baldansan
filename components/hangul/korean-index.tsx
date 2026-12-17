@@ -548,13 +548,13 @@ export function KoreanIndex({
         ) : null}
 
         {view === "books" && <KoreanFontPicker sample="한국어" />}
-        <p className={s.note}>
+        {view === "books" && <p className={s.note}>
           {signedIn === false
             ? "Явц одоо зөвхөн энэ төхөөрөмж дээр хадгалагдаж байна."
             : signedIn
               ? "Явц бүртгэлд чинь хадгалагдана. Өөр төхөөрөмжөөс нэвтрээд үргэлжлүүлж болно."
               : null}
-        </p>
+        </p>}
       </div>
     </AppShell>
   );
