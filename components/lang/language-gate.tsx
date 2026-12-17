@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { homeOf, setStudyLang, syncStudyLangFromAccount, type StudyLang } from "./study-lang";
+import { getStudyLang, homeOf, KOREAN_NAV, setStudyLang, syncStudyLangFromAccount, type StudyLang } from "./study-lang";
 import s from "./language-gate.module.css";
 
 /** Сонголт гарах хуудсууд: аппын хоёр нүүр. Шууд холбоосоор нээсэн хичээл, админ г.м.-д саад болохгүй. */
@@ -19,6 +19,11 @@ export function LanguageGate() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
+    // Солонгос хэл сурч буй хүн хятад үгийн тоглоом (/games…) руу хаанаас ч орсон солонгос тоглоом руу шилжинэ.
+    if ((pathname === "/games" || pathname.startsWith("/games/")) && getStudyLang() === "ko") {
+      router.replace(KOREAN_NAV.games);
+      return;
+    }
     if (!GATE_PATHS.has(pathname)) return;
     let alive = true;
     void syncStudyLangFromAccount().then((lang) => {

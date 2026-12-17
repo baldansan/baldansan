@@ -123,7 +123,7 @@ export function TopTenView() {
               <b>{me ? `Чи · ${formatPoints(me.points)} оноо` : "Чи хараахан ороогүй"}</b>
               <small>{meSub}</small>
             </span>
-            <Link href="/games/learn" className="bs-top10-me-go">Оноо цуглуулах</Link>
+            <Link href={lang === "ko" ? "/korean/togloom" : "/games/learn"} className="bs-top10-me-go">Оноо цуглуулах</Link>
           </div>
         ) : null}
       </div>
