@@ -51,7 +51,7 @@ export function ClassExamLearnerCard() {
         Багшийн товлосон шалгалт
       </h2>
       <p className="mt-1 text-xs text-slate-500">
-        Ангид чинь товлогдсон HSK загвар шалгалт.
+        Ангид чинь товлогдсон загвар шалгалт.
       </p>
       <ul className="mt-3 flex flex-col gap-2">
         {exams.map((exam) => (
