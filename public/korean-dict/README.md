@@ -11,5 +11,5 @@ https://creativecommons.org/licenses/by-sa/2.0/kr/ . Энэ хавтсын `k/`,
 2. `python3 scripts/korean/dict_parse.py <xml хавтас> all.json` (lxml хэрэгтэй)
 3. `python3 scripts/korean/build_dict.py all.json public/korean-dict`
 
-`hangul-hw.bin` — гараар зурсан үе таних өөрсдийн загвар (нээлттэй OFL фонтуудаар сургасан):
-`scripts/korean/hangul_hw_render.py` → `hangul_hw_train.py 12` → `hangul_hw_export.py public/korean-dict/hangul-hw.bin`.
+`hangul-hw.bin` — гараар зурсан үе таних өөрсдийн загвар: жинхэнэ гар бичмэл (HanDB = PE92 + SERI95, нийтэд нээлттэй)
++ нээлттэй OFL фонтуудаар сургасан. Дахин үүсгэх: `scripts/korean/hw2/README.md`.

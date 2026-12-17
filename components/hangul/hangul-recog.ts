@@ -1,10 +1,13 @@
 /**
- * Гараар зурсан солонгос үеийг таних жижиг загвар (өөрсдийн сургасан, ~370KB).
- * Нээлттэй 32 фонтын үсгээр сургасан; эхний/дунд/төгсгөл авиаг тус тусад нь таамаглаад нийлүүлнэ.
- * Сургалт: scripts/korean/hangul_hw_train.py → public/korean-dict/hangul-hw.bin
+ * Гараар зурсан солонгос үеийг таних жижиг загвар (өөрсдийн сургасан, ~640KB).
+ * Жинхэнэ гар бичмэл (HanDB = PE92 + SERI95, нээлттэй) + нээлттэй 23 фонтоор сургасан; зураг бүрийг
+ * аппын зураастай ижил болгож (төв шугам → тогтмол өргөн) бэлтгэсэн. Эхний/дунд/төгсгөл авиаг тус тусад нь
+ * таамаглаад нийлүүлнэ. Сургалт: scripts/korean/hw2/ → public/korean-dict/hangul-hw.bin
  */
 type Tensor = { w: Float32Array; b: Float32Array };
 type Model = { c1: Tensor; c2: Tensor; c3: Tensor; fc: Tensor; h: Tensor };
+export type HangulModel = Model;
+export type HangulGuess = { ch: string; score: number };
 
 let modelPromise: Promise<Model | null> | null = null;
 
@@ -107,17 +110,26 @@ function top(v: number[], n: number): number[] {
     .map((e) => e.index);
 }
 
-/** 32×32 зураг (0..1, цагаан бэх) → хамгийн магадлалтай үеүд. */
-export function recognizeHangul(model: Model, pixels: Float32Array, limit = 8): string[] {
-  let x = convPool(pixels, 1, 32, model.c1, 24);
-  x = convPool(x, 24, 16, model.c2, 48);
-  x = convPool(x, 48, 8, model.c3, 96);
-  const hidden = dense(x, model.fc, 192, true);
-  const logits = dense(hidden, model.h, 68, false);
+/**
+ * 32×32 зураг (0..1, цагаан бэх) → хамгийн магадлалтай үеүд оноотойгоо (log магадлал, 0-д ойр = итгэлтэй)
+ * + `valid`: энэ зураг бүтэн НЭГ үе мөн эсэх (log магадлал; хэлтэрхий эсвэл наалдсан хоёр үе бол их сөрөг).
+ */
+export function recognizeHangulFull(model: Model, pixels: Float32Array, limit = 8): { guesses: HangulGuess[]; valid: number } {
+  // Давхаргын хэмжээг жингээс нь уншина (загвар солигдоход код өөрчлөхгүй).
+  const n1 = model.c1.b.length;
+  const n2 = model.c2.b.length;
+  const n3 = model.c3.b.length;
+  const nf = model.fc.b.length;
+  const nh = model.h.b.length;
+  let x = convPool(pixels, 1, 32, model.c1, n1);
+  x = convPool(x, n1, 16, model.c2, n2);
+  x = convPool(x, n2, 8, model.c3, n3);
+  const hidden = dense(x, model.fc, nf, true);
+  const logits = dense(hidden, model.h, nh, false);
   const cho = logSoftmax(logits, 0, 19);
   const jung = logSoftmax(logits, 19, 40);
   const jong = logSoftmax(logits, 40, 68);
-  const combos: { ch: string; score: number }[] = [];
+  const combos: HangulGuess[] = [];
   for (const a of top(cho, 4)) {
     for (const b of top(jung, 4)) {
       for (const c of top(jong, 4)) {
@@ -126,7 +138,18 @@ export function recognizeHangul(model: Model, pixels: Float32Array, limit = 8): 
     }
   }
   combos.sort((p, q) => q.score - p.score);
-  return combos.slice(0, limit).map((c) => c.ch);
+  // logσ(z) = −log(1 + e^−z)
+  const valid = nh > 68 ? -Math.log1p(Math.exp(-logits[68])) : 0;
+  return { guesses: combos.slice(0, limit), valid };
+}
+
+export function recognizeHangulScored(model: Model, pixels: Float32Array, limit = 8): HangulGuess[] {
+  return recognizeHangulFull(model, pixels, limit).guesses;
+}
+
+/** 32×32 зураг → хамгийн магадлалтай үеүд. */
+export function recognizeHangul(model: Model, pixels: Float32Array, limit = 8): string[] {
+  return recognizeHangulScored(model, pixels, limit).map((c) => c.ch);
 }
 
 /** Зурсан зураасуудыг сургалтын зурагтай ижил хэмжээст (32×32, бэх 28 нүдэнд багтсан) болгоно. */
