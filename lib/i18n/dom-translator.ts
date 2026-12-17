@@ -1,5 +1,5 @@
 /**
- * Runtime UI орчуулагч: DOM дахь монгол UI текстийг хятад руу газар дээр нь солино.
+ * Runtime UI орчуулагч: DOM дахь монгол UI текстийг сонгосон хэл (хятад / солонгос) руу газар дээр нь солино.
  *
  * Яагаад DOM түвшинд вэ: 700+ файлын товч/гарчиг/тайлбарыг нэг дор хамрах;
  * код өөрчлөгдөхгүй; хичээлийн КОНТЕНТ (`translate="no"` дотор, эсвэл толинд
@@ -9,8 +9,11 @@
  * Дараалал: `tr()`-ээр render үедээ орчуулагдсан текст энд ирэхэд аль хэдийн
  * хятад тул толинд таарахгүй — давхар орчуулагдахгүй.
  */
-import { ZH_UI } from "./translate";
-import { ZH_UI_AUTO, ZH_UI_TEMPLATES } from "./zh-ui-auto";
+export type UiTables = {
+  /** Давуу эрэмбээр: сүүлийнх нь өмнөхөө дарна. */
+  statics: Array<Record<string, string>>;
+  templates: Array<[string, string]>;
+};
 
 const CYR = /[А-Яа-яӨөҮүЁё]/;
 
@@ -21,14 +24,17 @@ function escapeRe(s: string): string {
   return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
-function buildTables() {
-  if (STATIC) return;
+/**
+ * Хэлний толийг ачаална (zh: ZH_UI + ZH_UI_AUTO, ko: KO_UI_AUTO). Толийг ui-translator
+ * хэл тус бүрд тусад нь (dynamic import) татдаг — нэг хэлний хэрэглэгч нөгөөг ачаалахгүй.
+ */
+export function setUiTables(tables: UiTables) {
   STATIC = new Map<string, string>();
-  for (const [k, v] of Object.entries(ZH_UI_AUTO)) STATIC.set(k, v);
-  // Гараар бичсэн ZH_UI давуу
-  for (const [k, v] of Object.entries(ZH_UI)) STATIC.set(k, v);
+  for (const rec of tables.statics) {
+    for (const [k, v] of Object.entries(rec)) STATIC.set(k, v);
+  }
   PATTERNS = [];
-  for (const [mn, zh] of ZH_UI_TEMPLATES) {
+  for (const [mn, zh] of tables.templates) {
     // "{0}" → capture group; бусад тэмдэгтийг escape
     const parts = mn.split(/\{(\d+)\}/);
     let re = "^";
@@ -46,7 +52,7 @@ function buildTables() {
       }
     }
     re += "$";
-    // zh дотор {n} → $k (n дугаартай бүлгийн дарааллаар)
+    // орчуулга дотор {n} → $k (n дугаартай бүлгийн дарааллаар)
     const out = zh.replace(/\{(\d+)\}/g, (_, n) => {
       const idx = order.indexOf(Number(n));
       return idx >= 0 ? `$${idx + 1}` : "";
@@ -57,6 +63,12 @@ function buildTables() {
       // алгас
     }
   }
+}
+
+function buildTables() {
+  if (STATIC) return;
+  STATIC = new Map<string, string>();
+  PATTERNS = [];
 }
 
 /** Нэг мөрийг орчуулна; орчуулга байхгүй бол null. Захын хоосон зайг хадгална. */

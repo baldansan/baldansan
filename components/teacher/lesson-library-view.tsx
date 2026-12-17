@@ -1,5 +1,6 @@
 "use client";
 
+import { useAdminLangFilter } from "@/lib/admin/admin-lang";
 import { lessonPath } from "@/lib/content";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
@@ -34,7 +35,15 @@ function bookEmoji(courseId: string): string {
 export function LessonLibraryView() {
   const role = useWorkspaceRole();
   const isAdmin = role === "admin";
-  const [lessons, setLessons] = useState<AssignableLesson[] | null>(null);
+  const adminLang = useAdminLangFilter();
+  const [allLessons, setLessons] = useState<AssignableLesson[] | null>(null);
+  const lessons = useMemo(
+    () =>
+      allLessons && adminLang
+        ? allLessons.filter((l) => l.id.startsWith("ko:") === (adminLang === "ko"))
+        : allLessons,
+    [allLessons, adminLang]
+  );
   const [error, setError] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const [openBook, setOpenBook] = useState<string | null>(null);

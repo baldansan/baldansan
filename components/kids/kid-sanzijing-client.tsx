@@ -137,7 +137,7 @@ function LineCard({
   onPractice,
 }: {
   line: KidSanzijingLine;
-  locale: "mn" | "zh";
+  locale: "mn" | "zh" | "ko";
   practicing: boolean;
   onPractice: () => void;
 }) {

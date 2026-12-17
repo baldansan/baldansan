@@ -388,6 +388,81 @@ export const ADMIN_NAV_KOREAN: AdminNavItem[] = [
   },
 ];
 
+/** Солонгос тал — «Багшийн ажил»: хятадынхтай ижил, зөвхөн «Сурагчид» нь солонгос сурагчид. */
+export const ADMIN_NAV_TEACHER_KO: AdminNavItem[] = ADMIN_NAV_TEACHER.map((i) =>
+  i.href === "/admin/learners"
+    ? {
+        ...i,
+        href: "/admin/korean/learners",
+        hint: "Солонгос хэл сурч буй хүн бүр нэрээрээ, A–F үнэлгээтэй.",
+        match: (p: string) => p.startsWith("/admin/korean/learners") || p === "/admin/learner",
+      }
+    : i,
+);
+
+/** Солонгос тал — «Хичээлийн сан»: хятадынхтай ижил дараалал. */
+export const ADMIN_NAV_LIBRARY_KO: AdminNavItem[] = [
+  {
+    href: "/admin/korean/dictionary",
+    label: "Толь бичиг",
+    icon: "📖",
+    hint: "Солонгос–монгол толь (50,000 үг): үг хайж шалгах, алдаатайг тэмдэглэх.",
+    match: (p) => p.startsWith("/admin/korean/dictionary"),
+    adminOnly: true,
+  },
+  {
+    href: "/admin/korean",
+    label: "Хичээлүүд",
+    icon: "📚",
+    hint: "Солонгос хэлний бүх ном, хичээл; хэдэн хүн дуусгасан, хаана их алддаг.",
+    match: (p) => p === "/admin/korean",
+    adminOnly: true,
+  },
+  {
+    href: "/korean/shalgah",
+    label: "Хичээл шалгах",
+    icon: "✅",
+    hint: "Бичвэр, дуу, орчуулгыг нэг нэгээр гүйлгэж шалгаад алдаатайг тэмдэглэх.",
+    match: () => false,
+    adminOnly: true,
+  },
+  {
+    href: "/admin/korean/topik",
+    label: "Загвар шалгалт (TOPIK)",
+    icon: "🧾",
+    hint: "TOPIK-ийн материал, өдрийн 5 асуулт, шалгалтын жагсаалт.",
+    match: (p) => p.startsWith("/admin/korean/topik"),
+    adminOnly: true,
+  },
+  {
+    href: "/admin/korean/bichleg",
+    label: "Бичлэг",
+    icon: "▶",
+    hint: "Солонгос хадмалтай бичлэг, жинхэнэ ярианы сонсгол.",
+    match: (p) => p.startsWith("/admin/korean/bichleg"),
+    adminOnly: true,
+  },
+  {
+    href: "/admin/import/korean",
+    label: "Шинээр оруулах",
+    icon: "➕",
+    hint: "Солонгос номын хичээлийн бэлэн багц (ZIP) оруулах.",
+    match: (p) => p.startsWith("/admin/import/korean"),
+    adminOnly: true,
+  },
+];
+
+/** Солонгос тал — «Бусад»: алдааны жагсаалт нь солонгос хичээлийнх, бусад нь нийтийн. */
+export const ADMIN_NAV_OTHER_KO: AdminNavItem[] = ADMIN_NAV_OTHER.map((i) =>
+  i.href === "/admin/feedback"
+    ? {
+        ...i,
+        href: "/admin/feedback?stage=ko-review",
+        hint: "Шалгагчийн тэмдэглэсэн солонгос хичээлийн алдаа.",
+      }
+    : i,
+);
+
 /** Цэс 3 бүлэгт: Багшийн ажил → Хичээлийн сан → Бусад. «Систем» тусдаа, хураалттай. */
 export const ADMIN_NAV_SECTIONS: AdminNavSection[] = [
   {
@@ -401,16 +476,34 @@ export const ADMIN_NAV_SECTIONS: AdminNavSection[] = [
     items: ADMIN_NAV_LIBRARY,
   },
   {
-    title: "Солонгос хэл",
-    description: "Хичээл, сурагч, алдаа",
-    items: ADMIN_NAV_KOREAN,
-  },
-  {
     title: "Бусад",
     description: "Алдаа, байгууллага, заавар",
     items: ADMIN_NAV_OTHER,
   },
 ];
+
+/** Солонгос тал — дээд мөрний «Хятад хэл | Солонгос хэл» солигчоор. Бүтэц нь хятадынхтай яг ижил. */
+export const ADMIN_NAV_SECTIONS_KO: AdminNavSection[] = [
+  {
+    title: "Багшийн ажил",
+    description: "Солонгос анги, сурагч, даалгавар",
+    items: ADMIN_NAV_TEACHER_KO,
+  },
+  {
+    title: "Хичээлийн сан",
+    description: "Солонгос хичээл, TOPIK, бичлэг",
+    items: ADMIN_NAV_LIBRARY_KO,
+  },
+  {
+    title: "Бусад",
+    description: "Алдаа, байгууллага, заавар",
+    items: ADMIN_NAV_OTHER_KO,
+  },
+];
+
+export function adminNavSections(lang: "zh" | "ko"): AdminNavSection[] {
+  return lang === "ko" ? ADMIN_NAV_SECTIONS_KO : ADMIN_NAV_SECTIONS;
+}
 
 /** «Систем» — ховор хэрэглэгдэх, зөвхөн эзэмшигчид. Цэсэнд хураалттай. */
 export const ADMIN_NAV_SYSTEM: AdminNavItem[] = [
@@ -434,6 +527,7 @@ export const ADMIN_NAV_ALL: AdminNavItem[] = [
   ...ADMIN_NAV_LIBRARY,
   ...ADMIN_NAV_OTHER,
   ...ADMIN_NAV_KOREAN,
+  ...ADMIN_NAV_LIBRARY_KO,
   ...ADMIN_NAV_PRIMARY,
   ...ADMIN_NAV_INSIGHTS,
   ...ADMIN_NAV_ADVANCED,
@@ -451,6 +545,10 @@ export function resolveAdminPageTitle(pathname: string): string {
     return "Даалгаврын үр дүн";
   }
   if (pathname.startsWith("/admin/korean/learners")) return "Солонгос хэл — сурагчид";
+  if (pathname.startsWith("/admin/korean/dictionary")) return "Солонгос хэл — толь бичиг";
+  if (pathname.startsWith("/admin/korean/topik")) return "Солонгос хэл — TOPIK";
+  if (pathname.startsWith("/admin/korean/bichleg")) return "Солонгос хэл — бичлэг";
+  if (pathname.startsWith("/admin/import/korean")) return "Солонгос хэл — шинээр оруулах";
   if (pathname.startsWith("/admin/korean")) return "Солонгос хэл";
   if (pathname.startsWith("/admin/lessons")) return "Хичээлүүд (засвар)";
   if (pathname.startsWith("/admin/learner")) return "Сурагчид";

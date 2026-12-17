@@ -6,6 +6,8 @@ import { useState } from "react";
 import { AdminNavBody } from "@/components/admin/admin-sidebar";
 import { resolveAdminPageTitle } from "@/lib/admin/admin-nav";
 import { LocaleToggle } from "@/components/i18n/locale-toggle";
+import { AdminLangSwitch } from "@/components/admin/admin-lang-switch";
+import { useAdminLang } from "@/lib/admin/admin-lang";
 import {
   setTeacherPreview,
   useTeacherPreview,
@@ -19,6 +21,7 @@ export function AdminTopbar() {
   const role = useWorkspaceRole();
   const { canPreview, previewing } = useTeacherPreview();
   const isAdmin = role === "admin" || (role === "unknown" && pathname.startsWith("/admin"));
+  const adminLang = useAdminLang();
 
   const togglePreview = () => {
     const next = !previewing;
@@ -68,7 +71,7 @@ export function AdminTopbar() {
                   ? "Админы харагдац руу буцах"
                   : "Батлагдсан багшид яг юу харагдахыг үзэх (таны эрх өөрчлөгдөхгүй)"
               }
-              className={`rounded-full px-3 py-1 text-xs font-semibold ring-1 ${
+              className={`hidden rounded-full px-3 py-1 text-xs font-semibold ring-1 sm:inline-flex ${
                 previewing
                   ? "bg-amber-100 text-amber-900 ring-amber-300"
                   : "bg-emerald-50 text-emerald-700 ring-emerald-200 hover:bg-emerald-100"
@@ -86,6 +89,17 @@ export function AdminTopbar() {
           </Link>
         </div>
       </div>
+
+      {isAdmin ? (
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-slate-200/70 px-4 py-2 lg:px-6">
+          <AdminLangSwitch />
+          <p className="text-xs text-slate-500">
+            {adminLang === "ko"
+              ? "Анги, даалгавар, хичээл, сурагчид бүгд солонгос хэлнийхээр харагдаж байна."
+              : "Анги, даалгавар, хичээл, сурагчид бүгд хятад хэлнийхээр харагдаж байна."}
+          </p>
+        </div>
+      ) : null}
 
       {menuOpen ? (
         <nav

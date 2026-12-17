@@ -4,11 +4,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   ADMIN_NAV_SECONDARY,
-  ADMIN_NAV_SECTIONS,
+  adminNavSections,
   ADMIN_NAV_SYSTEM,
   type AdminNavItem,
 } from "@/lib/admin/admin-nav";
 import { useWorkspaceRole } from "@/components/workspace/workspace-context";
+import { useAdminLang } from "@/lib/admin/admin-lang";
 
 function NavLink({
   item,
@@ -68,10 +69,13 @@ export function AdminNavBody({
   const isAdmin = role === "admin" || (role === "unknown" && pathname.startsWith("/admin"));
   const visible = (items: AdminNavItem[]) =>
     items.filter((i) => isAdmin || !i.adminOnly);
+  // Хятад | Солонгос тал — зөвхөн админд; багшид үргэлж нийтийн (хятад) цэс.
+  const adminLang = useAdminLang();
+  const sections = adminNavSections(isAdmin ? adminLang : "zh");
 
   return (
     <>
-      {ADMIN_NAV_SECTIONS.map((section) => {
+      {sections.map((section) => {
         const items = visible(section.items);
         if (items.length === 0) return null;
         return (

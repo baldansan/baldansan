@@ -1,5 +1,6 @@
 "use client";
 
+import { filterByAdminLang, useAdminLangFilter } from "@/lib/admin/admin-lang";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { formatLastActive } from "@/components/teacher/class-dashboard/shared";
@@ -142,6 +143,7 @@ function parentMessage(className: string, s: StudentProgressRow): string {
 export function TeacherReportsView() {
   const { loggedIn } = useTeacherAuth();
   const role = useWorkspaceRole();
+  const adminLang = useAdminLangFilter();
   const [tab, setTab] = useState<Tab>("class");
   const [classes, setClasses] = useState<Classroom[] | null>(null);
   const [classId, setClassId] = useState("");
@@ -162,14 +164,14 @@ export function TeacherReportsView() {
     let alive = true;
     void getTeacherClassrooms().then(({ data }) => {
       if (!alive) return;
-      const list = data ?? [];
+      const list = filterByAdminLang(data ?? [], adminLang);
       setClasses(list);
-      setClassId((prev) => prev || list[0]?.id || "");
+      setClassId((prev) => (prev && list.some((c) => c.id === prev) ? prev : list[0]?.id || ""));
     });
     return () => {
       alive = false;
     };
-  }, [loggedIn]);
+  }, [loggedIn, adminLang]);
 
   useEffect(() => {
     if (!classId) return;

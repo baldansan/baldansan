@@ -17,7 +17,7 @@ const chip = (on: boolean) =>
   }`;
 
 /** Static catalog card (Supabase-д дуу байхгүй үеийн нөөц). */
-function SongCard({ song, locale }: { song: Song; locale: "mn" | "zh" }) {
+function SongCard({ song, locale }: { song: Song; locale: "mn" | "zh" | "ko" }) {
   const [open, setOpen] = useState(false);
   return (
     <div className="app-card p-4">
@@ -97,7 +97,7 @@ function SongCard({ song, locale }: { song: Song; locale: "mn" | "zh" }) {
 }
 
 /** Supabase дуу → karaoke хуудас руу карт. */
-function DbSongCard({ song, locale }: { song: VideoRow; locale: "mn" | "zh" }) {
+function DbSongCard({ song, locale }: { song: VideoRow; locale: "mn" | "zh" | "ko" }) {
   const isKids = song.series_id === "songs-kids";
   const title = song.title_zh ?? song.title_mn ?? song.id;
   const sub = [

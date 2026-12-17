@@ -12,7 +12,8 @@ export const metadata = {
 
 /** Admin-guarded: app/admin/layout.tsx → AdminLayoutShell → AdminGuard. */
 export default async function AdminMockTestsPage() {
-  const tests = await fetchMockTests(undefined, { includeInactive: true });
+  // Солонгос (TOPIK) шалгалт тусдаа: /admin/korean/topik.
+  const tests = (await fetchMockTests(undefined, { includeInactive: true })).filter((t) => t.language !== "ko");
   return (
     <div className="flex flex-col gap-6">
       <AdminPageHeader

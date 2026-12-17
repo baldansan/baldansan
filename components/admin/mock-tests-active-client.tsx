@@ -11,14 +11,15 @@ type TestLite = {
   is_active: boolean;
 };
 
-type Props = { tests: TestLite[] };
+type Props = { tests: TestLite[]; /** Түвшний нэр: "HSK" (үндсэн) эсвэл "TOPIK". */ exam?: string; openBase?: string };
 
 /** /admin/mock-tests — тестүүдийг түвшнээр жагсааж нуух/харуулах. */
-export function MockTestsActiveClient({ tests: initial }: Props) {
+export function MockTestsActiveClient({ tests: initial, exam = "HSK", openBase = "/review/practice" }: Props) {
   const [tests, setTests] = useState(initial);
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [level, setLevel] = useState<number>(1);
+  const levels = exam === "HSK" ? [1, 2, 3, 4, 5, 6] : [...new Set(initial.map((t) => t.hsk_level))].sort((a, b) => a - b);
+  const [level, setLevel] = useState<number>(levels[0] ?? 1);
 
   const byLevel = useMemo(() => {
     const m = new Map<number, TestLite[]>();
@@ -53,7 +54,7 @@ export function MockTestsActiveClient({ tests: initial }: Props) {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap gap-2">
-        {[1, 2, 3, 4, 5, 6].map((lvl) => {
+        {levels.map((lvl) => {
           const arr = byLevel.get(lvl) ?? [];
           const on = arr.filter((t) => t.is_active).length;
           return (
@@ -65,7 +66,7 @@ export function MockTestsActiveClient({ tests: initial }: Props) {
                 level === lvl ? "bg-emerald-600 text-white ring-emerald-600" : "bg-white text-slate-700 ring-slate-200"
               }`}
             >
-              HSK {lvl} · {on}/{arr.length}
+              {exam} {lvl} · {on}/{arr.length}
             </button>
           );
         })}
@@ -74,7 +75,7 @@ export function MockTestsActiveClient({ tests: initial }: Props) {
       {error ? <p className="text-sm text-red-600">{error}</p> : null}
 
       <p className="text-sm text-slate-600">
-        HSK {level}: {activeCount} идэвхтэй / {list.length} нийт. Унтраасан тест суралцагчийн жагсаалт, өнөөдрийн
+        {exam} {level}: {activeCount} идэвхтэй / {list.length} нийт. Унтраасан тест суралцагчийн жагсаалт, өнөөдрийн
         сонсголд гарахгүй; өгөгдөл хадгалагдана.
       </p>
 
@@ -91,7 +92,7 @@ export function MockTestsActiveClient({ tests: initial }: Props) {
               <p className="truncate text-xs text-slate-500">{t.title}</p>
             </div>
             <div className="flex shrink-0 items-center gap-2">
-              <Link href={`/review/practice/${t.id}`} className="text-xs font-bold text-emerald-700 underline">
+              <Link href={`${openBase}/${t.id}`} className="text-xs font-bold text-emerald-700 underline">
                 нээх
               </Link>
               <button

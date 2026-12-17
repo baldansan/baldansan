@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { TeacherShell } from "@/components/teacher/teacher-shell";
 import { useWorkspaceRole } from "@/components/workspace/workspace-context";
-import { ADMIN_NAV_SECTIONS } from "@/lib/admin/admin-nav";
+import { adminNavSections } from "@/lib/admin/admin-nav";
+import { useAdminLangFilter } from "@/lib/admin/admin-lang";
 import { TASK_GUIDES, type TaskGuide } from "@/lib/admin/task-guide";
 
 const GROUPS: TaskGuide["group"][] = [
@@ -18,6 +19,7 @@ const GROUPS: TaskGuide["group"][] = [
 export function TaskGuideView() {
   const role = useWorkspaceRole();
   const isAdmin = role === "admin";
+  const navLang = useAdminLangFilter();
   const [query, setQuery] = useState("");
   const [openId, setOpenId] = useState<string | null>(null);
 
@@ -116,7 +118,7 @@ export function TaskGuideView() {
       <section className="rounded-2xl border border-slate-200 bg-white p-4">
         <h2 className="text-base font-bold text-slate-900">Зүүн цэсэнд юу хаана байдаг вэ?</h2>
         <div className="mt-3 grid gap-4 md:grid-cols-3">
-          {ADMIN_NAV_SECTIONS.map((section) => {
+          {adminNavSections(navLang ?? "zh").map((section) => {
             const items = section.items.filter((i) => isAdmin || !i.adminOnly);
             if (items.length === 0) return null;
             return (

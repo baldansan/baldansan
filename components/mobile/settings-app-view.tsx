@@ -96,10 +96,9 @@ export function SettingsAppView() {
         </MobileCard>
       ) : null}
 
-      {korean ? null : (
       <MobileCard padding="lg" className="mb-4">
         <h2 className="text-sm font-bold text-[var(--app-text)]">
-          {uiLocale === "zh" ? "界面语言 · Хэлний тохиргоо" : "Хэлний тохиргоо · 界面语言"}
+          {uiLocale === "zh" ? "界面语言 · Хэлний тохиргоо" : uiLocale === "ko" ? "화면 언어 · Хэлний тохиргоо" : "Хэлний тохиргоо · 界面语言 · 화면 언어"}
         </h2>
         <p className="mt-1 text-xs text-[var(--app-muted)]">
           {tr(
@@ -122,9 +121,15 @@ export function SettingsAppView() {
           >
             🇨🇳 中文
           </button>
+          <button
+            type="button"
+            onClick={() => switchUiLocale("ko")}
+            className={`app-chip ${uiLocale === "ko" ? "app-chip-active" : ""}`}
+          >
+            🇰🇷 한국어
+          </button>
         </div>
       </MobileCard>
-      )}
 
       <ThemeSetting />
       {korean ? null : <HanziFontSetting />}

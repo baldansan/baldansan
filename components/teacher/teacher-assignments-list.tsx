@@ -1,5 +1,6 @@
 "use client";
 
+import { useAdminLangFilter } from "@/lib/admin/admin-lang";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { TeacherShell } from "@/components/teacher/teacher-shell";
@@ -62,8 +63,13 @@ export function TeacherAssignmentsList() {
     };
   }, []);
 
+  // Админы «Хятад | Солонгос» солигч: солонгос талд зөвхөн солонгос хичээлийн даалгавар
+  // (ko:…), хятад талд бусад нь. Багшийн өөрийн (хичээлгүй) даалгавар хоёр талд харагдана.
+  const adminLang = useAdminLangFilter();
   const groups = useMemo(() => {
-    const all = assignments ?? [];
+    const all = (assignments ?? []).filter(
+      (a) => !adminLang || isCustomAssignment(a.lessonId) || a.lessonId.startsWith("ko:") === (adminLang === "ko")
+    );
     const isDone = (a: Assignment) => {
       const s = summary.get(a.id);
       return Boolean(s && s.totalCount > 0 && s.completedCount >= s.totalCount);
@@ -73,7 +79,7 @@ export function TeacherAssignmentsList() {
       done: all.filter((a) => !a.isCurriculum && isDone(a)),
       curriculum: all.filter((a) => a.isCurriculum),
     };
-  }, [assignments, summary]);
+  }, [assignments, summary, adminLang]);
 
   const list = groups[tab];
   const byClass = useMemo(() => {

@@ -1,5 +1,6 @@
 "use client";
 
+import { KO_CLASS_LEVELS, useAdminLangFilter } from "@/lib/admin/admin-lang";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -22,7 +23,10 @@ export function CreateClassForm() {
   const prefillOrgId = searchParams.get("organizationId") ?? "";
 
   const [name, setName] = useState("");
-  const [level, setLevel] = useState("HSK5");
+  // Админы солигч «Солонгос хэл» дээр байвал солонгос анги нээнэ (түвшин: Хангыл, TOPIK 1–6).
+  const korean = useAdminLangFilter() === "ko";
+  const [pickedLevel, setLevel] = useState("");
+  const level = pickedLevel || (korean ? "TOPIK1" : "HSK5");
   const [description, setDescription] = useState("");
   const [orgs, setOrgs] = useState<MyOrganization[]>([]);
   const [scope, setScope] = useState<"personal" | "organization">(
@@ -94,7 +98,9 @@ export function CreateClassForm() {
         >
           ← Миний ангиуд
         </Link>
-        <h1 className="mt-3 text-3xl font-bold tracking-tight">Шинэ анги үүсгэх</h1>
+        <h1 className="mt-3 text-3xl font-bold tracking-tight">
+          {korean ? "Шинэ солонгос хэлний анги үүсгэх" : "Шинэ анги үүсгэх"}
+        </h1>
       </section>
 
       {access === null ? (
@@ -156,7 +162,7 @@ export function CreateClassForm() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             required
-            placeholder="Жишээ: Хятад хэл 2-р курс, А бүлэг"
+            placeholder={korean ? "Жишээ: Солонгос хэл анхан шат, А бүлэг" : "Жишээ: Хятад хэл 2-р курс, А бүлэг"}
             className="rounded-lg border border-slate-200 px-3 py-2"
           />
         </label>
@@ -167,11 +173,17 @@ export function CreateClassForm() {
             onChange={(e) => setLevel(e.target.value)}
             className="rounded-lg border border-slate-200 px-3 py-2"
           >
-            {CLASS_LEVELS.map((l) => (
-              <option key={l} value={l}>
-                {l === "Mixed" ? "Холимог түвшин" : l === "Custom" ? "Бусад" : l}
-              </option>
-            ))}
+            {korean
+              ? KO_CLASS_LEVELS.map((l) => (
+                  <option key={l} value={l}>
+                    {l.replace(/^TOPIK(\d)$/, "TOPIK $1")}
+                  </option>
+                ))
+              : CLASS_LEVELS.map((l) => (
+                  <option key={l} value={l}>
+                    {l === "Mixed" ? "Холимог түвшин" : l === "Custom" ? "Бусад" : l}
+                  </option>
+                ))}
           </select>
         </label>
         <label className="flex flex-col gap-1 text-sm">

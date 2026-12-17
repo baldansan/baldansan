@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import { switchUiLocale, useUiLocale } from "@/lib/i18n/ui-locale";
 
-/** Толгойн хэл солигч: 中文 | МН — бүх дэлгэцэнд (admin ч мөн). */
+/** Толгойн хэл солигч: 中文 | МН | 한국어 — бүх дэлгэцэнд (admin ч мөн). */
 export function LocaleToggle({ className = "" }: { className?: string }) {
   const locale = useUiLocale();
   const base =
@@ -11,12 +11,15 @@ export function LocaleToggle({ className = "" }: { className?: string }) {
   const pill = (on: boolean) =>
     `rounded-full px-2 leading-6 transition ${on ? "bg-emerald-500 text-white" : "text-slate-500"}`;
   return (
-    <div className={`${base} ${className}`} role="group" aria-label="界面语言 / Хэл" translate="no">
+    <div className={`${base} ${className}`} role="group" aria-label="界面语言 / Хэл / 화면 언어" translate="no">
       <button type="button" className={pill(locale === "zh")} onClick={() => locale !== "zh" && switchUiLocale("zh")}>
         中文
       </button>
       <button type="button" className={pill(locale === "mn")} onClick={() => locale !== "mn" && switchUiLocale("mn")}>
         МН
+      </button>
+      <button type="button" className={pill(locale === "ko")} onClick={() => locale !== "ko" && switchUiLocale("ko")}>
+        한국어
       </button>
     </div>
   );

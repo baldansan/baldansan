@@ -1,5 +1,6 @@
 "use client";
 
+import { filterByAdminLang, useAdminLangFilter } from "@/lib/admin/admin-lang";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
@@ -165,7 +166,13 @@ export function AssignmentWizard() {
   const [everyone, setEveryone] = useState(!preStudent);
   const [targetIds, setTargetIds] = useState<string[]>(preStudent ? [preStudent] : []);
 
-  const [lessons, setLessons] = useState<WizardLesson[]>([]);
+  // Админы «Хятад | Солонгос» солигч: зөвхөн тэр хэлний анги, ном (багшид шүүхгүй).
+  const adminLang = useAdminLangFilter();
+  const [allLessons, setLessons] = useState<WizardLesson[]>([]);
+  const lessons = useMemo(
+    () => (adminLang ? allLessons.filter((l) => l.id.startsWith("ko:") === (adminLang === "ko")) : allLessons),
+    [allLessons, adminLang]
+  );
   // Солонгос хичээлийн аль алхмыг өгөх вэ ("" = бүтэн хичээл).
   const [koPart, setKoPart] = useState("");
   const [kind, setKind] = useState<KindKey>("full_lesson");
@@ -190,7 +197,7 @@ export function AssignmentWizard() {
     let alive = true;
     void getTeacherClassrooms().then(({ data }) => {
       if (!alive) return;
-      const list = (data ?? []).filter((c) => c.status !== "archived");
+      const list = filterByAdminLang((data ?? []).filter((c) => c.status !== "archived"), adminLang);
       setClasses(list);
       setClassroomId((prev) =>
         prev && list.some((c) => c.id === prev) ? prev : (list[0]?.id ?? "")
@@ -235,7 +242,7 @@ export function AssignmentWizard() {
     return () => {
       alive = false;
     };
-  }, [preLesson]);
+  }, [preLesson, adminLang]);
 
   useEffect(() => {
     if (!classroomId) return;
@@ -273,7 +280,9 @@ export function AssignmentWizard() {
   const effectiveCourse =
     !courseTouched && classCourse && lessons.some((l) => l.courseId === classCourse)
       ? classCourse
-      : course;
+      : lessons.some((l) => l.courseId === course)
+        ? course
+        : (courses[0]?.id ?? course);
   const courseLessons = useMemo(
     () => lessons.filter((l) => l.courseId === effectiveCourse),
     [lessons, effectiveCourse]

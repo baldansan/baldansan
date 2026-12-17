@@ -123,7 +123,7 @@ export const viewport: Viewport = {
  * Ачаалахад монгол текст анивчихгүй: cookie/localStorage-оор zh бол body-г
  * орчуулагч дуустал нуух (UiTranslator классыг арилгана; 3с-ийн хамгаалалттай).
  */
-const PENDING_SCRIPT = `(function(){try{var m=document.cookie.match(/(?:^|;\s*)buunduu-ui-locale=(zh|mn)/);var l=m?m[1]:(localStorage.getItem('buunduu-ui-locale-v1')||'zh');if(l==='zh'){document.documentElement.classList.add('ui-zh-pending');setTimeout(function(){document.documentElement.classList.remove('ui-zh-pending')},3000)}}catch(e){}})()`;
+const PENDING_SCRIPT = `(function(){try{var m=document.cookie.match(/(?:^|;\s*)buunduu-ui-locale=(zh|mn|ko)/);var l=m?m[1]:(localStorage.getItem('buunduu-ui-locale-v1')||'zh');if(l==='zh'||l==='ko'){document.documentElement.classList.add('ui-zh-pending');setTimeout(function(){document.documentElement.classList.remove('ui-zh-pending')},3000)}}catch(e){}})()`;
 
 /**
  * Ханзны фонтын сонголт (Тохиргоо: Энгийн/Сурах бичиг/Самбар) — localStorage-оос
@@ -146,7 +146,7 @@ export default async function RootLayout({
   const locale = await getServerUiLocale();
   return (
     <html
-      lang={locale === "zh" ? "zh-CN" : "mn"}
+      lang={locale === "zh" ? "zh-CN" : locale === "ko" ? "ko" : "mn"}
       // Доорх скриптүүд зурагдахаас өмнө data-theme / ханзны фонтыг <html> дээр тавьдаг тул
       // сервер, клиентийн атрибут зориуд зөрнө — анхааруулгыг дарна.
       suppressHydrationWarning

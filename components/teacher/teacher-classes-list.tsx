@@ -1,5 +1,6 @@
 "use client";
 
+import { filterByAdminLang, useAdminLangFilter } from "@/lib/admin/admin-lang";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { TeacherShell } from "@/components/teacher/teacher-shell";
@@ -33,8 +34,11 @@ function CopyCode({ code }: { code: string }) {
 }
 
 export function TeacherClassesList() {
-  const [classrooms, setClassrooms] = useState<Classroom[] | null>(null);
+  const [allClassrooms, setClassrooms] = useState<Classroom[] | null>(null);
   const [error, setError] = useState<string | null>(null);
+  // Админы «Хятад | Солонгос» солигч: зөвхөн тэр хэлний ангиуд (багшид шүүхгүй).
+  const adminLang = useAdminLangFilter();
+  const classrooms = allClassrooms ? filterByAdminLang(allClassrooms, adminLang) : null;
 
   useEffect(() => {
     let alive = true;

@@ -1,5 +1,6 @@
 "use client";
 
+import { filterByAdminLang, useAdminLangFilter } from "@/lib/admin/admin-lang";
 import Link from "next/link";
 import { DemoClassBanner } from "@/components/teacher/demo-class-banner";
 import { isDemoClassroomId, listDemoClassrooms } from "@/lib/teacher/demo-class";
@@ -296,6 +297,7 @@ function StudentPreviewCard() {
 export function TeacherTodayView() {
   const { loggedIn } = useTeacherAuth();
   const role = useWorkspaceRole();
+  const adminLang = useAdminLangFilter();
 
   const [classes, setClasses] = useState<Classroom[] | null>(null);
   const [classError, setClassError] = useState<string | null>(null);
@@ -331,7 +333,8 @@ export function TeacherTodayView() {
     if (!loggedIn) return;
     let alive = true;
     // Өмнө нь харсан ангиудыг шууд харуулна — «Ачаалж байна…» дээр 5–10 секунд зогсохгүй.
-    const cached = readCachedClasses();
+    const cachedAll = readCachedClasses();
+    const cached = cachedAll ? filterByAdminLang(cachedAll, adminLang) : cachedAll;
     if (cached && cached.length > 0) {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- кэшээс анхны утга
       setClasses(cached);
@@ -341,10 +344,11 @@ export function TeacherTodayView() {
     }
     void getTeacherClassrooms().then(({ data, error }) => {
       if (!alive) return;
-      const list = (data ?? []).filter((c) => c.status !== "archived");
+      const full = (data ?? []).filter((c) => c.status !== "archived");
+      const list = filterByAdminLang(full, adminLang);
       setClasses(list);
       setClassError(error);
-      if (!error) writeCachedClasses(list);
+      if (!error) writeCachedClasses(full);
       const remembered = rememberedClass();
       const pick =
         list.find((c) => c.id === remembered)?.id ?? list[0]?.id ?? null;
@@ -353,7 +357,7 @@ export function TeacherTodayView() {
     return () => {
       alive = false;
     };
-  }, [loggedIn]);
+  }, [loggedIn, adminLang]);
 
   /* --- сонгосон ангийн мэдээлэл --- */
   const loadClass = useCallback(async (classroomId: string) => {

@@ -59,7 +59,7 @@ async function lookupChars(chars: readonly string[]): Promise<WritingItem[]> {
   }
 }
 
-function dayLabel(locale: "mn" | "zh", n: number): string {
+function dayLabel(locale: "mn" | "zh" | "ko", n: number): string {
   return locale === "zh" ? `第 ${n} 天` : `${tr(locale, "Өдөр")} ${n}`;
 }
 
@@ -285,7 +285,7 @@ function DayCard({
   onToggleOpen,
   onToggleTask,
 }: {
-  locale: "mn" | "zh";
+  locale: "mn" | "zh" | "ko";
   day: KidDay;
   status: KidDayStatus;
   isToday: boolean;
@@ -409,7 +409,7 @@ function MedalScreen({
   allComplete,
   onBoard,
 }: {
-  locale: "mn" | "zh";
+  locale: "mn" | "zh" | "ko";
   name: string | null;
   avatar: string;
   allComplete: boolean;

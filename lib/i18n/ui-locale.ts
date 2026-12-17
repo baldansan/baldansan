@@ -4,7 +4,8 @@ import { createContext, useContext, useEffect, useState } from "react";
 
 /**
  * Аппын UI-ийн хэл (контент биш — товч, гарчиг, тайлбар).
- * "mn" — монгол (ҮНДСЭН), "zh" — хятад (толгойн солигчоор; багш, хятад оюутнууд).
+ * "mn" — монгол (ҮНДСЭН), "zh" — хятад (толгойн солигчоор; багш, хятад оюутнууд),
+ * "ko" — солонгос (солонгос багш нар; толь нь lib/i18n/ko-ui-auto.ts).
  *
  * Эх сурвалж: cookie `buunduu-ui-locale` (сервер ч уншина) → localStorage (хуучин
  * хэрэглэгчийн сонголт) → "mn".
@@ -22,7 +23,7 @@ export type { UiLocale };
 
 function readCookieLocale(): UiLocale | null {
   if (typeof document === "undefined") return null;
-  const m = document.cookie.match(/(?:^|;\s*)buunduu-ui-locale=(zh|mn)(?:;|$)/);
+  const m = document.cookie.match(/(?:^|;\s*)buunduu-ui-locale=(zh|mn|ko)(?:;|$)/);
   return m ? (m[1] as UiLocale) : null;
 }
 
