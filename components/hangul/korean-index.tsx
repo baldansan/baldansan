@@ -8,6 +8,7 @@ import { supabase } from "@/lib/supabase/client";
 import { KoreanFontPicker, KoreanFontRoot } from "./korean-font-picker";
 import { AppShell } from "@/components/app/app-shell";
 import { HomeTopRank } from "@/components/home/home-top-rank";
+import { HomeRowLink, OwnBookHero } from "@/components/home/home-focus";
 import { readDailyStreak } from "@/lib/mock-test/daily-streak";
 import { dueSavedWords, readSavedWords, syncSavedWords, type SavedWord } from "./practice/saved-words";
 import { HomeHelloStatus } from "@/components/home/home-hello-status";
@@ -315,23 +316,73 @@ export function KoreanIndex({
   const upper = sections.filter((sec) => !["hangul", "1", "2"].includes(sec.id));
   const openSec = sections.find((sec) => sec.id === shownOpen) ?? null;
 
+  // Хятад нүүрний «Өөрийн ном» карттай ижил өгөгдөл: одоо үзэж буй ном, дараагийн хичээл, тэр номын ахиц.
+  const heroHref = resume?.href ?? "/hangul/1";
+  const heroRow = all.find((r) => r.href === heroHref) ?? next ?? all[0] ?? null;
+  const heroSec = sections.find((sec) => sec.id === heroRow?.section) ?? null;
+  const heroLessons = heroSec ? heroSec.rows.filter((r) => !r.review) : [];
+  const heroDone = heroLessons.filter((r) => progress[r.key]).length;
+  const heroLabel = heroSec ? heroSec.name.split(":")[0] : "";
+  const hero = {
+    label: heroLabel,
+    nextHref: heroHref,
+    nextTitle: heroRow ? `${heroRow.title}${heroRow.mn ? ` · ${heroRow.mn}` : ""}` : "Хангыл",
+    completed: heroDone,
+    total: heroLessons.length,
+    resolved: true,
+    // Нэг ч хичээл үзээгүй хүнд «Эхлэх», бусдад «Үргэлжлүүлэх» (шинэ ном руу дөнгөж орсон ч).
+    started: done > 0,
+  };
+  const heroPercent = heroLessons.length > 0 ? Math.round((heroDone / heroLessons.length) * 100) : 0;
+  /* PC (≥920px) баруун самбар — хятад нүүрнийхтэй ижил «Миний явц» карт. Утсан дээр нуугдана. */
+  const rightRail = (
+    <div className="bs-home-rail">
+      <div className="bs-home-rail-card">
+        <p className="bs-tm-sec">Миний явц</p>
+        <p className="bs-home-rail-big">{heroPercent}%</p>
+        <p className="bs-home-rail-sub">
+          {heroDone}/{heroLessons.length} хичээл дууссан{heroLabel ? ` · ${heroLabel}` : ""}
+        </p>
+        <div className="bs-tm-lesson-catalog-bar">
+          <i style={{ width: `${heroPercent}%` }} />
+        </div>
+        <Link href={heroHref} className="app-btn-primary mt-3 inline-flex w-full justify-center">
+          {done > 0 ? "Үргэлжлүүлэх" : "Эхлэх"} →
+        </Link>
+      </div>
+    </div>
+  );
+
   return (
-    <AppShell activeTab={view === "books" ? "books" : "home"}>
+    <AppShell
+      activeTab={view === "books" ? "books" : "home"}
+      desktopWidth={view === "home" ? "wide" : "narrow"}
+      rightRail={view === "home" ? rightRail : undefined}
+    >
       <KoreanFontRoot />
       <div className={s.home}>
-        {/* Багшийн өгсөн солонгос даалгавар — хятад нүүрнийхтэй адил (хятад даалгавар энд гарахгүй). */}
-        <TeacherAssignmentBanner loggedIn={Boolean(signedIn)} lang="ko" />
-        {/* Ангийн заавал хөтөлбөр (багш солонгос ном сонгосон бол). */}
-        <KoreanCurriculumCard loggedIn={Boolean(signedIn)} />
-
         {view === "home" && (
           <>
-        {/* Хятад нүүртэй адил: мэндчилгээ, 🔥 дараалсан өдөр · ⭐ оноо · 🏆 ангийн байр */}
+        {/* ↓ Дараалал, бүрэлдэхүүн нь хятад нүүртэй (components/mobile/home-app-view.tsx) ЯГ адил байна.
+            Энд шинэ хэсэг нэмэхдээ эхлээд хятад нүүрэнд юу байгааг хар — тусдаа солонгос загвар бүү хий. */}
         {/* Анх удаа: мэдлэгээ сонгох эхлэх тохиргоо (хятадын StartWizard-тай адил) */}
         <KoreanStart fresh={freshStart} />
         <HomeHelloStatus lang="ko" />
         <InstallAppGuide />
 
+        {/* Багшийн даалгавар — ЗААВАЛ; хийж дуустал хамгийн дээр байна */}
+        <TeacherAssignmentBanner loggedIn={Boolean(signedIn)} lang="ko" />
+
+        {/* «Өөрийн ном» том карт + товчнууд — хятад нүүрнийхтэй нэг бүрэлдэхүүн (OwnBookHero). */}
+        <OwnBookHero
+          own={hero}
+          wordsHref="/korean/davtah"
+          wordsLabel={wordsDue > 0 ? `Өнөөдрийн үг (${wordsDue})` : undefined}
+          changeBook={{ href: "/korean/nom" }}
+          dailyHref="/korean/topik/daily"
+          dailyLabel="Өдрийн 5 TOPIK асуулт"
+          todayPlan={
+            <>
         {showGoal && goal === 0 && (
           <section className={s.goal}>
             <h2 className={s.goalTitle}>Өнөөдөр хэдэн дүрэм үзэх вэ?</h2>
@@ -373,92 +424,6 @@ export function KoreanIndex({
             </ol>
           </section>
         )}
-
-        {/* Орох гурван зам: эхнээс нь · үргэлжлүүлэх · түвшин тогтоох */}
-        <div className={s.paths}>
-          <Link href="/hangul/1" className={done ? s.path : `${s.path} ${s.pathMain}`}>
-            <span className={s.pathIcon} aria-hidden>
-              🌱
-            </span>
-            <span className={s.pathText}>
-              <span className={s.pathTitle}>Эхнээс нь эхлэх</span>
-              <span className={s.pathSub}>Хангыл үсгээс, юу ч мэдэхгүй байсан болно</span>
-            </span>
-            <span aria-hidden>›</span>
-          </Link>
-          {resume ? (
-            <Link href={resume.href} className={done ? `${s.path} ${s.pathMain}` : s.path}>
-              <span className={s.pathIcon} aria-hidden>
-                ▶️
-              </span>
-              <span className={s.pathText}>
-                <span className={s.pathTitle}>Үргэлжлүүлж үзэх</span>
-                <span className={s.pathSub} lang="ko">
-                  {resume.label}
-                </span>
-              </span>
-              <span aria-hidden>›</span>
-            </Link>
-          ) : (
-            <div className={`${s.path} ${s.pathOff}`} aria-disabled>
-              <span className={s.pathIcon} aria-hidden>
-                ▶️
-              </span>
-              <span className={s.pathText}>
-                <span className={s.pathTitle}>Үргэлжлүүлж үзэх</span>
-                <span className={s.pathSub}>Нэг хичээл үзсэний дараа зогссон газраас чинь эндээс үргэлжилнэ</span>
-              </span>
-            </div>
-          )}
-          <Link href="/korean/tuvshin" className={s.path}>
-            <span className={s.pathIcon} aria-hidden>
-              🎯
-            </span>
-            <span className={s.pathText}>
-              <span className={s.pathTitle}>Түвшин тогтоох</span>
-              <span className={s.pathSub}>
-                {placement ? `Таны түвшин: ${placement.level}. Дахин өгч болно` : "20 асуулт · 5 минут · аль хичээлээс эхлэхийг хэлж өгнө"}
-              </span>
-            </span>
-            <span aria-hidden>›</span>
-          </Link>
-        </div>
-        {signedIn === false && (
-          <p className={s.loginNote}>
-            <Link href="/login">Нэвтэрвэл</Link> хичээл бүрд 50 оноо авч, шилдгүүдийн жагсаалтад орно. Явц чинь бүртгэлд хадгалагдана.
-          </p>
-        )}
-
-        {/* 3-р түвшнээс: жинхэнэ шалгалтын материал гол зүйл (эзний шийдвэр 2026-12-17) */}
-        {topikLevel !== null && topikLevel >= 3 && (
-          <Link href="/korean/topik" className={`${s.path} ${s.pathMain}`} style={{ marginTop: 10 }}>
-            <span className={s.pathIcon} aria-hidden>
-              📝
-            </span>
-            <span className={s.pathText}>
-              <span className={s.pathTitle}>TOPIK-т бэлдэх</span>
-              <span className={s.pathSub}>Өнөөдрийн даалгавар · алдаан дээр чинь тулгуурласан хичээл</span>
-            </span>
-            <span aria-hidden>›</span>
-          </Link>
-        )}
-        {/* Хятад нүүрний «Өнөөдрийн үг · Ном солих · Өдрийн 5 асуулт · Өнөөдрийн бүтэн төлөвлөгөө»-тэй адил мөрүүд */}
-        <div className={s.quickRow}>
-          <Link href="/korean/davtah" className={s.dailyBtn}>
-            <span aria-hidden>🧠</span> Өнөөдрийн үг{wordsDue > 0 ? ` (${wordsDue})` : ""}
-          </Link>
-          <Link href="/korean/nom" className={s.dailyBtn}>
-            <span aria-hidden>📚</span> Ном солих
-          </Link>
-        </div>
-        <Link href="/korean/topik/daily" className={s.dailyBtn}>
-          <span aria-hidden>🎯</span> Өдрийн 5 TOPIK асуулт
-        </Link>
-        <details className={s.plan}>
-          <summary className={s.planHead}>
-            Өнөөдрийн бүтэн төлөвлөгөө
-            <span aria-hidden>▾</span>
-          </summary>
           <ul className={s.planList}>
             {showGoal && (
               <li className={goal > 0 && doneToday >= goal ? s.planDone : undefined}>
@@ -486,78 +451,36 @@ export function KoreanIndex({
               </Link>
             </li>
           </ul>
-        </details>
-        <Link href="/join" className={s.joinRow}>
-          <span aria-hidden>👥</span>
-          <span className={s.joinText}>
-            <b>Хамт сурах бүлэг</b>
-            <small>Найзуудтайгаа зорилго тавиад хамт сур</small>
-          </span>
-          <span aria-hidden>›</span>
-        </Link>
-        <OpenClassQuizBanner />
+            </>
+          }
+        />
+
+        {/* 3-р түвшнээс: жинхэнэ шалгалтын материал (хятад нүүрний CSCA мөртэй адил байрлал) */}
+        {topikLevel !== null && topikLevel >= 3 && (
+          <HomeRowLink href="/korean/topik" icon="📝" title="TOPIK-т бэлдэх" sub="Өнөөдрийн даалгавар · алдаан дээр чинь тулгуурласан хичээл" />
+        )}
+        <HomeRowLink href="/join" icon="👥" title="Хамт сурах бүлэг" sub="Найзуудтайгаа зорилго тавиад хамт сур" />
 
         <HomeTopRank loggedIn={Boolean(signedIn)} lang="ko" />
+
+        {/* Ангийн заавал хөтөлбөр (багш солонгос ном сонгосон бол). */}
+        <KoreanCurriculumCard loggedIn={Boolean(signedIn)} />
+        <OpenClassQuizBanner />
         <PushAfterInstallPrompt loggedIn={Boolean(signedIn)} />
-
-        <div className={s.tools}>
-          <Link href="/korean/toli" className={s.tool}>
-            <span aria-hidden className={s.toolIcon}>
-              📖
-            </span>
-            <span className={s.toolTitle}>Толь</span>
-            <span className={s.toolSub}>50 000 үг, зурж хайна</span>
-          </Link>
-          <Link href="/test?lang=ko" className={s.tool}>
-            <span aria-hidden className={s.toolIcon}>
-              📝
-            </span>
-            <span className={s.toolTitle}>TOPIK</span>
-            <span className={s.toolSub}>Загвар шалгалт</span>
-          </Link>
-          <Link href="/hangul/1" className={s.tool}>
-            <span aria-hidden className={s.toolIcon}>
-              ✍️
-            </span>
-            <span className={s.toolTitle}>Хангыл</span>
-            <span className={s.toolSub}>Үсгээс эхлэх</span>
-          </Link>
-        </div>
-
-        {listenLevel > 0 && (
-          <section className={s.listen}>
-            <h2 className={s.h2}>
-              Сонсголоо сайжруулах <span className={s.optional}>сонголтоор</span>
-            </h2>
-            <p className={s.listenLead}>
-              Солонгос хүмүүсийн жинхэнэ яриа. Чиний одоогийн түвшинд ({listenLevel}-р ном) тохирох багцууд:
-            </p>
-            <div className={s.listenSets}>
-              {ZEROTH_SETS.filter((z) => z.level === listenLevel).map((z) => (
-                <Link key={z.n} href={`/korean/sonsgol?set=${z.n}`} className={s.listenSet}>
-                  <span aria-hidden className={s.toolIcon}>
-                    🎧
-                  </span>
-                  <span className={s.toolTitle}>{z.n}-р багц</span>
-                  <span className={s.toolSub}>
-                    {z.count} өгүүлбэр · {z.maxWords} хүртэл үг
-                  </span>
-                  <Stars n={progress[`kz-${z.n}`] ?? 0} />
-                </Link>
-              ))}
-            </div>
-            <Link href="/korean/sonsgol" className={s.listenAll}>
-              Бүх багцыг харах ›
-            </Link>
-          </section>
-        )}
-
           </>
         )}
 
         {view === "books" ? (
           <>
             <h1 className={s.shelfH1}>Ном</h1>
+            <div className={s.quickRow} style={{ marginBottom: 12 }}>
+              <Link href="/hangul/1" className={s.dailyBtn}>
+                <span aria-hidden>🌱</span> Эхнээс нь эхлэх
+              </Link>
+              <Link href="/korean/tuvshin" className={s.dailyBtn}>
+                <span aria-hidden>🎯</span> {placement ? `Түвшин: ${placement.level}` : "Түвшин тогтоох"}
+              </Link>
+            </div>
             {resume && (
               <Link href={resume.href} className={s.shelfResume}>
                 <span className={s.shelfResumeText}>
@@ -622,44 +545,9 @@ export function KoreanIndex({
               </section>
             )}
           </>
-        ) : (
-          <>
-          <h2 className={s.h2}>Миний номууд</h2>
-          <div className={s.books}>
-            {sections.map((sec) => {
-              const lessons = sec.rows.filter((r) => !r.review);
-              const secDone = lessons.filter((r) => progress[r.key]).length;
-              const open = shownOpen === sec.id;
-              return (
-                <section key={sec.id} className={`${s.book} ${open ? s.bookOpen : ""}`}>
-                  <button
-                    type="button"
-                    className={s.bookHead}
-                    aria-expanded={open}
-                    onClick={() => setOpenId(open ? "" : sec.id)}
-                  >
-                    <span className={s.bookText}>
-                      <span className={s.bookName}>{sec.name}</span>
-                      <span className={s.bookBar} aria-hidden>
-                        <span className={s.bookBarFill} style={{ width: `${lessons.length ? Math.round((secDone / lessons.length) * 100) : 0}%` }} />
-                      </span>
-                    </span>
-                    <span className={s.bookCount}>
-                      {secDone}/{lessons.length}
-                    </span>
-                    <span className={s.chev} aria-hidden>
-                      {open ? "▾" : "›"}
-                    </span>
-                  </button>
-                  {open && sectionBody(sec)}
-                </section>
-              );
-            })}
-          </div>
-          </>
-        )}
+        ) : null}
 
-        <KoreanFontPicker sample="한국어" />
+        {view === "books" && <KoreanFontPicker sample="한국어" />}
         <p className={s.note}>
           {signedIn === false
             ? "Явц одоо зөвхөн энэ төхөөрөмж дээр хадгалагдаж байна."

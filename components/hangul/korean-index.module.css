@@ -531,3 +531,11 @@
 
 /* Хичээлийн нэрийн ард: тэр хичээлд сурах дүрмүүд */
 .pats { display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.4; font-weight: 700; color: var(--app-primary, #7a4bdb); word-break: keep-all; }
+
+
+/* PC дээр дээд цэстэй тул дээд зай хэрэггүй — хятад нүүртэй ижил өндөрт эхэлнэ. */
+@media (min-width: 920px) {
+  .home {
+    padding-top: 0;
+  }
+}

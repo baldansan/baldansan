@@ -30,6 +30,8 @@ export type OwnBookFocus = {
   total: number;
   /** Үргэлжлүүлэх холбоос бодит утгаа авсан эсэх (prefetch). */
   resolved: boolean;
+  /** Товчны бичиг «Үргэлжлүүлэх» байх эсэх. Өгөхгүй бол энэ номоос хичээл дуусгасан эсэхээр. */
+  started?: boolean;
 };
 
 type Props = {
@@ -102,6 +104,122 @@ function Bar({ done, target }: { done: number; target: number }) {
     <span className="mt-3 block h-2 overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--app-primary)_22%,transparent)]">
       <span className="block h-full rounded-full bg-[var(--app-primary)]" style={{ width: `${pct}%` }} />
     </span>
+  );
+}
+
+/**
+ * «Өөрийн ном» том карт + доорх товчнууд (Өнөөдрийн үг · Ном солих · Өдрийн 5 асуулт · Өнөөдрийн бүтэн төлөвлөгөө).
+ * Хятад нүүр (HomeFocus) ба солонгос нүүр (components/hangul/korean-index.tsx) ХОЁУЛАА үүнийг ашиглана —
+ * нэг талд өөрчилбөл нөгөө талд адилхан өөрчлөгдөнө. Солонгост тусдаа хувилбар бүү хий.
+ */
+export function OwnBookHero({
+  own,
+  wordsHref,
+  wordsLabel,
+  changeBook,
+  dailyHref,
+  dailyLabel,
+  todayPlan,
+}: {
+  own: OwnBookFocus;
+  wordsHref: string;
+  /** Өгөхгүй бол «Өнөөдрийн үг». */
+  wordsLabel?: string;
+  changeBook: { onClick: () => void } | { href: string };
+  dailyHref: string;
+  dailyLabel: string;
+  todayPlan: ReactNode;
+}) {
+  const locale = useUiLocale();
+  const t = (text: string) => tr(locale, text);
+  const changeBody = (
+    <>
+      <span aria-hidden>📚</span> {t("Ном солих")}
+    </>
+  );
+  const changeButton =
+    "href" in changeBook ? (
+      <Link href={changeBook.href} className={smallButton}>
+        {changeBody}
+      </Link>
+    ) : (
+      <button type="button" onClick={changeBook.onClick} className={smallButton}>
+        {changeBody}
+      </button>
+    );
+  return (
+    <section className="bs-page-in">
+      <div className={heroCard}>
+        <p className={kicker}>
+          {t("Өөрийн ном")}
+          {own.label ? ` · ${own.label}` : ""}
+        </p>
+        <p className="mt-3 text-sm font-semibold text-[var(--app-muted)]">{t("Одоо хийх зүйл")}</p>
+        {own.nextHref ? (
+          <>
+            <p className={heroTitle} translate="no">
+              {own.nextTitle}
+            </p>
+            {own.total > 0 ? (
+              <>
+                <Bar done={own.completed} target={own.total} />
+                <p className="mt-2 text-xs font-semibold text-[var(--app-muted)]">
+                  {own.completed}/{own.total} {t("хичээл дууссан")}
+                </p>
+              </>
+            ) : null}
+            <PrefetchLink href={own.nextHref} eager={own.resolved} className={bigButton}>
+              {(own.started ?? own.completed > 0) ? t("Үргэлжлүүлэх") : t("Эхлэх")} <span aria-hidden>→</span>
+            </PrefetchLink>
+          </>
+        ) : (
+          <>
+            <p className={heroTitle}>{t("Номоо сонгоод эхэл")}</p>
+            {"href" in changeBook ? (
+              <Link href={changeBook.href} className={bigButton}>
+                {t("Ном сонгох")} <span aria-hidden>→</span>
+              </Link>
+            ) : (
+              <button type="button" onClick={changeBook.onClick} className={bigButton}>
+                {t("Ном сонгох")} <span aria-hidden>→</span>
+              </button>
+            )}
+          </>
+        )}
+      </div>
+      <div className="mt-3 grid grid-cols-2 gap-2">
+        <Link href={wordsHref} className={smallButton}>
+          <span aria-hidden>🧠</span> {wordsLabel ?? t("Өнөөдрийн үг")}
+        </Link>
+        {changeButton}
+      </div>
+      <Link href={dailyHref} className={`${smallButton} mt-2 w-full`}>
+        <span aria-hidden>🎯</span> {dailyLabel}
+      </Link>
+      <details className="bs-home-plan mt-3">
+        <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between rounded-2xl px-1 text-sm font-semibold text-[var(--app-muted)] [&::-webkit-details-marker]:hidden">
+          {t("Өнөөдрийн бүтэн төлөвлөгөө")}
+          <span aria-hidden>▾</span>
+        </summary>
+        {todayPlan}
+      </details>
+    </section>
+  );
+}
+
+/** Нүүрний нэг мөр карт (👥 Хамт сурах бүлэг, 📝 TOPIK II материал …) — хоёр хэлний нүүрэнд ижил. */
+export function HomeRowLink({ href, icon, title, sub }: { href: string; icon: string; title: string; sub?: string }) {
+  return (
+    <Link href={href} className={rowLink}>
+      <span aria-hidden>{icon}</span>
+      <span className="min-w-0 flex-1">
+        <span className="block font-bold">{title}</span>
+        {sub ? <span className="block text-xs font-normal text-[var(--app-muted)]">{sub}</span> : null}
+      </span>
+      <span className="text-[var(--app-muted)]" aria-hidden>
+        ›
+      </span>
+    </Link>
   );
 }
 
@@ -199,58 +317,14 @@ export function HomeFocus({ loggedIn, own, onChangeBook, catalog, fazhanCatalog,
   const ownPercentText = own.total > 0 ? `${own.completed}/${own.total}` : "";
 
   const ownHero = (
-    <section className="bs-page-in">
-      <div className={heroCard}>
-        <p className={kicker}>
-          {t("Өөрийн ном")}
-          {own.label ? ` · ${own.label}` : ""}
-        </p>
-        <p className="mt-3 text-sm font-semibold text-[var(--app-muted)]">{t("Одоо хийх зүйл")}</p>
-        {own.nextHref ? (
-          <>
-            <p className={heroTitle} translate="no">
-              {own.nextTitle}
-            </p>
-            {own.total > 0 ? (
-              <>
-                <Bar done={own.completed} target={own.total} />
-                <p className="mt-2 text-xs font-semibold text-[var(--app-muted)]">
-                  {own.completed}/{own.total} {t("хичээл дууссан")}
-                </p>
-              </>
-            ) : null}
-            <PrefetchLink href={own.nextHref} eager={own.resolved} className={bigButton}>
-              {own.completed > 0 ? t("Үргэлжлүүлэх") : t("Эхлэх")} <span aria-hidden>→</span>
-            </PrefetchLink>
-          </>
-        ) : (
-          <>
-            <p className={heroTitle}>{t("Номоо сонгоод эхэл")}</p>
-            <button type="button" onClick={onChangeBook} className={bigButton}>
-              {t("Ном сонгох")} <span aria-hidden>→</span>
-            </button>
-          </>
-        )}
-      </div>
-      <div className="mt-3 grid grid-cols-2 gap-2">
-        <Link href="/review/daily" className={smallButton}>
-          <span aria-hidden>🧠</span> {t("Өнөөдрийн үг")}
-        </Link>
-        <button type="button" onClick={onChangeBook} className={smallButton}>
-          <span aria-hidden>📚</span> {t("Ном солих")}
-        </button>
-      </div>
-      <Link href="/review/hsk-daily" className={`${smallButton} mt-2 w-full`}>
-        <span aria-hidden>🎯</span> {t("Өдрийн 5 HSK асуулт")}
-      </Link>
-      <details className="bs-home-plan mt-3">
-        <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between rounded-2xl px-1 text-sm font-semibold text-[var(--app-muted)] [&::-webkit-details-marker]:hidden">
-          {t("Өнөөдрийн бүтэн төлөвлөгөө")}
-          <span aria-hidden>▾</span>
-        </summary>
-        {todayPlan}
-      </details>
-    </section>
+    <OwnBookHero
+      own={own}
+      wordsHref="/review/daily"
+      changeBook={{ onClick: onChangeBook }}
+      dailyHref="/review/hsk-daily"
+      dailyLabel={t("Өдрийн 5 HSK асуулт")}
+      todayPlan={todayPlan}
+    />
   );
 
   const me = group?.members.find((m) => m.isMe) ?? null;

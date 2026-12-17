@@ -149,7 +149,7 @@ export function TeacherAssignmentBanner({ loggedIn, lang = "zh" }: { loggedIn: b
   const rest = pending.length - shown.length;
 
   return (
-    <section aria-label={tr(locale, "Багшийн даалгавар")} className="flex flex-col gap-2">
+    <section aria-label={tr(locale, "Багшийн даалгавар")} className="mb-3 flex flex-col gap-2">
       {shown.map((a) => {
         const due = dueInfo(a.dueDate);
         return (
