@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { AppShell } from "@/components/app/app-shell";
-import { setStudyLang } from "@/components/lang/study-lang";
+import { cacheStudyLang } from "@/components/lang/study-lang";
 import {
   TOPIK2_TYPES,
   TOPIK_COUNT_KEY,
@@ -34,7 +34,7 @@ export function TopikMaterial({ tests }: { tests: TopikTestLite[] }) {
   const [done, setDone] = useState<Record<string, string[]>>({});
 
   useEffect(() => {
-    setStudyLang("ko");
+    cacheStudyLang("ko");
     setDone(readTopikDone());
     void syncTopikDone().then(setDone);
     try {

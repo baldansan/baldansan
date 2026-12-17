@@ -20,8 +20,7 @@ import { TeacherAssignmentBanner } from "@/components/home/teacher-assignment-ba
 import { KoreanCurriculumCard } from "./korean-curriculum-card";
 import { fetchMyPointsToday } from "@/lib/points/rank";
 import { POINTS_AWARDED_EVENT } from "@/lib/points/award";
-import { setStudyLang } from "@/components/lang/study-lang";
-import { LangTabs } from "@/components/lang/lang-tabs";
+import { cacheStudyLang } from "@/components/lang/study-lang";
 import { ZEROTH_SETS } from "./zeroth-dictation";
 import { readPlacement, type PlacementResult } from "./placement/placement-store";
 import s from "./korean-index.module.css";
@@ -73,7 +72,7 @@ export function KoreanIndex({
   const [synced, setSynced] = useState(false);
   useEffect(() => {
     let alive = true;
-    setStudyLang("ko");
+    cacheStudyLang("ko");
     setProgress(readProgress());
     setPlacement(readPlacement());
     setDaily(readDaily());
@@ -312,10 +311,8 @@ export function KoreanIndex({
     <AppShell activeTab={view === "books" ? "books" : "home"}>
       <KoreanFontRoot />
       <div className={s.home}>
-        <LangTabs active="ko" />
-
-        {/* Багшийн өгсөн даалгавар (солонгос хичээл ч орно) — хятад нүүрнийхтэй адил. */}
-        <TeacherAssignmentBanner loggedIn={Boolean(signedIn)} />
+        {/* Багшийн өгсөн солонгос даалгавар — хятад нүүрнийхтэй адил (хятад даалгавар энд гарахгүй). */}
+        <TeacherAssignmentBanner loggedIn={Boolean(signedIn)} lang="ko" />
         {/* Ангийн заавал хөтөлбөр (багш солонгос ном сонгосон бол). */}
         <KoreanCurriculumCard loggedIn={Boolean(signedIn)} />
 
@@ -324,7 +321,7 @@ export function KoreanIndex({
         {/* Хятад нүүртэй адил: мэндчилгээ, 🔥 дараалсан өдөр · ⭐ оноо · 🏆 ангийн байр */}
         {/* Анх удаа: мэдлэгээ сонгох эхлэх тохиргоо (хятадын StartWizard-тай адил) */}
         <KoreanStart fresh={freshStart} />
-        <HomeHelloStatus />
+        <HomeHelloStatus lang="ko" />
         <InstallAppGuide />
 
         {showGoal && goal === 0 && (

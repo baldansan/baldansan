@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
+import { STUDY_LANG_EVENT, getStudyLang } from "@/components/lang/study-lang";
 
 const DictionaryClient = dynamic(
   () => import("@/components/dictionary/dictionary-client").then((mod) => mod.DictionaryClient),
@@ -28,7 +29,15 @@ export function FloatingDictionary() {
   // сурагч дээд талын хоёр товчоор хэзээ ч сольж болно.
   const koreanPage = /^\/(korean|hangul)(\/|$)/.test(pathname);
   const [picked, setPicked] = useState<"zh" | "ko" | null>(null);
-  const korean = picked ? picked === "ko" : koreanPage;
+  // Нэг хүн = нэг хэл: сурах хэлээ сонгосон хүнд зөвхөн тэр хэлний толь (сонгох таб байхгүй).
+  const [studyLang, setStudyLangState] = useState<"zh" | "ko" | null>(null);
+  useEffect(() => {
+    const read = () => setStudyLangState(getStudyLang());
+    read();
+    window.addEventListener(STUDY_LANG_EVENT, read);
+    return () => window.removeEventListener(STUDY_LANG_EVENT, read);
+  }, []);
+  const korean = studyLang ? studyLang === "ko" : picked ? picked === "ko" : koreanPage;
   const [seen, setSeen] = useState<{ zh: boolean; ko: boolean }>({ zh: false, ko: false });
   useEffect(() => {
     if (open) setSeen((v) => (korean ? (v.ko ? v : { ...v, ko: true }) : v.zh ? v : { ...v, zh: true }));
@@ -108,6 +117,7 @@ export function FloatingDictionary() {
                 ✕
               </button>
             </div>
+            {studyLang ? null : (
             <div className="bs-fdict-langs" role="tablist" aria-label="Толь сонгох">
               <button type="button" role="tab" aria-selected={!korean} className={`bs-fdict-lang${korean ? "" : " is-on"}`} onClick={() => setPicked("zh")}>
                 <span lang="zh">中文</span> Хятад
@@ -116,6 +126,7 @@ export function FloatingDictionary() {
                 <span lang="ko">한국어</span> Солонгос
               </button>
             </div>
+            )}
             <div className="bs-fdict-body">
               {seen.ko || korean ? (
                 <div hidden={!korean}>

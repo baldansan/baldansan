@@ -8,7 +8,7 @@ import { APP_NAV_ITEMS, type AppNavTab } from "@/lib/app-navigation";
 import { tr } from "@/lib/i18n/translate";
 import { useUiLocale } from "@/lib/i18n/ui-locale";
 import { getSelectedLanguage } from "@/lib/learner-onboarding";
-import { KOREAN_NAV, getStudyLang } from "@/components/lang/study-lang";
+import { KOREAN_NAV, STUDY_LANG_EVENT, getStudyLang } from "@/components/lang/study-lang";
 
 type Props = {
   active: AppNavTab;
@@ -25,8 +25,14 @@ export function DesktopTopNav({ active }: Props) {
   // Солонгос хэл сонгосон хүнд цэс бүр солонгос хэсэг рүүгээ очно.
   const [korean, setKorean] = useState(false);
   useEffect(() => {
-    setShowChinese(getSelectedLanguage() !== "ko");
-    setKorean(getStudyLang() === "ko");
+    const read = () => {
+      const ko = getStudyLang() === "ko";
+      setKorean(ko);
+      setShowChinese(!ko && getSelectedLanguage() !== "ko");
+    };
+    read();
+    window.addEventListener(STUDY_LANG_EVENT, read);
+    return () => window.removeEventListener(STUDY_LANG_EVENT, read);
   }, [pathname]);
 
   return (
@@ -76,8 +82,8 @@ export function DesktopTopNav({ active }: Props) {
         </form>
       ) : null}
 
-      {/* Хэлний сонголт Тохиргоо дотор. Энд хаанаас ч нээгддэг толь бичгийн товч. */}
-      {showChinese ? (
+      {/* Хэлний сонголт Тохиргоо дотор. Энд хаанаас ч нээгддэг толь бичгийн товч (солонгос хүнд солонгос толь нээгдэнэ). */}
+      {showChinese || korean ? (
         <button
           type="button"
           className="bs-desknav-dict"

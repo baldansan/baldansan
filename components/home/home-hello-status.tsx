@@ -11,7 +11,8 @@ import { getStreakUnified } from "@/lib/retention/retention-service";
  * Нүүрний мэндчилгээ («Сайн уу 👋 нэр») ба статус мөр (🔥 дараалсан өдөр · ⭐ өнөөдрийн оноо · 🏆 ангийн байр).
  * Хятад нүүрнийхтэй (components/mobile/home-app-view) ижил харагдац, ижил эх сурвалж — солонгос нүүрэнд хэрэглэнэ.
  */
-export function HomeHelloStatus() {
+/** lang="ko": ангийн (хятад ангиуд) байрыг харуулахгүй. */
+export function HomeHelloStatus({ lang = "zh" }: { lang?: "zh" | "ko" } = {}) {
   const [name, setName] = useState<string | null>(null);
   const [loggedIn, setLoggedIn] = useState(false);
   const [streak, setStreak] = useState(0);
@@ -42,7 +43,7 @@ export function HomeHelloStatus() {
         getStreakUnified().catch(() => null),
         isLoggedIn ? fetchMyPoints().catch(() => null) : Promise.resolve(null),
         isLoggedIn ? fetchMyPointsToday().catch(() => null) : Promise.resolve(null),
-        isLoggedIn ? fetchMyClassRank().catch(() => null) : Promise.resolve(null),
+        isLoggedIn && lang === "zh" ? fetchMyClassRank().catch(() => null) : Promise.resolve(null),
       ]);
       if (!alive) return;
       setStreak(retention?.currentStreak ?? 0);
@@ -53,7 +54,7 @@ export function HomeHelloStatus() {
     return () => {
       alive = false;
     };
-  }, []);
+  }, [lang]);
 
   return (
     <>

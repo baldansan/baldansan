@@ -23,7 +23,6 @@ import { useActiveHskLevel } from "@/components/providers/active-hsk-level-provi
 import { formatActiveHskLevel } from "@/lib/hsk/active-hsk-level";
 import { formatTopikLevel, readTopikLevel } from "@/components/hangul/korean-level";
 import { getStudyLang } from "@/components/lang/study-lang";
-import { LangTabs } from "@/components/lang/lang-tabs";
 import { features } from "@/lib/features";
 import { isCurrentUserAdmin } from "@/lib/supabase/admin";
 import { hasSupabaseConfig, signOut } from "@/lib/supabase/auth";
@@ -422,8 +421,6 @@ export function ProfileAppView({ koreanExtras }: { /** Солонгос проф
     );
   }
 
-  // Солонгос хэл сонгосон, хятад хичээл огт үзээгүй хүнд зөвхөн TOPIK түвшин; хоёуланг сурдаг бол хоёуланг нь.
-  const koOnly = koLang && completedLessons === 0;
   const emailName = user.email?.split("@")[0] ?? tr(locale, "Хэрэглэгч");
   const displayName = ownProfile.name ?? emailName;
   const freezeLeft = streakFreeze ? streakFreeze.total - streakFreeze.usedThisMonth : 0;
@@ -434,20 +431,13 @@ export function ProfileAppView({ koreanExtras }: { /** Солонгос проф
       desktopWidth="wide"
       rightRail={<ProfileStatsRail />}
       >
-      {korean ? (
-        <div className="max-[919px]:pt-12">
-          <LangTabs active="ko" />
-        </div>
-      ) : null}
       <div className="bs-tm-phead">
         <ProfileAvatar displayName={displayName} emoji={ownProfile.avatar} />
         <h1 className="bs-tm-pname" translate="no">{displayName}</h1>
         <p className="bs-tm-prank">
           {hydrated
-            ? (korean
-                ? [koLevel ? formatTopikLevel(koLevel) : null, koOnly ? null : formatActiveHskLevel(activeLevel)]
-                : [koLevel && koOnly ? null : formatActiveHskLevel(activeLevel), koLevel ? formatTopikLevel(koLevel) : null]
-              )
+            ? // «Нэг хүн = нэг хэл»: солонгос сурдаг хүнд зөвхөн TOPIK, хятад сурдаг хүнд зөвхөн HSK түвшин.
+              (koLang ? [koLevel ? formatTopikLevel(koLevel) : tr(locale, "Суралцагч")] : [formatActiveHskLevel(activeLevel)])
                 .filter(Boolean)
                 .join(" · ")
             : tr(locale, "Суралцагч")}

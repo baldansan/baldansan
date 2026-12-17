@@ -109,11 +109,16 @@ export function MockTestListClient({
   const hasKo = tests.some((t) => t.language === "ko");
   const hasZh = tests.some((t) => t.language !== "ko");
   const [lang, setLang] = useState<MockTestLanguage>(hasZh ? "zh" : "ko");
-  // Солонгос нүүрнээс (/test?lang=ko) эсвэл солонгос сурдаг хүн → TOPIK таб нээлттэй эхэлнэ.
+  // Нэг хүн = нэг хэл: сурах хэлээ сонгосон хүнд зөвхөн тэр хэлний шалгалт (HSK|TOPIK таб байхгүй);
+  // ?lang= нь зөвхөн шууд холбоосоор ирэхэд.
+  const [locked, setLocked] = useState(false);
   useEffect(() => {
     if (!hasKo || !hasZh) return;
     const q = new URLSearchParams(window.location.search).get("lang");
-    if (q === "ko" || (q !== "zh" && getStudyLang() === "ko")) setLang("ko");
+    const mine = getStudyLang();
+    if (q === "ko" || q === "zh") setLang(q);
+    else if (mine) setLang(mine);
+    setLocked(Boolean(mine) && (q === null || q === mine));
   }, [hasKo, hasZh]);
   const isKo = lang === "ko";
   const langTests = tests.filter((t) => (t.language === "ko") === isKo);
@@ -170,7 +175,7 @@ export function MockTestListClient({
       </h1>
       <p className="bs-mt-sub">Түвшнээ сонгоод шалгалтаа эхлүүл.</p>
 
-      {hasKo && hasZh ? (
+      {hasKo && hasZh && !locked ? (
         <div className="bs-mt-std" role="tablist" aria-label="Хэл">
           <button
             type="button"

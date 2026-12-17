@@ -7,6 +7,9 @@ import { HanziFontSetting } from "@/components/settings/hanzi-font-setting";
 import { ThemeSetting } from "@/components/settings/theme-setting";
 import { ToneColorSetting } from "@/components/settings/tone-color-setting";
 import { PushNotificationSetting } from "@/components/settings/push-notification-setting";
+import { StudyLangSetting } from "@/components/settings/study-lang-setting";
+import { KoreanFontPicker, KoreanFontRoot } from "@/components/hangul/korean-font-picker";
+import { STUDY_LANG_EVENT, getStudyLang } from "@/components/lang/study-lang";
 import { MobileAppShell } from "@/components/mobile/mobile-app-shell";
 import { MobileCard } from "@/components/mobile/mobile-card";
 import { MobilePageHeader } from "@/components/mobile/mobile-page-header";
@@ -41,6 +44,14 @@ export function SettingsAppView() {
   const [email, setEmail] = useState<string | null>(null);
   const [language, setLanguage] = useState<SelectedLanguage | null>(null);
   const [onboardingDone, setOnboardingDone] = useState(true);
+  // Нэг хүн = нэг хэл: солонгос сурдаг хүнд ханз/хөгийн тохиргоо, 中文 интерфэйс хэрэггүй.
+  const [korean, setKorean] = useState(false);
+  useEffect(() => {
+    const read = () => setKorean(getStudyLang() === "ko");
+    read();
+    window.addEventListener(STUDY_LANG_EVENT, read);
+    return () => window.removeEventListener(STUDY_LANG_EVENT, read);
+  }, []);
 
   useEffect(() => {
     async function load() {
@@ -74,6 +85,18 @@ export function SettingsAppView() {
         subtitle={tr(uiLocale, "Бүртгэл болон app-ийн тохиргоо")}
       />
 
+      <StudyLangSetting />
+
+      {korean ? (
+        <MobileCard padding="lg" className="mb-4">
+          <KoreanFontRoot />
+          <h2 className="text-sm font-bold text-[var(--app-text)]">Солонгос үсгийн хэлбэр</h2>
+          <p className="mt-1 mb-3 text-xs text-[var(--app-muted)]">Хичээл, толь, шалгалтад солонгос үсэг ямар донжоор харагдах вэ.</p>
+          <KoreanFontPicker sample="한국어" compact />
+        </MobileCard>
+      ) : null}
+
+      {korean ? null : (
       <MobileCard padding="lg" className="mb-4">
         <h2 className="text-sm font-bold text-[var(--app-text)]">
           {uiLocale === "zh" ? "界面语言 · Хэлний тохиргоо" : "Хэлний тохиргоо · 界面语言"}
@@ -101,13 +124,14 @@ export function SettingsAppView() {
           </button>
         </div>
       </MobileCard>
+      )}
 
       <ThemeSetting />
-      <HanziFontSetting />
-      <ToneColorSetting />
+      {korean ? null : <HanziFontSetting />}
+      {korean ? null : <ToneColorSetting />}
       <PushNotificationSetting />
 
-      {!language ? (
+      {!language && !korean ? (
         <MobileCard className="mb-4 border-amber-200 bg-amber-50">
           <p className="text-sm font-semibold text-amber-900">
             Сурах хэл сонгоогүй байна

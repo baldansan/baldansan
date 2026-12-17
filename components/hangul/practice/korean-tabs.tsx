@@ -5,8 +5,7 @@ import Link from "next/link";
 import { ProfileAppView } from "@/components/mobile/profile-app-view";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AppShell } from "@/components/app/app-shell";
-import { LangTabs } from "@/components/lang/lang-tabs";
-import { setStudyLang } from "@/components/lang/study-lang";
+import { cacheStudyLang } from "@/components/lang/study-lang";
 import { supabase } from "@/lib/supabase/client";
 import { fetchMyPointsToday } from "@/lib/points/rank";
 import { KoreanFontPicker, KoreanFontRoot } from "../korean-font-picker";
@@ -39,7 +38,7 @@ function useWords() {
   const [state, setState] = useState<Practice | null>(null);
   useEffect(() => {
     let alive = true;
-    setStudyLang("ko");
+    cacheStudyLang("ko");
     void loadPractice().then((res) => {
       if (alive) setState(res);
     });
@@ -66,7 +65,6 @@ function Shell({ tab, title, lead, children }: { tab: "review" | "games" | "prof
     <AppShell activeTab={tab}>
       <KoreanFontRoot />
       <div className={s.page}>
-        <LangTabs active="ko" />
         <h1 className={s.h1}>{title}</h1>
         {lead && <p className={s.lead}>{lead}</p>}
         {children}
@@ -734,7 +732,7 @@ function KoreanProfileExtras({ shelf }: { shelf: { id: string; name: string; key
   const savedCount = useSavedWords()?.length ?? 0;
   useEffect(() => {
     let alive = true;
-    setStudyLang("ko");
+    cacheStudyLang("ko");
     setProgress(readProgress());
     setPlacement(readPlacement());
     setKoLevel(readTopikLevel());

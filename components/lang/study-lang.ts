@@ -1,37 +1,81 @@
 /**
- * Суралцаж буй хэл (хятад / солонгос). Апп нээх бүрд асуудаг сонголтын (LanguageGate) хадгалалт.
- * Хуучин `selectedLanguage` (lib/learner-onboarding — үргэлж "zh")-ээс тусдаа: тэр нь хятад талын
- * хуудсуудын шүүлтүүр, энэ нь зөвхөн «аль нүүр рүү орох вэ» гэдгийг шийднэ.
+ * Суралцаж буй хэл (хятад / солонгос) — «нэг хүн = нэг хэл».
+ * Бүртгэлийн user_metadata.study_lang-д хадгална (бүх төхөөрөмжид адил), localStorage нь зөвхөн хурдан кэш.
+ * Анх бүртгүүлэх/нэвтрэх үед нэг л удаа асууна (LanguageGate); дараа нь зөвхөн Тохиргоо → «Сурах хэл»-ээс солино.
+ * Хуучин `selectedLanguage` (lib/learner-onboarding — үргэлж "zh")-ээс тусдаа.
  */
+import { supabase } from "@/lib/supabase/client";
+
 export type StudyLang = "zh" | "ko";
 
 const KEY = "bs:studyLang";
-/** Энэ нээлтэд (session) аль хэдийн сонгосон эсэх. */
-const SESSION_KEY = "bs:studyLang:asked";
+export const STUDY_LANG_EVENT = "bs:study-lang";
 
+export function isStudyLang(v: unknown): v is StudyLang {
+  return v === "zh" || v === "ko";
+}
+
+/** Кэшлэгдсэн сонголт (бүртгэлийнх нь нэвтрэхэд syncStudyLangFromAccount-оор энд орно). */
 export function getStudyLang(): StudyLang | null {
   try {
     const v = window.localStorage.getItem(KEY);
-    return v === "zh" || v === "ko" ? v : null;
+    return isStudyLang(v) ? v : null;
   } catch {
     return null;
   }
 }
 
-export function setStudyLang(lang: StudyLang): void {
+/** Зөвхөн энэ төхөөрөмжийн кэш — солонгос хуудас нээхэд цэсийг солонгос болгоход; бүртгэлийн сонголтыг хөндөхгүй. */
+export function cacheStudyLang(lang: StudyLang): void {
+  cache(lang);
+}
+
+function cache(lang: StudyLang): void {
   try {
     window.localStorage.setItem(KEY, lang);
-    window.sessionStorage.setItem(SESSION_KEY, "1");
   } catch {
     /* хувийн горим */
   }
+  window.dispatchEvent(new Event(STUDY_LANG_EVENT));
 }
 
-export function askedThisSession(): boolean {
+/** Сонголтыг кэш + бүртгэлд хадгална (нэвтрээгүй бол зөвхөн кэш). */
+export async function setStudyLang(lang: StudyLang): Promise<void> {
+  cache(lang);
+  if (!supabase) return;
   try {
-    return window.sessionStorage.getItem(SESSION_KEY) === "1";
+    const { data } = await supabase.auth.getUser();
+    if (data.user && data.user.user_metadata?.study_lang !== lang) {
+      await supabase.auth.updateUser({ data: { study_lang: lang } });
+    }
   } catch {
-    return true;
+    /* сүлжээгүй бол дараа нь дахин хадгална */
+  }
+}
+
+/**
+ * Бүртгэлд хадгалсан хэлийг кэштэй нийцүүлнэ. Буцаах: хэл (эсвэл null = анх удаа, асуух хэрэгтэй).
+ * Бүртгэлд байхгүй ч кэшид байвал (хуучин хэрэглэгч) бүртгэлд бичнэ.
+ */
+export async function syncStudyLangFromAccount(): Promise<StudyLang | null> {
+  const cached = getStudyLang();
+  if (!supabase) return cached;
+  try {
+    const { data } = await supabase.auth.getUser();
+    const user = data.user;
+    if (!user) return cached;
+    const remote = user.user_metadata?.study_lang;
+    if (isStudyLang(remote)) {
+      if (remote !== cached) cache(remote);
+      return remote;
+    }
+    if (cached) {
+      await supabase.auth.updateUser({ data: { study_lang: cached } });
+      return cached;
+    }
+    return null;
+  } catch {
+    return cached;
   }
 }
 

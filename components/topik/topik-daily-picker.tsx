@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AppShell } from "@/components/app/app-shell";
 import { readTopikLevel } from "@/components/hangul/korean-level";
-import { setStudyLang } from "@/components/lang/study-lang";
+import { cacheStudyLang } from "@/components/lang/study-lang";
 import { readDailyStreak } from "@/lib/mock-test/daily-streak";
 import { temeePoseSrc } from "@/lib/temee/poses";
 
@@ -43,7 +43,7 @@ export function TopikDailyPicker({ emptyLevel }: { emptyLevel: number | null }) 
   const [minDate, setMinDate] = useState("");
   const [streak, setStreak] = useState<{ count: number; doneToday: boolean }>({ count: 0, doneToday: false });
   useEffect(() => {
-    setStudyLang("ko");
+    cacheStudyLang("ko");
     try {
       const value = Number(window.localStorage.getItem(LEVEL_KEY));
       if (value === 1 || value === 2) setSaved(value);

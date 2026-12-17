@@ -8,6 +8,7 @@ import { tr } from "@/lib/i18n/translate";
 import { useUiLocale } from "@/lib/i18n/ui-locale";
 import { writingListIdFromLessonId } from "@/lib/writing/types";
 import { setIdFromLessonId } from "@/lib/teacher-sets/types";
+import { koreanKeyFromLessonId } from "@/lib/korean/keys";
 
 const TYPE_LABELS: Record<string, string> = {
   full_lesson: "Хичээлийг бүтнээр хийх",
@@ -44,7 +45,13 @@ function hrefFor(a: StudentAssignment): string {
  * Багш өгсөн, хийж дуусаагүй даалгавар байвал л гарна; хийж дуустал алга болохгүй.
  * (Ангийн заавал хөтөлбөрийн хичээлүүд тусдаа хэсэгт харагддаг тул энд орохгүй.)
  */
-export function TeacherAssignmentBanner({ loggedIn }: { loggedIn: boolean }) {
+/** Даалгаврын хэл: солонгос хичээл (ko: түлхүүр) эсвэл хятад. Тусгай (custom) даалгавар хоёр нүүрэнд хоёуланд нь гарна. */
+function assignmentLang(a: StudentAssignment): "zh" | "ko" | "any" {
+  if (isCustomAssignment(a.lessonId)) return "any";
+  return koreanKeyFromLessonId(a.lessonId) ? "ko" : "zh";
+}
+
+export function TeacherAssignmentBanner({ loggedIn, lang = "zh" }: { loggedIn: boolean; lang?: "zh" | "ko" }) {
   const locale = useUiLocale();
   const [pending, setPending] = useState<StudentAssignment[]>([]);
   // Ангид харьяалагддаг, мэдэгдэл асаагаагүй сурагчид «мэдэгдэл авах» товч санал болгоно.
@@ -83,7 +90,8 @@ export function TeacherAssignmentBanner({ loggedIn }: { loggedIn: boolean }) {
             (a) =>
               !a.isCurriculum &&
               a.status !== "archived" &&
-              a.resultStatus !== "completed"
+              a.resultStatus !== "completed" &&
+              (assignmentLang(a) === "any" || assignmentLang(a) === lang)
           )
         );
       } catch {

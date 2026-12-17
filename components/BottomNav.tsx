@@ -5,7 +5,7 @@ import { APP_NAV_ITEMS, type AppNavTab } from "@/lib/app-navigation";
 import { tr } from "@/lib/i18n/translate";
 import { useUiLocale } from "@/lib/i18n/ui-locale";
 import { useEffect, useState } from "react";
-import { KOREAN_NAV, getStudyLang } from "@/components/lang/study-lang";
+import { KOREAN_NAV, STUDY_LANG_EVENT, getStudyLang } from "@/components/lang/study-lang";
 
 export type BottomNavTab = AppNavTab;
 
@@ -21,7 +21,10 @@ export default function BottomNav({
   // Солонгос хэл сонгосон хүнд таб бүр солонгос хэсэг рүүгээ очно (Нүүр, Ном, Давтах, Тоглоом, Профайл).
   const [korean, setKorean] = useState(false);
   useEffect(() => {
-    setKorean(getStudyLang() === "ko");
+    const read = () => setKorean(getStudyLang() === "ko");
+    read();
+    window.addEventListener(STUDY_LANG_EVENT, read);
+    return () => window.removeEventListener(STUDY_LANG_EVENT, read);
   }, []);
   return (
     <nav
