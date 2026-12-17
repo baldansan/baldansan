@@ -11,7 +11,7 @@ import { supabase } from "@/lib/supabase/client";
 import { fetchMyPointsToday } from "@/lib/points/rank";
 import { KoreanFontPicker, KoreanFontRoot } from "../korean-font-picker";
 import { readPlacement, type PlacementResult } from "../placement/placement-store";
-import { readProgress, syncProgress } from "../progress";
+import { dueLessonReviews, readProgress, syncProgress, touchLessonReview } from "../progress";
 import { awardPoints, POINTS_AWARDED_EVENT } from "@/lib/points/award";
 import { gamePoints } from "@/lib/points/points-config";
 import { SaveWordButton } from "./save-word-button";
@@ -331,6 +331,21 @@ export function KoreanReviewTab() {
   const [wordQueue, setWordQueue] = useState<SavedWord[] | null>(null);
   const [grammarQueue, setGrammarQueue] = useState<GrammarQ[] | null>(null);
   const [picker, setPicker] = useState(false);
+  // Богино давталт: үзсэн хичээлийн үгээр (бүгд, эсвэл давтах хугацаа болсон нэг хичээлийн).
+  const [quick, setQuick] = useState<{ words: PracticeWord[]; lessonKey: string | null } | null>(null);
+  const [dueLessons, setDueLessons] = useState<string[]>([]);
+  useEffect(() => {
+    setDueLessons(dueLessonReviews());
+  }, []);
+  const prefixOfBook = (book: string) => (book === "hangul" ? "h" : book === "1" ? "b" : `k${book}-`);
+  const lessonCards = dueLessons
+    .map((lessonKey) => {
+      const words = (data?.words ?? []).filter((w) => `${prefixOfBook(w.book)}${w.lesson}` === lessonKey);
+      const first = words[0];
+      return first && words.length >= 4 ? { lessonKey, words, label: `${BOOK_LABEL[first.book] ?? first.book} · ${first.lesson}-р хичээл` } : null;
+    })
+    .filter((x): x is { lessonKey: string; words: PracticeWord[]; label: string } => x !== null)
+    .slice(0, 3);
   // Баруун самбарын «🔥 өдөр» — нүүрний статус мөртэй нэг эх сурвалж.
   const [streak, setStreak] = useState<number | null>(null);
   useEffect(() => {
@@ -378,6 +393,24 @@ export function KoreanReviewTab() {
         <Flashcards queue={wordQueue} signedIn={signedIn} onDone={() => setWordQueue(null)} />
       </Shell>
     );
+  if (quick)
+    return (
+      <Shell tab="review" title="Давтах">
+        <Game
+          key={quick.lessonKey ?? "all"}
+          words={quick.words}
+          mode="meaning"
+          signedIn={signedIn}
+          onExit={() => {
+            if (quick.lessonKey) {
+              touchLessonReview(quick.lessonKey);
+              setDueLessons(dueLessonReviews());
+            }
+            setQuick(null);
+          }}
+        />
+      </Shell>
+    );
   if (grammarQueue)
     return (
       <Shell tab="review" title="Давтах">
@@ -395,6 +428,8 @@ export function KoreanReviewTab() {
   // ↓ Хятадын «Давтах» (components/review/review-menu-hub-client.tsx)-тай ижил бүтэц, ижил классууд.
   const learning = saved ? saved.length - known : 0;
   const startWords = () => {
+    // Цээжлэх үг нэмээгүй ч үзсэн хичээлийн үгээр шууд давтана (хоосон дэлгэц гаргахгүй).
+    if ((!saved || saved.length === 0) && data && !data.starter && data.words.length >= 4) return setQuick({ words: data.words, lessonKey: null });
     if (!saved || saved.length === 0) return setPicker(true);
     setWordQueue(due.length > 0 ? dueSavedWords(saved, 20) : saved.slice(0, 20));
   };
@@ -450,7 +485,9 @@ export function KoreanReviewTab() {
               {saved === null
                 ? "Ачааллаж байна…"
                 : saved.length === 0
-                  ? "Цээжлэх үгээ нэмээд эхэл"
+                  ? data && !data.starter && data.words.length >= 4
+                    ? `Үзсэн хичээлийнхээ ${data.words.length} үгээс давтах`
+                    : "Эхлээд нэг хичээл үз, эсвэл цээжлэх үгээ нэм"
                   : due.length > 0
                     ? `${due.length} үг хүлээж байна`
                     : "Өнөөдрийн үгээ давтсан — хүсвэл дахин давт"}
@@ -458,6 +495,18 @@ export function KoreanReviewTab() {
           </div>
           <span className="bs-rv-go">Эхлэх</span>
         </button>
+
+        {/* Давтах хугацаа болсон хичээл: дуусгаснаас хойш 1, 3, 7, 14, 30 хоногийн дараа */}
+        {lessonCards.map((card) => (
+          <button key={card.lessonKey} type="button" className="bs-tm-card" style={cardBtn} onClick={() => setQuick({ words: card.words, lessonKey: card.lessonKey })}>
+            <span className="bs-tm-card-ic" aria-hidden style={{ fontSize: 26 }}>⏰</span>
+            <span className="bs-tm-card-body">
+              <span className="bs-tm-card-title">Давтах цаг боллоо: {card.label}</span>
+              <span className="bs-tm-card-sub">Мартахаас өмнө {card.words.length} үгээ 2 минут сэргээ</span>
+            </span>
+            <span className="bs-tm-card-chev" aria-hidden>›</span>
+          </button>
+        ))}
 
         {/* Дүрмээ давтах — өдрийн давталтын дараах хоёр дахь гол хаалга (хятадын «Ханзны дэвтэр»-ийн байрлал) */}
         <button type="button" className="bs-hz-book" style={cardBtn} disabled={grammarDue.length === 0} onClick={startGrammar}>

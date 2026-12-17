@@ -424,3 +424,8 @@
 
 .profileExtras { margin: 14px 0 6px; }
 .profileExtras .h2 { margin-top: 18px; }
+
+/* Гар бичмэл фонтын ерөнхий «1.22em» дүрэм тоглоомын том үгийг жижигрүүлдэг (36px → 20px) тул энд хэмжээг нь буцааж өгнө. */
+:global(:root[data-korean-font="hand"]) .word[lang="ko"]:not(#\9) { font-size: 42px; }
+:global(:root[data-korean-font="hand"]) .prompt[lang="ko"]:not(#\9) { font-size: 27px; }
+:global(:root[data-korean-font="hand"]) .promptLong[lang="ko"]:not(#\9) { font-size: 21px; }

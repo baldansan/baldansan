@@ -12,7 +12,8 @@ import {
   type Lesson,
   type Round,
 } from "./lessons";
-import { markGrammarDone, readProgress, saveStars } from "./progress";
+import { markGrammarDone, readProgress, saveStars, touchLessonReview } from "./progress";
+import { addSavedWord, isWordSaved } from "./practice/saved-words";
 import { BOOK1_LESSONS } from "./book1";
 import { MouthArt } from "./mouth-art";
 import { HangulWrite } from "./hangul-write";
@@ -417,10 +418,26 @@ export function HangulPlay({
 
   // Дуусгасан хичээлийн одыг энэ төхөөрөмжид хадгална (курсийн нүүрэнд харагдана).
   const finished = stage.kind === "done";
+  // Энэ хичээлийн үгс (үгийн картууд) — дуусгах дэлгэцийн «цээжлэх үгсдээ нэмэх» товчинд.
+  const [addedAll, setAddedAll] = useState(false);
+  const lessonWords = useMemo(() => {
+    const seen = new Set<string>();
+    const out: { ko: string; mn: string; audio?: string }[] = [];
+    for (const st of lesson.stages) {
+      if (st.kind !== "cards" || !isWordCards(st.items)) continue;
+      for (const item of st.items) {
+        if (!/^[가-힣 ]{2,12}$/.test(item.big) || !item.hint || seen.has(item.big)) continue;
+        seen.add(item.big);
+        out.push({ ko: item.big, mn: item.hint, audio: item.mute ? undefined : `${lesson.audioDir}/${item.id}.mp3${AUDIO_V}` });
+      }
+    }
+    return out;
+  }, [lesson]);
   useEffect(() => {
     if (!finished) return;
     const key = lessonKey;
     saveStars(key, stars);
+    touchLessonReview(key);
     // Аппын оноо (долоо хоногийн шилдгүүд): хичээл бүр нэг удаа 50 оноо — сервер давхардлыг өөрөө шүүнэ.
     void import("@/lib/points/award").then(({ awardPoints }) =>
       awardPoints("lesson_complete", `ko:${key}`, 50, {
@@ -1215,6 +1232,20 @@ export function HangulPlay({
                     <span key={`${g}-${index}`}>{g}</span>
                   ))}
                 </div>
+                {/* Хичээлийн үгсийг нэг товчоор цээжлэх үгсдээ нэмнэ (өөрөө дарахад л — автоматаар нэмэхгүй). */}
+                {lessonWords.length > 0 && (
+                  <button
+                    type="button"
+                    className={s.secondary}
+                    disabled={addedAll}
+                    onClick={() => {
+                      for (const w of lessonWords) if (!isWordSaved(w.ko)) addSavedWord(w);
+                      setAddedAll(true);
+                    }}
+                  >
+                    {addedAll ? `✓ ${lessonWords.length} үг цээжлэх үгсэд нэмэгдлээ` : `＋ Энэ хичээлийн ${lessonWords.length} үгийг цээжлэх үгсдээ нэмэх`}
+                  </button>
+                )}
                 {stage.next && (
                   <Link href={stage.next.href} className={s.primary}>
                     {stage.next.label}

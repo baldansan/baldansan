@@ -135,3 +135,66 @@ export function markGrammarDone(id: string) {
     /* өнгөрнө */
   }
 }
+
+/**
+ * Хичээлийн давталтын хуваарь: хичээл дуусгаснаас хойш 1, 3, 7, 14, 30 хоногийн дараа «давтах хугацаа боллоо»
+ * гэж «Давтах» дээр гарна (үгийг жагсаалтад автоматаар нэмэхгүй — хичээлийн үгээр богино давталт хийнэ).
+ * `{updatedAt, items:{хичээлийн түлхүүр:{last:"YYYY-MM-DD", n:хэд дэх давталт}}}` — бүртгэлд хадгалагдана.
+ */
+const REVIEW_KEY = "bs:progress:korean-course:lesson-review";
+export const LESSON_REVIEW_DAYS = [1, 3, 7, 14, 30];
+export type LessonReview = { last: string; n: number };
+
+export function readLessonReviews(): Record<string, LessonReview> {
+  try {
+    const parsed = JSON.parse(window.localStorage.getItem(REVIEW_KEY) ?? "null") as { items?: Record<string, LessonReview> } | null;
+    return parsed?.items && typeof parsed.items === "object" ? parsed.items : {};
+  } catch {
+    return {};
+  }
+}
+
+function writeLessonReviews(items: Record<string, LessonReview>) {
+  try {
+    const raw = JSON.stringify({ updatedAt: new Date().toISOString(), items });
+    window.localStorage.setItem(REVIEW_KEY, raw);
+    mirrorLocalState(REVIEW_KEY, raw);
+  } catch {
+    /* өнгөрнө */
+  }
+}
+
+const dayDiff = (from: string, to: string) => Math.round((new Date(`${to}T00:00:00`).getTime() - new Date(`${from}T00:00:00`).getTime()) / 86400000);
+
+function isDue(entry: LessonReview, today: string): boolean {
+  if (entry.n >= LESSON_REVIEW_DAYS.length) return false;
+  return dayDiff(entry.last, today) >= LESSON_REVIEW_DAYS[entry.n];
+}
+
+/** Хичээлээ анх дуусгах, эсвэл давтах хугацаа болсон хичээлээ давтахад дуудна. */
+export function touchLessonReview(lessonKey: string) {
+  const all = readLessonReviews();
+  const today = todayKey();
+  const cur = all[lessonKey];
+  if (!cur) all[lessonKey] = { last: today, n: 0 };
+  else if (isDue(cur, today)) all[lessonKey] = { last: today, n: cur.n + 1 };
+  else return;
+  writeLessonReviews(all);
+}
+
+/** Давтах хугацаа болсон хичээлүүд (хамгийн удсан нь эхэнд). Хуваарьгүй хуучин хичээлийг өнөөдрөөс тоолж эхэлнэ. */
+export function dueLessonReviews(): string[] {
+  const all = readLessonReviews();
+  const today = todayKey();
+  let changed = false;
+  for (const key of Object.keys(readProgress())) {
+    if (key.includes("#") || all[key]) continue;
+    all[key] = { last: today, n: 0 };
+    changed = true;
+  }
+  if (changed) writeLessonReviews(all);
+  return Object.entries(all)
+    .filter(([, entry]) => isDue(entry, today))
+    .sort((a, b) => a[1].last.localeCompare(b[1].last))
+    .map(([key]) => key);
+}
