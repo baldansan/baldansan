@@ -1243,7 +1243,7 @@ export function HangulPlay({
                       setAddedAll(true);
                     }}
                   >
-                    {addedAll ? `✓ ${lessonWords.length} үг цээжлэх үгсэд нэмэгдлээ` : `＋ Энэ хичээлийн ${lessonWords.length} үгийг цээжлэх үгсдээ нэмэх`}
+                    {addedAll ? `✓ ${lessonWords.length} үг цээжлэх үгсэд нэмэгдлээ` : `＋ ${lessonWords.length} үгийг цээжлэх үгсдээ нэмэх`}
                   </button>
                 )}
                 {stage.next && (
