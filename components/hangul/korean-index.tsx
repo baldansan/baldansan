@@ -8,6 +8,7 @@ import { supabase } from "@/lib/supabase/client";
 import { KoreanFontPicker, KoreanFontRoot } from "./korean-font-picker";
 import { AppShell } from "@/components/app/app-shell";
 import { HomeTopRank } from "@/components/home/home-top-rank";
+import { MobilePageHeader } from "@/components/mobile/mobile-page-header";
 import { HomeRowLink, OwnBookHero } from "@/components/home/home-focus";
 import { readDailyStreak } from "@/lib/mock-test/daily-streak";
 import { dueSavedWords, readSavedWords, syncSavedWords, type SavedWord } from "./practice/saved-words";
@@ -356,7 +357,7 @@ export function KoreanIndex({
   return (
     <AppShell
       activeTab={view === "books" ? "books" : "home"}
-      desktopWidth={view === "home" ? "wide" : "narrow"}
+      desktopWidth="wide"
       rightRail={view === "home" ? rightRail : undefined}
     >
       <KoreanFontRoot />
@@ -472,8 +473,25 @@ export function KoreanIndex({
 
         {view === "books" ? (
           <>
-            <h1 className={s.shelfH1}>Ном</h1>
-            <div className={s.quickRow} style={{ marginBottom: 12 }}>
+            {/* ↓ Хятадын «Ном» таб (components/books/books-tab-client.tsx)-тай ижил бүтэц, ижил классууд. */}
+            <MobilePageHeader title="Ном" subtitle="Сурах номоо сонго." />
+            {resume && (
+              <Link href={resume.href} className="bs-tm-continue bs-tm-continue--main">
+                <span className="bs-tm-continue-ic" aria-hidden>
+                  ▶
+                </span>
+                <span className="min-w-0 flex-1">
+                  <p className="bs-tm-continue-kicker">{heroLabel ? `${heroLabel} · ` : ""}Үргэлжлүүлэх</p>
+                  <p className="bs-tm-continue-title" translate="no" lang="ko">
+                    {resume.label}
+                  </p>
+                </span>
+                <span className="bs-tm-card-chev" aria-hidden>
+                  ›
+                </span>
+              </Link>
+            )}
+            <div className={s.quickRow} style={{ marginBottom: 20 }}>
               <Link href="/hangul/1" className={s.dailyBtn}>
                 <span aria-hidden>🌱</span> Эхнээс нь эхлэх
               </Link>
@@ -481,30 +499,13 @@ export function KoreanIndex({
                 <span aria-hidden>🎯</span> {placement ? `Түвшин: ${placement.level}` : "Түвшин тогтоох"}
               </Link>
             </div>
-            {resume && (
-              <Link href={resume.href} className={s.shelfResume}>
-                <span className={s.shelfResumeText}>
-                  <span className={s.shelfResumeKicker}>Үргэлжлүүлэх</span>
-                  <span className={s.shelfResumeTitle} lang="ko">
-                    {resume.label}
-                  </span>
-                </span>
-                <span className={s.shelfResumeGo} aria-hidden>
-                  ▶
-                </span>
-              </Link>
-            )}
 
-            <div className={s.shelfHead}>
-              <h2 className={s.shelfTitle}>Суурь</h2>
-              <p className={s.shelfSub}>Үсгээс эхлээд 1, 2-р түвшин</p>
-            </div>
-            <div className={s.shelfGrid}>{basics.map(coverOf)}</div>
+            <h2 className="text-base font-extrabold text-[var(--app-text)]">Суурь</h2>
+            <p className="mb-3 mt-0.5 text-xs text-[var(--app-muted)]">Үсгээс эхлээд 1, 2-р түвшин</p>
+            <div className="mb-6 grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-6">{basics.map(coverOf)}</div>
 
-            <div className={s.shelfHead}>
-              <h2 className={s.shelfTitle}>TOPIK-т бэлдэх</h2>
-              <p className={s.shelfSub}>3-р түвшнээс: жинхэнэ шалгалтын асуултаар өдөр бүр, алдаан дээрээ тулгуурлан</p>
-            </div>
+            <h2 className="text-base font-extrabold text-[var(--app-text)]">TOPIK-т бэлдэх</h2>
+            <p className="mb-3 mt-0.5 text-xs text-[var(--app-muted)]">3-р түвшнээс: жинхэнэ шалгалтын асуултаар өдөр бүр, алдаан дээрээ тулгуурлан</p>
             <div className={s.topik}>
               <Link href="/korean/topik" className={s.topikDaily}>
                 Өнөөдрийн даалгавар ›
@@ -532,11 +533,9 @@ export function KoreanIndex({
               </div>
             </div>
 
-            <div className={s.shelfHead}>
-              <h2 className={s.shelfTitle}>Нэмэлт: Сэжун ном</h2>
-              <p className={s.shelfSub}>3A–6: дүрэм, үгээ бататгахад</p>
-            </div>
-            <div className={s.shelfGrid}>{upper.map(coverOf)}</div>
+            <h2 className="text-base font-extrabold text-[var(--app-text)]">Нэмэлт: Сэжун ном</h2>
+            <p className="mb-3 mt-0.5 text-xs text-[var(--app-muted)]">3A–6: дүрэм, үгээ бататгахад</p>
+            <div className="mb-6 grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-6">{upper.map(coverOf)}</div>
 
             {openSec && (
               <section id="ko-book-panel" className={s.panel}>

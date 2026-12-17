@@ -66,8 +66,9 @@ export function DesktopTopNav({ active }: Props) {
 
       <div className="bs-desknav-spacer" />
 
-      {showChinese ? (
-        <form action="/dictionary" method="get" className="bs-desknav-search" role="search">
+      {/* Хайлт — хоёр хэлэнд адил: хятад хүнд хятад толь, солонгос хүнд солонгос толь (/korean/toli?q=…). */}
+      {showChinese || korean ? (
+        <form action={korean ? "/korean/toli" : "/dictionary"} method="get" className="bs-desknav-search" role="search">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
             <circle cx="11" cy="11" r="7" />
             <path d="m20 20-3.5-3.5" />
@@ -75,7 +76,7 @@ export function DesktopTopNav({ active }: Props) {
           <input
             type="search"
             name="q"
-            placeholder={tr(locale, "Ханз, пиньинь, монголоор хайх…")}
+            placeholder={korean ? "Солонгос, монголоор хайх…" : tr(locale, "Ханз, пиньинь, монголоор хайх…")}
             aria-label={tr(locale, "Толь бичигт хайх")}
             autoComplete="off"
           />

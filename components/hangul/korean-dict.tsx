@@ -188,6 +188,11 @@ export function KoreanDict({ embedded = false }: { embedded?: boolean }) {
   useEffect(() => {
     const pending = takePendingKoreanQuery();
     if (pending) setQ(pending);
+    else {
+      // Дээд цэсийн хайлтаас: /korean/toli?q=үг
+      const fromUrl = new URLSearchParams(window.location.search).get("q");
+      if (fromUrl) setQ(fromUrl);
+    }
     const onQuery = (event: Event) => {
       const word = (event as CustomEvent<string>).detail;
       if (word) setQ(word);

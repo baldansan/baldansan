@@ -1,5 +1,6 @@
 "use client";
 
+import { TemeeEmojiIcon } from "@/components/temee/temee-emoji-icon";
 import { formatTopikLevel, readTopikLevel } from "@/components/hangul/korean-level";
 import Link from "next/link";
 import { ProfileAppView } from "@/components/mobile/profile-app-view";
@@ -330,6 +331,22 @@ export function KoreanReviewTab() {
   const [wordQueue, setWordQueue] = useState<SavedWord[] | null>(null);
   const [grammarQueue, setGrammarQueue] = useState<GrammarQ[] | null>(null);
   const [picker, setPicker] = useState(false);
+  // Баруун самбарын «🔥 өдөр» — нүүрний статус мөртэй нэг эх сурвалж.
+  const [streak, setStreak] = useState<number | null>(null);
+  useEffect(() => {
+    let alive = true;
+    void import("@/lib/retention/retention-service")
+      .then(({ getStreakUnified }) => getStreakUnified())
+      .then((v) => {
+        if (alive) setStreak(v?.currentStreak ?? 0);
+      })
+      .catch(() => {
+        if (alive) setStreak(0);
+      });
+    return () => {
+      alive = false;
+    };
+  }, []);
   const [boxes, setBoxes] = useState<Record<string, GrammarBox>>({});
   useEffect(() => {
     let alive = true;
@@ -375,129 +392,132 @@ export function KoreanReviewTab() {
       </Shell>
     );
 
+  // ↓ Хятадын «Давтах» (components/review/review-menu-hub-client.tsx)-тай ижил бүтэц, ижил классууд.
+  const learning = saved ? saved.length - known : 0;
+  const startWords = () => {
+    if (!saved || saved.length === 0) return setPicker(true);
+    setWordQueue(due.length > 0 ? dueSavedWords(saved, 20) : saved.slice(0, 20));
+  };
+  const cardBtn = { width: "100%", textAlign: "left" as const };
+  const rightRail = (
+    <div className="bs-review-hub bs-review-hub--rail">
+      <p className="bs-tm-sec">Өнөөдөр</p>
+      <div className="bs-tm-stat-row">
+        <div className="bs-tm-stat">
+          <div className="bs-tm-stat-ic" aria-hidden>🔥</div>
+          <div className="bs-tm-stat-n">{streak === null ? "—" : streak}</div>
+          <div className="bs-tm-stat-l">өдөр</div>
+        </div>
+        <div className="bs-tm-stat">
+          <div className="bs-tm-stat-ic" aria-hidden>⚡</div>
+          <div className="bs-tm-stat-n">{saved === null ? "—" : `${due.length}/${saved.length}`}</div>
+          <div className="bs-tm-stat-l">үг</div>
+        </div>
+      </div>
+      <p className="bs-tm-sec">Материал</p>
+      <Link href="/korean/nom" className="bs-tm-card">
+        <span className="bs-tm-card-ic bs-tm-card-ic--3d" aria-hidden><img src="/icons3d/book.webp" alt="" width={44} height={44} /></span>
+        <span className="bs-tm-card-body">
+          <span className="bs-tm-card-title">Ном сонгох</span>
+          <span className="bs-tm-card-sub">Хангыл · 1–6-р ном — бүх ном</span>
+        </span>
+        <span className="bs-tm-card-chev" aria-hidden>›</span>
+      </Link>
+    </div>
+  );
+  const row = (href: string, icon: string, title: string, sub: string) => (
+    <Link href={href} className="bs-tm-card">
+      <span className="bs-tm-card-ic bs-tm-card-ic--3d" aria-hidden><img src={`/icons3d/${icon}.webp`} alt="" width={44} height={44} /></span>
+      <span className="bs-tm-card-body">
+        <span className="bs-tm-card-title">{title}</span>
+        <span className="bs-tm-card-sub">{sub}</span>
+      </span>
+      <span className="bs-tm-card-chev" aria-hidden>›</span>
+    </Link>
+  );
+
   return (
-    <Shell tab="review" title="Давтах" lead="Өөрийн нэмсэн үгс, үзсэн хичээлийнхээ дүрмийг мартахаас өмнө давт.">
-      <div className={s.card}>
-        <p className={s.cardTitle}>Цээжлэх үгс</p>
-        {saved === null ? (
-          <p className={s.muted}>Үгсийг бэлдэж байна…</p>
-        ) : saved.length === 0 ? (
-          <p className={s.note}>
-            Одоогоор нэмсэн үг алга. Хичээл үзэж байхдаа үгийн хажуугийн «＋»-г, эсвэл үг дээр дараад гарах цонх, толь бичгийн «＋ Цээжлэх
-            үгсэд»-г дарж нэмнэ. Үг өөрөө автоматаар нэмэгдэхгүй.
-          </p>
-        ) : (
-          <>
-            <div className={s.stats}>
-              <div>
-                <b>{due.length}</b>
-                <span>өнөөдөр давтах</span>
-              </div>
-              <div>
-                <b>{known}</b>
-                <span>тогтсон</span>
-              </div>
-              <div>
-                <b>{saved.length}</b>
-                <span>нэмсэн үг</span>
-              </div>
-            </div>
-            {due.length > 0 ? (
-              <button type="button" className={s.primary} onClick={() => setWordQueue(dueSavedWords(saved, 20))}>
-                Давтаж эхлэх ({Math.min(20, due.length)} үг) →
-              </button>
-            ) : (
-              <p className={s.muted}>Өнөөдөр давтах үг алга. Маргааш дахин ороорой.</p>
-            )}
-          </>
-        )}
-        <button type="button" className={s.ghost} aria-expanded={picker} onClick={() => setPicker((v) => !v)}>
-          {picker ? "Жагсаалтыг хураах ▴" : "Үзсэн хичээлийн үгсээс нэмэх ▾"}
+    <AppShell activeTab="review" desktopWidth="wide" rightRail={rightRail}>
+      <KoreanFontRoot />
+      <div className="bs-review-hub">
+        <h1 className="bs-rv-title bs-page-in">Давтах</h1>
+
+        <button type="button" className="bs-tm-feat" style={cardBtn} onClick={startWords}>
+          <TemeeEmojiIcon variant="featured" className="bs-tm-feat-img" width={70} height={70} />
+          <div className="flex-1 min-w-0">
+            <p className="bs-tm-feat-title">Өнөөдрийн давталт 🔥</p>
+            <p className="bs-tm-feat-sub">
+              {saved === null
+                ? "Ачааллаж байна…"
+                : saved.length === 0
+                  ? "Цээжлэх үгээ нэмээд эхэл"
+                  : due.length > 0
+                    ? `${due.length} үг хүлээж байна`
+                    : "Өнөөдрийн үгээ давтсан — хүсвэл дахин давт"}
+            </p>
+          </div>
+          <span className="bs-rv-go">Эхлэх</span>
+        </button>
+
+        {/* Дүрмээ давтах — өдрийн давталтын дараах хоёр дахь гол хаалга (хятадын «Ханзны дэвтэр»-ийн байрлал) */}
+        <button type="button" className="bs-hz-book" style={cardBtn} disabled={grammarDue.length === 0} onClick={startGrammar}>
+          <img className="bs-hz-book-img" src="/icons3d/notebook.webp" alt="" width={58} height={58} aria-hidden />
+          <span className="min-w-0 flex-1">
+            <span className="bs-hz-book-title">🧩 Дүрмээ давтах</span>
+            <span className="bs-hz-book-sub">
+              {!data
+                ? "Дүрмийн асуултыг бэлдэж байна…"
+                : grammar.length === 0
+                  ? "Хичээл үзсэний дараа тэр хичээлийн дүрмийн асуултууд энд орно."
+                  : grammarDue.length > 0
+                    ? `${grammarDue.length} асуулт хүлээж байна · ${grammarKnown} тогтсон · нийт ${grammar.length}`
+                    : "Өнөөдөр давтах дүрэм алга. Шинэ хичээл үзвэл нэмэгдэнэ."}
+            </span>
+          </span>
+          <span className="bs-rv-go">Давтах</span>
+        </button>
+
+        <p className="bs-tm-sec" style={{ marginTop: 18 }}>Үг</p>
+        <button type="button" className="bs-tm-card" style={cardBtn} onClick={startWords}>
+          <span className="bs-tm-card-ic bs-tm-card-ic--3d" aria-hidden><img src="/icons3d/heart.webp" alt="" width={44} height={44} /></span>
+          <span className="bs-tm-card-body">
+            <span className="bs-tm-card-title">Миний үгс</span>
+            <span className="bs-tm-card-sub">
+              {saved && saved.length > 0 ? `${learning} цээжилж буй · ${known} цээжилсэн` : "Цээжлэх үгээ өөрөө сонгож цуглуулна"}
+            </span>
+          </span>
+          <span className="bs-tm-card-chev" aria-hidden>›</span>
+        </button>
+        <button type="button" className="bs-tm-card" style={cardBtn} aria-expanded={picker} onClick={() => setPicker((v) => !v)}>
+          <span className="bs-tm-card-ic bs-tm-card-ic--3d" aria-hidden><img src="/icons3d/cards.webp" alt="" width={44} height={44} /></span>
+          <span className="bs-tm-card-body">
+            <span className="bs-tm-card-title">Үг нэмэх</span>
+            <span className="bs-tm-card-sub">Үзсэн хичээлийн үгсээс сонгох</span>
+          </span>
+          <span className="bs-tm-card-chev" aria-hidden>{picker ? "▴" : "›"}</span>
         </button>
         {picker &&
           (!data ? (
             <p className={s.muted}>Үгсийг бэлдэж байна…</p>
           ) : (
-            <>
+            <div className={s.card}>
               {data.starter && <p className={s.note}>Чи хараахан хичээл дуусгаагүй тул 1-р номын эхний 3 хичээлийн үгсийг харуулж байна.</p>}
               <WordPicker words={data.words} />
-            </>
-          ))}
-      </div>
-
-      <div className={s.card}>
-        <p className={s.cardTitle}>Дүрмээ давтах</p>
-        {!data ? (
-          <p className={s.muted}>Дүрмийн асуултыг бэлдэж байна…</p>
-        ) : grammar.length === 0 ? (
-          <p className={s.note}>Хичээл үзсэний дараа тэр хичээлийн дүрмийн асуултууд энд автоматаар орно.</p>
-        ) : (
-          <>
-            <div className={s.stats}>
-              <div>
-                <b>{grammarDue.length}</b>
-                <span>давтах асуулт</span>
-              </div>
-              <div>
-                <b>{grammarKnown}</b>
-                <span>тогтсон</span>
-              </div>
-              <div>
-                <b>{grammar.length}</b>
-                <span>нийт</span>
-              </div>
             </div>
-            {grammarDue.length > 0 ? (
-              <button type="button" className={s.primary} onClick={startGrammar}>
-                Дүрмээ давтах ({Math.min(GRAMMAR_ROUNDS, grammarDue.length)} асуулт) →
-              </button>
-            ) : (
-              <p className={s.muted}>Өнөөдөр давтах дүрэм алга. Шинэ хичээл үзвэл нэмэгдэнэ.</p>
-            )}
-          </>
-        )}
-      </div>
-      <PointsLine earned={0} signedIn={signedIn} />
+          ))}
+        {row("/korean/toli", "books", "Толь бичиг", "Солонгос, монголоор хайх · зурж хайна · 50 000 үг")}
 
-      <h2 className={s.h2}>Бусад давтлага</h2>
-      <div className={s.links}>
-        <Link href="/korean/togloom" className={s.link}>
-          <span aria-hidden>🎮</span>
-          <span>
-            <b>Үгээр тоглох</b>
-            <small>Утгыг нь ол, сонсоод ол</small>
-          </span>
-        </Link>
-        <Link href="/korean/sonsgol" className={s.link}>
-          <span aria-hidden>🎧</span>
-          <span>
-            <b>Жинхэнэ яриа сонсох</b>
-            <small>Солонгос хүний яриаг сонсоод угсар</small>
-          </span>
-        </Link>
-        <Link href="/test?lang=ko" className={s.link}>
-          <span aria-hidden>📝</span>
-          <span>
-            <b>TOPIK загвар шалгалт</b>
-            <small>Шалгалтын хэлбэрээр өөрийгөө сорь</small>
-          </span>
-        </Link>
-        <Link href="/korean/tuvshin" className={s.link}>
-          <span aria-hidden>🎯</span>
-          <span>
-            <b>Түвшин тогтоох</b>
-            <small>20 асуулт · аль хичээлээс үргэлжлүүлэхийг хэлнэ</small>
-          </span>
-        </Link>
-        <Link href="/korean/toli" className={s.link}>
-          <span aria-hidden>📖</span>
-          <span>
-            <b>Солонгос-монгол толь</b>
-            <small>50 000 үг, зурж хайна</small>
-          </span>
-        </Link>
+        <p className="bs-tm-sec" style={{ marginTop: 18 }}>Сонсох · Ярих</p>
+        {row("/korean/sonsgol", "head", "Жинхэнэ яриа сонсох", "Солонгос хүний яриаг сонсоод угсар")}
+
+        <p className="bs-tm-sec" style={{ marginTop: 18 }}>Шалгалт</p>
+        {row("/korean/topik/daily", "flame", "Өдрийн 5 асуулт", "Жинхэнэ TOPIK асуулт · 5 минут")}
+        {row("/korean/topik", "puzzle", "TOPIK-т бэлдэх", "Өнөөдрийн даалгавар · алдаан дээр чинь тулгуурласан хичээл")}
+        {row("/test?lang=ko", "trophy", "TOPIK шалгалт", "Шалгалтын хэлбэрээр өөрийгөө сорь")}
+        {row("/korean/tuvshin", "pencil", "Түвшин тогтоох", "20 асуулт · аль хичээлээс үргэлжлүүлэхийг хэлнэ")}
+        <PointsLine earned={0} signedIn={signedIn} />
       </div>
-    </Shell>
+    </AppShell>
   );
 }
 
@@ -505,8 +525,8 @@ export function KoreanReviewTab() {
 
 type Mode = "meaning" | "korean" | "listen";
 const MODES: { id: Mode; icon: string; title: string; sub: string }[] = [
-  { id: "meaning", icon: "🇰🇷", title: "Утгыг нь ол", sub: "Солонгос үг → монгол утга" },
-  { id: "korean", icon: "🇲🇳", title: "Солонгосоор нь ол", sub: "Монгол утга → солонгос үг" },
+  { id: "meaning", icon: "🔤", title: "Утгыг нь ол", sub: "Солонгос үг → монгол утга" },
+  { id: "korean", icon: "✍️", title: "Солонгосоор нь ол", sub: "Монгол утга → солонгос үг" },
   { id: "listen", icon: "👂", title: "Сонсоод ол", sub: "Дуу → солонгос үг" },
 ];
 const ROUNDS = 10;
@@ -648,61 +668,79 @@ export function KoreanGamesTab() {
   const mine: GameWord[] = (saved ?? []).map((w) => ({ key: w.ko, ko: w.ko, mn: w.mn, audio: w.audio }));
   const canMine = mine.length >= 4;
   const words: GameWord[] = source === "saved" && canMine ? mine : (data?.words ?? []);
-  return (
-    <Shell tab="games" title="Тоглоом" lead="Үгээрээ тоглож бататга. Тоглоом бүр өдөрт нэг удаа оноо өгнө.">
-      {mode && words.length >= 4 ? (
+  if (mode && words.length >= 4)
+    return (
+      <Shell tab="games" title="Тоглоом">
         <Game key={`${mode}-${source}`} words={words} mode={mode} signedIn={signedIn} onExit={() => setMode(null)} />
-      ) : (
-        <>
-          <div className={s.seg} role="radiogroup" aria-label="Аль үгсээр тоглох вэ">
-            <button type="button" role="radio" aria-checked={source === "lessons"} className={source === "lessons" ? `${s.segBtn} ${s.segOn}` : s.segBtn} onClick={() => setSource("lessons")}>
-              Үзсэн хичээлийн үгс{data ? ` (${data.words.length})` : ""}
-            </button>
-            <button
-              type="button"
-              role="radio"
-              aria-checked={source === "saved"}
-              disabled={!canMine}
-              className={source === "saved" && canMine ? `${s.segBtn} ${s.segOn}` : s.segBtn}
-              onClick={() => setSource("saved")}
-            >
-              Миний нэмсэн үгс ({mine.length})
-            </button>
-          </div>
-          {!data ? (
-            <p className={s.muted}>Үгсийг бэлдэж байна…</p>
-          ) : (
-            <p className={s.note}>
-              {source === "saved" && canMine
-                ? `Чиний «Цээжлэх үгс»-ийн ${mine.length} үгээс санамсаргүй ${Math.min(ROUNDS, mine.length)}-ыг асууна.`
-                : data.starter
-                  ? "Чи хараахан хичээл дуусгаагүй тул 1-р номын эхний 3 хичээлийн үгсээр тоглоно."
-                  : `Чиний үзсэн хичээлүүдийн ${data.words.length} үгээс санамсаргүй ${ROUNDS}-ыг асууна.`}
-              {!canMine && " «Миний нэмсэн үгс»-ээр тоглоход дор хаяж 4 үг нэмсэн байх хэрэгтэй."}
-            </p>
-          )}
-          <div className={s.links}>
-            {MODES.map((m) => (
-              <button key={m.id} type="button" className={s.link} disabled={words.length < 4} onClick={() => setMode(m.id)}>
-                <span aria-hidden>{m.icon}</span>
-                <span>
-                  <b>{m.title}</b>
-                  <small>{m.sub}</small>
-                </span>
-              </button>
-            ))}
-            <Link href="/korean/sonsgol" className={s.link}>
-              <span aria-hidden>🎧</span>
-              <span>
-                <b>Сонсоод угсар</b>
-                <small>Жинхэнэ яриаг сонсоод өгүүлбэрийг эвлүүл</small>
-              </span>
-            </Link>
-          </div>
-          <PointsLine earned={0} signedIn={signedIn} />
-        </>
-      )}
-    </Shell>
+      </Shell>
+    );
+  // ↓ Хятадын «Тоглоом» (components/mobile/games-app-view.tsx)-той ижил бүтэц, ижил классууд.
+  const tile = "rounded-[20px] border border-[var(--app-border)] bg-[var(--app-card)] px-3.5 py-3 text-left shadow-[var(--app-shadow)] transition active:scale-[0.98] disabled:opacity-50";
+  return (
+    <AppShell activeTab="games" desktopWidth="wide">
+      <KoreanFontRoot />
+      <h1 className="bs-tm-page-title bs-page-in">Тоглоом</h1>
+
+      <section className="bs-page-in overflow-hidden rounded-3xl bg-[linear-gradient(135deg,#7C4DDB,#511CAD_55%,#A383F0)] p-5 text-white shadow-[0_10px_28px_rgba(124,77,219,0.35)]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/temee/v3/play.webp"
+          alt=""
+          width={112}
+          height={112}
+          className="pointer-events-none float-right -mr-2 -mt-3 ml-2 h-28 w-28 select-none object-contain drop-shadow-[0_6px_12px_rgba(0,0,0,0.2)]"
+        />
+        <h2 className="mt-1 text-2xl font-extrabold leading-tight">Тоглож сурах</h2>
+        <p className="mt-1 text-sm leading-5 text-emerald-50">Өөрийн үгс эсвэл үзсэн хичээлийн үгсээр · 3 минут</p>
+        <button
+          type="button"
+          disabled={words.length < 4}
+          onClick={() => setMode("meaning")}
+          className="mt-4 inline-flex w-full items-center justify-center rounded-full bg-white px-6 py-3.5 text-base font-extrabold text-emerald-700 shadow-md transition active:scale-[0.98] disabled:opacity-60 sm:w-auto"
+        >
+          ▶ Эхлэх
+        </button>
+      </section>
+
+      <p className="bs-tm-sec">Өөр горим</p>
+      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+        {MODES.map((m) => (
+          <button key={m.id} type="button" className={tile} disabled={words.length < 4} onClick={() => setMode(m.id)}>
+            <p className="text-2xl" aria-hidden>{m.icon}</p>
+            <p className="mt-1 text-[15px] font-extrabold text-[var(--app-text)]">{m.title}</p>
+            <p className="text-xs text-[var(--app-muted)]">{m.sub}</p>
+          </button>
+        ))}
+        <Link href="/korean/sonsgol" className={tile}>
+          <p className="text-2xl" aria-hidden>🎧</p>
+          <p className="mt-1 text-[15px] font-extrabold text-[var(--app-text)]">Диктант</p>
+          <p className="text-xs text-[var(--app-muted)]">Сонсоод угсар</p>
+        </Link>
+      </div>
+
+      <p className="bs-tm-sec">Аль үгсээр тоглох вэ</p>
+      <div className={s.seg} role="radiogroup" aria-label="Аль үгсээр тоглох вэ">
+        <button type="button" role="radio" aria-checked={source === "lessons"} className={source === "lessons" ? `${s.segBtn} ${s.segOn}` : s.segBtn} onClick={() => setSource("lessons")}>
+          Үзсэн хичээлийн үгс{data ? ` (${data.words.length})` : ""}
+        </button>
+        <button
+          type="button"
+          role="radio"
+          aria-checked={source === "saved"}
+          disabled={!canMine}
+          className={source === "saved" && canMine ? `${s.segBtn} ${s.segOn}` : s.segBtn}
+          onClick={() => setSource("saved")}
+        >
+          Миний нэмсэн үгс ({mine.length})
+        </button>
+      </div>
+      {!data ? (
+        <p className={s.muted}>Үгсийг бэлдэж байна…</p>
+      ) : data.starter && source !== "saved" ? (
+        <p className={s.note}>Чи хараахан хичээл дуусгаагүй тул 1-р номын эхний 3 хичээлийн үгсээр тоглоно.</p>
+      ) : null}
+      <PointsLine earned={0} signedIn={signedIn} />
+    </AppShell>
   );
 }
 
