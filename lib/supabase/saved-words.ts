@@ -1,3 +1,4 @@
+import { BICHLEG_FOLDER, LESSON_FOLDER, setWordFolder, setWordFolderIfUnset } from "@/lib/words/word-folders";
 import { ensureInitialWordSrs } from "@/lib/supabase/user-word-srs";
 import { getAuthenticatedUserId } from "@/lib/supabase/auth";
 import { hasSupabaseConfig, supabase } from "@/lib/supabase/client";
@@ -108,25 +109,34 @@ export async function saveWordFromBichleg(input: {
   mn?: string;
   sourceVideoId: string;
 }): Promise<SaveWordFromBichlegResult> {
-  return persistUserSavedWord({
+  const result = await persistUserSavedWord({
     zh: input.zh,
     pinyin: input.pinyin,
     mn: input.mn,
     sourceVideoId: input.sourceVideoId,
   });
+  if (result.ok) setWordFolderIfUnset("zh", input.zh.trim(), BICHLEG_FOLDER);
+  return result;
 }
 
 export async function saveWordFromLesson(input: {
   zh: string;
   pinyin?: string;
   mn?: string;
+  /** Хавтас: өгөөгүй бол «Хичээлийн үгс» (толиос хайж нэмэхэд дуудагч өөрөө заана). */
+  folder?: string;
 }): Promise<SaveWordFromBichlegResult> {
-  return persistUserSavedWord({
+  const result = await persistUserSavedWord({
     zh: input.zh,
     pinyin: input.pinyin,
     mn: input.mn,
     sourceVideoId: null,
   });
+  if (result.ok) {
+    if (input.folder) setWordFolder("zh", input.zh.trim(), input.folder);
+    else setWordFolderIfUnset("zh", input.zh.trim(), LESSON_FOLDER);
+  }
+  return result;
 }
 
 export type SaveLessonWordsBatchResult = {

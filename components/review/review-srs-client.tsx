@@ -17,6 +17,7 @@ import { DAILY_SRS_GOAL, type WordSrsQueueItem } from "@/lib/srs/word-srs-types"
 import { fetchHskWordsByLevel } from "@/lib/supabase/hsk-words";
 import { getAuthenticatedUserId, hasSupabaseConfig } from "@/lib/supabase/auth";
 import { getDueWordQueue } from "@/lib/supabase/user-word-srs";
+import { BICHLEG_FOLDER, LESSON_FOLDER, folderName, folderOf } from "@/lib/words/word-folders";
 import { useActivityTracker } from "@/lib/analytics/activity-tracker";
 
 type LoadState = "loading" | "ready" | "error";
@@ -29,7 +30,10 @@ type Props = {
 export function ReviewSrsClient({ embedded = false }: Props) {
   const locale = useUiLocale();
   // ?check=1 — цээжилсэн үгсээ шалгаж үзэх горим.
-  const checkMastered = useSearchParams()?.get("check") === "1";
+  const searchParams = useSearchParams();
+  const checkMastered = searchParams?.get("check") === "1";
+  // ?folder=<id> — зөвхөн нэг хавтсын үгээр давтах («Миний үгс»-ээс).
+  const folderId = searchParams?.get("folder") || null;
   useActivityTracker("review", "daily");
   const { level: activeLevel, hydrated } = useActiveHskLevel();
   const [loadState, setLoadState] = useState<LoadState>("loading");
@@ -47,11 +51,18 @@ export function ReviewSrsClient({ embedded = false }: Props) {
       const { userId: uid } = await getAuthenticatedUserId();
       if (uid) {
         setUserId(uid);
+        let wordFilter: ((simplified: string, wordId: number) => boolean) | undefined;
+        if (folderId) {
+          const { fetchBichlegHskWordIds } = await import("@/lib/supabase/saved-words");
+          const bichlegIds = await fetchBichlegHskWordIds(uid);
+          wordFilter = (simplified, wordId) =>
+            folderOf("zh", simplified, bichlegIds.has(wordId) ? BICHLEG_FOLDER : LESSON_FOLDER) === folderId;
+        }
         const { items, error: queueError } = await getDueWordQueue(
           uid,
           activeLevel,
           DAILY_SRS_GOAL,
-          { mode: checkMastered ? "mastered" : "learning" }
+          { mode: checkMastered ? "mastered" : "learning", wordFilter }
         );
         if (queueError) {
           setError(queueError);
@@ -77,7 +88,7 @@ export function ReviewSrsClient({ embedded = false }: Props) {
 
     setQueue(buildLocalQueue(words, activeLevel));
     setLoadState("ready");
-  }, [activeLevel, hydrated, checkMastered]);
+  }, [activeLevel, hydrated, checkMastered, folderId]);
 
   useEffect(() => {
     void loadQueue();
@@ -164,7 +175,7 @@ export function ReviewSrsClient({ embedded = false }: Props) {
       <WordSrsStudySession
         queue={queue}
         userId={userId}
-        title={checkMastered ? "Цээжилсэн үгээ шалгах" : "Өнөөдрийн давталт"}
+        title={checkMastered ? "Цээжилсэн үгээ шалгах" : folderId ? `📁 ${folderName("zh", folderId)}` : "Өнөөдрийн давталт"}
         subtitle={
           <>
             {userId ? (checkMastered ? "Мартсан үг давтах жагсаалтад буцна" : "Миний үгс") : formatActiveHskLevel(activeLevel)}

@@ -138,7 +138,7 @@ function Entry({ hit }: { hit: Hit }) {
             </>
           )}
           <div className={s.entryActions}>
-            <SaveWordButton ko={hit.word} mn={full ? full[5][0]?.[0] || hit.mn : hit.mn} />
+            <SaveWordButton from="search" ko={hit.word} mn={full ? full[5][0]?.[0] || hit.mn : hit.mn} />
             <a className={s.naver} href={naverUrl(hit.word)} target="_blank" rel="noopener noreferrer">
               Naver толиос харах ↗
             </a>

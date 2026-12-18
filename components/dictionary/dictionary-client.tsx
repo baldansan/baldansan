@@ -1,5 +1,7 @@
 "use client";
 
+import { FolderPick } from "@/components/words/word-folders-ui";
+import { MINE_FOLDER, searchFolder } from "@/lib/words/word-folders";
 import { posChipLabelMn } from "@/lib/hsk/pos-catalog";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -246,6 +248,11 @@ function ResultRow({
           ) : null}
           <div className="mt-3">
             <SaveWordButton variant="full" state={save} onToggle={onToggleSave} />
+            {save.saved ? (
+              <div className="mt-2">
+                <FolderPick lang="zh" word={word.simplified} fallback={MINE_FOLDER} />
+              </div>
+            ) : null}
           </div>
           {hasExample ? <ConfusableChars text={word.simplified} /> : null}
           <ReportWrongButton wordId={word.id} simplified={word.simplified} currentMn={word.meaning_mn} />
@@ -329,10 +336,12 @@ export function DictionaryClient({ embedded = false }: { embedded?: boolean } = 
         setToast({ text: "Цээжлэх үгсээс хаслаа", ok: false });
       } else if (r.error) setToast({ text: r.error, ok: false });
     } else {
+      // Толиос хайж нэмсэн үг: сүүлд сонгосон хавтас, үгүй бол «Миний хайсан үгс».
       const r = await saveWordFromLesson({
         zh,
         pinyin: word.pinyin ?? undefined,
         mn: word.meaning_mn ?? word.meaning_en ?? undefined,
+        folder: searchFolder("zh"),
       });
       if (r.ok) {
         setSavedSet((prev) => new Set(prev).add(zh));

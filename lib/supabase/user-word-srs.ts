@@ -90,6 +90,8 @@ export type WordQueueOptions = {
   mode?: "learning" | "mastered";
   /** Жагсаалт дутвал каталогоос шинэ үгээр нөхөх (зөвхөн тоглоомын үгийн сан). */
   fillWithNew?: boolean;
+  /** Зөвхөн энэ шүүлтүүрт таарсан үгээр (хавтсаар давтах). */
+  wordFilter?: (simplified: string, wordId: number) => boolean;
 };
 
 export async function getDueWordQueue(
@@ -111,7 +113,7 @@ export async function getDueWordQueue(
       : rowsQuery.lt("interval_days", MASTERED_INTERVAL_DAYS);
   const { data: dueRows, error: dueError } = await rowsQuery
     .order("due_at", { ascending: true })
-    .limit(mode === "mastered" ? 500 : dailyGoal * 3);
+    .limit(options.wordFilter ? 5000 : mode === "mastered" ? 500 : dailyGoal * 3);
 
   if (dueError) {
     return { items: [], error: dueError.message };
@@ -135,6 +137,7 @@ export async function getDueWordQueue(
   for (const row of srsRows) {
     const word = wordMap.get(row.word_id);
     if (!word?.id) continue;
+    if (options.wordFilter && !options.wordFilter(word.simplified, row.word_id)) continue;
     dueItems.push({
       srs: row,
       word,

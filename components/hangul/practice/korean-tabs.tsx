@@ -15,6 +15,8 @@ import { dueLessonReviews, readProgress, syncProgress, touchLessonReview } from 
 import { awardPoints, POINTS_AWARDED_EVENT } from "@/lib/points/award";
 import { gamePoints } from "@/lib/points/points-config";
 import { SaveWordButton } from "./save-word-button";
+import { FolderChips, useWordFolders } from "@/components/words/word-folders-ui";
+import { LESSON_FOLDER, folderName, folderOf } from "@/lib/words/word-folders";
 import {
   SAVED_WORDS_EVENT,
   addSavedWord,
@@ -376,8 +378,16 @@ export function KoreanReviewTab() {
     };
   }, []);
 
-  const due = saved ? dueSavedWords(saved, 999) : [];
-  const known = saved ? saved.filter((w) => w.box >= 2).length : 0;
+  // Хавтас (хятадын «Миний үгс»-тэй ижил): сонговол зөвхөн тэр хавтсын үгээр давтана.
+  const [folder, setFolder] = useState("all");
+  const { version: foldersVersion } = useWordFolders("ko");
+  const wordFolder = (w: SavedWord) => (foldersVersion >= 0 ? folderOf("ko", w.ko, LESSON_FOLDER) : LESSON_FOLDER);
+  const allSaved = saved;
+  const folderCounts: Record<string, number> = {};
+  for (const w of allSaved ?? []) folderCounts[wordFolder(w)] = (folderCounts[wordFolder(w)] ?? 0) + 1;
+  const inFolder = saved && folder !== "all" ? saved.filter((w) => wordFolder(w) === folder) : saved;
+  const due = inFolder ? dueSavedWords(inFolder, 999) : [];
+  const known = inFolder ? inFolder.filter((w) => w.box >= 2).length : 0;
   const grammar = data?.grammar ?? [];
   const now = Date.now();
   const grammarDue = grammar.filter((q) => !boxes[q.key] || boxes[q.key].due <= now);
@@ -428,12 +438,14 @@ export function KoreanReviewTab() {
     );
 
   // ↓ Хятадын «Давтах» (components/review/review-menu-hub-client.tsx)-тай ижил бүтэц, ижил классууд.
-  const learning = saved ? saved.length - known : 0;
+  const learning = inFolder ? inFolder.length - known : 0;
   const startWords = () => {
     // Цээжлэх үг нэмээгүй ч үзсэн хичээлийн үгээр шууд давтана (хоосон дэлгэц гаргахгүй).
     if ((!saved || saved.length === 0) && data && !data.starter && data.words.length >= 4) return setQuick({ words: data.words, lessonKey: null });
     if (!saved || saved.length === 0) return setPicker(true);
-    setWordQueue(due.length > 0 ? dueSavedWords(saved, 20) : saved.slice(0, 20));
+    const pool = inFolder ?? saved;
+    if (pool.length === 0) return;
+    setWordQueue(due.length > 0 ? dueSavedWords(pool, 20) : pool.slice(0, 20));
   };
   const cardBtn = { width: "100%", textAlign: "left" as const };
   const rightRail = (
@@ -529,12 +541,18 @@ export function KoreanReviewTab() {
         </button>
 
         <p className="bs-tm-sec" style={{ marginTop: 18 }}>Үг</p>
+        {allSaved && allSaved.length > 0 && (
+          <FolderChips lang="ko" value={folder} onChange={setFolder} counts={folderCounts} total={allSaved.length} />
+        )}
         <button type="button" className="bs-tm-card" style={cardBtn} onClick={startWords}>
           <span className="bs-tm-card-ic bs-tm-card-ic--3d" aria-hidden><img src="/icons3d/heart.webp" alt="" width={44} height={44} /></span>
           <span className="bs-tm-card-body">
-            <span className="bs-tm-card-title">Миний үгс</span>
+            <span className="bs-tm-card-title">{folder === "all" ? "Миний үгс" : `📁 ${folderName("ko", folder)}`}</span>
             <span className="bs-tm-card-sub">
-              {saved && saved.length > 0 ? `${learning} цээжилж буй · ${known} цээжилсэн` : "Цээжлэх үгээ өөрөө сонгож цуглуулна"}
+              {saved && saved.length > 0
+                ? inFolder && inFolder.length === 0
+                  ? "Энэ хавтсанд үг алга"
+                  : `${learning} цээжилж буй · ${known} цээжилсэн · дарж давтана` : "Цээжлэх үгээ өөрөө сонгож цуглуулна"}
             </span>
           </span>
           <span className="bs-tm-card-chev" aria-hidden>›</span>

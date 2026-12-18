@@ -18,8 +18,9 @@ import {
 } from "@/lib/supabase/user-word-srs";
 import { SavedExtraFlashcards } from "@/components/review/saved-extra-flashcards";
 import { useActivityTracker } from "@/lib/analytics/activity-tracker";
+import { FolderChips, FolderPick, useWordFolders } from "@/components/words/word-folders-ui";
+import { BICHLEG_FOLDER, LESSON_FOLDER, MINE_FOLDER, folderOf } from "@/lib/words/word-folders";
 
-type Filter = "all" | "bichleg";
 type Tab = "active" | "mastered";
 
 function formatDueLabel(dueAt: string, reps: number): string {
@@ -33,7 +34,9 @@ function formatDueLabel(dueAt: string, reps: number): string {
 
 export function WordSrsWordsClient() {
   useActivityTracker("review", "words");
-  const [filter, setFilter] = useState<Filter>("all");
+  // Хавтас: "all" эсвэл хавтасны id (lib/words/word-folders).
+  const [folder, setFolder] = useState("all");
+  const { version: foldersVersion } = useWordFolders("zh");
   const [items, setItems] = useState<SrsWordListItem[]>([]);
   const [orphans, setOrphans] = useState<UserSavedWordRow[]>([]);
   const [loading, setLoading] = useState(true);
@@ -64,7 +67,7 @@ export function WordSrsWordsClient() {
     }
 
     const [{ items: srsItems, error: srsError }, orphanRows] = await Promise.all([
-      getUserSrsWordList(userId, filter),
+      getUserSrsWordList(userId, "all"),
       fetchOrphanSavedWords(userId),
     ]);
 
@@ -76,7 +79,7 @@ export function WordSrsWordsClient() {
     }
     setOrphans(orphanRows);
     setLoading(false);
-  }, [filter]);
+  }, []);
 
   useEffect(() => {
     void load();
@@ -109,7 +112,17 @@ export function WordSrsWordsClient() {
 
   const activeItems = items.filter((it) => !isMasteredSrs(it.srs));
   const masteredItems = items.filter((it) => isMasteredSrs(it.srs));
-  const shownItems = tab === "active" ? activeItems : masteredItems;
+  // Үг бүрийн хавтас. Хавтас гарахаас өмнө нэмсэн үг: бичлэгээс бол «Бичлэгээс», бусад нь «Хичээлийн үгс»;
+  // HSK-ийн жагсаалтад байхгүй нэмэлт үг (толиос) нь «Миний хайсан үгс».
+  const itemFolder = (it: SrsWordListItem) =>
+    foldersVersion >= 0 ? folderOf("zh", it.word.simplified, it.fromBichleg ? BICHLEG_FOLDER : LESSON_FOLDER) : LESSON_FOLDER;
+  const orphanFolder = (row: UserSavedWordRow) => (foldersVersion >= 0 ? folderOf("zh", row.zh, MINE_FOLDER) : MINE_FOLDER);
+  const tabItems = tab === "active" ? activeItems : masteredItems;
+  const counts: Record<string, number> = {};
+  for (const it of tabItems) counts[itemFolder(it)] = (counts[itemFolder(it)] ?? 0) + 1;
+  if (tab === "active") for (const row of orphans) counts[orphanFolder(row)] = (counts[orphanFolder(row)] ?? 0) + 1;
+  const shownItems = folder === "all" ? tabItems : tabItems.filter((it) => itemFolder(it) === folder);
+  const shownOrphans = folder === "all" ? orphans : orphans.filter((row) => orphanFolder(row) === folder);
 
   if (loading) {
     return (
@@ -163,22 +176,18 @@ export function WordSrsWordsClient() {
           + Толиос хайж нэмэх
         </Link>
       </div>
-      <div className="bs-srs-words-filters">
-        <button
-          type="button"
-          className={`bs-srs-words-filter ${filter === "all" ? "bs-srs-words-filter--on" : ""}`}
-          onClick={() => setFilter("all")}
-        >
-          Бүгд
-        </button>
-        <button
-          type="button"
-          className={`bs-srs-words-filter ${filter === "bichleg" ? "bs-srs-words-filter--on" : ""}`}
-          onClick={() => setFilter("bichleg")}
-        >
-          Бичлэгээс
-        </button>
-      </div>
+      <FolderChips
+        lang="zh"
+        value={folder}
+        onChange={setFolder}
+        counts={counts}
+        total={tabItems.length + (tab === "active" ? orphans.length : 0)}
+      />
+      {folder !== "all" && tab === "active" && shownItems.length > 0 ? (
+        <Link href={`/review/daily?folder=${encodeURIComponent(folder)}`} className="bs-extra-start" style={{ display: "block", textAlign: "center", textDecoration: "none", marginBottom: 12 }}>
+          Энэ хавтсын үгээ давтах →
+        </Link>
+      ) : null}
 
       {error ? (
         <p className="bs-srs-words-error">{error}</p>
@@ -197,8 +206,8 @@ export function WordSrsWordsClient() {
         <p className="bs-srs-words-empty">
           {tab === "mastered"
             ? "Цээжилсэн үг хараахан алга. Сайн мэддэг үгэн дээрээ «Цээжилсэн ✓» дараарай."
-            : filter === "bichleg"
-              ? "Бичлэгээс нэмсэн үг алга."
+            : folder !== "all"
+              ? "Энэ хавтсанд үг алга. Үгийн доорх 📁 товчоор үгээ энэ хавтас руу зөөж болно."
               : "Цээжилж буй үг алга. «+ HSK үгсээс нэмэх» эсвэл «+ Толиос хайж нэмэх» дээр дарж үгээ сонгоорой."}
         </p>
       ) : (
@@ -238,6 +247,7 @@ export function WordSrsWordsClient() {
                       {srs.reps} удаа сурсан
                     </span>
                   ) : null}
+                  <FolderPick lang="zh" word={word.simplified} fallback={fromBichleg ? BICHLEG_FOLDER : LESSON_FOLDER} compact />
                   <button
                     type="button"
                     className="bs-srs-words-master"
@@ -253,21 +263,21 @@ export function WordSrsWordsClient() {
         </ul>
       )}
 
-      {orphans.length > 0 ? (
+      {tab === "active" && shownOrphans.length > 0 ? (
         <section className="bs-srs-words-orphan">
-          <h2 className="bs-srs-words-orphan-title">Толиос хадгалсан нэмэлт үгс · {orphans.length}</h2>
+          <h2 className="bs-srs-words-orphan-title">Толиос хадгалсан нэмэлт үгс · {shownOrphans.length}</h2>
           <p className="bs-srs-words-orphan-sub">
             HSK-ийн жагсаалтад байхгүй үгс. Өдрийн давталтад орохгүй тул эндээс картаар эргүүлж давтаарай.
           </p>
           {cardsOpen ? (
-            <SavedExtraFlashcards words={orphans} onClose={() => setCardsOpen(false)} />
+            <SavedExtraFlashcards words={shownOrphans} onClose={() => setCardsOpen(false)} />
           ) : (
             <button type="button" className="bs-extra-start" onClick={() => setCardsOpen(true)}>
               🃏 Картаар давтах
             </button>
           )}
           <ul className="bs-srs-words-orphan-list">
-            {orphans.map((row) => (
+            {shownOrphans.map((row) => (
               <li key={row.id} className="bs-srs-words-orphan-item">
                 <div>
                   <p className="bs-srs-words-hanzi hanzi">{row.zh}</p>
@@ -278,6 +288,7 @@ export function WordSrsWordsClient() {
                     <p className="bs-srs-words-meaning" translate="no">{row.mn}</p>
                   ) : null}
                 </div>
+                <FolderPick lang="zh" word={row.zh} fallback={MINE_FOLDER} compact />
                 <button
                   type="button"
                   className="bs-srs-words-delete"
